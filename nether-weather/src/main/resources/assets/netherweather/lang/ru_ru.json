@@ -1,0 +1,22 @@
+{
+  "zone.netherweather.ember": "Пустоши Незера",
+  "zone.netherweather.crimson": "Багровый лес",
+  "zone.netherweather.warped": "Искажённый лес",
+  "zone.netherweather.soul": "Долина песка душ",
+  "zone.netherweather.ash": "Базальтовые дельты",
+  "stage.netherweather.clear": "ясно",
+  "stage.netherweather.light": "лёгкая непогода",
+  "stage.netherweather.building": "буря усиливается",
+  "stage.netherweather.storm": "буря",
+  "stage.netherweather.weakening": "буря стихает",
+  "commands.netherweather.set": "%s: %s",
+  "commands.netherweather.status": "%s: %s, сила %s%%, смена через %s с",
+  "commands.netherweather.no_nether": "На этом сервере нет Незера",
+  "commands.netherweather.graphics": "Графика погоды Незера: %s",
+  "subtitles.netherweather.wind": "Дует ветер Незера",
+  "subtitles.netherweather.ember_storm": "Ревёт буря углей",
+  "subtitles.netherweather.spore_storm": "Шипит буря спор",
+  "subtitles.netherweather.soul_storm": "Воет буря душ",
+  "subtitles.netherweather.ash_storm": "Бушует пепельная буря",
+  "subtitles.netherweather.rumble": "Гремит буря"
+}

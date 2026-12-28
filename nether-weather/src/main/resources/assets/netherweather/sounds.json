@@ -1,0 +1,40 @@
+{
+  "weather.wind": {
+    "subtitle": "subtitles.netherweather.wind",
+    "sounds": [
+      "netherweather:wind"
+    ]
+  },
+  "weather.ember_storm": {
+    "subtitle": "subtitles.netherweather.ember_storm",
+    "sounds": [
+      "netherweather:ember_storm"
+    ]
+  },
+  "weather.spore_storm": {
+    "subtitle": "subtitles.netherweather.spore_storm",
+    "sounds": [
+      "netherweather:spore_storm"
+    ]
+  },
+  "weather.soul_storm": {
+    "subtitle": "subtitles.netherweather.soul_storm",
+    "sounds": [
+      "netherweather:soul_storm"
+    ]
+  },
+  "weather.ash_storm": {
+    "subtitle": "subtitles.netherweather.ash_storm",
+    "sounds": [
+      "netherweather:ash_storm"
+    ]
+  },
+  "weather.rumble": {
+    "subtitle": "subtitles.netherweather.rumble",
+    "sounds": [
+      "netherweather:rumble_1",
+      "netherweather:rumble_2",
+      "netherweather:rumble_3"
+    ]
+  }
+}

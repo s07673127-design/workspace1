@@ -1,0 +1,22 @@
+{
+  "zone.netherweather.ember": "Nether Wastes",
+  "zone.netherweather.crimson": "Crimson Forest",
+  "zone.netherweather.warped": "Warped Forest",
+  "zone.netherweather.soul": "Soul Sand Valley",
+  "zone.netherweather.ash": "Basalt Deltas",
+  "stage.netherweather.clear": "clear",
+  "stage.netherweather.light": "light weather",
+  "stage.netherweather.building": "storm building up",
+  "stage.netherweather.storm": "storm",
+  "stage.netherweather.weakening": "storm weakening",
+  "commands.netherweather.set": "%s: %s",
+  "commands.netherweather.status": "%s: %s, intensity %s%%, next change in %s s",
+  "commands.netherweather.no_nether": "This server has no Nether",
+  "commands.netherweather.graphics": "Nether weather graphics: %s",
+  "subtitles.netherweather.wind": "Nether wind blows",
+  "subtitles.netherweather.ember_storm": "Emberstorm roars",
+  "subtitles.netherweather.spore_storm": "Sporestorm hisses",
+  "subtitles.netherweather.soul_storm": "Soulstorm wails",
+  "subtitles.netherweather.ash_storm": "Ashstorm rages",
+  "subtitles.netherweather.rumble": "Storm rumbles"
+}
