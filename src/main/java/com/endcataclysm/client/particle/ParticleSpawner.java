@@ -144,7 +144,7 @@ public final class ParticleSpawner {
             return;
         }
         float power = event.quakeSeverity().particles();
-        for (int i = count(amount * 16.0F * power); i > 0; i--) {
+        for (int i = count(amount * 34.0F * power); i > 0; i--) {
             double x = camera.x + spread(26.0);
             double z = camera.z + spread(26.0);
             int ground = ground(level, x, z);
@@ -154,7 +154,7 @@ public final class ParticleSpawner {
             }
         }
         // Occasional small fountain from one spot, as if pressure escaped.
-        if (RANDOM.nextFloat() < amount * 0.12F * power) {
+        if (RANDOM.nextFloat() < amount * 0.30F * power) {
             double x = camera.x + spread(20.0);
             double z = camera.z + spread(20.0);
             int ground = ground(level, x, z);

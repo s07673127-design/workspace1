@@ -28,7 +28,7 @@ import java.util.List;
 public final class QuakeWaveRenderer {
     private static final float SPEED = 0.85F;
     private static final float MAX_RADIUS = 110.0F;
-    private static final float TRAIL = 2.6F;
+    private static final float TRAIL = 3.6F;
     private static final int ROWS = 3;
     private static final int REGION = 128;
     private static final List<Wave> WAVES = new ArrayList<>();
@@ -147,8 +147,8 @@ public final class QuakeWaveRenderer {
         private void addTo(BufferBuilder builder, Matrix4f pose, Vec3 camera, float partialTick) {
             float r = Mth.lerp(partialTick, previousRadius, radius);
             float life = r / MAX_RADIUS;
-            float light = (0.35F + 0.65F * power) * Mth.clamp(life * 8.0F, 0.0F, 1.0F) * (1.0F - life);
-            float crest = 0.7F + 1.5F * power;
+            float light = (0.5F + 0.5F * power) * Mth.clamp(life * 12.0F, 0.0F, 1.0F) * (1.0F - life * life);
+            float crest = 1.0F + 2.0F * power;
             float ox = (float) (x - camera.x);
             float oy = (float) -camera.y + 0.07F;
             float oz = (float) (z - camera.z);
@@ -162,10 +162,10 @@ public final class QuakeWaveRenderer {
                     float az = oz + sin[i] * r;
                     float bx = ox + cos[next] * r;
                     float bz = oz + sin[next] * r;
-                    vertex(builder, pose, ax, oy + h0, az, light * 0.75F);
+                    vertex(builder, pose, ax, oy + h0, az, light * 0.9F);
                     vertex(builder, pose, ax, oy + h0 + crest, az, 0.0F);
                     vertex(builder, pose, bx, oy + h1 + crest, bz, 0.0F);
-                    vertex(builder, pose, bx, oy + h1, bz, light * 0.75F);
+                    vertex(builder, pose, bx, oy + h1, bz, light * 0.9F);
                 }
                 for (int row = 0; row < ROWS - 1; row++) {
                     float a = height(row, i, partialTick);

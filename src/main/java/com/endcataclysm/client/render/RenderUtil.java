@@ -70,6 +70,10 @@ public final class RenderUtil {
     /** Square facing the camera, centred at {@code direction * distance} on the sky. */
     public static void skySprite(BufferBuilder builder, Matrix4f pose, Vector3f direction, float distance, float size,
                                  float rotation, float r, float g, float b) {
+        // Colours are stored as bytes: values above 1 would wrap around to dark.
+        r = Math.min(r, 1.0F);
+        g = Math.min(g, 1.0F);
+        b = Math.min(b, 1.0F);
         // Tangent basis of the sky sphere. Straight up or down has no unique basis, any will do.
         float horizontal = Math.max(1.0E-4F, Mth.sqrt(direction.x * direction.x + direction.z * direction.z));
         float rx = -direction.z / horizontal;

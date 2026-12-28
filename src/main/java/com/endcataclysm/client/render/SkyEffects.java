@@ -217,7 +217,9 @@ public final class SkyEffects {
     // ---- aurora ----------------------------------------------------------------------------------------------------
 
     private static final float[] CURTAIN_HEIGHT = {0.0F, 0.10F, 0.42F, 1.0F};
-    private static final float[] CURTAIN_LIGHT = {0.0F, 1.0F, 0.55F, 0.0F};
+    private static final float[] CURTAIN_LIGHT = {0.0F, 1.0F, 0.62F, 0.0F};
+    /** Makes up for the average darkness of the ray texture. */
+    private static final float AURORA_GAIN = 2.3F;
 
     /** Curtains of light hanging above the viewer, folded by travelling waves. */
     private static void renderAurora(Matrix4f pose, float partialTick, float strength) {
@@ -283,13 +285,13 @@ public final class SkyEffects {
     private static void auroraVertex(BufferBuilder builder, Matrix4f pose, float x, float base, float z, float height,
                                      int row, float u, float light, float hue) {
         float v = CURTAIN_HEIGHT[row];
-        float shine = CURTAIN_LIGHT[row] * light;
+        float shine = CURTAIN_LIGHT[row] * light * AURORA_GAIN;
         // Blue at the hem, violet in the body, pink towards the top; hue shifts the balance along the ribbon.
         float r = Mth.lerp(v, Mth.lerp(hue, 0.22F, 0.60F), 1.0F);
         float g = Mth.lerp(v, Mth.lerp(hue, 0.46F, 0.24F), 0.30F);
         float b = Mth.lerp(v, 1.0F, 0.80F);
         builder.vertex(pose, x, base + height * v, z).uv(u, 1.0F - v)
-                .color(r * shine, g * shine, b * shine, 1.0F).endVertex();
+                .color(Math.min(1.0F, r * shine), Math.min(1.0F, g * shine), Math.min(1.0F, b * shine), 1.0F).endVertex();
     }
 
     // ---- supernova -------------------------------------------------------------------------------------------------

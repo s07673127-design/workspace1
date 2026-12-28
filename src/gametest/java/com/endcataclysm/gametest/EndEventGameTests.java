@@ -11,18 +11,23 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.Map;
+import java.util.TreeMap;
 
 /** Run with {@code ./gradlew runGameTestServer}. Batches keep tests that share The End's event list apart. */
 @GameTestHolder(EndCataclysm.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class EndEventGameTests {
     private static final int TICKS_PER_EVENT = 40;
+    private static final int SETTLE_TICKS = 100;
 
     @GameTest(template = "empty")
     public static void everythingIsRegistered(GameTestHelper helper) {
@@ -52,22 +57,31 @@ public final class EndEventGameTests {
     public static void eventsNeverChangeBlocksOrEntities(GameTestHelper helper) {
         ServerLevel end = end(helper);
         EndEventManager manager = EndEventManager.get(end);
-        long before = hash(end);
-        int entities = countEntities(end);
-        EndEventType[] types = EndEventType.values();
-        for (int i = 0; i < types.length; i++) {
-            EndEventType type = types[i];
-            helper.runAtTickTime(1 + i * TICKS_PER_EVENT, () -> {
-                manager.start(end, type, TICKS_PER_EVENT * 2, QuakeSeverity.SEVERE);
-                helper.assertTrue(manager.activeEvents().size() == 1, "events must not overlap by default");
-                helper.assertTrue(manager.activeEvents().get(0).type() == type, type.id() + " did not start");
+        // Entities (the End crystals) only load in ticketed chunks, and asynchronously: force the area and wait.
+        forceArea(end, true);
+        helper.runAtTickTime(SETTLE_TICKS, () -> {
+            int[] blocks = blocks(end);
+            Map<String, Integer> entities = entities(end);
+            EndCataclysm.LOGGER.info("Baseline: {} blocks, entities {}", blocks.length, entities);
+            helper.assertTrue(entities.containsKey("end_crystal"), "baseline has no entities to compare");
+            EndEventType[] types = EndEventType.values();
+            for (int i = 0; i < types.length; i++) {
+                EndEventType type = types[i];
+                helper.runAfterDelay(1 + i * TICKS_PER_EVENT, () -> {
+                    manager.start(end, type, TICKS_PER_EVENT * 2, QuakeSeverity.SEVERE);
+                    helper.assertTrue(manager.activeEvents().size() == 1, "events must not overlap by default");
+                    helper.assertTrue(manager.activeEvents().get(0).type() == type, type.id() + " did not start");
+                });
+            }
+            helper.runAfterDelay(1 + types.length * TICKS_PER_EVENT, () -> {
+                manager.stop(end, null);
+                forceArea(end, false);
+                Map<String, Integer> changes = changes(blocks, blocks(end));
+                helper.assertTrue(changes.isEmpty(), "blocks changed: " + changes);
+                Map<String, Integer> now = entities(end);
+                helper.assertTrue(now.equals(entities), "entities changed from " + entities + " to " + now);
+                helper.succeed();
             });
-        }
-        helper.runAtTickTime(1 + types.length * TICKS_PER_EVENT, () -> {
-            manager.stop(end, null);
-            helper.assertTrue(hash(end) == before, "an event changed blocks");
-            helper.assertTrue(countEntities(end) == entities, "an event changed entities");
-            helper.succeed();
         });
     }
 
@@ -96,31 +110,51 @@ public final class EndEventGameTests {
         return end;
     }
 
-    private static int countEntities(ServerLevel end) {
-        int count = 0;
-        for (var ignored : end.getAllEntities()) {
-            count++;
-        }
-        return count;
-    }
-
-    /** Hash of every block state in a 9x9 chunk area on the main island. */
-    private static long hash(ServerLevel end) {
-        long hash = 7;
+    private static void forceArea(ServerLevel end, boolean forced) {
         for (int chunkX = -4; chunkX <= 4; chunkX++) {
             for (int chunkZ = -4; chunkZ <= 4; chunkZ++) {
-                LevelChunk chunk = end.getChunk(chunkX, chunkZ);
-                for (LevelChunkSection section : chunk.getSections()) {
-                    if (section.hasOnlyAir()) {
-                        hash = hash * 31;
-                        continue;
-                    }
+                end.setChunkForced(chunkX, chunkZ, forced);
+            }
+        }
+    }
+
+    private static Map<String, Integer> entities(ServerLevel end) {
+        Map<String, Integer> counts = new TreeMap<>();
+        for (Entity entity : end.getAllEntities()) {
+            counts.merge(entity.getType().toShortString(), 1, Integer::sum);
+        }
+        return counts;
+    }
+
+    /** Every block state in a 9x9 chunk area on the main island. */
+    private static int[] blocks(ServerLevel end) {
+        int[] states = new int[81 * end.getSectionsCount() * 4096];
+        int index = 0;
+        for (int chunkX = -4; chunkX <= 4; chunkX++) {
+            for (int chunkZ = -4; chunkZ <= 4; chunkZ++) {
+                for (LevelChunkSection section : end.getChunk(chunkX, chunkZ).getSections()) {
                     for (int i = 0; i < 4096; i++) {
-                        hash = hash * 31 + Block.getId(section.getBlockState(i & 15, i >> 8, i >> 4 & 15));
+                        states[index++] = Block.getId(section.getBlockState(i & 15, i >> 8, i >> 4 & 15));
                     }
                 }
             }
         }
-        return hash;
+        return states;
+    }
+
+    /** Vanilla End crystals keep relighting the fire beneath them, which ages all by itself. */
+    private static boolean isFire(int state) {
+        return Block.stateById(state).is(Blocks.FIRE);
+    }
+
+    /** Human-readable list of changes, empty if there are none. */
+    private static Map<String, Integer> changes(int[] before, int[] after) {
+        Map<String, Integer> changes = new TreeMap<>();
+        for (int i = 0; i < before.length; i++) {
+            if (before[i] != after[i] && !isFire(before[i]) && !isFire(after[i])) {
+                changes.merge(Block.stateById(before[i]) + " -> " + Block.stateById(after[i]), 1, Integer::sum);
+            }
+        }
+        return changes;
     }
 }

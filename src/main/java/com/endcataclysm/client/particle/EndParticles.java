@@ -201,7 +201,7 @@ public final class EndParticles {
             super(level, x, y, z, vx, vy, vz);
             pickSprite(sprites);
             lifetime = 28 + random.nextInt(32);
-            quadSize = between(0.04F, 0.12F);
+            quadSize = between(0.08F, 0.22F);
             gravity = 0.16F;
             friction = 0.95F;
             fadeInTicks = 3.0F;
