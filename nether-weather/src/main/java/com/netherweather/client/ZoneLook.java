@@ -12,8 +12,8 @@ public enum ZoneLook {
             rgb(0.060F, 0.420F, 0.410F), 0.70F, 0.14F, 0.040F, 42.0F),
     SOUL(rgb(0.120F, 0.215F, 0.245F), rgb(0.300F, 0.430F, 0.480F), rgb(0.45F, 0.88F, 1.00F),
             rgb(0.560F, 0.690F, 0.730F), 0.75F, 0.10F, 0.062F, 27.0F),
-    ASH(rgb(0.150F, 0.130F, 0.130F), rgb(0.175F, 0.155F, 0.155F), rgb(1.00F, 0.36F, 0.08F),
-            rgb(0.165F, 0.155F, 0.155F), 0.85F, 0.26F, 0.056F, 33.0F);
+    ASH(rgb(0.175F, 0.150F, 0.148F), rgb(0.225F, 0.196F, 0.192F), rgb(1.00F, 0.36F, 0.08F),
+            rgb(0.165F, 0.155F, 0.155F), 0.85F, 0.14F, 0.056F, 33.0F);
 
     private static final ZoneLook[] VALUES = values();
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generates all textures and sounds of Nether Dynamic Weather (numpy, Pillow, ffmpeg with libvorbis).
 
-The results are committed; run this only to change them:  python3 tools/generate_assets.py
+The results are committed; run this only to change them:  python3 tools/generate_assets.py [textures]
 """
 import json
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -49,10 +50,12 @@ def textures():
     tiles[0] = np.clip(np.exp(-(d / 0.20) ** 2) + 0.34 * np.exp(-d * 4.2), 0, 1) * edge
     tiles[1] = np.clip(np.exp(-(x / 0.22) ** 2) * np.clip(1 - np.abs(y) ** 1.5, 0, 1) ** 1.6 + 0.25 * np.exp(-np.abs(x) * 5) * (1 - y * y), 0, 1) * np.clip((1 - np.abs(x)) * 5, 0, 1)
     for i, seed in ((2, 11), (3, 12)):
-        outline = 0.62 + wob(seed, 0.32)
-        tiles[i] = np.clip((outline - d) / 0.10, 0, 1) * (0.55 + 0.45 * fractal(T, seed + 5, 1.1, 2))
-    fil = 0.5 + 0.5 * np.cos(a * 9 + 2 * np.sin(a * 2))
-    tiles[4] = np.clip(np.exp(-(d / 0.26) ** 2) + 0.55 * fil ** 6 * np.exp(-((d - 0.42) / 0.22) ** 2) + 0.18 * np.exp(-d * 3), 0, 1) * edge
+        # Torn paper-thin flakes: a stretched blob whose rim is eaten away by noise.
+        body = 0.80 - np.hypot(x * 1.05 + y * 0.35, y * 1.45 - x * 0.25) + 0.75 * (fractal(T, seed, 1.7, 1, 24) - 0.5)
+        tiles[i] = np.clip(body / 0.09, 0, 1) * (0.55 + 0.45 * fractal(T, seed + 5, 1.1, 2)) * edge
+    # A spore: fuzzy grainy ball with a halo of short irregular hairs.
+    hairs = np.clip(0.5 + 1.6 * wob(17, 0.9), 0, 1) * (0.6 + 0.4 * np.cos(a * 23 + 3 * np.sin(a * 5)))
+    tiles[4] = np.clip(np.exp(-(d / 0.30) ** 2.4) * (0.62 + 0.5 * fractal(T, 19, 1.2, 3)) + 0.30 * hairs * np.exp(-((d - 0.36) / 0.17) ** 2) + 0.20 * np.exp(-d * 2.8), 0, 1) * edge
     rng = np.random.default_rng(21)
     blob = np.zeros((T, T))
     for _ in range(15):
@@ -65,7 +68,7 @@ def textures():
     eyes = np.exp(-(((np.abs(x) - 0.135) / 0.065) ** 2 + ((y + 0.30) / 0.10) ** 2)) + 0.8 * np.exp(-((x / 0.06) ** 2 + ((y + 0.06) / 0.09) ** 2))
     tiles[6] = np.clip(np.maximum(head, tail * 0.8) - 0.9 * eyes, 0, 1) * 0.85 * edge + 0.10 * np.exp(-d * 2.5) * edge
     arms = np.abs(np.cos(a * 3)) ** 26 * np.clip(0.9 - d, 0, 1) + 0.6 * np.exp(-((d - 0.42) / 0.05) ** 2) * np.abs(np.cos(a * 3)) ** 4
-    tiles[7] = np.clip(arms * 1.1 + np.exp(-(d / 0.25) ** 2) + 0.25 * np.exp(-d * 3), 0, 1) * edge
+    tiles[7] = np.clip(arms * 0.55 + 0.9 * np.exp(-(d / 0.30) ** 2) + 0.30 * np.exp(-d * 2.6), 0, 1) * edge
     hot = fractal(T, 31, 1.2, 3)
     tiles[8] = np.clip(np.clip((0.55 + wob(33, 0.25) - d) / 0.12, 0, 1) * (0.25 + 1.1 * np.clip(hot - 0.35, 0, 1) * 1.6) + 0.22 * np.exp(-d * 3.2), 0, 1) * edge
     tiles[9] = np.exp(-(x / 0.3) ** 2) * np.sin((y + 1) / 2 * np.pi) ** 2
@@ -169,4 +172,5 @@ def sounds():
 
 if __name__ == "__main__":
     textures()
-    sounds()
+    if "textures" not in sys.argv:
+        sounds()
