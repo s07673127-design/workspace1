@@ -3,7 +3,9 @@
 
 Units are 1/16 block at the size of the guardian. y points down, the feet stand at y = 0, the front is -z, right is -x.
 """
+import random
 from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
@@ -309,3 +311,14 @@ public final class DragonMesh {{
 
 atlas()
 java()
+
+TEXTURES = RES / "textures/entity"
+# How she falls apart: every opaque pixel vanishes at its own time, transparent ones are gone from the beginning.
+body = Image.open(TEXTURES / "dragon.png").convert("RGBA")
+noise = random.Random(9)
+dissolve = Image.new("RGBA", body.size)
+for y in range(body.height):
+    for x in range(body.width):
+        if body.getpixel((x, y))[3] > 25:
+            dissolve.putpixel((x, y), (255, 255, 255, noise.randint(8, 255)))
+dissolve.save(TEXTURES / "dragon_dissolve.png")

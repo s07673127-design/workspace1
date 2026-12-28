@@ -45,7 +45,7 @@ def node(name, voice, *options):
     out = []
     for key, en, ru, following, conditions, actions in options:
         full = f"option.enderguardian.{key}"
-        if full not in EN:
+        if en and full not in EN:
             text(full, en, ru)
         entry = {"text": full}
         if following:
@@ -266,6 +266,8 @@ for key, en, ru in [
     ("command.enderguardian.mode", "World state: %s", "Состояние мира: %s"),
 ]:
     text(key, en, ru)
+assert all(EN.values()) and all(RU.values())
+assert all(option["text"] in EN for entry in nodes.values() for option in entry["options"])
 write(ASSETS / "lang/en_us.json", EN)
 write(ASSETS / "lang/ru_ru.json", RU)
 

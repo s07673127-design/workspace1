@@ -55,7 +55,7 @@ public final class Protect implements Behaviour {
         if (shield > 0 && player != null && player.isAlive()) {
             return true;
         }
-        if (target != null && (!target.isAlive() || player == null || !player.isAlive() || target.getTarget() != player
+        if (target != null && (!target.isAlive() || player == null || !player.isAlive() || !isHostile(target, player)
                 || target.distanceTo(player) > SIGHT * 1.5 || chase > GIVE_UP)) {
             target = null;
         }
@@ -63,6 +63,11 @@ public final class Protect implements Behaviour {
             choose();
         }
         return target != null;
+    }
+
+    /** Whoever was bitten turns against her, and that does not end the fight. */
+    private boolean isHostile(Mob mob, ServerPlayer friend) {
+        return mob.getTarget() == friend || mob.getTarget() == dragon;
     }
 
     private void choose() {
@@ -80,6 +85,10 @@ public final class Protect implements Behaviour {
                 }
             }
             threats = threats.stream().filter(threat -> !(threat instanceof EnderMan)).toList();
+            if (threats.isEmpty()) {
+                threats = dragon.level().getEntitiesOfClass(Mob.class, candidate.getBoundingBox().inflate(SIGHT),
+                        mob -> mob.isAlive() && mob.getTarget() == dragon && !(mob instanceof EnderMan));
+            }
             if (threats.isEmpty()) {
                 continue;
             }
@@ -121,7 +130,13 @@ public final class Protect implements Behaviour {
         away = away.lengthSqr() < 0.01 ? new Vec3(1.0, 0.0, 0.0) : away.normalize();
         // The body stops where the jaws reach the prey.
         Vec3 place = prey.position().add(away.scale(4.6)).add(0.0, -1.6, 0.0);
-        dragon.flyTo(place, 1.3, 0.2, true);
+        double ground = dragon.standingHeight(place.x, place.z);
+        if (ground > place.y && ground < prey.getY() + 4.0) {
+            place = new Vec3(place.x, ground, place.z);
+        }
+        // She swoops down on the prey from above, and not through whoever stands in between.
+        boolean far = place.subtract(dragon.position()).horizontalDistance() > 7.0;
+        dragon.flyTo(far ? place.add(0.0, 6.0, 0.0) : place, 1.3, 0.2, true);
         if (dragon.velocity().horizontalDistance() < 0.4) {
             dragon.turn(null, 12.0F);
         }

@@ -85,7 +85,7 @@ final class DialogueScreen extends Screen {
             onClose();
         } else if (turning > 0 && ClientConfig.TURN_VIEW.get()) {
             turning--;
-            Vec3 to = dragon.position().add(0.0, 3.6, 0.0).subtract(minecraft.player.getEyePosition());
+            Vec3 to = dragon.position().add(0.0, 4.9, 0.0).subtract(minecraft.player.getEyePosition());
             float yaw = (float) Math.toDegrees(Mth.atan2(-to.x, to.z));
             float pitch = (float) -Math.toDegrees(Mth.atan2(to.y, to.horizontalDistance()));
             minecraft.player.setYRot(minecraft.player.getYRot() + Mth.wrapDegrees(yaw - minecraft.player.getYRot()) * 0.18F);

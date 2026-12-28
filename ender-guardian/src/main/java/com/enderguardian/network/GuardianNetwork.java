@@ -13,7 +13,6 @@ import com.enderguardian.voice.VoiceLines;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -120,7 +119,8 @@ public final class GuardianNetwork {
 
     public static void sendLevelUp(ServerPlayer player, TrustLevel level) {
         player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
-        player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("level.enderguardian." + level.ordinal() + ".info")));
+        // Not as a subtitle: that one is never wrapped, and long texts leave the screen.
+        player.displayClientMessage(Component.translatable("level.enderguardian." + level.ordinal() + ".info").withStyle(ChatFormatting.LIGHT_PURPLE), false);
         player.connection.send(new ClientboundSetTitleTextPacket(level.title().copy().withStyle(ChatFormatting.LIGHT_PURPLE)));
         player.level().playSound(null, player, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6F, 1.0F);
     }

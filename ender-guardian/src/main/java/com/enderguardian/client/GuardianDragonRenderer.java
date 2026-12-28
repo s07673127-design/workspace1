@@ -38,7 +38,7 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         stack.pushPose();
         stack.mulPose(Axis.YP.rotationDegrees(180.0F - Mth.rotLerp(partialTick, dragon.yRotO, dragon.getYRot())));
         stack.scale(-GuardianDragon.SCALE, -GuardianDragon.SCALE, GuardianDragon.SCALE);
-        model.render(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        model.render(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), shimmer(light), OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         glow(model, stack, buffers, pose);
         stack.popPose();
         super.render(dragon, yaw, partialTick, stack, buffers, light);
@@ -49,6 +49,11 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         float strength = Math.min(1.0F, 0.70F + Mth.sin(pose.age * 0.06F) * 0.08F + pose.mouth * 0.2F + pose.angry * 0.3F + pose.heal * 0.25F);
         model.render(stack, buffers.getBuffer(RenderType.eyes(GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, strength,
                 strength * (1.0F - pose.angry * 0.85F), strength * (1.0F - pose.angry * 0.75F), 1.0F);
+    }
+
+    /** Her scales shine a little by themselves, otherwise nobody could see her in the dark of the End. */
+    static int shimmer(int light) {
+        return LightTexture.pack(Math.max(7, LightTexture.block(light)), LightTexture.sky(light));
     }
 
     private static void fill(DragonPose pose, GuardianDragon dragon, float partialTick) {

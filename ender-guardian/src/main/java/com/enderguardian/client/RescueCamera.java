@@ -8,6 +8,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
@@ -52,6 +53,8 @@ final class RescueCamera {
         if (player.getVehicle() instanceof GuardianDragon carrier) {
             if (!held) {
                 orbit = carrier.getYRot() + 55.0F;
+                // The hint how to dismount would be wrong here.
+                Minecraft.getInstance().gui.setOverlayMessage(Component.empty(), false);
             }
             dragon = carrier;
             held = true;

@@ -1,5 +1,6 @@
 package com.enderguardian.client;
 
+import com.enderguardian.EnderGuardian;
 import com.enderguardian.client.model.DragonModel;
 import com.enderguardian.client.model.DragonPose;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -23,7 +24,7 @@ final class BossDragonRenderer extends EntityRenderer<EnderDragon> {
     private static final float SCALE = 2.0F;
     private static final float DROP = 2.2F;
     private static final float DEATH_TIME = 200.0F;
-    private static final ResourceLocation DISSOLVE = ResourceLocation.withDefaultNamespace("textures/entity/enderdragon/dragon_exploding.png");
+    private static final ResourceLocation DISSOLVE = EnderGuardian.id("textures/entity/dragon_dissolve.png");
 
     private final DragonModel model;
     private final DragonPose pose = new DragonPose();
@@ -38,18 +39,19 @@ final class BossDragonRenderer extends EntityRenderer<EnderDragon> {
     public void render(EnderDragon dragon, float yaw, float partialTick, PoseStack stack, MultiBufferSource buffers, int light) {
         fill(dragon, partialTick);
         model.setup(pose);
+        int glow = GuardianDragonRenderer.shimmer(light);
         stack.pushPose();
         stack.mulPose(Axis.YP.rotationDegrees(-(float) dragon.getLatencyPos(7, partialTick)[0]));
         stack.translate(0.0F, -DROP * (1.0F - pose.ground * 0.8F), 0.0F);
         stack.scale(-SCALE, -SCALE, SCALE);
         boolean hurt = dragon.hurtTime > 0;
         if (dragon.dragonDeathTime > 0) {
-            float gone = dragon.dragonDeathTime / DEATH_TIME;
-            model.render(stack, buffers.getBuffer(RenderType.dragonExplosionAlpha(DISSOLVE)), light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, gone);
-            model.render(stack, buffers.getBuffer(RenderType.entityDecal(GuardianDragonRenderer.TEXTURE)), light, OverlayTexture.pack(0.0F, hurt), 1.0F,
+            float gone = Math.max(0.02F, dragon.dragonDeathTime / DEATH_TIME);
+            model.render(stack, buffers.getBuffer(RenderType.dragonExplosionAlpha(DISSOLVE)), glow, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, gone);
+            model.render(stack, buffers.getBuffer(RenderType.entityDecal(GuardianDragonRenderer.TEXTURE)), glow, OverlayTexture.pack(0.0F, hurt), 1.0F,
                     1.0F, 1.0F, 1.0F);
         } else {
-            model.render(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(GuardianDragonRenderer.TEXTURE)), light, OverlayTexture.pack(0.0F, hurt),
+            model.render(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(GuardianDragonRenderer.TEXTURE)), glow, OverlayTexture.pack(0.0F, hurt),
                     1.0F, 1.0F, 1.0F, 1.0F);
         }
         GuardianDragonRenderer.glow(model, stack, buffers, pose);
