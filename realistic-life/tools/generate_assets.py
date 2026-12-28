@@ -80,6 +80,7 @@ FLAX = [(122, 103, 76), (168, 150, 116), (203, 187, 151), (227, 214, 182), (243,
 HIDE = [(58, 33, 20), (88, 53, 31), (119, 75, 43), (149, 99, 58), (180, 127, 78)]
 MOSS = [(34, 49, 24), (53, 74, 35), (73, 100, 46), (96, 127, 59), (124, 155, 79)]
 SLATE = [(28, 34, 53), (41, 51, 77), (55, 70, 102), (71, 89, 126), (95, 115, 153)]
+COAL = [(22, 19, 28), (36, 32, 45), (52, 47, 63), (71, 65, 84), (94, 87, 109)]
 BRASS = [(104, 72, 26), (150, 108, 42), (196, 150, 66), (226, 186, 98), (246, 220, 146)]
 
 
@@ -111,6 +112,19 @@ def front(img, box, points, color):
     u, v, w, h, d = box
     for x, y in points:
         img[v + d + y, u + d + x] = (*color, 255)
+
+
+def contour(img, box):
+    """Shading of the female figure. MCA draws rows 1 to 3 of the front on its upper
+    side, which the game lights strongly, and rows 4 to 6 below it."""
+    u, v, w, h, d = box
+    for row, light in {1: 0.95, 2: 0.84, 3: 0.78, 4: 0.98, 5: 0.9, 6: 0.86}.items():
+        for x in range(w):
+            middle = 0.86 if x in (3, 4) and row < 6 else 1.0
+            outside = 0.93 if x in (0, w - 1) else 1.0
+            pixel = img[v + d + row, u + d + x]
+            pixel[:3] = np.clip(pixel[:3] * light * middle * outside, 0, 255)
+    return img
 
 
 def undergarment():
@@ -165,6 +179,27 @@ def shirt():
     return s
 
 
+def shirt_female():
+    """The same outfit as a closed, laced bodice with a waist."""
+    s = shirt()
+    lid(s, BODY, FLAX)
+    cloth(s, BODY, 0, 12, FLAX, 1, tone=2.7)
+    u, v, w, h, d = OBODY
+    cloth(s, OBODY, 0, 12, HIDE, 5, tone=2.3, folds=0.15)
+    cloth(s, OBODY, 0, 1, MOSS, 6, tone=2.6)
+    front(s, OBODY, [(x, 1) for x in (0, 1, 6, 7)], MOSS[2])
+    front(s, OBODY, [(x, 6) for x in range(8)], HIDE[1])
+    ring(s, OBODY, 8, 9, HIDE[0], 7)
+    for x in (0, 7):                                               # taken in at the waist
+        front(s, OBODY, [(x, 7), (x, 9)], HIDE[1])
+    front(s, OBODY, [(3, 7), (4, 9), (3, 10)], FLAX[3])            # lacing below
+    front(s, OBODY, [(3, 8), (4, 8)], BRASS[3])
+    for i in range(8):
+        s[v + d + i, u + 2 * d + w + 7 - i] = (*HIDE[4], 255)
+    contour(s, BODY)
+    return contour(s, OBODY)
+
+
 def trousers():
     """Dark wool with patches, laced up in boots with a turned-down shaft."""
     s = canvas(64)
@@ -199,16 +234,17 @@ def underpants():
 
 
 def bra():
-    """A wide laced linen bodice with broad straps."""
+    """A closed dark bodice with broad straps and lacing below."""
     s = canvas(64)
-    cloth(s, BODY, 1, 8, FLAX, 21, tone=2.9)
-    ring(s, BODY, 1, 2, HIDE[3], 22), ring(s, BODY, 7, 8, HIDE[3], 23)
-    front(s, BODY, [(3, 2), (4, 3), (3, 4), (4, 5), (3, 6)], HIDE[1])
+    cloth(s, BODY, 1, 8, COAL, 21, tone=2.3, folds=0.15)
+    ring(s, BODY, 7, 8, COAL[0], 23)
+    front(s, BODY, [(x, 1) for x in range(8)], COAL[3])
+    front(s, BODY, [(3, 6), (4, 7)], FLAX[2])
     u, v, w, h, d = BODY
     for x in (1, 2, 5, 6):
-        s[v:v + d, u + d + x] = (*FLAX[2], 255)
-        s[v + d, u + d + x] = s[v + d, u + 2 * d + w + x] = (*FLAX[2], 255)
-    return s
+        s[v:v + d, u + d + x] = (*COAL[2], 255)
+        s[v + d, u + d + x] = s[v + d, u + 2 * d + w + x] = (*COAL[2], 255)
+    return contour(s, BODY)
 
 
 def icon(rows, palette):
@@ -222,7 +258,7 @@ def icon(rows, palette):
 
 
 PAL = {**{c: FLAX[i] for i, c in enumerate("01234")}, **{c: HIDE[i] for i, c in enumerate("ABCDE")},
-       **{c: MOSS[i] for i, c in enumerate("MNOPQ")}, **{c: SLATE[i] for i, c in enumerate("STUVW")},
+       **{c: MOSS[i] for i, c in enumerate("MNOPQ")}, **{c: SLATE[i] for i, c in enumerate("STUVW")}, **{c: COAL[i] for i, c in enumerate("56789")},
        "o": (30, 22, 18), "y": BRASS[3], "Y": BRASS[1], "b": (112, 74, 42), "B": (84, 54, 30), "n": (142, 100, 58)}
 ICONS = {
     "medieval_shirt": [
@@ -282,18 +318,18 @@ ICONS = {
     "medieval_bra": [
         "................",
         "................",
-        "...000....000...",
-        "...040....030...",
-        "...0430..0320...",
-        "..004330033200..",
-        "..0DDDCCCCCBB0..",
-        "..04443A333220..",
-        "..0443A3332220..",
-        "..04433A333220..",
-        "..0433A3322210..",
-        "..0DDDCCCCCBB0..",
-        "..000000000000..",
-        "................",
+        "...555....555...",
+        "...585....575...",
+        "...5875..5765...",
+        "..558877776655..",
+        "..598877776665..",
+        "..598876776665..",
+        "..578776766655..",
+        "..566666655555..",
+        "..587774766655..",
+        "..587647666655..",
+        "..566666665555..",
+        "..555555555555..",
         "................",
         "................",
     ],
@@ -320,13 +356,17 @@ def bucket():
 
 
 def textures():
-    worn = {"shirt": shirt(), "trousers": trousers(), "underwear": underpants(), "bra": bra()}
+    worn = {"shirt": shirt(), "trousers": trousers(), "underwear": underpants(), "bra": bra(), "shirt_female": shirt_female()}
     items = {"shirt": "medieval_shirt", "trousers": "medieval_trousers", "underwear": "medieval_underpants", "bra": "medieval_bra"}
     save("clothing/undergarment", undergarment())
+    save("clothing/undergarment_female", contour(undergarment(), BODY))
     for i, (kind, img) in enumerate(worn.items()):
-        small = icon(ICONS[items[kind]], PAL)
         for stage in range(1, 6):
             save(f"clothing/{kind}_{stage}", dirt(img, stage, 10 + i))
+        if kind not in items:
+            continue
+        small = icon(ICONS[items[kind]], PAL)
+        for stage in range(1, 6):
             save(f"item/{items[kind]}_{stage}", dirt(small, stage, 20 + i))
     save("item/waste", icon(ICONS["waste"], PAL))
     save("item/urine_bucket", bucket())

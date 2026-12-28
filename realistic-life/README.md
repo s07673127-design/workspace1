@@ -12,7 +12,7 @@ GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.1.1.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.2.0.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
@@ -27,6 +27,7 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
 * Solid ground: a puddle that dries up, or a pile of up to five layers. A full pile, water, lava and unsuitable places
   give an item instead. Existing blocks are never replaced.
 * The collected waste item can be placed again; on an existing pile it adds a layer, up to five.
+* Adult female characters wear a closed, fitted cut of the shirt that follows the body shape set in MCA.
 * Clothing has five stages of dirt. At the last stage (10 urinations or 5 defecations) it falls off and has to be washed:
   right click on a water source, a water cauldron or a filled washing tub.
 * By default underwear and trousers get dirty. The lists `contaminates` in the config can also name `shirt` and `bra`.
