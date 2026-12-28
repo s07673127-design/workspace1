@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "realisticlife:block/washing_tub"
+    },
+    "filled=true": {
+      "model": "realisticlife:block/washing_tub_filled"
+    }
+  }
+}

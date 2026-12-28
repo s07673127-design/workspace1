@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticlife:block/puddle",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/puddle",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/puddle",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/puddle",
+        "y": 270
+      }
+    ]
+  }
+}

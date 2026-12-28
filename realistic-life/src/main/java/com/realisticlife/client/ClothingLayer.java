@@ -1,0 +1,129 @@
+package com.realisticlife.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.realisticlife.RealisticLife;
+import com.realisticlife.clothing.ClothingItem;
+import com.realisticlife.clothing.ClothingType;
+import com.realisticlife.clothing.Contamination;
+import com.realisticlife.life.PlayerLife;
+import forge.net.conczin.mca.MCAClient;
+import forge.net.conczin.mca.client.model.PlayerEntityExtendedModel;
+import forge.net.conczin.mca.client.model.VillagerEntityModelMCA;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+/**
+ * Draws the plain undergarment that every character starts with, then underpants, bra, trousers and shirt, each a
+ * little wider than the one below and all of them inside normal armour. For characters of Minecraft Comes Alive the
+ * shape comes from MCA's own model, so clothing follows the chosen body size.
+ */
+public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+    private static final ResourceLocation UNDERGARMENT = RealisticLife.id("textures/clothing/undergarment.png");
+    private static final ResourceLocation[][] TEXTURES =
+            new ResourceLocation[ClothingType.VALUES.length][Contamination.RUINED + 1];
+
+    static {
+        for (ClothingType type : ClothingType.VALUES) {
+            for (int stage = Contamination.CLEAN; stage <= Contamination.RUINED; stage++) {
+                TEXTURES[type.ordinal()][stage] =
+                        RealisticLife.id("textures/clothing/" + type.id() + "_" + stage + ".png");
+            }
+        }
+    }
+
+    private final Shape undergarment;
+    /** Whether the player being drawn has the villager body. */
+    private boolean villager;
+    private final Map<ClothingType, Shape> shapes = new EnumMap<>(ClothingType.class);
+
+    /**
+     * The same garment for normal player models, for MCA's body with the player's own skin and for MCA's villager body,
+     * whose arms are always wide.
+     */
+    private record Shape(PlayerModel<AbstractClientPlayer> vanilla, PlayerEntityExtendedModel<AbstractClientPlayer> player,
+                         PlayerEntityExtendedModel<AbstractClientPlayer> villager) {
+        static Shape create(float inflation, boolean slim) {
+            CubeDeformation size = new CubeDeformation(inflation);
+            return new Shape(new PlayerModel<>(LayerDefinition.create(PlayerModel.createMesh(size, slim), 64, 64).bakeRoot(), slim),
+                    mca(size, slim), mca(size, false));
+        }
+
+        private static PlayerEntityExtendedModel<AbstractClientPlayer> mca(CubeDeformation size, boolean slim) {
+            return new PlayerEntityExtendedModel<>(LayerDefinition.create(
+                    VillagerEntityModelMCA.bodyData(size, slim), 64, 64).bakeRoot(), slim);
+        }
+    }
+
+    public ClothingLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, boolean slim) {
+        super(parent);
+        undergarment = Shape.create(0.27F, slim);
+        shapes.put(ClothingType.UNDERWEAR, Shape.create(0.30F, slim));
+        shapes.put(ClothingType.BRA, Shape.create(0.30F, slim));
+        shapes.put(ClothingType.TROUSERS, Shape.create(0.35F, slim));
+        shapes.put(ClothingType.SHIRT, Shape.create(0.41F, slim));
+    }
+
+    @Override
+    public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing,
+                       float limbSwingAmount, float partialTick, float age, float headYaw, float headPitch) {
+        PlayerLife life = PlayerLife.get(player);
+        if (life == null || player.isInvisible() || player.isSpectator()) {
+            return;
+        }
+        villager = MCAClient.useVillagerRenderer(player.getUUID());
+        int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
+        draw(undergarment, UNDERGARMENT, pose, buffers, light, overlay);
+        draw(life, ClothingType.UNDERWEAR, pose, buffers, light, overlay);
+        if (life.isFemale()) {
+            draw(life, ClothingType.BRA, pose, buffers, light, overlay);
+        }
+        draw(life, ClothingType.SHIRT, pose, buffers, light, overlay);
+        draw(life, ClothingType.TROUSERS, pose, buffers, light, overlay);
+    }
+
+    private void draw(PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
+        if (stack.getItem() instanceof ClothingItem) {
+            draw(shapes.get(type), TEXTURES[type.ordinal()][Contamination.stage(stack)], pose, buffers, light, overlay);
+        }
+    }
+
+    private void draw(Shape shape, ResourceLocation texture, PoseStack pose, MultiBufferSource buffers, int light,
+                      int overlay) {
+        PlayerModel<AbstractClientPlayer> parent = getParentModel();
+        PlayerModel<AbstractClientPlayer> model;
+        if (parent instanceof PlayerEntityExtendedModel<AbstractClientPlayer> extended) {
+            PlayerEntityExtendedModel<AbstractClientPlayer> mca = villager ? shape.villager() : shape.player();
+            mca.copyVisibility(parent);
+            extended.copyPropertiesTo(mca);
+            model = mca;
+        } else {
+            parent.copyPropertiesTo(shape.vanilla());
+            shape.vanilla().body.visible = parent.body.visible;
+            shape.vanilla().leftArm.visible = parent.leftArm.visible;
+            shape.vanilla().rightArm.visible = parent.rightArm.visible;
+            shape.vanilla().leftLeg.visible = parent.leftLeg.visible;
+            shape.vanilla().rightLeg.visible = parent.rightLeg.visible;
+            model = shape.vanilla();
+        }
+        // Clothing textures only use the basic parts.
+        model.head.visible = model.hat.visible = false;
+        model.jacket.visible = model.leftSleeve.visible = model.rightSleeve.visible = false;
+        model.leftPants.visible = model.rightPants.visible = false;
+        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+        model.renderToBuffer(pose, buffer, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+    }
+}

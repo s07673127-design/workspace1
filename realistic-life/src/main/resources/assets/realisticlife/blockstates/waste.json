@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "realisticlife:block/waste_1"
+    },
+    "layers=2": {
+      "model": "realisticlife:block/waste_2"
+    },
+    "layers=3": {
+      "model": "realisticlife:block/waste_3"
+    },
+    "layers=4": {
+      "model": "realisticlife:block/waste_4"
+    },
+    "layers=5": {
+      "model": "realisticlife:block/waste_5"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "realisticlife:block/puddle",
+    "particle": "realisticlife:block/puddle"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.3,
+        0
+      ],
+      "to": [
+        16,
+        0.3,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

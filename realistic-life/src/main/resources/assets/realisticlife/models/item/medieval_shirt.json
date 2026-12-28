@@ -1,0 +1,32 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "realisticlife:item/medieval_shirt_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "realisticlife:stage": 0.35000000000000003
+      },
+      "model": "realisticlife:item/medieval_shirt_2"
+    },
+    {
+      "predicate": {
+        "realisticlife:stage": 0.5499999999999999
+      },
+      "model": "realisticlife:item/medieval_shirt_3"
+    },
+    {
+      "predicate": {
+        "realisticlife:stage": 0.75
+      },
+      "model": "realisticlife:item/medieval_shirt_4"
+    },
+    {
+      "predicate": {
+        "realisticlife:stage": 0.95
+      },
+      "model": "realisticlife:item/medieval_shirt_5"
+    }
+  ]
+}

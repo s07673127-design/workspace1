@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.realisticlife.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["PlayerModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
