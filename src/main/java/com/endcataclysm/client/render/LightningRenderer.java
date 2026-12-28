@@ -7,7 +7,6 @@ import com.endcataclysm.config.ClientConfig;
 import com.endcataclysm.registry.ModParticles;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -85,11 +84,10 @@ public final class LightningRenderer {
         }
     }
 
-    public static void render(PoseStack poseStack, float partialTick, Camera camera) {
+    public static void render(Matrix4f pose, float partialTick, Camera camera) {
         if (BOLTS.isEmpty()) {
             return;
         }
-        Matrix4f pose = poseStack.last().pose();
         Vec3 origin = camera.getPosition();
         RenderUtil.beginEffects();
         RenderSystem.enableDepthTest();
@@ -104,11 +102,13 @@ public final class LightningRenderer {
 
     private static final class Bolt {
         private static final int TRUNK_STEPS = 32;
+        private static final Vector3f SIDE_FROM = new Vector3f();
+        private static final Vector3f SIDE_TO = new Vector3f();
 
         private final double x;
         private final double y;
         private final double z;
-        /** x1 y1 z1 x2 y2 z2 width, relative to the point of impact. */
+        /** Both end points relative to the impact, the width, and the bolt's direction at both ends. */
         private final List<float[]> segments = new ArrayList<>();
         private int age;
 
@@ -155,10 +155,17 @@ public final class LightningRenderer {
         }
 
         private void addPath(float[][] points, float startWidth, float endWidth) {
-            for (int i = 0; i < points.length - 1; i++) {
-                float width = Mth.lerp(i / (float) (points.length - 1), startWidth, endWidth);
-                segments.add(new float[]{points[i][0], points[i][1], points[i][2],
-                        points[i + 1][0], points[i + 1][1], points[i + 1][2], width});
+            int last = points.length - 1;
+            for (int i = 0; i < last; i++) {
+                float[] from = points[i];
+                float[] to = points[i + 1];
+                // Neighbouring segments share the direction at their joint, so the beam bends without gaps.
+                float[] before = points[Math.max(0, i - 1)];
+                float[] after = points[Math.min(last, i + 2)];
+                segments.add(new float[]{from[0], from[1], from[2], to[0], to[1], to[2],
+                        Mth.lerp(i / (float) last, startWidth, endWidth),
+                        to[0] - before[0], to[1] - before[1], to[2] - before[2],
+                        after[0] - from[0], after[1] - from[1], after[2] - from[2]});
             }
         }
 
@@ -188,6 +195,12 @@ public final class LightningRenderer {
             }
         }
 
+        /** Vector of the given length, perpendicular to both the bolt and the line of sight. */
+        private static void side(Vector3f result, float dx, float dy, float dz, float x, float y, float z, float width) {
+            result.set(dy * z - dz * y, dz * x - dx * z, dx * y - dy * x);
+            result.mul(width / Math.max(1.0E-4F, result.length()));
+        }
+
         /** Two quads from a bright axis to black edges give a soft beam without any texture. */
         private static void quadStrip(BufferBuilder builder, Matrix4f pose, float ox, float oy, float oz, float[] s,
                                       float width, float r, float g, float b) {
@@ -197,23 +210,12 @@ public final class LightningRenderer {
             float x2 = ox + s[3];
             float y2 = oy + s[4];
             float z2 = oz + s[5];
-            float dx = x2 - x1;
-            float dy = y2 - y1;
-            float dz = z2 - z1;
-            float sx = dy * z1 - dz * y1;
-            float sy = dz * x1 - dx * z1;
-            float sz = dx * y1 - dy * x1;
-            float length = Mth.sqrt(sx * sx + sy * sy + sz * sz);
-            if (length < 1.0E-4F) {
-                return;
-            }
-            sx *= width / length;
-            sy *= width / length;
-            sz *= width / length;
+            side(SIDE_FROM, s[7], s[8], s[9], x1, y1, z1, width);
+            side(SIDE_TO, s[10], s[11], s[12], x2, y2, z2, width);
             for (int side = -1; side <= 1; side += 2) {
                 builder.vertex(pose, x1, y1, z1).color(r, g, b, 1.0F).endVertex();
-                builder.vertex(pose, x1 + sx * side, y1 + sy * side, z1 + sz * side).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
-                builder.vertex(pose, x2 + sx * side, y2 + sy * side, z2 + sz * side).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
+                builder.vertex(pose, x1 + SIDE_FROM.x * side, y1 + SIDE_FROM.y * side, z1 + SIDE_FROM.z * side).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
+                builder.vertex(pose, x2 + SIDE_TO.x * side, y2 + SIDE_TO.y * side, z2 + SIDE_TO.z * side).color(0.0F, 0.0F, 0.0F, 1.0F).endVertex();
                 builder.vertex(pose, x2, y2, z2).color(r, g, b, 1.0F).endVertex();
             }
         }

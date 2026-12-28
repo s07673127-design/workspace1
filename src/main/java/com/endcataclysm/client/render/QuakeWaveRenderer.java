@@ -7,7 +7,6 @@ import com.endcataclysm.event.EndEventType;
 import com.endcataclysm.registry.ModSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -74,7 +73,7 @@ public final class QuakeWaveRenderer {
                 0.85F + random.nextFloat() * 0.25F);
     }
 
-    public static void render(PoseStack poseStack, float partialTick, Camera camera) {
+    public static void render(Matrix4f pose, float partialTick, Camera camera) {
         if (WAVES.isEmpty()) {
             return;
         }
@@ -82,7 +81,6 @@ public final class QuakeWaveRenderer {
         RenderSystem.enableDepthTest();
         RenderUtil.screenBlend();
         BufferBuilder builder = RenderUtil.beginColored();
-        Matrix4f pose = poseStack.last().pose();
         for (Wave wave : WAVES) {
             wave.addTo(builder, pose, camera.getPosition(), partialTick);
         }
@@ -129,7 +127,7 @@ public final class QuakeWaveRenderer {
             for (int row = 0; row < ROWS; row++) {
                 float r = Math.max(0.0F, radius - row * TRAIL);
                 for (int i = 0; i < segments; i++) {
-                    int height = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    int height = level.getHeight(Heightmap.Types.MOTION_BLOCKING,
                             Mth.floor(x + cos[i] * r), Mth.floor(z + sin[i] * r));
                     heights[row * segments + i] = height <= floor ? Float.NaN : height;
                 }

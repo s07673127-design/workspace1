@@ -8,11 +8,13 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import org.lwjgl.opengl.GL30;
 
 /** Shared drawing helpers. All light is drawn with screen blending, where black means "nothing". */
 public final class RenderUtil {
@@ -37,6 +39,17 @@ public final class RenderUtil {
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    /**
+     * Draws straight to the main target. "Fabulous" graphics otherwise composite this stage by alpha, which additive
+     * light does not have.
+     */
+    public static void onMainTarget(Runnable drawing) {
+        int previous = GlStateManager.getBoundFramebuffer();
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        drawing.run();
+        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
     }
 
     /** Restores the state vanilla expects between two render stages. */

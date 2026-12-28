@@ -5,6 +5,7 @@ import com.endcataclysm.client.particle.ParticleSpawner;
 import com.endcataclysm.client.render.FogEffects;
 import com.endcataclysm.client.render.LightningRenderer;
 import com.endcataclysm.client.render.QuakeWaveRenderer;
+import com.endcataclysm.client.render.RenderUtil;
 import com.endcataclysm.client.render.ScreenEffects;
 import com.endcataclysm.client.render.SkyEffects;
 import com.endcataclysm.client.sound.SoundDirector;
@@ -18,10 +19,13 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix4f;
 
 /** The only place where client effects are hooked into the game. Everything is skipped while no event is running. */
 @Mod.EventBusSubscriber(modid = EndCataclysm.MOD_ID, value = Dist.CLIENT)
 public final class ClientEventHandler {
+    private static final Matrix4f CAMERA_POSE = new Matrix4f();
+
     private ClientEventHandler() {
     }
 
@@ -72,10 +76,18 @@ public final class ClientEventHandler {
             if (isActive()) {
                 SkyEffects.render(event.getPoseStack(), event.getPartialTick(), event.getCamera());
             }
+        } else if (stage == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+            CAMERA_POSE.set(event.getPoseStack().last().pose());
+            if (isActive()) {
+                RenderUtil.onMainTarget(() -> {
+                    QuakeWaveRenderer.render(CAMERA_POSE, event.getPartialTick(), event.getCamera());
+                    LightningRenderer.render(CAMERA_POSE, event.getPartialTick(), event.getCamera());
+                });
+            }
         } else if (stage == RenderLevelStageEvent.Stage.AFTER_LEVEL && isActive()) {
-            QuakeWaveRenderer.render(event.getPoseStack(), event.getPartialTick(), event.getCamera());
-            LightningRenderer.render(event.getPoseStack(), event.getPartialTick(), event.getCamera());
-            ScreenEffects.render(event.getPoseStack(), event.getPartialTick());
+            // The pose stack of this stage holds the projection instead of the camera rotation, hence the pose kept
+            // from earlier in the same frame.
+            ScreenEffects.render(CAMERA_POSE, event.getPartialTick());
         }
     }
 

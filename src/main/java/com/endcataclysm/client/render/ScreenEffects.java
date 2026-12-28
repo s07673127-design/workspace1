@@ -53,7 +53,7 @@ public final class ScreenEffects {
         starVisibility += ((starInView ? 1.0F : 0.0F) - starVisibility) * 0.2F;
     }
 
-    public static void render(PoseStack poseStack, float partialTick) {
+    public static void render(Matrix4f pose, float partialTick) {
         float exposure = LightningRenderer.skyFlash(partialTick) * 0.45F;
         float veil = 0.0F;
 
@@ -77,7 +77,7 @@ public final class ScreenEffects {
             float bloom = brightness * visibility * SupernovaTimeline.starBrightness(progress)
                     * SupernovaTimeline.ramp(progress, SupernovaTimeline.FORMATION_START, SupernovaTimeline.BLAST);
             if (bloom > 0.01F) {
-                renderBloom(poseStack, event, progress, bloom);
+                renderBloom(pose, event, progress, bloom);
             }
         }
         if (exposure > 0.004F || veil > 0.004F) {
@@ -86,12 +86,12 @@ public final class ScreenEffects {
     }
 
     /** Light spilling over the silhouettes in front of the star, like overexposure in a lens. */
-    private static void renderBloom(PoseStack poseStack, ActiveEndEvent event, float progress, float light) {
+    private static void renderBloom(Matrix4f pose, ActiveEndEvent event, float progress, float light) {
         RenderUtil.beginEffects();
         RenderSystem.disableDepthTest();
         RenderUtil.screenBlend();
         BufferBuilder builder = RenderUtil.beginTextured(GLOW);
-        RenderUtil.skySprite(builder, poseStack.last().pose(), SkyEffects.starDirection(event.seed()), 90.0F,
+        RenderUtil.skySprite(builder, pose, SkyEffects.starDirection(event.seed()), 90.0F,
                 SupernovaTimeline.starRadius(progress) * 4.5F, 0.0F, 0.34F * light, 0.17F * light, 0.42F * light);
         RenderUtil.draw(builder);
         RenderUtil.endEffects();
