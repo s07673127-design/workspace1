@@ -1,0 +1,39 @@
+{
+  "level": 1,
+  "trust": 7,
+  "category": "combat",
+  "objective": {
+    "type": "defend",
+    "waves": [
+      [
+        {
+          "entity": "minecraft:endermite",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:endermite",
+          "count": 5
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 1
+        }
+      ]
+    ]
+  },
+  "rewards": {
+    "experience": 50,
+    "items": [
+      {
+        "item": "minecraft:arrow",
+        "count": 32
+      },
+      {
+        "item": "minecraft:golden_apple",
+        "count": 2
+      }
+    ]
+  }
+}

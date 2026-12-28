@@ -1,0 +1,18 @@
+{
+  "level": 0,
+  "trust": 6,
+  "category": "exploration",
+  "objective": {
+    "type": "travel",
+    "distance": 900
+  },
+  "rewards": {
+    "experience": 40,
+    "items": [
+      {
+        "item": "minecraft:ender_pearl",
+        "count": 8
+      }
+    ]
+  }
+}

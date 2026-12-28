@@ -1,0 +1,24 @@
+{
+  "level": 2,
+  "trust": 6,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "item": "minecraft:shulker_shell",
+    "count": 4
+  },
+  "rewards": {
+    "experience": 60,
+    "items": [
+      {
+        "item": "minecraft:diamond",
+        "count": 4
+      },
+      {
+        "item": "minecraft:music_disc_5",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.echo\",\"italic\":false,\"color\":\"light_purple\"}'}}"
+      }
+    ]
+  }
+}

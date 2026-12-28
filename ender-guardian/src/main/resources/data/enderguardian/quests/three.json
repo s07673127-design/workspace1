@@ -1,0 +1,25 @@
+{
+  "level": 3,
+  "trust": 8,
+  "category": "special",
+  "objective": {
+    "type": "memory",
+    "count": 3
+  },
+  "rewards": {
+    "experience": 150,
+    "items": [
+      {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      {
+        "item": "minecraft:dragon_breath",
+        "count": 8
+      }
+    ]
+  },
+  "requires": [
+    "shrine"
+  ]
+}

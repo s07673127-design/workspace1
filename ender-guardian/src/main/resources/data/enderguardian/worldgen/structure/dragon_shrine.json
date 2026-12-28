@@ -1,0 +1,7 @@
+{
+  "type": "enderguardian:dragon_shrine",
+  "biomes": "#enderguardian:has_structure/dragon_shrine",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

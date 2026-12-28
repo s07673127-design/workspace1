@@ -1,0 +1,19 @@
+{
+  "level": 3,
+  "trust": 6,
+  "category": "exploration",
+  "objective": {
+    "type": "travel",
+    "distance": 3000
+  },
+  "rewards": {
+    "experience": 150,
+    "items": [
+      {
+        "item": "minecraft:diamond_boots",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.boots\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:feather_falling\",lvl:4s},{id:\"minecraft:protection\",lvl:4s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      }
+    ]
+  }
+}

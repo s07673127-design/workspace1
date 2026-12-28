@@ -1,0 +1,23 @@
+{
+  "level": 3,
+  "trust": 6,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "item": "minecraft:end_crystal",
+    "count": 2
+  },
+  "rewards": {
+    "experience": 120,
+    "items": [
+      {
+        "item": "minecraft:netherite_scrap",
+        "count": 2
+      },
+      {
+        "item": "minecraft:beacon",
+        "count": 1
+      }
+    ]
+  }
+}

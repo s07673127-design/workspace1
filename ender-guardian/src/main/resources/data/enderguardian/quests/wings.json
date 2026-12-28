@@ -1,0 +1,43 @@
+{
+  "level": 3,
+  "trust": 8,
+  "category": "combat",
+  "objective": {
+    "type": "defend",
+    "waves": [
+      [
+        {
+          "entity": "minecraft:phantom",
+          "count": 4
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:phantom",
+          "count": 5
+        },
+        {
+          "entity": "minecraft:endermite",
+          "count": 4
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:phantom",
+          "count": 6,
+          "size": 3
+        }
+      ]
+    ]
+  },
+  "rewards": {
+    "experience": 200,
+    "items": [
+      {
+        "item": "minecraft:elytra",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.elytra\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:unbreaking\",lvl:3s},{id:\"minecraft:mending\",lvl:1s}]}"
+      }
+    ]
+  }
+}

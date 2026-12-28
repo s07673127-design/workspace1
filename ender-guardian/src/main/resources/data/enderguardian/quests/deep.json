@@ -1,0 +1,48 @@
+{
+  "level": 4,
+  "trust": 6,
+  "category": "combat",
+  "objective": {
+    "type": "defend",
+    "waves": [
+      [
+        {
+          "entity": "minecraft:phantom",
+          "count": 4,
+          "size": 2
+        },
+        {
+          "entity": "minecraft:endermite",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:phantom",
+          "count": 1,
+          "size": 14,
+          "health": 180,
+          "name": "entity.enderguardian.nameless"
+        },
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 3
+        }
+      ]
+    ]
+  },
+  "rewards": {
+    "experience": 500,
+    "items": [
+      {
+        "item": "minecraft:netherite_chestplate",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.chest\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:protection\",lvl:5s},{id:\"minecraft:unbreaking\",lvl:3s},{id:\"minecraft:mending\",lvl:1s}]}"
+      },
+      {
+        "item": "minecraft:nether_star",
+        "count": 1
+      }
+    ]
+  }
+}

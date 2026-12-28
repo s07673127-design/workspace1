@@ -1,0 +1,1002 @@
+{
+  "first_meeting": [
+    {
+      "mood": "curious",
+      "ticks": 49
+    }
+  ],
+  "first_again": [
+    {
+      "mood": "neutral",
+      "ticks": 62
+    },
+    {
+      "mood": "curious",
+      "ticks": 64
+    }
+  ],
+  "first_return": [
+    {
+      "mood": "angry",
+      "ticks": 115
+    }
+  ],
+  "war_start": [
+    {
+      "mood": "angry",
+      "ticks": 57
+    },
+    {
+      "mood": "angry",
+      "ticks": 77
+    }
+  ],
+  "war_betray": [
+    {
+      "mood": "angry",
+      "ticks": 57
+    }
+  ],
+  "war_crystal": [
+    {
+      "mood": "angry",
+      "ticks": 48
+    },
+    {
+      "mood": "angry",
+      "ticks": 54
+    }
+  ],
+  "war_hurt": [
+    {
+      "mood": "angry",
+      "ticks": 50
+    },
+    {
+      "mood": "angry",
+      "ticks": 43
+    }
+  ],
+  "war_kill": [
+    {
+      "mood": "neutral",
+      "ticks": 44
+    }
+  ],
+  "war_death": [
+    {
+      "mood": "sad",
+      "ticks": 61
+    }
+  ],
+  "peace_accept": [
+    {
+      "mood": "curious",
+      "ticks": 102
+    }
+  ],
+  "peace_return": [
+    {
+      "mood": "neutral",
+      "ticks": 106
+    }
+  ],
+  "peace_way": [
+    {
+      "mood": "neutral",
+      "ticks": 117
+    }
+  ],
+  "greet_0": [
+    {
+      "mood": "neutral",
+      "ticks": 47
+    },
+    {
+      "mood": "neutral",
+      "ticks": 55
+    },
+    {
+      "mood": "curious",
+      "ticks": 48
+    }
+  ],
+  "greet_1": [
+    {
+      "mood": "neutral",
+      "ticks": 48
+    },
+    {
+      "mood": "curious",
+      "ticks": 55
+    },
+    {
+      "mood": "neutral",
+      "ticks": 63
+    }
+  ],
+  "greet_2": [
+    {
+      "mood": "happy",
+      "ticks": 74
+    },
+    {
+      "mood": "happy",
+      "ticks": 57
+    },
+    {
+      "mood": "curious",
+      "ticks": 48
+    }
+  ],
+  "greet_3": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 59
+    },
+    {
+      "mood": "curious",
+      "ticks": 51
+    }
+  ],
+  "greet_4": [
+    {
+      "mood": "happy",
+      "ticks": 46
+    },
+    {
+      "mood": "happy",
+      "ticks": 90
+    },
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "greet_hurt": [
+    {
+      "mood": "curious",
+      "ticks": 65
+    }
+  ],
+  "greet_grudge": [
+    {
+      "mood": "sad",
+      "ticks": 95
+    }
+  ],
+  "bye_0": [
+    {
+      "mood": "neutral",
+      "ticks": 45
+    },
+    {
+      "mood": "neutral",
+      "ticks": 55
+    }
+  ],
+  "bye_1": [
+    {
+      "mood": "neutral",
+      "ticks": 41
+    },
+    {
+      "mood": "curious",
+      "ticks": 79
+    }
+  ],
+  "bye_2": [
+    {
+      "mood": "happy",
+      "ticks": 54
+    },
+    {
+      "mood": "neutral",
+      "ticks": 75
+    }
+  ],
+  "bye_3": [
+    {
+      "mood": "happy",
+      "ticks": 41
+    },
+    {
+      "mood": "neutral",
+      "ticks": 68
+    }
+  ],
+  "bye_4": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 47
+    }
+  ],
+  "no_quest": [
+    {
+      "mood": "neutral",
+      "ticks": 78
+    }
+  ],
+  "quest_board_0": [
+    {
+      "mood": "neutral",
+      "ticks": 67
+    }
+  ],
+  "quest_board_1": [
+    {
+      "mood": "curious",
+      "ticks": 88
+    }
+  ],
+  "quest_board_2": [
+    {
+      "mood": "neutral",
+      "ticks": 61
+    }
+  ],
+  "quest_board_3": [
+    {
+      "mood": "neutral",
+      "ticks": 72
+    }
+  ],
+  "quest_board_4": [
+    {
+      "mood": "neutral",
+      "ticks": 61
+    }
+  ],
+  "quest_wait": [
+    {
+      "mood": "curious",
+      "ticks": 66
+    },
+    {
+      "mood": "neutral",
+      "ticks": 44
+    }
+  ],
+  "quest_ready": [
+    {
+      "mood": "happy",
+      "ticks": 71
+    }
+  ],
+  "level_1": [
+    {
+      "mood": "curious",
+      "ticks": 55
+    }
+  ],
+  "level_2": [
+    {
+      "mood": "happy",
+      "ticks": 89
+    }
+  ],
+  "level_3": [
+    {
+      "mood": "happy",
+      "ticks": 77
+    }
+  ],
+  "level_4": [
+    {
+      "mood": "happy",
+      "ticks": 100
+    }
+  ],
+  "level_down": [
+    {
+      "mood": "sad",
+      "ticks": 67
+    }
+  ],
+  "hit_warn": [
+    {
+      "mood": "sad",
+      "ticks": 58
+    },
+    {
+      "mood": "angry",
+      "ticks": 49
+    }
+  ],
+  "hit_last": [
+    {
+      "mood": "angry",
+      "ticks": 48
+    }
+  ],
+  "enderman_killed": [
+    {
+      "mood": "sad",
+      "ticks": 53
+    }
+  ],
+  "crystal_broken": [
+    {
+      "mood": "sad",
+      "ticks": 94
+    }
+  ],
+  "happy_calm": [
+    {
+      "mood": "happy",
+      "ticks": 75
+    }
+  ],
+  "idle_1": [
+    {
+      "mood": "curious",
+      "ticks": 68
+    },
+    {
+      "mood": "neutral",
+      "ticks": 70
+    }
+  ],
+  "idle_2": [
+    {
+      "mood": "curious",
+      "ticks": 92
+    },
+    {
+      "mood": "neutral",
+      "ticks": 74
+    }
+  ],
+  "idle_3": [
+    {
+      "mood": "happy",
+      "ticks": 69
+    },
+    {
+      "mood": "curious",
+      "ticks": 77
+    }
+  ],
+  "idle_4": [
+    {
+      "mood": "happy",
+      "ticks": 73
+    },
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "danger_warn": [
+    {
+      "mood": "protective",
+      "ticks": 45
+    },
+    {
+      "mood": "protective",
+      "ticks": 28
+    }
+  ],
+  "danger_many": [
+    {
+      "mood": "protective",
+      "ticks": 48
+    }
+  ],
+  "danger_edge": [
+    {
+      "mood": "protective",
+      "ticks": 45
+    }
+  ],
+  "danger_fall": [
+    {
+      "mood": "protective",
+      "ticks": 36
+    }
+  ],
+  "protect": [
+    {
+      "mood": "protective",
+      "ticks": 37
+    },
+    {
+      "mood": "angry",
+      "ticks": 37
+    }
+  ],
+  "protect_done": [
+    {
+      "mood": "happy",
+      "ticks": 43
+    },
+    {
+      "mood": "happy",
+      "ticks": 33
+    }
+  ],
+  "shield": [
+    {
+      "mood": "protective",
+      "ticks": 38
+    }
+  ],
+  "hurt_0": [
+    {
+      "mood": "neutral",
+      "ticks": 42
+    }
+  ],
+  "hurt_2": [
+    {
+      "mood": "curious",
+      "ticks": 68
+    }
+  ],
+  "hurt_3": [
+    {
+      "mood": "protective",
+      "ticks": 57
+    }
+  ],
+  "player_died": [
+    {
+      "mood": "sad",
+      "ticks": 44
+    }
+  ],
+  "player_back": [
+    {
+      "mood": "happy",
+      "ticks": 65
+    }
+  ],
+  "heal": [
+    {
+      "mood": "happy",
+      "ticks": 49
+    },
+    {
+      "mood": "happy",
+      "ticks": 45
+    },
+    {
+      "mood": "happy",
+      "ticks": 48
+    }
+  ],
+  "heal_wait": [
+    {
+      "mood": "neutral",
+      "ticks": 61
+    }
+  ],
+  "heal_none": [
+    {
+      "mood": "curious",
+      "ticks": 73
+    }
+  ],
+  "rescue_catch": [
+    {
+      "mood": "protective",
+      "ticks": 43
+    },
+    {
+      "mood": "protective",
+      "ticks": 34
+    }
+  ],
+  "rescue_place": [
+    {
+      "mood": "happy",
+      "ticks": 74
+    },
+    {
+      "mood": "curious",
+      "ticks": 71
+    },
+    {
+      "mood": "happy",
+      "ticks": 72
+    },
+    {
+      "mood": "sad",
+      "ticks": 63
+    }
+  ],
+  "found_city": [
+    {
+      "mood": "curious",
+      "ticks": 87
+    }
+  ],
+  "in_city": [
+    {
+      "mood": "neutral",
+      "ticks": 75
+    },
+    {
+      "mood": "curious",
+      "ticks": 80
+    }
+  ],
+  "found_shrine": [
+    {
+      "mood": "sad",
+      "ticks": 62
+    },
+    {
+      "mood": "curious",
+      "ticks": 53
+    }
+  ],
+  "found_island": [
+    {
+      "mood": "curious",
+      "ticks": 71
+    }
+  ],
+  "memory_1": [
+    {
+      "mood": "sad",
+      "ticks": 98
+    }
+  ],
+  "memory_2": [
+    {
+      "mood": "sad",
+      "ticks": 112
+    }
+  ],
+  "memory_3": [
+    {
+      "mood": "neutral",
+      "ticks": 124
+    }
+  ],
+  "memory_4": [
+    {
+      "mood": "happy",
+      "ticks": 101
+    }
+  ],
+  "memory_5": [
+    {
+      "mood": "happy",
+      "ticks": 81
+    }
+  ],
+  "lore_0": [
+    {
+      "mood": "neutral",
+      "ticks": 97
+    }
+  ],
+  "lore_0b": [
+    {
+      "mood": "neutral",
+      "ticks": 117
+    }
+  ],
+  "lore_1": [
+    {
+      "mood": "neutral",
+      "ticks": 100
+    }
+  ],
+  "lore_2": [
+    {
+      "mood": "neutral",
+      "ticks": 127
+    }
+  ],
+  "lore_3": [
+    {
+      "mood": "sad",
+      "ticks": 138
+    }
+  ],
+  "lore_4": [
+    {
+      "mood": "happy",
+      "ticks": 117
+    }
+  ],
+  "trust_0": [
+    {
+      "mood": "neutral",
+      "ticks": 93
+    }
+  ],
+  "trust_1": [
+    {
+      "mood": "curious",
+      "ticks": 87
+    }
+  ],
+  "trust_2": [
+    {
+      "mood": "happy",
+      "ticks": 88
+    }
+  ],
+  "trust_3": [
+    {
+      "mood": "happy",
+      "ticks": 73
+    }
+  ],
+  "trust_4": [
+    {
+      "mood": "happy",
+      "ticks": 84
+    }
+  ],
+  "ask_sky": [
+    {
+      "mood": "curious",
+      "ticks": 58
+    }
+  ],
+  "ask_sky_warm": [
+    {
+      "mood": "happy",
+      "ticks": 47
+    }
+  ],
+  "ask_sky_burn": [
+    {
+      "mood": "curious",
+      "ticks": 61
+    }
+  ],
+  "ask_sea": [
+    {
+      "mood": "curious",
+      "ticks": 101
+    }
+  ],
+  "ask_sea_life": [
+    {
+      "mood": "happy",
+      "ticks": 78
+    }
+  ],
+  "ask_sea_joke": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "ask_home": [
+    {
+      "mood": "curious",
+      "ticks": 81
+    }
+  ],
+  "ask_home_you": [
+    {
+      "mood": "happy",
+      "ticks": 60
+    }
+  ],
+  "ask_home_adventure": [
+    {
+      "mood": "curious",
+      "ticks": 61
+    }
+  ],
+  "recall_sky_warm": [
+    {
+      "mood": "happy",
+      "ticks": 86
+    }
+  ],
+  "recall_sky_burn": [
+    {
+      "mood": "curious",
+      "ticks": 91
+    }
+  ],
+  "recall_home_you": [
+    {
+      "mood": "happy",
+      "ticks": 75
+    }
+  ],
+  "recall_rescue": [
+    {
+      "mood": "curious",
+      "ticks": 65
+    }
+  ],
+  "escort_on": [
+    {
+      "mood": "protective",
+      "ticks": 42
+    }
+  ],
+  "escort_off": [
+    {
+      "mood": "neutral",
+      "ticks": 46
+    }
+  ],
+  "called": [
+    {
+      "mood": "curious",
+      "ticks": 27
+    },
+    {
+      "mood": "happy",
+      "ticks": 41
+    }
+  ],
+  "war_confirm": [
+    {
+      "mood": "sad",
+      "ticks": 74
+    }
+  ],
+  "q_heart_give": [
+    {
+      "mood": "neutral",
+      "ticks": 115
+    }
+  ],
+  "q_heart_done": [
+    {
+      "mood": "curious",
+      "ticks": 74
+    }
+  ],
+  "q_eyes_give": [
+    {
+      "mood": "neutral",
+      "ticks": 100
+    }
+  ],
+  "q_eyes_done": [
+    {
+      "mood": "happy",
+      "ticks": 55
+    }
+  ],
+  "q_gate_give": [
+    {
+      "mood": "curious",
+      "ticks": 112
+    }
+  ],
+  "q_gate_done": [
+    {
+      "mood": "happy",
+      "ticks": 97
+    }
+  ],
+  "q_chorus_give": [
+    {
+      "mood": "neutral",
+      "ticks": 96
+    }
+  ],
+  "q_chorus_done": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "q_flower_give": [
+    {
+      "mood": "curious",
+      "ticks": 106
+    }
+  ],
+  "q_flower_done": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "q_guests_give": [
+    {
+      "mood": "protective",
+      "ticks": 93
+    }
+  ],
+  "q_guests_done": [
+    {
+      "mood": "happy",
+      "ticks": 60
+    }
+  ],
+  "q_city_give": [
+    {
+      "mood": "curious",
+      "ticks": 112
+    }
+  ],
+  "q_city_done": [
+    {
+      "mood": "sad",
+      "ticks": 89
+    }
+  ],
+  "q_shell_give": [
+    {
+      "mood": "neutral",
+      "ticks": 102
+    }
+  ],
+  "q_shell_done": [
+    {
+      "mood": "curious",
+      "ticks": 62
+    }
+  ],
+  "q_shrine_give": [
+    {
+      "mood": "sad",
+      "ticks": 162
+    }
+  ],
+  "q_shrine_done": [
+    {
+      "mood": "sad",
+      "ticks": 93
+    }
+  ],
+  "q_sweet_give": [
+    {
+      "mood": "curious",
+      "ticks": 124
+    }
+  ],
+  "q_sweet_done": [
+    {
+      "mood": "happy",
+      "ticks": 84
+    }
+  ],
+  "q_line_give": [
+    {
+      "mood": "protective",
+      "ticks": 93
+    }
+  ],
+  "q_line_done": [
+    {
+      "mood": "happy",
+      "ticks": 60
+    }
+  ],
+  "q_song_give": [
+    {
+      "mood": "curious",
+      "ticks": 94
+    }
+  ],
+  "q_song_done": [
+    {
+      "mood": "happy",
+      "ticks": 51
+    }
+  ],
+  "q_clear_give": [
+    {
+      "mood": "protective",
+      "ticks": 88
+    }
+  ],
+  "q_clear_done": [
+    {
+      "mood": "neutral",
+      "ticks": 99
+    }
+  ],
+  "q_three_give": [
+    {
+      "mood": "sad",
+      "ticks": 115
+    }
+  ],
+  "q_three_done": [
+    {
+      "mood": "sad",
+      "ticks": 100
+    }
+  ],
+  "q_relic_give": [
+    {
+      "mood": "curious",
+      "ticks": 112
+    }
+  ],
+  "q_relic_done": [
+    {
+      "mood": "happy",
+      "ticks": 95
+    }
+  ],
+  "q_light_give": [
+    {
+      "mood": "neutral",
+      "ticks": 102
+    }
+  ],
+  "q_light_done": [
+    {
+      "mood": "happy",
+      "ticks": 85
+    }
+  ],
+  "q_far_give": [
+    {
+      "mood": "curious",
+      "ticks": 114
+    }
+  ],
+  "q_far_done": [
+    {
+      "mood": "curious",
+      "ticks": 69
+    }
+  ],
+  "q_wings_give": [
+    {
+      "mood": "protective",
+      "ticks": 96
+    }
+  ],
+  "q_wings_done": [
+    {
+      "mood": "happy",
+      "ticks": 77
+    }
+  ],
+  "q_last_give": [
+    {
+      "mood": "sad",
+      "ticks": 132
+    }
+  ],
+  "q_last_done": [
+    {
+      "mood": "happy",
+      "ticks": 99
+    }
+  ],
+  "q_deep_give": [
+    {
+      "mood": "protective",
+      "ticks": 104
+    }
+  ],
+  "q_deep_done": [
+    {
+      "mood": "happy",
+      "ticks": 57
+    }
+  ],
+  "q_patrol_give": [
+    {
+      "mood": "neutral",
+      "ticks": 77
+    }
+  ],
+  "q_patrol_done": [
+    {
+      "mood": "neutral",
+      "ticks": 47
+    }
+  ]
+}

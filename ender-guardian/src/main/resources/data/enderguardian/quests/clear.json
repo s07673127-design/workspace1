@@ -1,0 +1,20 @@
+{
+  "level": 3,
+  "trust": 7,
+  "category": "combat",
+  "objective": {
+    "type": "kill",
+    "entity": "minecraft:shulker",
+    "count": 8
+  },
+  "rewards": {
+    "experience": 120,
+    "items": [
+      {
+        "item": "minecraft:diamond_sword",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.sword\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:sharpness\",lvl:5s},{id:\"minecraft:looting\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "level": 1,
+  "trust": 5,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "item": "minecraft:chorus_fruit",
+    "count": 12
+  },
+  "rewards": {
+    "experience": 30,
+    "items": [
+      {
+        "item": "minecraft:golden_carrot",
+        "count": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+# topic | mood | English (spoken) | Russian (subtitle)
+# Lines with the same topic are alternatives. A topic can exist once per trust level: greet_0, greet_1, ...
+first_meeting|curious|Why have you come to my realm, human?|Зачем ты в моих владениях, человек?
+first_again|neutral|I asked you a question, human. Why are you here?|Я задала вопрос, человек. Зачем ты здесь?
+first_again|curious|Silence is an answer too. But not one I like.|Молчание — тоже ответ. Но он мне не нравится.
+first_return|angry|You again. I remember the blade, human. Death does not make me forgetful. Why have you come back?|Снова ты. Я помню твой клинок, человек. Смерть не отнимает у меня память. Зачем ты здесь снова?
+war_start|angry|So be it. Then burn, like all the others.|Да будет так. Тогда гори, как и все остальные.
+war_start|angry|How disappointing. I had almost hoped for a conversation.|Какое разочарование. А я почти надеялась на беседу.
+war_betray|angry|I trusted you. Remember that, when you fall.|Я доверяла тебе. Вспомни об этом, когда будешь падать.
+war_crystal|angry|My crystals! You will pay for that.|Мои кристаллы! Ты за это заплатишь.
+war_crystal|angry|Break them all. I do not need them to end you.|Ломай хоть все. Мне хватит сил и без них.
+war_hurt|angry|You are stronger than you look, little one.|А ты сильнее, чем кажешься, малявка.
+war_hurt|angry|Enough! This is my sky!|Довольно! Это моё небо!
+war_kill|neutral|Another one. They never listen.|Ещё один. Они никогда не слушают.
+war_death|sad|So this is how the silence begins.|Вот так и начинается тишина.
+peace_accept|curious|In peace? No one has ever said that to me. Very well. Prove it, and I will listen.|С миром? Такого мне ещё никто не говорил. Что ж. Докажи это, и я выслушаю.
+peace_return|neutral|Peace, from the one who killed me. How bold. I will give you one more chance. Only one.|Мир — от того, чья рука меня убила. Смело. Я дам тебе ещё один шанс. Только один.
+peace_way|neutral|I have opened the way home for you, and a gate to the outer islands. Do not make me regret it.|Я открыла тебе путь домой и врата к дальним островам. Не заставляй меня жалеть об этом.
+greet_0|neutral|You are still here. Interesting.|Ты всё ещё здесь. Любопытно.
+greet_0|neutral|Keep your hands where I can see them, human.|Держи руки на виду, человек.
+greet_0|curious|Speak. I am listening. For now.|Говори. Я слушаю. Пока что.
+greet_1|neutral|Ah. The quiet human returns.|А, тихий человек вернулся.
+greet_1|curious|Back again? You must enjoy the emptiness.|Опять здесь? Видно, тебе по душе пустота.
+greet_1|neutral|Welcome. Mind the edge, it is a long way down.|Добро пожаловать. Осторожнее у края, падать далеко.
+greet_2|happy|I heard your footsteps before you arrived. I know them now.|Я услышала твои шаги ещё издали. Теперь я их узнаю.
+greet_2|happy|There you are. The End was becoming dull.|Вот и ты. В Крае уже становилось скучно.
+greet_2|curious|What have you seen since we last spoke?|Что тебе довелось увидеть с нашей прошлой встречи?
+greet_3|happy|My friend. The sky feels lighter when you are here.|Друг мой. Когда ты здесь, небо кажется легче.
+greet_3|happy|You took your time. Not that I was counting.|Долго же тебя не было. Не то чтобы я считала.
+greet_3|curious|Come closer. Tell me what troubles you.|Подойди ближе. Расскажи, что тебя тревожит.
+greet_4|happy|Welcome home, little guardian.|С возвращением домой, маленький хранитель.
+greet_4|happy|I have been circling these islands, waiting for you. Do not tell the Endermen.|Я кружила над островами и ждала тебя. Только не говори эндерменам.
+greet_4|happy|As long as I have wings, nothing here will harm you.|Пока у меня есть крылья, никто здесь тебя не тронет.
+greet_hurt|curious|You are bleeding. Must you humans be so fragile?|Ты истекаешь кровью. Почему вы, люди, такие хрупкие?
+greet_grudge|sad|I have not forgotten what you did. But I am still talking to you.|Я не забыла того, что было между нами. Но всё же говорю с тобой.
+bye_0|neutral|Go, then. I will be watching.|Ступай. Я буду наблюдать.
+bye_0|neutral|Do not touch anything on your way out.|Уходя, ничего не трогай.
+bye_1|neutral|Until next time, human.|До следующего раза, человек.
+bye_1|curious|Leaving already? The void will miss you. I will not say who else.|Уже уходишь? Пустота будет скучать. Не скажу, кто ещё.
+bye_2|happy|Fly well. Or walk well, I suppose.|Лёгкого полёта. То есть лёгкой дороги.
+bye_2|neutral|Be careful out there. Good company is rare in the End.|Береги себя. В Крае редко встретишь хорошую компанию.
+bye_3|happy|Call, and I will hear you.|Позови, и я услышу.
+bye_3|neutral|Come back in one piece. That is not a request.|Возвращайся в целости. Это не просьба.
+bye_4|happy|Go with my blessing. My shadow goes with you.|Иди с моим благословением. Моя тень всегда рядом.
+bye_4|happy|I will be near. I always am.|Я буду рядом. Как всегда.
+no_quest|neutral|I have nothing for you now. Rest. Even dragons do.|Сейчас у меня нет для тебя дел. Отдохни. Даже драконы отдыхают.
+quest_board_0|neutral|If you wish to be useful, begin with something small.|Хочешь принести пользу — начни с малого.
+quest_board_1|curious|There are a few things I would like to know. And claws are clumsy tools.|Мне хотелось бы кое-что узнать. А когти — неуклюжий инструмент.
+quest_board_2|neutral|I have work that I would not give to a stranger.|Есть дела, которых чужаку я бы не доверила.
+quest_board_3|neutral|These tasks are dangerous. I would rather it was you.|Эти задания опасны. И лучше тебя никто не справится.
+quest_board_4|neutral|Only one who carries my trust may hear this.|Это можно услышать только тому, кому я доверяю полностью.
+quest_wait|curious|Not finished yet? I have eternity. You, less so.|Ещё не готово? У меня впереди вечность. У тебя — поменьше.
+quest_wait|neutral|You are close. I can feel it.|Ты близко к цели. Я это чувствую.
+quest_ready|happy|I can see it in your eyes. It is done, is it not?|Вижу по глазам. Всё сделано, не так ли?
+level_1|curious|Perhaps you are not like the others after all.|Возможно, в тебе и правда есть то, чего нет в других.
+level_2|happy|I believe I trust you, human. My name is Veyra. Few have ever heard it.|Кажется, я тебе доверяю, человек. Меня зовут Вейра. Мало кто слышал это имя.
+level_3|happy|You are an ally of the End now. Whoever hunts you, hunts me.|Теперь ты в союзе с Краем. Кто охотится на тебя, охотится на меня.
+level_4|happy|In ten thousand years I have called no one my companion. Until today.|За десять тысяч лет я никого не называла спутником. До сегодняшнего дня.
+level_down|sad|Trust is a wing. You have just torn it a little.|Доверие — как крыло. И сейчас оно немного надорвано.
+hit_warn|sad|That hurt. Not the blade. The meaning.|Это больно. Не удар. То, что он значит.
+hit_warn|angry|Do that again, and we are finished talking.|Ещё раз — и разговоры окончены.
+hit_last|angry|This is my last warning, human.|Это моё последнее предупреждение, человек.
+enderman_killed|sad|That one had done nothing to you.|Он ничего тебе не сделал.
+crystal_broken|sad|Those crystals are older than your oceans. Leave them be.|Эти кристаллы старше ваших океанов. Не трогай их.
+happy_calm|happy|You looked away so that he would not be afraid. I noticed.|Ты не смотришь ему в глаза, чтобы он не боялся. Я это заметила.
+idle_1|curious|Is it true that your sky changes colour every evening?|Правда, что ваше небо каждый вечер меняет цвет?
+idle_1|neutral|The Endermen whisper about you. Mostly good things.|Эндермены шепчутся о тебе. В основном хорошее.
+idle_2|curious|I once saw a chicken fall through a portal. It was not impressed by me.|Однажды через портал провалилась курица. Я её совсем не впечатлила.
+idle_2|neutral|If you listen closely, the islands hum. They are dreaming.|Если прислушаться, острова гудят. Им снятся сны.
+idle_3|happy|It is strange. The silence used to be enough for me.|Странно. Раньше мне хватало тишины.
+idle_3|curious|You carry so many pockets. What do you keep in all of them?|У тебя столько карманов. Что ты в них носишь?
+idle_4|happy|If you ever tire of the ground, you have only to say so.|Если когда-нибудь устанешь от земли, только скажи.
+idle_4|happy|Stay a while. Eternity is better with company.|Побудь ещё. Вечность лучше коротать вдвоём.
+danger_warn|protective|Careful. Something is hunting you.|Осторожно. На тебя кто-то охотится.
+danger_warn|protective|Behind you!|Сзади!
+danger_many|protective|You are surrounded. Stay close to me!|Тебя окружили. Держись ближе ко мне!
+danger_edge|protective|Step back from the edge. Please.|Отойди от края. Прошу.
+danger_fall|protective|Hold on, I have you!|Держись, я рядом!
+protect|protective|Leave the human alone!|Оставьте человека в покое!
+protect|angry|You dare? In front of me?|Ты смеешь? При мне?
+protect_done|happy|They will not trouble you again.|Больше они тебя не побеспокоят.
+protect_done|happy|You are welcome.|Не стоит благодарности.
+shield|protective|Behind my wings, now!|Ко мне под крылья, живо!
+hurt_0|neutral|You bleed easily, human.|Легко же тебя ранить, человек.
+hurt_2|curious|You are hurt. Eat something, or whatever it is you do.|Ты в крови. Съешь что-нибудь, или что вы там делаете.
+hurt_3|protective|You are badly hurt. Do not be brave, be alive.|Рана серьёзная. Не геройствуй, просто живи.
+player_died|sad|No. Not here. Not you.|Нет. Только не здесь. Только не ты.
+player_back|happy|You came back. I did not think I would be so glad.|Ты снова здесь. Не думала, что так обрадуюсь.
+heal|happy|You are injured. Allow me to help.|Ты в крови. Позволь мне помочь.
+heal|happy|Hold still. This may tickle.|Не шевелись. Может быть щекотно.
+heal|happy|There. Do not make a habit of this.|Вот так. Только не привыкай.
+heal_wait|neutral|Not yet. My magic needs time to return.|Не сейчас. Моей магии нужно время, чтобы восстановиться.
+heal_none|curious|You are perfectly well. Are you only here to be pampered?|С тобой всё в порядке. Просто хочешь ласки?
+rescue_catch|protective|Hold on, little one. I have you!|Держись, малявка. Поймала!
+rescue_catch|protective|Not today, void!|Не сегодня, пустота!
+rescue_place|happy|Be more careful next time. I cannot always catch you.|В следующий раз будь осторожнее. Я не всегда смогу тебя поймать.
+rescue_place|curious|Was that a test of my reflexes, or of my patience?|Это была проверка моей ловкости или моего терпения?
+rescue_place|happy|You are lighter than I imagined. And far more reckless.|Ты легче, чем я думала. И куда безрассуднее.
+rescue_place|sad|For a moment I thought I would be too late.|На миг мне показалось, что я опоздаю.
+found_city|curious|An End City. My people built it, before they forgot how to speak.|Город Края. Его построил мой народ, прежде чем забыл слова.
+in_city|neutral|Walk softly here. The walls have eyes, and they bite.|Ступай тише. У здешних стен есть глаза, и они кусаются.
+in_city|curious|Those ships were meant to carry us home. None of them ever left.|Эти корабли должны были унести нас домой. Ни один так и не отплыл.
+found_shrine|sad|This place. I had forgotten this place.|Это место. Я совсем забыла о нём.
+found_shrine|curious|The stones here are older than my wings.|Эти камни старше моих крыльев.
+found_island|curious|New ground. Even I do not remember every island.|Новая земля. Даже я помню не каждый остров.
+memory_1|sad|I remember. There were many of us once. The sky was full of wings.|Вспомнила. Когда-то нас было много. Небо было полно крыльев.
+memory_2|sad|My mother sang to the void, and the void grew quiet. I had forgotten the song.|Моя мать пела пустоте, и та стихала. А я забыла эту песню.
+memory_3|neutral|They did not die. They flew out, one by one, to look for another sky. I stayed to guard the door.|Они не погибли. Они улетели один за другим искать другое небо. А я осталась охранять дверь.
+memory_4|happy|The egg. It was never a trophy. It is a promise that I will not always be alone.|Яйцо. Оно никогда не было трофеем. Это обещание, что я не всегда буду одна.
+memory_5|happy|Now I remember my own voice, singing. Thank you, my friend.|Теперь я помню, как пела сама. Спасибо тебе, друг мой.
+lore_0|neutral|This is the End. It is what remains when everything else has been told.|Это Край. То, что остаётся, когда всё остальное уже рассказано.
+lore_0b|neutral|The pillars you see hold crystals. The crystals hold me. Do not ask what holds the pillars.|Эти столбы держат кристаллы. Кристаллы держат меня. А что держит столбы, лучше не спрашивай.
+lore_1|neutral|The Endermen were builders once. Now they carry blocks, and do not remember why.|Эндермены когда-то были строителями. Теперь они носят блоки и не помнят зачем.
+lore_2|neutral|A tip, between friends. Shulkers cannot abide a shield, and chorus fruit will carry you out of a fall.|Совет по дружбе. Шалкеры бессильны против щита, а плод коруса спасёт тебя от падения.
+lore_3|sad|Every human who came here saw a monster. After a few centuries, one begins to play the part.|Каждый человек видел здесь чудовище. Через пару столетий начинаешь играть эту роль.
+lore_4|happy|When I am gone, someone must remember that the End was beautiful. I think I have found that someone.|Когда меня не станет, кто-то должен помнить, что Край был прекрасен. Кажется, я нашла того, кто запомнит.
+trust_0|neutral|Trust? You arrived with a sword on your belt. Give me time. And reasons.|Доверие? Ты здесь с мечом на поясе. Дай мне время. И причины.
+trust_1|curious|You are less terrible than I expected. Consider that high praise.|Я ожидала от человека худшего. Считай это большой похвалой.
+trust_2|happy|I would let you stand behind me. Do you know what that means to a dragon?|Я бы позволила тебе стоять у меня за спиной. Знаешь, что это значит для дракона?
+trust_3|happy|You are my ally. I would burn a great many things for you.|Мы союзники. Ради тебя я бы сожгла очень многое.
+trust_4|happy|You are my companion. There is no higher word in my language.|Мы спутники. В моём языке нет слова выше.
+ask_sky|curious|Tell me, what is it like, to stand under a sun?|Скажи, каково это — стоять под солнцем?
+ask_sky_warm|happy|Warm. I will try to imagine it.|Тепло. Попробую это представить.
+ask_sky_burn|curious|It burns the dead? What an unfriendly star.|Оно сжигает мертвецов? Какая неприветливая звезда.
+ask_sea|curious|They say your world is mostly water. Why would anyone build a world out of rain?|Говорят, ваш мир почти весь из воды. Кому пришло в голову строить мир из дождя?
+ask_sea_life|happy|Life, everywhere, even in the dark? I would like to see that.|Жизнь повсюду, даже в темноте? Хотела бы я это увидеть.
+ask_sea_joke|happy|Ha! You are teasing a dragon. That takes courage.|Ха! Ты дразнишь дракона. Для этого нужна смелость.
+ask_home|curious|You have a home there, do you not? And still you come here. Why?|У тебя ведь есть там дом. И всё же ты приходишь сюда. Почему?
+ask_home_you|happy|For me? I do not know what to say. That is new.|Ради меня? Не знаю, что сказать. Это что-то новое.
+ask_home_adventure|curious|Adventure. Yes. I remember wanting that.|Приключения. Да. Помню, и мне их хотелось.
+recall_sky_warm|happy|I dreamed about your warm sun. It was smaller than I expected.|Мне снилось ваше тёплое солнце. Оно оказалось меньше, чем я ожидала.
+recall_sky_burn|curious|I have been thinking about your burning star. Do you ever try to put it out?|Я всё думаю о вашей жгучей звезде. Вы не пробовали её потушить?
+recall_home_you|happy|You said once that you come here for me. I have not forgotten.|Помнишь свои слова, что приходишь сюда ради меня? Я их не забыла.
+recall_rescue|curious|How are your feet? Still on solid ground, I hope.|Как твои ноги? Надеюсь, ещё на твёрдой земле.
+escort_on|protective|Lead on. I will be above you.|Веди. Я буду над тобой.
+escort_off|neutral|As you wish. Call if you need me.|Как хочешь. Зови, если понадоблюсь.
+called|curious|You called?|Нужна моя помощь?
+called|happy|I heard you. I am here.|Я слышу тебя. Я здесь.
+war_confirm|sad|Think carefully. Some words cannot be taken back.|Подумай хорошо. Некоторые слова нельзя взять обратно.
+q_heart_give|neutral|Walk to the heart of my island, where the old fountain stands. Touch nothing. Simply look.|Дойди до сердца моего острова, где стоит старый фонтан. Ничего не трогай. Просто смотри.
+q_heart_done|curious|You looked, and you did not break it. That is more than most.|Ты смотришь и не ломаешь. Большинству и это не под силу.
+q_eyes_give|neutral|Stay among my Endermen for a while. Keep your eyes low and your sword still.|Побудь среди моих эндерменов. Не поднимай глаз и не трогай меч.
+q_eyes_done|happy|They did not fear you. They fear everyone.|Они тебя не испугались. А ведь они боятся всех.
+q_gate_give|curious|Beyond the gate lie a thousand islands. Go and see one. Then tell me it was worth the walk.|За вратами лежит тысяча островов. Взгляни хотя бы на один. А потом скажи, что оно того стоило.
+q_gate_done|happy|So, the horizon has another horizon. Now you understand why I stay.|Итак, за горизонтом есть ещё горизонт. Теперь ты понимаешь, почему я здесь.
+q_chorus_give|neutral|Bring me chorus fruit. I would pick it myself, but it teleports out of my teeth.|Принеси мне плоды коруса. Я бы сорвала сама, но они телепортируются прямо из пасти.
+q_chorus_done|happy|Sour, and slightly somewhere else. Perfect.|Кисло и слегка не здесь. Прекрасно.
+q_flower_give|curious|Something that grows for no reason other than to be pretty. You call them flowers. Show me.|Нечто, что растёт лишь ради красоты. Вы зовёте это цветами. Покажи мне.
+q_flower_done|happy|They are so small. And so stubborn. I like them.|Такие маленькие. И такие упрямые. Они мне нравятся.
+q_guests_give|protective|Vermin are gathering on my island. Hold your ground, and send them back to the dark.|На моём острове собирается нечисть. Стой твёрдо и прогони её обратно во тьму.
+q_guests_done|happy|Clean work. I was watching. Naturally.|Чистая работа. Я наблюдала. Разумеется.
+q_city_give|curious|Find a city among the outer islands. Go inside. Tell me if any lights are still burning.|Найди город среди дальних островов. Войди в него. Скажи мне, горят ли там ещё огни.
+q_city_done|sad|The lights still burn. No one is home, and still they burn.|Огни всё ещё горят. Дома никого, а они горят.
+q_shell_give|neutral|Bring me shells from the ones who hide in the walls. I want to hear if they still echo.|Принеси мне панцири тех, кто прячется в стенах. Хочу услышать, звучит ли в них ещё эхо.
+q_shell_done|curious|Listen. There. That is what our sea sounded like.|Послушай. Вот. Так звучало наше море.
+q_shrine_give|sad|There are shrines out there that belonged to my kind. I have forgotten the way. Find one, and wake the stone inside.|Где-то там есть святилища моего рода. Я забыла дорогу. Найди одно и пробуди камень внутри.
+q_shrine_done|sad|You gave me back a memory. I did not know how much was missing.|Ты возвращаешь мне память. Я и не знала, как много утрачено.
+q_sweet_give|curious|I am told your kind celebrates by setting fire to cake. Explain. Preferably with a cake.|Мне говорили, вы празднуете, поджигая торт. Объясни. Желательно с тортом.
+q_sweet_done|happy|I understand nothing about your world. But I understand cake.|Я ничего не понимаю в вашем мире. Но торт я понимаю.
+q_line_give|protective|The dark is stirring. It tests the borders of my realm. Stand with me tonight.|Тьма зашевелилась. Она испытывает границы моих владений. Встань рядом со мной этой ночью.
+q_line_done|happy|You held the line. I have seen armies do worse.|Рубеж удержан. Я видела армии, которые справлялись хуже.
+q_song_give|curious|I have heard that you trap songs inside little black circles. Bring me one.|Я слышала, вы ловите песни в маленькие чёрные круги. Принеси мне одну.
+q_song_done|happy|Oh. So that is what I have been missing.|О. Так вот чего мне не хватало.
+q_clear_give|protective|One of the cities has grown hungry. The wall dwellers must be thinned out.|Один из городов проголодался. Обитателей стен стало слишком много.
+q_clear_done|neutral|The city sleeps again. You did what I could not. I do not fit through doors.|Город снова спит. Мне бы это не удалось. Я не пролезаю в двери.
+q_three_give|sad|One memory is a splinter. I need more to see the whole. Wake three of the stones.|Одно воспоминание — лишь осколок. Чтобы увидеть целое, нужно больше. Пробуди три камня.
+q_three_done|sad|They left. And I stayed. I chose to stay. How could I forget that?|Они ушли. А я осталась. Я сама так решила. Как я могла это забыть?
+q_relic_give|curious|My ancestors left relics in the shrines. Bring them home, before some treasure hunter does.|Мои предки оставили в святилищах реликвии. Верни их домой, пока не добрались искатели сокровищ.
+q_relic_done|happy|My grandmother wore this on her horn. She had terrible taste. I adore it.|Моя бабушка носила это на роге. У неё был ужасный вкус. Я в восторге.
+q_light_give|neutral|Two of my crystals have grown dim. Bring me new ones, and the pillars will sing again.|Два моих кристалла потускнели. Принеси новые, и столбы снова запоют.
+q_light_done|happy|You are giving crystals to a dragon. Your ancestors would faint.|Ты даришь кристаллы дракону. Твои предки упали бы в обморок.
+q_far_give|curious|I have never flown to the farthest shore. Go there for me. Tell me if the sky is different.|Я никогда не летала к самому дальнему берегу. Побывай там за меня. Скажи, другое ли там небо.
+q_far_done|curious|The same sky. How comforting. How terribly dull.|То же самое небо. Как утешительно. И как ужасно скучно.
+q_wings_give|protective|Tonight the dark comes on wings. That is my kind of battle. Fight beside me.|Сегодня тьма прилетит на крыльях. Такой бой мне по душе. Сражайся рядом со мной.
+q_wings_done|happy|Did you see their faces? No? Neither did I. They were running.|Видишь их лица? Нет? Вот и я нет. Они убегали.
+q_last_give|sad|There is one more memory. The oldest. I am a little afraid of it. Will you wake five stones for me?|Осталось ещё одно воспоминание. Самое древнее. Я немного его боюсь. Пробудишь для меня пять камней?
+q_last_done|happy|I was never the last dragon. I was the first to wait. Thank you, companion.|Я никогда не была последним драконом. Я была первой, кто остался ждать. Спасибо тебе, мой спутник.
+q_deep_give|protective|Something old has climbed out of the void, and it knows my name. This one we face together.|Что-то древнее выбралось из пустоты, и оно знает моё имя. С этим мы сразимся вместе.
+q_deep_done|happy|It knew my name. Now it knows yours, too.|Оно знало моё имя. Теперь оно знает и твоё.
+q_patrol_give|neutral|My borders need watching. Clear out whatever crawls.|За моими границами нужно присматривать. Очисти их от всего, что ползает.
+q_patrol_done|neutral|Good. The islands sleep soundly.|Хорошо. Острова спят спокойно.

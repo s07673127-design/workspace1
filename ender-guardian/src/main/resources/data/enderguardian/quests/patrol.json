@@ -1,0 +1,40 @@
+{
+  "level": 1,
+  "trust": 2,
+  "category": "combat",
+  "objective": {
+    "type": "defend",
+    "waves": [
+      [
+        {
+          "entity": "minecraft:endermite",
+          "count": 4
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:silverfish",
+          "count": 3
+        },
+        {
+          "entity": "minecraft:endermite",
+          "count": 3
+        }
+      ]
+    ]
+  },
+  "rewards": {
+    "experience": 20,
+    "items": [
+      {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      {
+        "item": "minecraft:experience_bottle",
+        "count": 4
+      }
+    ]
+  },
+  "repeatable": true
+}

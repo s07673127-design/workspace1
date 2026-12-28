@@ -1,0 +1,1792 @@
+{
+  "voice.first_meeting.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/first_meeting.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.first_again.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/first_again.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.first_again.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/first_again.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.first_return.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/first_return.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_start.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_start.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_start.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_start.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_betray.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_betray.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_crystal.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_crystal.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_crystal.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_crystal.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_hurt.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_hurt.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_hurt.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_hurt.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_kill.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_kill.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_death.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_death.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.peace_accept.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/peace_accept.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.peace_return.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/peace_return.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.peace_way.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/peace_way.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_0.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_0.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_0.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_0.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_1.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_1.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_1.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_1.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_2.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_2.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_2.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_2.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_3.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_3.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_3.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_3.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_4.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_4.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_4.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_4.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_hurt.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_hurt.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.greet_grudge.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/greet_grudge.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_0.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_0.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_1.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_1.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_2.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_2.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_3.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_3.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.bye_4.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/bye_4.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.no_quest.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/no_quest.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_board_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_board_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_board_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_board_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_board_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_board_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_board_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_board_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_board_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_board_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_wait.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_wait.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_wait.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_wait.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.quest_ready.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/quest_ready.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.level_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/level_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.level_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/level_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.level_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/level_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.level_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/level_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.level_down.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/level_down.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hit_warn.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hit_warn.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hit_warn.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hit_warn.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hit_last.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hit_last.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.enderman_killed.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/enderman_killed.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.crystal_broken.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/crystal_broken.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.happy_calm.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/happy_calm.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_1.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_1.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_2.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_2.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_3.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_3.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.idle_4.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/idle_4.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.danger_warn.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/danger_warn.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.danger_warn.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/danger_warn.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.danger_many.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/danger_many.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.danger_edge.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/danger_edge.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.danger_fall.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/danger_fall.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.protect.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/protect.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.protect.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/protect.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.protect_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/protect_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.protect_done.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/protect_done.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.shield.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/shield.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hurt_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hurt_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hurt_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hurt_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.hurt_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/hurt_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.player_died.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/player_died.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.player_back.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/player_back.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.heal.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/heal.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.heal.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/heal.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.heal.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/heal.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.heal_wait.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/heal_wait.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.heal_none.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/heal_none.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_catch.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_catch.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_catch.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_catch.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_place.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_place.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_place.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_place.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_place.3": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_place.3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.rescue_place.4": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/rescue_place.4",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.found_city.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/found_city.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.in_city.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/in_city.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.in_city.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/in_city.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.found_shrine.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/found_shrine.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.found_shrine.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/found_shrine.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.found_island.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/found_island.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.memory_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/memory_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.memory_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/memory_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.memory_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/memory_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.memory_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/memory_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.memory_5.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/memory_5.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_0b.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_0b.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.lore_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/lore_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.trust_0.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/trust_0.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.trust_1.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/trust_1.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.trust_2.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/trust_2.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.trust_3.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/trust_3.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.trust_4.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/trust_4.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sky.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sky.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sky_warm.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sky_warm.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sky_burn.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sky_burn.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sea.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sea.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sea_life.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sea_life.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_sea_joke.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_sea_joke.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_home.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_home.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_home_you.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_home_you.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.ask_home_adventure.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/ask_home_adventure.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.recall_sky_warm.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/recall_sky_warm.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.recall_sky_burn.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/recall_sky_burn.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.recall_home_you.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/recall_home_you.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.recall_rescue.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/recall_rescue.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.escort_on.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/escort_on.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.escort_off.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/escort_off.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.called.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/called.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.called.2": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/called.2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.war_confirm.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/war_confirm.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_heart_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_heart_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_heart_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_heart_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_eyes_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_eyes_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_eyes_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_eyes_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_gate_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_gate_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_gate_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_gate_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_chorus_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_chorus_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_chorus_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_chorus_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_flower_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_flower_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_flower_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_flower_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_guests_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_guests_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_guests_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_guests_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_city_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_city_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_city_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_city_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_shell_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_shell_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_shell_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_shell_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_shrine_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_shrine_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_shrine_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_shrine_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_sweet_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_sweet_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_sweet_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_sweet_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_line_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_line_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_line_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_line_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_song_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_song_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_song_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_song_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_clear_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_clear_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_clear_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_clear_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_three_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_three_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_three_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_three_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_relic_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_relic_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_relic_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_relic_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_light_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_light_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_light_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_light_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_far_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_far_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_far_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_far_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_wings_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_wings_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_wings_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_wings_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_last_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_last_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_last_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_last_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_deep_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_deep_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_deep_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_deep_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_patrol_give.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_patrol_give.1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "voice.q_patrol_done.1": {
+    "category": "voice",
+    "subtitle": "subtitles.enderguardian.voice",
+    "sounds": [
+      {
+        "name": "enderguardian:voice/q_patrol_done.1",
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

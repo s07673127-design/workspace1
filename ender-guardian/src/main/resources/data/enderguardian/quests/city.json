@@ -1,0 +1,22 @@
+{
+  "level": 1,
+  "trust": 8,
+  "category": "exploration",
+  "objective": {
+    "type": "structure",
+    "structure": "minecraft:end_city"
+  },
+  "rewards": {
+    "experience": 60,
+    "items": [
+      {
+        "item": "minecraft:diamond",
+        "count": 3
+      },
+      {
+        "item": "minecraft:ender_chest",
+        "count": 1
+      }
+    ]
+  }
+}

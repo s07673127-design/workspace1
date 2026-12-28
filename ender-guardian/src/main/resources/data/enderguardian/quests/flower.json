@@ -1,0 +1,23 @@
+{
+  "level": 1,
+  "trust": 5,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "tag": "minecraft:flowers",
+    "count": 5
+  },
+  "rewards": {
+    "experience": 30,
+    "items": [
+      {
+        "item": "minecraft:chorus_flower",
+        "count": 2
+      },
+      {
+        "item": "minecraft:bone_meal",
+        "count": 16
+      }
+    ]
+  }
+}

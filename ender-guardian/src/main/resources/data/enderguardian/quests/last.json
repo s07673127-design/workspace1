@@ -1,0 +1,26 @@
+{
+  "level": 4,
+  "trust": 4,
+  "category": "special",
+  "objective": {
+    "type": "memory",
+    "count": 5
+  },
+  "rewards": {
+    "experience": 300,
+    "items": [
+      {
+        "item": "minecraft:music_disc_otherside",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.song\",\"italic\":false,\"color\":\"light_purple\"}'}}"
+      },
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 2
+      }
+    ]
+  },
+  "requires": [
+    "three"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "level": 2,
+  "trust": 8,
+  "category": "special",
+  "objective": {
+    "type": "memory",
+    "count": 1
+  },
+  "rewards": {
+    "experience": 80,
+    "items": [
+      {
+        "item": "minecraft:dragon_breath",
+        "count": 6
+      },
+      {
+        "item": "minecraft:amethyst_shard",
+        "count": 16
+      }
+    ]
+  }
+}

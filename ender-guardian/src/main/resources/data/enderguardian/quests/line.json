@@ -1,0 +1,46 @@
+{
+  "level": 2,
+  "trust": 8,
+  "category": "combat",
+  "objective": {
+    "type": "defend",
+    "waves": [
+      [
+        {
+          "entity": "minecraft:endermite",
+          "count": 6
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:endermite",
+          "count": 4
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 3
+        }
+      ],
+      [
+        {
+          "entity": "minecraft:skeleton",
+          "count": 4
+        },
+        {
+          "entity": "minecraft:phantom",
+          "count": 2
+        }
+      ]
+    ]
+  },
+  "rewards": {
+    "experience": 100,
+    "items": [
+      {
+        "item": "minecraft:bow",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.bow\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:power\",lvl:4s},{id:\"minecraft:flame\",lvl:1s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      }
+    ]
+  }
+}

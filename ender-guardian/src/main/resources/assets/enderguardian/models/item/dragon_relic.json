@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "enderguardian:item/dragon_relic"
+  }
+}

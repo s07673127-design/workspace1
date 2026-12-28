@@ -1,0 +1,23 @@
+{
+  "level": 2,
+  "trust": 5,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "tag": "minecraft:music_discs",
+    "count": 1
+  },
+  "rewards": {
+    "experience": 40,
+    "items": [
+      {
+        "item": "minecraft:diamond",
+        "count": 5
+      },
+      {
+        "item": "minecraft:amethyst_block",
+        "count": 8
+      }
+    ]
+  }
+}

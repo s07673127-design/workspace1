@@ -1,0 +1,17 @@
+{
+  "level": 0,
+  "trust": 6,
+  "category": "exploration",
+  "objective": {
+    "type": "heart"
+  },
+  "rewards": {
+    "experience": 20,
+    "items": [
+      {
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "level": 3,
+  "trust": 7,
+  "category": "collection",
+  "objective": {
+    "type": "deliver",
+    "item": "enderguardian:dragon_relic",
+    "count": 2
+  },
+  "rewards": {
+    "experience": 120,
+    "items": [
+      {
+        "item": "minecraft:diamond_helmet",
+        "count": 1,
+        "nbt": "{display:{Name:'{\"translate\":\"item.enderguardian.gift.helmet\",\"italic\":false,\"color\":\"light_purple\"}'},Enchantments:[{id:\"minecraft:protection\",lvl:4s},{id:\"minecraft:respiration\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      }
+    ]
+  }
+}

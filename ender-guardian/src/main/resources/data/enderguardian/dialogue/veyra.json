@@ -1,0 +1,514 @@
+{
+  "first_meeting": {
+    "voice": "first_meeting",
+    "options": [
+      {
+        "text": "option.enderguardian.slay",
+        "do": [
+          "war"
+        ]
+      },
+      {
+        "text": "option.enderguardian.peace",
+        "next": "peace",
+        "do": [
+          "peace"
+        ]
+      }
+    ]
+  },
+  "first_again": {
+    "voice": "first_again",
+    "options": [
+      {
+        "text": "option.enderguardian.slay",
+        "do": [
+          "war"
+        ]
+      },
+      {
+        "text": "option.enderguardian.peace",
+        "next": "peace",
+        "do": [
+          "peace"
+        ]
+      }
+    ]
+  },
+  "first_return": {
+    "voice": "first_return",
+    "options": [
+      {
+        "text": "option.enderguardian.slay",
+        "do": [
+          "war"
+        ]
+      },
+      {
+        "text": "option.enderguardian.peace",
+        "next": "peace",
+        "do": [
+          "peace"
+        ]
+      }
+    ]
+  },
+  "peace": {
+    "voice": "peace_accept",
+    "options": [
+      {
+        "text": "option.enderguardian.ask_end",
+        "next": "lore_0"
+      },
+      {
+        "text": "option.enderguardian.work",
+        "next": "quests"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "peace_return": {
+    "voice": "peace_return",
+    "options": [
+      {
+        "text": "option.enderguardian.work",
+        "next": "quests"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "menu": {
+    "options": [
+      {
+        "text": "option.enderguardian.quests",
+        "next": "quests"
+      },
+      {
+        "text": "option.enderguardian.heal",
+        "if": [
+          "level>=4"
+        ],
+        "do": [
+          "heal"
+        ]
+      },
+      {
+        "text": "option.enderguardian.lore",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.trust",
+        "next": "trust"
+      },
+      {
+        "text": "option.enderguardian.sky",
+        "next": "ask_sky",
+        "if": [
+          "level>=1",
+          "!flag:sky"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sky",
+        "next": "ask_sea",
+        "if": [
+          "level>=2",
+          "flag:sky",
+          "!flag:sea"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sky",
+        "next": "ask_home",
+        "if": [
+          "level>=3",
+          "flag:sea",
+          "!flag:home"
+        ]
+      },
+      {
+        "text": "option.enderguardian.escort",
+        "if": [
+          "level>=3",
+          "!flag:escort"
+        ],
+        "do": [
+          "escort"
+        ]
+      },
+      {
+        "text": "option.enderguardian.escort_off",
+        "if": [
+          "flag:escort"
+        ],
+        "do": [
+          "escort"
+        ]
+      },
+      {
+        "text": "option.enderguardian.fight",
+        "next": "war_confirm"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "war_confirm": {
+    "voice": "war_confirm",
+    "options": [
+      {
+        "text": "option.enderguardian.fight_yes",
+        "do": [
+          "war"
+        ]
+      },
+      {
+        "text": "option.enderguardian.fight_no",
+        "next": "menu"
+      }
+    ]
+  },
+  "lore": {
+    "options": [
+      {
+        "text": "option.enderguardian.ask_end",
+        "next": "lore_0"
+      },
+      {
+        "text": "option.enderguardian.pillars",
+        "next": "lore_0b"
+      },
+      {
+        "text": "option.enderguardian.endermen",
+        "next": "lore_1",
+        "if": [
+          "level>=1"
+        ]
+      },
+      {
+        "text": "option.enderguardian.advice",
+        "next": "lore_2",
+        "if": [
+          "level>=2"
+        ]
+      },
+      {
+        "text": "option.enderguardian.alone",
+        "next": "lore_3",
+        "if": [
+          "level>=3"
+        ]
+      },
+      {
+        "text": "option.enderguardian.after",
+        "next": "lore_4",
+        "if": [
+          "level>=4"
+        ]
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      }
+    ]
+  },
+  "lore_0": {
+    "voice": "lore_0",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "lore_0b": {
+    "voice": "lore_0b",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "lore_1": {
+    "voice": "lore_1",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "lore_2": {
+    "voice": "lore_2",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "lore_3": {
+    "voice": "lore_3",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "lore_4": {
+    "voice": "lore_4",
+    "options": [
+      {
+        "text": "option.enderguardian.more",
+        "next": "lore"
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "trust": {
+    "voice": "trust_{level}",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_sky": {
+    "voice": "ask_sky",
+    "options": [
+      {
+        "text": "option.enderguardian.sky_warm",
+        "next": "ask_sky_warm",
+        "do": [
+          "flag:sky",
+          "flag:sky_warm",
+          "trust:2"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sky_burn",
+        "next": "ask_sky_burn",
+        "do": [
+          "flag:sky",
+          "flag:sky_burn",
+          "trust:2"
+        ]
+      }
+    ]
+  },
+  "ask_sea": {
+    "voice": "ask_sea",
+    "options": [
+      {
+        "text": "option.enderguardian.sea_life",
+        "next": "ask_sea_life",
+        "do": [
+          "flag:sea",
+          "trust:2"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sea_joke",
+        "next": "ask_sea_joke",
+        "do": [
+          "flag:sea",
+          "trust:2"
+        ]
+      }
+    ]
+  },
+  "ask_home": {
+    "voice": "ask_home",
+    "options": [
+      {
+        "text": "option.enderguardian.home_you",
+        "next": "ask_home_you",
+        "do": [
+          "flag:home",
+          "flag:home_you",
+          "trust:2"
+        ]
+      },
+      {
+        "text": "option.enderguardian.home_adventure",
+        "next": "ask_home_adventure",
+        "do": [
+          "flag:home",
+          "trust:2"
+        ]
+      }
+    ]
+  },
+  "ask_sky_warm": {
+    "voice": "ask_sky_warm",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_sky_burn": {
+    "voice": "ask_sky_burn",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_sea_life": {
+    "voice": "ask_sea_life",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_sea_joke": {
+    "voice": "ask_sea_joke",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_home_you": {
+    "voice": "ask_home_you",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "ask_home_adventure": {
+    "voice": "ask_home_adventure",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  }
+}
