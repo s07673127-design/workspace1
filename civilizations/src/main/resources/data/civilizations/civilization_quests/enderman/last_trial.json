@@ -1,0 +1,33 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 80,
+  "objectives": [
+    {
+      "type": "civilizations:deliver",
+      "count": 1,
+      "item": "minecraft:nether_star"
+    },
+    {
+      "type": "civilizations:deliver",
+      "count": 3,
+      "item": "civilizations:ancient_relic"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "civilizations:memory_pearl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 5
+    }
+  ],
+  "experience": 400,
+  "reputation": 12,
+  "repeatable": false,
+  "requires": [
+    "civilizations:enderman/old_library"
+  ]
+}

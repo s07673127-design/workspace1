@@ -1,0 +1,23 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:kill",
+      "count": 3,
+      "entity": "minecraft:endermite"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 6
+    }
+  ],
+  "experience": 50,
+  "reputation": 5,
+  "repeatable": true,
+  "cooldown_minutes": 60,
+  "gender": "male"
+}

@@ -1,0 +1,23 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 60,
+  "objectives": [
+    {
+      "type": "civilizations:win_duels",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "item": "civilizations:gilded_war_blade",
+      "count": 1
+    }
+  ],
+  "experience": 250,
+  "reputation": 10,
+  "repeatable": false,
+  "requires": [
+    "civilizations:piglin/duel"
+  ]
+}

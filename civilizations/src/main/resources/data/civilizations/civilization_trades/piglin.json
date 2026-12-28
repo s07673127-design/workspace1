@@ -1,0 +1,756 @@
+{
+  "civilization": "civilizations:piglin",
+  "offers": {
+    "blackstone": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:blackstone",
+        "count": 24
+      },
+      "reputation": 20,
+      "uses": 12
+    },
+    "gravel": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:gravel",
+        "count": 24
+      },
+      "reputation": 20,
+      "uses": 12
+    },
+    "soul_sand": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:soul_sand",
+        "count": 12
+      },
+      "reputation": 20,
+      "uses": 10
+    },
+    "nether_brick": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:nether_brick",
+        "count": 12
+      },
+      "reputation": 20,
+      "uses": 12
+    },
+    "arrows": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:arrow",
+        "count": 12
+      },
+      "reputation": 20,
+      "uses": 8,
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:guard",
+        "civilizations:hunter"
+      ],
+      "gender": "male"
+    },
+    "gold_sword": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:golden_sword",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:2s}]}"
+      },
+      "reputation": 20,
+      "uses": 3,
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:blacksmith"
+      ],
+      "gender": "male"
+    },
+    "quartz": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:quartz",
+        "count": 10
+      },
+      "reputation": 20,
+      "uses": 10,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:merchant"
+      ],
+      "gender": "male"
+    },
+    "leather": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:leather",
+        "count": 6
+      },
+      "reputation": 20,
+      "uses": 8,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:merchant"
+      ],
+      "gender": "female"
+    },
+    "porkchop": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:cooked_porkchop",
+        "count": 6
+      },
+      "reputation": 20,
+      "uses": 8,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:merchant",
+        "civilizations:elder"
+      ],
+      "gender": "female"
+    },
+    "string": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:string",
+        "count": 8
+      },
+      "reputation": 20,
+      "uses": 10,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:blacksmith"
+      ],
+      "gender": "female"
+    },
+    "mushrooms": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:crimson_fungus",
+        "count": 8
+      },
+      "reputation": 20,
+      "uses": 8,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:guard"
+      ],
+      "gender": "female"
+    },
+    "magma_cream": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:magma_cream",
+        "count": 4
+      },
+      "reputation": 40,
+      "uses": 8
+    },
+    "glowstone": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:glowstone_dust",
+        "count": 12
+      },
+      "reputation": 40,
+      "uses": 10
+    },
+    "obsidian": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:obsidian",
+        "count": 6
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:guard"
+      ]
+    },
+    "spectral": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:spectral_arrow",
+        "count": 16
+      },
+      "reputation": 40,
+      "uses": 6,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:guard",
+        "civilizations:warrior"
+      ],
+      "gender": "male"
+    },
+    "iron": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:iron_ingot",
+        "count": 8
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:blacksmith",
+        "civilizations:miner"
+      ],
+      "gender": "male"
+    },
+    "gold_chest": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      },
+      "result": {
+        "item": "minecraft:golden_chestplate",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      },
+      "reputation": 40,
+      "uses": 2,
+      "professions": [
+        "civilizations:blacksmith",
+        "civilizations:guard",
+        "civilizations:warrior"
+      ],
+      "gender": "male"
+    },
+    "crying": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:crying_obsidian",
+        "count": 4
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder",
+        "civilizations:blacksmith"
+      ],
+      "gender": "female"
+    },
+    "gilded": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 5
+      },
+      "result": {
+        "item": "minecraft:gilded_blackstone",
+        "count": 6
+      },
+      "reputation": 40,
+      "uses": 6,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:guard"
+      ],
+      "gender": "female"
+    },
+    "wart": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:nether_wart",
+        "count": 8
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:merchant",
+        "civilizations:elder"
+      ],
+      "gender": "female"
+    },
+    "golden_carrot": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:golden_carrot",
+        "count": 6
+      },
+      "reputation": 40,
+      "uses": 6,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:miner"
+      ],
+      "gender": "female"
+    },
+    "blaze_rod": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      },
+      "result": {
+        "item": "minecraft:blaze_rod",
+        "count": 3
+      },
+      "reputation": 60,
+      "uses": 5
+    },
+    "fire_resistance": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 7
+      },
+      "result": {
+        "item": "minecraft:potion",
+        "count": 1,
+        "nbt": "{Potion:\"minecraft:long_fire_resistance\"}"
+      },
+      "reputation": 60,
+      "uses": 4
+    },
+    "crossbow": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 14
+      },
+      "result": {
+        "item": "minecraft:crossbow",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:quick_charge\",lvl:2s},{id:\"minecraft:piercing\",lvl:2s}]}"
+      },
+      "reputation": 60,
+      "uses": 2,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:warrior"
+      ],
+      "gender": "male"
+    },
+    "iron_sword": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 16
+      },
+      "result": {
+        "item": "minecraft:iron_sword",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:4s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      },
+      "reputation": 60,
+      "uses": 2,
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:guard",
+        "civilizations:blacksmith"
+      ],
+      "gender": "male"
+    },
+    "iron_pick": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 16
+      },
+      "result": {
+        "item": "minecraft:iron_pickaxe",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:efficiency\",lvl:4s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      },
+      "reputation": 60,
+      "uses": 2,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:blacksmith"
+      ],
+      "gender": "male"
+    },
+    "golden_apple": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 10
+      },
+      "result": {
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      "reputation": 60,
+      "uses": 4,
+      "professions": [
+        "civilizations:hunter",
+        "civilizations:merchant",
+        "civilizations:elder"
+      ],
+      "gender": "female"
+    },
+    "ghast_tear": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 9
+      },
+      "result": {
+        "item": "minecraft:ghast_tear",
+        "count": 2
+      },
+      "reputation": 60,
+      "uses": 5,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder",
+        "civilizations:hunter"
+      ],
+      "gender": "female"
+    },
+    "soul_speed": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 18
+      },
+      "result": {
+        "item": "minecraft:enchanted_book",
+        "count": 1,
+        "nbt": "{StoredEnchantments:[{id:\"minecraft:soul_speed\",lvl:2s}]}"
+      },
+      "reputation": 60,
+      "uses": 2,
+      "second_cost": {
+        "item": "minecraft:book",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder"
+      ],
+      "gender": "female"
+    },
+    "shroomlight": {
+      "cost": {
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:shroomlight",
+        "count": 8
+      },
+      "reputation": 60,
+      "uses": 8,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:guard",
+        "civilizations:blacksmith"
+      ],
+      "gender": "female"
+    },
+    "scrap": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 6
+      },
+      "result": {
+        "item": "minecraft:netherite_scrap",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 2
+    },
+    "wither_skull": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 8
+      },
+      "result": {
+        "item": "minecraft:wither_skeleton_skull",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 1,
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:hunter",
+        "civilizations:elder"
+      ],
+      "gender": "male"
+    },
+    "gilded_pickaxe": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 6
+      },
+      "result": {
+        "item": "civilizations:gilded_pickaxe",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:diamond",
+        "count": 4
+      },
+      "professions": [
+        "civilizations:miner",
+        "civilizations:blacksmith"
+      ]
+    },
+    "gilded_war_blade": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 6
+      },
+      "result": {
+        "item": "civilizations:gilded_war_blade",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:diamond",
+        "count": 4
+      },
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:guard",
+        "civilizations:blacksmith"
+      ]
+    },
+    "debris": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 9
+      },
+      "result": {
+        "item": "minecraft:ancient_debris",
+        "count": 2
+      },
+      "reputation": 80,
+      "uses": 2,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:merchant"
+      ],
+      "gender": "male"
+    },
+    "enchanted_blade_book": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 5
+      },
+      "result": {
+        "item": "minecraft:enchanted_book",
+        "count": 1,
+        "nbt": "{StoredEnchantments:[{id:\"minecraft:fire_aspect\",lvl:2s},{id:\"minecraft:looting\",lvl:3s}]}"
+      },
+      "reputation": 80,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:book",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder",
+        "civilizations:hunter"
+      ],
+      "gender": "female"
+    },
+    "snout_banner": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:piglin_banner_pattern",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 1,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder",
+        "civilizations:guard"
+      ],
+      "gender": "female"
+    },
+    "lodestone": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:lodestone",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 2,
+      "professions": [
+        "civilizations:miner",
+        "civilizations:merchant",
+        "civilizations:blacksmith"
+      ],
+      "gender": "female"
+    },
+    "crest": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 16
+      },
+      "result": {
+        "item": "civilizations:bastion_crest",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:netherite_scrap",
+        "count": 2
+      }
+    },
+    "upgrade": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 10
+      },
+      "result": {
+        "item": "minecraft:netherite_upgrade_smithing_template",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "professions": [
+        "civilizations:blacksmith",
+        "civilizations:elder",
+        "civilizations:warrior"
+      ]
+    },
+    "notch": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 20
+      },
+      "result": {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:elder",
+        "civilizations:hunter"
+      ],
+      "gender": "female"
+    },
+    "hero_blade": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 16
+      },
+      "result": {
+        "item": "civilizations:gilded_war_blade",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:5s},{id:\"minecraft:looting\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:3s},{id:\"minecraft:fire_aspect\",lvl:2s}]}"
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:warrior",
+        "civilizations:guard",
+        "civilizations:blacksmith"
+      ],
+      "gender": "male"
+    },
+    "hero_pickaxe": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 16
+      },
+      "result": {
+        "item": "civilizations:gilded_pickaxe",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:efficiency\",lvl:5s},{id:\"minecraft:fortune\",lvl:3s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:miner",
+        "civilizations:blacksmith"
+      ]
+    },
+    "snout_trim": {
+      "cost": {
+        "item": "minecraft:gold_block",
+        "count": 8
+      },
+      "result": {
+        "item": "minecraft:snout_armor_trim_smithing_template",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "professions": [
+        "civilizations:merchant",
+        "civilizations:guard",
+        "civilizations:miner",
+        "civilizations:hunter"
+      ],
+      "gender": "female"
+    }
+  }
+}

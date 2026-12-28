@@ -1,0 +1,26 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:deliver",
+      "count": 24,
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:quartz",
+      "count": 8
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "count": 4
+    }
+  ],
+  "experience": 30,
+  "reputation": 6,
+  "repeatable": true,
+  "cooldown_minutes": 60
+}

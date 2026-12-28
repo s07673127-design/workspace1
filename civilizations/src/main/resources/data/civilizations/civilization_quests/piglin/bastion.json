@@ -1,0 +1,21 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 40,
+  "objectives": [
+    {
+      "type": "civilizations:explore",
+      "count": 2,
+      "structure": "minecraft:bastion_remnant"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:golden_apple",
+      "count": 3
+    }
+  ],
+  "experience": 100,
+  "reputation": 7,
+  "repeatable": false
+}

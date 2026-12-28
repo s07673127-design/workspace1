@@ -1,0 +1,25 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 40,
+  "objectives": [
+    {
+      "type": "civilizations:kill",
+      "count": 5,
+      "entity": "minecraft:shulker"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:shulker_shell",
+      "count": 2
+    }
+  ],
+  "experience": 100,
+  "reputation": 7,
+  "repeatable": false,
+  "requires": [
+    "civilizations:enderman/first_city"
+  ],
+  "gender": "male"
+}

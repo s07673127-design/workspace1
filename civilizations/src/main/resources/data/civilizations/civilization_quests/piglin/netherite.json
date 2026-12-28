@@ -1,0 +1,28 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 80,
+  "objectives": [
+    {
+      "type": "civilizations:deliver",
+      "count": 1,
+      "item": "minecraft:netherite_ingot"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "civilizations:bastion_crest",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gold_block",
+      "count": 4
+    }
+  ],
+  "experience": 400,
+  "reputation": 12,
+  "repeatable": false,
+  "requires": [
+    "civilizations:piglin/fortress"
+  ]
+}

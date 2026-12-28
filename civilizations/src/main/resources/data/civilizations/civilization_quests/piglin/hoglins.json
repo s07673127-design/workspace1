@@ -1,0 +1,26 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:kill",
+      "count": 4,
+      "entity": "minecraft:hoglin"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:cooked_porkchop",
+      "count": 8
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 6
+    }
+  ],
+  "experience": 50,
+  "reputation": 5,
+  "repeatable": true,
+  "cooldown_minutes": 60
+}

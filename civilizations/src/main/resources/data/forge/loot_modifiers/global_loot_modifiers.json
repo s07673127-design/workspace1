@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "entries": [
+    "civilizations:relic_end_city",
+    "civilizations:relic_stronghold",
+    "civilizations:relic_ancient_city",
+    "civilizations:relic_bastion"
+  ]
+}

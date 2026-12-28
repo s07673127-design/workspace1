@@ -1,0 +1,21 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:visit",
+      "count": 2,
+      "profession": "civilizations:ender_elder"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:ender_eye",
+      "count": 4
+    }
+  ],
+  "experience": 60,
+  "reputation": 6,
+  "repeatable": false
+}

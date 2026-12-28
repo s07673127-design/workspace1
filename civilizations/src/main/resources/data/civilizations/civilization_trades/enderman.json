@@ -1,0 +1,516 @@
+{
+  "civilization": "civilizations:enderman",
+  "offers": {
+    "end_stone": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:end_stone",
+        "count": 24
+      },
+      "reputation": 20,
+      "uses": 10
+    },
+    "pearls_for_book": {
+      "cost": {
+        "item": "minecraft:book",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      "reputation": 20,
+      "uses": 8
+    },
+    "chorus": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:chorus_fruit",
+        "count": 8
+      },
+      "reputation": 40,
+      "uses": 8
+    },
+    "pearls": {
+      "cost": {
+        "item": "minecraft:emerald",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      "reputation": 40,
+      "uses": 10
+    },
+    "bricks": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:end_stone_bricks",
+        "count": 16
+      },
+      "reputation": 40,
+      "uses": 10,
+      "professions": [
+        "civilizations:builder",
+        "civilizations:wanderer",
+        "civilizations:sentinel"
+      ],
+      "gender": "male"
+    },
+    "rods": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:end_rod",
+        "count": 4
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:builder",
+        "civilizations:scholar",
+        "civilizations:sentinel"
+      ],
+      "gender": "male"
+    },
+    "eye": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:ender_eye",
+        "count": 3
+      },
+      "reputation": 40,
+      "uses": 6,
+      "second_cost": {
+        "item": "minecraft:blaze_powder",
+        "count": 2
+      },
+      "professions": [
+        "civilizations:wanderer",
+        "civilizations:sentinel",
+        "civilizations:ender_elder"
+      ],
+      "gender": "male"
+    },
+    "flower": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:chorus_flower",
+        "count": 2
+      },
+      "reputation": 40,
+      "uses": 6,
+      "professions": [
+        "civilizations:collector",
+        "civilizations:wanderer"
+      ],
+      "gender": "female"
+    },
+    "purple_dye": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 1
+      },
+      "result": {
+        "item": "minecraft:purple_dye",
+        "count": 8
+      },
+      "reputation": 40,
+      "uses": 8,
+      "professions": [
+        "civilizations:collector",
+        "civilizations:scholar",
+        "civilizations:builder"
+      ],
+      "gender": "female"
+    },
+    "glow_ink": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      "result": {
+        "item": "minecraft:glow_ink_sac",
+        "count": 6
+      },
+      "reputation": 40,
+      "uses": 6,
+      "professions": [
+        "civilizations:scholar",
+        "civilizations:collector",
+        "civilizations:ender_elder"
+      ],
+      "gender": "female"
+    },
+    "purpur": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:purpur_block",
+        "count": 16
+      },
+      "reputation": 60,
+      "uses": 8
+    },
+    "experience": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 6
+      },
+      "result": {
+        "item": "minecraft:experience_bottle",
+        "count": 6
+      },
+      "reputation": 60,
+      "uses": 6
+    },
+    "slow_falling": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 5
+      },
+      "result": {
+        "item": "minecraft:potion",
+        "count": 1,
+        "nbt": "{Potion:\"minecraft:long_slow_falling\"}"
+      },
+      "reputation": 60,
+      "uses": 4,
+      "professions": [
+        "civilizations:wanderer",
+        "civilizations:sentinel"
+      ],
+      "gender": "male"
+    },
+    "ender_chest": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 8
+      },
+      "result": {
+        "item": "minecraft:ender_chest",
+        "count": 1
+      },
+      "reputation": 60,
+      "uses": 2,
+      "second_cost": {
+        "item": "minecraft:obsidian",
+        "count": 8
+      },
+      "professions": [
+        "civilizations:builder",
+        "civilizations:sentinel",
+        "civilizations:ender_elder"
+      ],
+      "gender": "male"
+    },
+    "feather_boots": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 12
+      },
+      "result": {
+        "item": "minecraft:iron_boots",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:feather_falling\",lvl:4s},{id:\"minecraft:unbreaking\",lvl:3s}]}"
+      },
+      "reputation": 60,
+      "uses": 2,
+      "professions": [
+        "civilizations:sentinel",
+        "civilizations:wanderer",
+        "civilizations:builder"
+      ],
+      "gender": "male"
+    },
+    "lantern": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      },
+      "result": {
+        "item": "civilizations:starlit_lantern",
+        "count": 2
+      },
+      "reputation": 60,
+      "uses": 6,
+      "second_cost": {
+        "item": "minecraft:end_rod",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:collector",
+        "civilizations:scholar",
+        "civilizations:builder"
+      ],
+      "gender": "female"
+    },
+    "amethyst": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 3
+      },
+      "result": {
+        "item": "minecraft:amethyst_shard",
+        "count": 12
+      },
+      "reputation": 60,
+      "uses": 6,
+      "professions": [
+        "civilizations:collector",
+        "civilizations:scholar"
+      ],
+      "gender": "female"
+    },
+    "explorer": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 6
+      },
+      "result": {
+        "item": "minecraft:spyglass",
+        "count": 1
+      },
+      "reputation": 60,
+      "uses": 2,
+      "professions": [
+        "civilizations:wanderer",
+        "civilizations:ender_elder"
+      ],
+      "gender": "female"
+    },
+    "mending": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 20
+      },
+      "result": {
+        "item": "minecraft:enchanted_book",
+        "count": 1,
+        "nbt": "{StoredEnchantments:[{id:\"minecraft:mending\",lvl:1s}]}"
+      },
+      "reputation": 60,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:book",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:scholar",
+        "civilizations:ender_elder"
+      ],
+      "gender": "female"
+    },
+    "shell": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 16
+      },
+      "result": {
+        "item": "minecraft:shulker_shell",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 2
+    },
+    "breath": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 10
+      },
+      "result": {
+        "item": "minecraft:dragon_breath",
+        "count": 4
+      },
+      "reputation": 80,
+      "uses": 3,
+      "second_cost": {
+        "item": "minecraft:glass_bottle",
+        "count": 4
+      }
+    },
+    "ender_blade": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 24
+      },
+      "result": {
+        "item": "minecraft:diamond_sword",
+        "count": 1,
+        "nbt": "{Enchantments:[{id:\"minecraft:sharpness\",lvl:4s},{id:\"minecraft:sweeping\",lvl:3s}]}"
+      },
+      "reputation": 80,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:diamond",
+        "count": 4
+      },
+      "professions": [
+        "civilizations:sentinel",
+        "civilizations:wanderer"
+      ],
+      "gender": "male"
+    },
+    "crystal": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 12
+      },
+      "result": {
+        "item": "minecraft:end_crystal",
+        "count": 2
+      },
+      "reputation": 80,
+      "uses": 2,
+      "second_cost": {
+        "item": "minecraft:ghast_tear",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:sentinel",
+        "civilizations:builder",
+        "civilizations:ender_elder"
+      ],
+      "gender": "male"
+    },
+    "relic": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 16
+      },
+      "result": {
+        "item": "civilizations:ancient_relic",
+        "count": 1
+      },
+      "reputation": 80,
+      "uses": 2,
+      "professions": [
+        "civilizations:collector",
+        "civilizations:wanderer",
+        "civilizations:ender_elder"
+      ],
+      "gender": "female"
+    },
+    "protection": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 24
+      },
+      "result": {
+        "item": "minecraft:enchanted_book",
+        "count": 1,
+        "nbt": "{StoredEnchantments:[{id:\"minecraft:protection\",lvl:4s},{id:\"minecraft:thorns\",lvl:2s}]}"
+      },
+      "reputation": 80,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:book",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:scholar",
+        "civilizations:collector"
+      ],
+      "gender": "female"
+    },
+    "memory_pearl": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 32
+      },
+      "result": {
+        "item": "civilizations:memory_pearl",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "civilizations:ancient_relic",
+        "count": 2
+      }
+    },
+    "elytra": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 64
+      },
+      "result": {
+        "item": "minecraft:elytra",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "civilizations:ancient_relic",
+        "count": 4
+      },
+      "professions": [
+        "civilizations:ender_elder"
+      ]
+    },
+    "spire_trim": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 24
+      },
+      "result": {
+        "item": "minecraft:spire_armor_trim_smithing_template",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "minecraft:diamond",
+        "count": 4
+      },
+      "professions": [
+        "civilizations:builder",
+        "civilizations:sentinel",
+        "civilizations:wanderer"
+      ],
+      "gender": "male"
+    },
+    "dragon_head": {
+      "cost": {
+        "item": "minecraft:ender_pearl",
+        "count": 32
+      },
+      "result": {
+        "item": "minecraft:dragon_head",
+        "count": 1
+      },
+      "reputation": 95,
+      "uses": 1,
+      "second_cost": {
+        "item": "civilizations:ancient_relic",
+        "count": 1
+      },
+      "professions": [
+        "civilizations:collector",
+        "civilizations:ender_elder",
+        "civilizations:scholar"
+      ],
+      "gender": "female"
+    }
+  }
+}

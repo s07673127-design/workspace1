@@ -1,0 +1,34 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 60,
+  "objectives": [
+    {
+      "type": "civilizations:explore",
+      "count": 1,
+      "structure": "minecraft:stronghold"
+    },
+    {
+      "type": "civilizations:deliver",
+      "count": 2,
+      "item": "civilizations:ancient_relic"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "nbt": "{StoredEnchantments:[{id:\"minecraft:mending\",lvl:1s}]}"
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    }
+  ],
+  "experience": 200,
+  "reputation": 9,
+  "repeatable": false,
+  "requires": [
+    "civilizations:enderman/relic"
+  ]
+}

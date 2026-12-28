@@ -1,0 +1,21 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 40,
+  "objectives": [
+    {
+      "type": "civilizations:find_block",
+      "count": 2,
+      "block": "minecraft:ancient_debris"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 2
+    }
+  ],
+  "experience": 120,
+  "reputation": 8,
+  "repeatable": false
+}

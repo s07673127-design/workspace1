@@ -1,0 +1,26 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:find_block",
+      "count": 4,
+      "block": "minecraft:chorus_flower"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:chorus_flower",
+      "count": 2
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 3
+    }
+  ],
+  "experience": 50,
+  "reputation": 6,
+  "repeatable": false,
+  "gender": "female"
+}

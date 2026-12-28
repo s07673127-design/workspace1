@@ -1,0 +1,25 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:explore",
+      "count": 1,
+      "structure": "minecraft:end_city"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 8
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    }
+  ],
+  "experience": 80,
+  "reputation": 8,
+  "repeatable": false
+}

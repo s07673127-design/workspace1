@@ -1,0 +1,28 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 40,
+  "objectives": [
+    {
+      "type": "civilizations:find_block",
+      "count": 1,
+      "block": "minecraft:dragon_wall_head"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "civilizations:starlit_lantern",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ],
+  "experience": 150,
+  "reputation": 9,
+  "repeatable": false,
+  "requires": [
+    "civilizations:enderman/first_city"
+  ]
+}

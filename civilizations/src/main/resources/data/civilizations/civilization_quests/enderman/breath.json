@@ -1,0 +1,26 @@
+{
+  "civilization": "civilizations:enderman",
+  "giver": "civilizations:ender_elder",
+  "required_reputation": 60,
+  "objectives": [
+    {
+      "type": "civilizations:deliver",
+      "count": 4,
+      "item": "minecraft:dragon_breath"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:end_crystal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    }
+  ],
+  "experience": 120,
+  "reputation": 7,
+  "repeatable": true,
+  "cooldown_minutes": 120
+}

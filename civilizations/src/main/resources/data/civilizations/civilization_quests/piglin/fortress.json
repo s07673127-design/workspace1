@@ -1,0 +1,30 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 40,
+  "objectives": [
+    {
+      "type": "civilizations:explore",
+      "count": 1,
+      "structure": "minecraft:fortress"
+    },
+    {
+      "type": "civilizations:kill",
+      "count": 5,
+      "entity": "minecraft:wither_skeleton"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 4
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    }
+  ],
+  "experience": 120,
+  "reputation": 8,
+  "repeatable": false
+}

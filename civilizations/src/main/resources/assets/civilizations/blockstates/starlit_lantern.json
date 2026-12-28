@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "civilizations:block/starlit_lantern"
+    },
+    "hanging=true": {
+      "model": "civilizations:block/starlit_lantern_hanging"
+    }
+  }
+}

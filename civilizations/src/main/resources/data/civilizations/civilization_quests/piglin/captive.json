@@ -1,0 +1,20 @@
+{
+  "civilization": "civilizations:piglin",
+  "giver": "civilizations:elder",
+  "required_reputation": 0,
+  "objectives": [
+    {
+      "type": "civilizations:free_captives",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ],
+  "experience": 70,
+  "reputation": 7,
+  "repeatable": false
+}
