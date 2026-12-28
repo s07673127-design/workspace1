@@ -76,14 +76,14 @@ def cap(img, box, color, lower=False):
 
 # Second, wider layer of the player skin. It makes vests, belts, cuffs and boots stand out from the body.
 OLEGS, OARMS, OBODY = [(0, 32, 4, 12, 4), (0, 48, 4, 12, 4)], [(40, 32, 4, 12, 4), (48, 48, 4, 12, 4)], (16, 32, 8, 12, 4)
-FLAX = [(120, 104, 78), (158, 141, 109), (190, 174, 140), (213, 199, 167), (230, 219, 190)]
-HIDE = [(48, 29, 20), (72, 45, 29), (96, 62, 38), (120, 80, 49), (148, 102, 64)]
-MOSS = [(42, 44, 24), (58, 60, 33), (76, 77, 42), (95, 94, 53), (117, 113, 67)]
-SLATE = [(34, 35, 44), (46, 48, 58), (59, 62, 73), (73, 77, 89), (90, 94, 107)]
+FLAX = [(122, 103, 76), (168, 150, 116), (203, 187, 151), (227, 214, 182), (243, 235, 212)]
+HIDE = [(58, 33, 20), (88, 53, 31), (119, 75, 43), (149, 99, 58), (180, 127, 78)]
+MOSS = [(34, 49, 24), (53, 74, 35), (73, 100, 46), (96, 127, 59), (124, 155, 79)]
+SLATE = [(28, 34, 53), (41, 51, 77), (55, 70, 102), (71, 89, 126), (95, 115, 153)]
 BRASS = [(104, 72, 26), (150, 108, 42), (196, 150, 66), (226, 186, 98), (246, 220, 146)]
 
 
-def cloth(img, box, top, bottom, ramp, seed=0, faces="rfbl", tone=2.2, folds=0.7):
+def cloth(img, box, top, bottom, ramp, seed=0, faces="rfbl", tone=2.2, folds=0.4):
     """Paints the sides of a box between two heights: light in the middle of a face, dark at its edges, with folds."""
     u, v, w, h, d = box
     r = np.random.default_rng(seed + u * 7 + v * 31 + top)
@@ -94,7 +94,7 @@ def cloth(img, box, top, bottom, ramp, seed=0, faces="rfbl", tone=2.2, folds=0.7
         for y in range(top, bottom):
             for x in range(fw):
                 edge = min(x, fw - 1 - x)
-                t = tone + min(edge, 2) * 0.35 + fold[x] * (0.5 + 0.5 * y / h) + r.normal(0, 0.22) - 0.05 * (y - top)
+                t = tone + min(edge, 2) * 0.35 + fold[x] * (0.5 + 0.5 * y / h) + r.normal(0, 0.08) - 0.05 * (y - top)
                 t -= 0.5 if y == bottom - 1 else 0
                 img[v + d + y, x0 + x] = (*ramp[int(np.clip(round(t), 0, len(ramp) - 1))], 255)
 
@@ -104,7 +104,7 @@ def lid(img, box, ramp, seed=0, lower=False, tone=2.6):
     r = np.random.default_rng(seed + u + v)
     for y in range(d):
         for x in range(w):
-            img[v + y, u + d + (w if lower else 0) + x] = (*ramp[int(np.clip(round(tone + r.normal(0, 0.4)), 0, 4))], 255)
+            img[v + y, u + d + (w if lower else 0) + x] = (*ramp[int(np.clip(round(tone + r.normal(0, 0.15)), 0, 4))], 255)
 
 
 def front(img, box, points, color):
@@ -213,11 +213,10 @@ def bra():
 
 def icon(rows, palette):
     s = canvas(16)
-    r = np.random.default_rng(3)
     for y, row in enumerate(rows):
         for x, c in enumerate(row):
             if c != ".":
-                s[y, x, :3] = np.clip(np.array(palette[c]) + ((x + y) % 2 * 2 - 1) * 3 + r.normal(0, 3), 0, 255)
+                s[y, x, :3] = palette[c]
                 s[y, x, 3] = 255
     return s
 
@@ -226,18 +225,78 @@ PAL = {**{c: FLAX[i] for i, c in enumerate("01234")}, **{c: HIDE[i] for i, c in 
        **{c: MOSS[i] for i, c in enumerate("MNOPQ")}, **{c: SLATE[i] for i, c in enumerate("STUVW")},
        "o": (30, 22, 18), "y": BRASS[3], "Y": BRASS[1], "b": (112, 74, 42), "B": (84, 54, 30), "n": (142, 100, 58)}
 ICONS = {
-    "medieval_shirt": ["................", "...oooo..oooo...", "..oPQPo33oPOMo..", ".oPQPPD4ADPOONo.", "oPPPNDD34CDNONNo", "o44oCDDA3CCBo22o",
-                       "o43oCDD4ACCBo21o", "o43oDDD34CCBo21o", "oDCoDDDCCCCBoCBo", "oCyoDDCCCCBBoyAo", ".oooAAAyyAAAooo.", "...oDDCYYCBBo...",
-                       "...oDDCoCCEBo...", "...oDCCoCCBAo...", "...ooooooooo....", "................"],
-    "medieval_trousers": ["................", "...oooooooooo...", "...oBCCyyCBAo...", "...oVWVVUUUTo...", "...oVVVUUUTTo...", "...oVVUooUUTo...",
-                          "...oWVUooUTTo...", "...oDVUooUWTo...", "...oVUUooUUSo...", "..oEDDDooDDCBo..", "..oDD3BooC3BAo..", "...oC3BooCB3o...",
-                          "...oD3BooC3Ao...", "..oDDCBooDCBAo..", "..oAAAAooAAAAo..", "...oooo..oooo..."],
-    "medieval_underpants": ["................", "................", "...oooooooooo...", "...oDDDDCCCBo...", "...o343A3322o...", "...o443A3321o...",
-                            "...o433A3221o...", "...o343oo321o...", "...o433oo221o...", "...o443oo321o...", "...o433oo211o...", "...oDDCooCCBo...",
-                            "....ooo..ooo....", "................", "................", "................"],
-    "medieval_bra": ["................", "................", "..ooo......ooo..", "..o43o....o32o..", "..o43o....o32o..", "..o433oooo332o..",
-                     "..oDDDDCCCCCBo..", "..o4433A33321o..", "..o4343A32321o..", "..o4433A33211o..", "..o3433A32321o..", "..oDDDDCCCCBBo..",
-                     "...oooooooooo...", "................", "................", "................"],
+    "medieval_shirt": [
+        "................",
+        "...MMM....MMM...",
+        "..MPQPA44APPOM..",
+        ".MPQPDA43ADOPOM.",
+        "MPPPDDCA3ACDOPOM",
+        "MOOADDC4ACCCAOOM",
+        "043ADDDA3CCCA320",
+        "043ADDC4ACCCA320",
+        "043ADDDCCCCBA320",
+        "ADCAAAAYyAAAABBA",
+        "AyBADDCABCCBAByA",
+        "AAAADDCABCCBAAAA",
+        "...ADDCABCCBA...",
+        "...ACCBABBBBA...",
+        "...AAAAAAAAAA...",
+        "................",
+    ],
+    "medieval_trousers": [
+        "................",
+        "..AAAAAAAAAAAA..",
+        "..ADDCCyyCCBBA..",
+        "..SWWVVUUUUUTS..",
+        "..SWWVVUUUUUTS..",
+        "..SWVVUSSVUUTS..",
+        "..SWVUS..SVUTS..",
+        "..SWDDS..SVUTS..",
+        "..SVDCS..SVUTS..",
+        "..SVVUS..SUUTS..",
+        "..AEDDA..ADDCA..",
+        "..AD4CA..AC3BA..",
+        "..ADC4A..ACB3A..",
+        "..ADCBA..ACBBA..",
+        "..ABBBA..ABBBA..",
+        "..AAAAA..AAAAA..",
+    ],
+    "medieval_underpants": [
+        "................",
+        "................",
+        "................",
+        "..000000000000..",
+        "..0DDDCCCCCBB0..",
+        "..04433A333220..",
+        "..044333A33220..",
+        "..044332233220..",
+        "..044330033220..",
+        "..04330..03220..",
+        "..04330..03220..",
+        "..0DDC0..0CBB0..",
+        "..00000..00000..",
+        "................",
+        "................",
+        "................",
+    ],
+    "medieval_bra": [
+        "................",
+        "................",
+        "...000....000...",
+        "...040....030...",
+        "...0430..0320...",
+        "..004330033200..",
+        "..0DDDCCCCCBB0..",
+        "..04443A333220..",
+        "..0443A3332220..",
+        "..04433A333220..",
+        "..0433A3322210..",
+        "..0DDDCCCCCBB0..",
+        "..000000000000..",
+        "................",
+        "................",
+        "................",
+    ],
     "waste": ["................", "................", "........oo......", "......oonbo.....", ".....onbbBo.....", ".....obbBBo.....",
               "....oonnbboo....", "...onnbbbbbBo...", "...obbbbbbBBo...", "...oBbbbBBBAo...", "..oonnnbbbbboo..", ".onnnbbbbbbbbBo.",
               ".onbbbbbbbbBBBo.", ".oBbbbbbbBBBBAo.", "..oBBBBBBBBAAo..", "...oooooooooo..."],
