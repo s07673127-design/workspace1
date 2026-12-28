@@ -27,7 +27,7 @@ public final class ModItems {
     public static final List<RegistryObject<ClothingItem>> CLOTHING = List.of(SHIRT, TROUSERS, UNDERPANTS, BRA);
 
     public static final RegistryObject<Item> WASTE =
-            ITEMS.register("waste", () -> new Item(new Item.Properties().fireResistant()));
+            ITEMS.register("waste", () -> new BlockItem(ModBlocks.WASTE.get(), new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> WASHING_TUB = ITEMS.register("washing_tub", () ->
             new BlockItem(ModBlocks.WASHING_TUB.get(), new Item.Properties()));
     public static final RegistryObject<Item> PRIVY = ITEMS.register("privy", () ->

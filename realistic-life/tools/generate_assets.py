@@ -44,13 +44,17 @@ def dirt(img, stage, seed):
     out = img.copy()
     h, w = img.shape[:2]
     r = np.random.default_rng(seed)
-    n = sum(np.kron(r.random((-(-h // s), -(-w // s))), np.ones((s, s)))[:h, :w] * k for s, k in ((4, .5), (2, .3), (1, .2)))
+    n = sum(np.kron(r.random((-(-h // s), -(-w // s))), np.ones((s, s)))[:h, :w] * k for s, k in ((4, .2), (2, .4), (1, .4)))
     solid = img[..., 3] > 0
     rank = np.ones((h, w))
     rank[solid] = np.argsort(np.argsort(n[solid])) / solid.sum()
     cover, strength = {2: (.15, .45), 3: (.36, .55), 4: (.62, .64), 5: (.92, .74)}[stage]
     mask = rank < cover
     tint = np.array([112, 88, 40])[None, None] * (0.75 + 0.4 * r.random((h, w, 1)))
+    # Dark seams and outlines take less dirt and light cloth keeps its shading, so the cut stays readable.
+    light = img[..., :3].mean(-1, keepdims=True)
+    strength = strength * np.clip(light / 58, 0.3, 1)
+    tint = tint * (0.8 + light / 420)
     out[..., :3] = np.where(mask[..., None], img[..., :3] * (1 - strength) + tint * strength, img[..., :3])
     return out
 
@@ -70,62 +74,140 @@ def cap(img, box, color, lower=False):
     fill(img, u + d + (w if lower else 0), v, w, d, color)
 
 
+# Second, wider layer of the player skin. It makes vests, belts, cuffs and boots stand out from the body.
+OLEGS, OARMS, OBODY = [(0, 32, 4, 12, 4), (0, 48, 4, 12, 4)], [(40, 32, 4, 12, 4), (48, 48, 4, 12, 4)], (16, 32, 8, 12, 4)
+FLAX = [(120, 104, 78), (158, 141, 109), (190, 174, 140), (213, 199, 167), (230, 219, 190)]
+HIDE = [(48, 29, 20), (72, 45, 29), (96, 62, 38), (120, 80, 49), (148, 102, 64)]
+MOSS = [(42, 44, 24), (58, 60, 33), (76, 77, 42), (95, 94, 53), (117, 113, 67)]
+SLATE = [(34, 35, 44), (46, 48, 58), (59, 62, 73), (73, 77, 89), (90, 94, 107)]
+BRASS = [(104, 72, 26), (150, 108, 42), (196, 150, 66), (226, 186, 98), (246, 220, 146)]
+
+
+def cloth(img, box, top, bottom, ramp, seed=0, faces="rfbl", tone=2.2, folds=0.7):
+    """Paints the sides of a box between two heights: light in the middle of a face, dark at its edges, with folds."""
+    u, v, w, h, d = box
+    r = np.random.default_rng(seed + u * 7 + v * 31 + top)
+    for name, x0, fw in (("r", u, d), ("f", u + d, w), ("l", u + d + w, d), ("b", u + 2 * d + w, w)):
+        if name not in faces:
+            continue
+        fold = r.normal(0, folds, fw)
+        for y in range(top, bottom):
+            for x in range(fw):
+                edge = min(x, fw - 1 - x)
+                t = tone + min(edge, 2) * 0.35 + fold[x] * (0.5 + 0.5 * y / h) + r.normal(0, 0.22) - 0.05 * (y - top)
+                t -= 0.5 if y == bottom - 1 else 0
+                img[v + d + y, x0 + x] = (*ramp[int(np.clip(round(t), 0, len(ramp) - 1))], 255)
+
+
+def lid(img, box, ramp, seed=0, lower=False, tone=2.6):
+    u, v, w, h, d = box
+    r = np.random.default_rng(seed + u + v)
+    for y in range(d):
+        for x in range(w):
+            img[v + y, u + d + (w if lower else 0) + x] = (*ramp[int(np.clip(round(tone + r.normal(0, 0.4)), 0, 4))], 255)
+
+
+def front(img, box, points, color):
+    u, v, w, h, d = box
+    for x, y in points:
+        img[v + d + y, u + d + x] = (*color, 255)
+
+
 def undergarment():
+    """What every character starts with: a closed shirt and long hose of undyed linen."""
     s = canvas(64)
-    for box in LEGS + ARMS + [BODY]:
-        cap(s, box, LINEN_D), cap(s, box, LINEN_D, True)
-        ring(s, box, 0, box[3], (150, 142, 126))
-    # Hands and feet stay visible.
+    lid(s, BODY, FLAX), lid(s, BODY, FLAX, 1, True)
+    cloth(s, BODY, 0, 12, FLAX, 1, tone=2.0)
+    ring(s, BODY, 9, 10, FLAX[1], 2)
+    front(s, BODY, [(3, 0), (4, 0)], FLAX[1])
+    front(s, BODY, [(3, 1), (4, 2), (3, 3)], HIDE[2])
     for box in ARMS:
-        u, v, w, h, d = box
-        s[v + d + 10:v + d + 12, u:u + 16] = 0
-        s[v:v + d, u + d + w:u + d + 2 * w] = 0
+        lid(s, box, FLAX)
+        cloth(s, box, 0, 10, FLAX, 3, tone=2.0)
+        ring(s, box, 9, 10, FLAX[1], 4)
+    for box in LEGS:
+        lid(s, box, FLAX), lid(s, box, HIDE, 2, True, 1.0)
+        cloth(s, box, 0, 12, FLAX, 5, tone=1.7)
+        ring(s, box, 11, 12, HIDE[1], 6)
     return s
 
 
 def shirt():
+    """Linen shirt under an open leather vest with moss green shoulders, strap and belt."""
     s = canvas(64)
-    cap(s, BODY, TUNIC)
-    ring(s, BODY, 0, 12, TUNIC)
-    ring(s, BODY, 11, 12, TRIM)
-    ring(s, BODY, 8, 9, LEATHER)
-    fill(s, 23, 20, 2, 5, LINEN)                       # open neckline with lacing
-    s[21:25:2, 23:25, :3] = LEATHER
-    fill(s, 20, 20, 8, 1, TRIM), fill(s, 23, 28, 2, 1, TRIM)
+    lid(s, BODY, FLAX), lid(s, BODY, FLAX, 1, True)
+    cloth(s, BODY, 0, 12, FLAX, 1, tone=2.7)
+    front(s, BODY, [(3, 0), (4, 0), (4, 1)], FLAX[0])
+    front(s, BODY, [(3, 1), (4, 2), (3, 3), (4, 4)], HIDE[1])
     for box in ARMS:
-        cap(s, box, TUNIC)
-        ring(s, box, 0, 9, TUNIC), ring(s, box, 8, 9, TRIM), ring(s, box, 9, 10, LINEN)
+        lid(s, box, FLAX), lid(s, box, FLAX, 1, True)
+        cloth(s, box, 0, 11, FLAX, 3, tone=2.9)
+    # vest
+    lid(s, OBODY, MOSS, tone=2.4)
+    cloth(s, OBODY, 0, 12, HIDE, 5, tone=2.1)
+    cloth(s, OBODY, 0, 3, MOSS, 6, tone=2.3)
+    u, v, w, h, d = OBODY
+    s[v + d:v + d + 7, u + d + 3:u + d + 5] = 0                    # open in front
+    front(s, OBODY, [(2, y) for y in range(7)] + [(5, y) for y in range(7)], HIDE[0])
+    front(s, OBODY, [(3, 4), (4, 4)], HIDE[4])
+    ring(s, OBODY, 8, 9, HIDE[0], 7)
+    front(s, OBODY, [(3, 8), (4, 8)], BRASS[3])
+    front(s, OBODY, [(3, 9), (4, 7)], BRASS[1])
+    front(s, OBODY, [(i, i) for i in range(3)] + [(6, 9), (6, 10), (7, 9), (7, 10)], HIDE[4])
+    for i in range(8):                                             # strap across the back
+        s[v + d + i, u + 2 * d + w + 7 - i] = (*HIDE[4], 255)
+    for box in OARMS:                                              # shoulders and leather cuffs
+        lid(s, box, MOSS, tone=2.4)
+        cloth(s, box, 0, 3, MOSS, 8, tone=2.4)
+        ring(s, box, 2, 3, HIDE[1], 9)
+        cloth(s, box, 7, 10, HIDE, 9, tone=2.4)
+        front(s, box, [(1, 8), (2, 8)], BRASS[3])
     return s
 
 
 def trousers():
+    """Dark wool with patches, laced up in boots with a turned-down shaft."""
     s = canvas(64)
-    ring(s, BODY, 9, 12, WOOL), ring(s, BODY, 9, 10, LEATHER)
-    for box in LEGS:
-        cap(s, box, WOOL)
-        ring(s, box, 0, 12, WOOL)
-        ring(s, box, 7, 8, WOOL_D), ring(s, box, 9, 10, LEATHER), ring(s, box, 11, 12, LEATHER)
-    fill(s, 5, 24, 2, 2, WOOL_D), fill(s, 21, 57, 2, 2, WOOL_D)     # knee patches
+    cloth(s, BODY, 9, 12, SLATE, 1, tone=2.0)
+    ring(s, BODY, 9, 10, HIDE[1], 2)
+    front(s, BODY, [(3, 9), (4, 9)], BRASS[3])
+    for i, box in enumerate(LEGS):
+        lid(s, box, SLATE), lid(s, box, HIDE, 1, True, 0.6)
+        cloth(s, box, 0, 12, SLATE, 3 + i, tone=2.2, folds=0.8)
+        front(s, box, [(x, y) for x in (1, 2) for y in (4, 5)], SLATE[4] if i else SLATE[1])
+        front(s, box, [(0, 4), (3, 5)], HIDE[3])
+    for i, box in enumerate(OLEGS):
+        lid(s, box, HIDE, 2, True, 0.6)
+        cloth(s, box, 7, 12, HIDE, 5 + i, tone=2.0)
+        ring(s, box, 7, 8, HIDE[4], 7)
+        ring(s, box, 11, 12, HIDE[0], 8)
+        front(s, box, [(1, 8), (2, 9), (1, 10)], FLAX[3])
     return s
 
 
 def underpants():
+    """Knee-long braies with a drawstring."""
     s = canvas(64)
-    ring(s, BODY, 9, 12, LINEN), ring(s, BODY, 9, 10, HEM)
+    cloth(s, BODY, 9, 12, FLAX, 11, tone=2.9)
+    ring(s, BODY, 9, 10, HIDE[3], 12)
+    front(s, BODY, [(3, 10), (4, 10), (3, 11)], HIDE[1])
     for box in LEGS:
-        cap(s, box, LINEN)
-        ring(s, box, 0, 6, LINEN), ring(s, box, 5, 6, HEM)
+        lid(s, box, FLAX)
+        cloth(s, box, 0, 7, FLAX, 13, tone=2.9)
+        ring(s, box, 6, 7, HIDE[3], 14)
     return s
 
 
 def bra():
+    """A wide laced linen bodice with broad straps."""
     s = canvas(64)
-    ring(s, BODY, 2, 7, LINEN), ring(s, BODY, 2, 3, HEM), ring(s, BODY, 6, 7, HEM)
-    for x in (21, 26, 33, 38):                          # shoulder straps
-        fill(s, x, 20, 1, 2, HEM)
-    for x in (21, 26):
-        fill(s, x, 16, 1, 4, HEM)
-    s[23:26, 23:25, :3] = np.array(LINEN_D)
+    cloth(s, BODY, 1, 8, FLAX, 21, tone=2.9)
+    ring(s, BODY, 1, 2, HIDE[3], 22), ring(s, BODY, 7, 8, HIDE[3], 23)
+    front(s, BODY, [(3, 2), (4, 3), (3, 4), (4, 5), (3, 6)], HIDE[1])
+    u, v, w, h, d = BODY
+    for x in (1, 2, 5, 6):
+        s[v:v + d, u + d + x] = (*FLAX[2], 255)
+        s[v + d, u + d + x] = s[v + d, u + 2 * d + w + x] = (*FLAX[2], 255)
     return s
 
 
@@ -140,24 +222,25 @@ def icon(rows, palette):
     return s
 
 
-PAL = {"g": TUNIC, "G": TUNIC_D, "t": TRIM, "l": LINEN, "L": LINEN_D, "h": HEM, "w": WOOL, "W": WOOL_D, "k": LEATHER,
-       "o": (44, 34, 24), "b": (112, 74, 42), "B": (84, 54, 30), "n": (134, 92, 54)}
+PAL = {**{c: FLAX[i] for i, c in enumerate("01234")}, **{c: HIDE[i] for i, c in enumerate("ABCDE")},
+       **{c: MOSS[i] for i, c in enumerate("MNOPQ")}, **{c: SLATE[i] for i, c in enumerate("STUVW")},
+       "o": (30, 22, 18), "y": BRASS[3], "Y": BRASS[1], "b": (112, 74, 42), "B": (84, 54, 30), "n": (142, 100, 58)}
 ICONS = {
-    "medieval_shirt": ["................", "...oo......oo...", "..oggottttoggo..", ".oggggglLggggGo.", "ogggggglkggggGGo", "ogggggglLgggggGo",
-                       "ottoggglkgggotto", "ollogggggggGollo", ".oo.oggggggGo.oo", "....oggggggGo...", "....okkttkko....", "....oggggGGo....",
-                       "....oggggGGo....", "....ottttttto...", "....oooooooo....", "................"],
-    "medieval_trousers": ["................", "...oooooooooo...", "...okkkkkkkko...", "...owwwwwwWWo...", "...owwwwwwWWo...", "...owwwoowwWo...",
-                          "...owwwoowwWo...", "...owwWoowwWo...", "...oWWWooWWWo...", "...owwwoowwWo...", "...okkkookkko...", "...owwwoowwWo...",
-                          "...owwwoowwWo...", "...okkkookkko...", "...ooooooooo....", "................"],
-    "medieval_underpants": ["................", "................", "................", "...oooooooooo...", "...ohhhhhhhho...", "...ollhllllLo...",
-                            "...olllhlllLo...", "...olllllllLo...", "...ollllllLLo...", "...ollloollLo...", "...ollloollLo...", "...ohhhoohhho...",
+    "medieval_shirt": ["................", "...oooo..oooo...", "..oPQPo33oPOMo..", ".oPQPPD4ADPOONo.", "oPPPNDD34CDNONNo", "o44oCDDA3CCBo22o",
+                       "o43oCDD4ACCBo21o", "o43oDDD34CCBo21o", "oDCoDDDCCCCBoCBo", "oCyoDDCCCCBBoyAo", ".oooAAAyyAAAooo.", "...oDDCYYCBBo...",
+                       "...oDDCoCCEBo...", "...oDCCoCCBAo...", "...ooooooooo....", "................"],
+    "medieval_trousers": ["................", "...oooooooooo...", "...oBCCyyCBAo...", "...oVWVVUUUTo...", "...oVVVUUUTTo...", "...oVVUooUUTo...",
+                          "...oWVUooUTTo...", "...oDVUooUWTo...", "...oVUUooUUSo...", "..oEDDDooDDCBo..", "..oDD3BooC3BAo..", "...oC3BooCB3o...",
+                          "...oD3BooC3Ao...", "..oDDCBooDCBAo..", "..oAAAAooAAAAo..", "...oooo..oooo..."],
+    "medieval_underpants": ["................", "................", "...oooooooooo...", "...oDDDDCCCBo...", "...o343A3322o...", "...o443A3321o...",
+                            "...o433A3221o...", "...o343oo321o...", "...o433oo221o...", "...o443oo321o...", "...o433oo211o...", "...oDDCooCCBo...",
                             "....ooo..ooo....", "................", "................", "................"],
-    "medieval_bra": ["................", "................", "...oo......oo...", "...oho....oho...", "...oho....oho...", "..oohooooooohoo.",
-                     "..ohhhhhhhhhhho.", "..olllllLllllLo.", "..olllllLllllLo.", "..ollllLLlllLLo.", "..ohhhhhhhhhhho.", "...ooooooooooo..",
-                     "................", "................", "................", "................"],
-    "waste": ["................", "................", "................", "................", "................", "......oo........",
-              ".....obno.......", "....obbbBo......", "....oBBBBo......", "...obnbbbBo.....", "..obbbbbbbBo....", "..oBBBBBBBBo....",
-              ".obnbbbbbbbBo...", ".oBBBBBBBBBBo...", "..oooooooooo....", "................"],
+    "medieval_bra": ["................", "................", "..ooo......ooo..", "..o43o....o32o..", "..o43o....o32o..", "..o433oooo332o..",
+                     "..oDDDDCCCCCBo..", "..o4433A33321o..", "..o4343A32321o..", "..o4433A33211o..", "..o3433A32321o..", "..oDDDDCCCCBBo..",
+                     "...oooooooooo...", "................", "................", "................"],
+    "waste": ["................", "................", "........oo......", "......oonbo.....", ".....onbbBo.....", ".....obbBBo.....",
+              "....oonnbboo....", "...onnbbbbbBo...", "...obbbbbbBBo...", "...oBbbbBBBAo...", "..oonnnbbbbboo..", ".onnnbbbbbbbbBo.",
+              ".onbbbbbbbbBBBo.", ".oBbbbbbbBBBBAo.", "..oBBBBBBBBAAo..", "...oooooooooo..."],
 }
 ICONS = {k: [row[:16].ljust(16, ".") for row in v] for k, v in ICONS.items()}
 
@@ -190,8 +273,13 @@ def textures():
     save("item/urine_bucket", bucket())
 
     s = canvas(16)
-    fill(s, 0, 0, 16, 16, (104, 70, 40), 5, 14)
-    s[1::4, :, :3] *= 0.85
+    # Upper half: sides with a lit upper edge, lower half: tops with a soft swirl.
+    r = np.random.default_rng(5)
+    tones = np.array([(70, 44, 25), (88, 57, 32), (108, 72, 41), (130, 90, 53), (152, 110, 68)], float)
+    for y in range(16):
+        for x in range(16):
+            tone = (3.4 - y % 4 * 0.8 if y < 8 else 2.4 + 0.9 * np.sin(np.hypot(x - 7.5, (y - 11.5) * 1.9) * 1.5)) + r.normal(0, 0.35)
+            s[y, x] = (*tones[int(np.clip(round(tone), 0, 4))], 255)
     save("block/waste", s)
     yy, xx = np.mgrid[0:16, 0:16] - 7.5
     a = np.arctan2(yy, xx)
@@ -271,11 +359,30 @@ def models():
             put(A / f"models/item/{item}{'' if stage == 1 else f'_{stage}'}.json", data)
     for item in ("waste", "urine_bucket"):
         put(A / f"models/item/{item}.json", {"parent": "item/generated", "textures": {"layer0": f"realisticlife:item/{item}"}})
-    layers = [((3, 3), (13, 13)), ((4, 3.5), (12.5, 12)), ((4.5, 5), (11.5, 12)), ((6, 5.5), (11, 10.5)), ((7, 7), (9.5, 9.5))]
+    # Every layer is an octagon of four crossed boxes with a narrower one on top, which rounds the edge.
+    # Higher layers are smaller and lie a little off centre.
+    rings = [(8, 8, 5.5, 2.4), (8.4, 7.7, 4.6, 2.2), (7.7, 8.2, 3.6, 2.1), (8.2, 8.1, 2.5, 2.0), (7.9, 7.8, 1.3, 2.2)]
+    parts, ground = [], 0.0
+    for i, (x, z, radius, height) in enumerate(rings):
+        layer = []
+        for tier, (size, low, high) in enumerate(((radius * 0.92, 0, 0.35), (radius, 0.2, 0.72), (radius * 0.8, 0.6, 1.0))):
+            for k in range(4):
+                a, c = (size, size * 0.414) if k % 2 == 0 else (size * 0.414, size)
+                gap = k * 0.012                                    # no two faces in the same plane
+                shift = 4 * (i % 2)
+                side = lambda half: {"uv": [round(8 - half, 2), shift + (0 if tier else 2), round(8 + half, 2), shift + (2 if tier else 3)], "texture": "#all"}
+                flat = {"uv": [round(8 - a, 2), round(12 - c * 0.7, 2), round(8 + a, 2), round(12 + c * 0.7, 2)], "texture": "#all"}
+                layer.append({"from": [round(x - a, 3), round(max(0, ground + height * low), 3), round(z - c, 3)],
+                              "to": [round(x + a, 3), round(ground + height * high - gap, 3), round(z + c, 3)],
+                              "rotation": {"origin": [x, 8, z], "axis": "y", "angle": 45 if k > 1 else 0},
+                              "faces": {"north": side(a), "south": side(a), "east": side(c), "west": side(c), "up": flat,
+                                        **({"down": flat} if i == 0 and tier == 0 else {})}})
+        parts.append(layer)
+        ground += height * 0.86
     for n in range(1, 6):
-        put(A / f"models/block/waste_{n}.json", {"textures": {"all": "realisticlife:block/waste", "particle": "realisticlife:block/waste"},
-            "elements": [cube([a[0], i * 2, a[1]], [b[0], i * 2 + 2, b[1]], "#all") for i, (a, b) in enumerate(layers[:n])]})
-    put(A / "blockstates/waste.json", {"variants": {f"layers={n}": {"model": f"realisticlife:block/waste_{n}"} for n in range(1, 6)}})
+        put(A / f"models/block/waste_{n}.json", {"parent": "block/block", "textures": {"all": "realisticlife:block/waste", "particle": "realisticlife:block/waste"},
+            "elements": [element for layer in parts[:n] for element in layer]})
+    put(A / "blockstates/waste.json", {"variants": {f"layers={n}": [{"model": f"realisticlife:block/waste_{n}", "y": y} for y in (0, 90, 180, 270)] for n in range(1, 6)}})
     put(A / "models/block/puddle.json", {"render_type": "minecraft:translucent", "textures": {"all": "realisticlife:block/puddle", "particle": "realisticlife:block/puddle"},
         "elements": [cube([0, 0.3, 0], [16, 0.3, 16], "#all", "up")]})
     put(A / "blockstates/puddle.json", {"variants": {"": [{"model": "realisticlife:block/puddle", "y": y} for y in (0, 90, 180, 270)]}})

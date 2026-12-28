@@ -1,19 +1,94 @@
 {
   "variants": {
-    "layers=1": {
-      "model": "realisticlife:block/waste_1"
-    },
-    "layers=2": {
-      "model": "realisticlife:block/waste_2"
-    },
-    "layers=3": {
-      "model": "realisticlife:block/waste_3"
-    },
-    "layers=4": {
-      "model": "realisticlife:block/waste_4"
-    },
-    "layers=5": {
-      "model": "realisticlife:block/waste_5"
-    }
+    "layers=1": [
+      {
+        "model": "realisticlife:block/waste_1",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/waste_1",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/waste_1",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/waste_1",
+        "y": 270
+      }
+    ],
+    "layers=2": [
+      {
+        "model": "realisticlife:block/waste_2",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/waste_2",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/waste_2",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/waste_2",
+        "y": 270
+      }
+    ],
+    "layers=3": [
+      {
+        "model": "realisticlife:block/waste_3",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/waste_3",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/waste_3",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/waste_3",
+        "y": 270
+      }
+    ],
+    "layers=4": [
+      {
+        "model": "realisticlife:block/waste_4",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/waste_4",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/waste_4",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/waste_4",
+        "y": 270
+      }
+    ],
+    "layers=5": [
+      {
+        "model": "realisticlife:block/waste_5",
+        "y": 0
+      },
+      {
+        "model": "realisticlife:block/waste_5",
+        "y": 90
+      },
+      {
+        "model": "realisticlife:block/waste_5",
+        "y": 180
+      },
+      {
+        "model": "realisticlife:block/waste_5",
+        "y": 270
+      }
+    ]
   }
 }

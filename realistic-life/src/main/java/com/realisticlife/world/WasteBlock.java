@@ -1,7 +1,9 @@
 package com.realisticlife.world;
 
+import com.realisticlife.config.CommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -17,8 +19,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class WasteBlock extends Block {
     public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 1, 5);
     private static final VoxelShape[] SHAPES = {
-            box(3, 0, 3, 13, 2, 13), box(3, 0, 3, 13, 4, 13), box(3, 0, 3, 13, 6, 13),
-            box(3, 0, 3, 13, 8, 13), box(3, 0, 3, 13, 10, 13)};
+            box(2.5, 0, 2.5, 13.5, 2.5, 13.5), box(2.5, 0, 2.5, 13.5, 4, 13.5), box(2.5, 0, 2.5, 13.5, 6, 13.5),
+            box(2.5, 0, 2.5, 13.5, 7.5, 13.5), box(2.5, 0, 2.5, 13.5, 9.5, 13.5)};
 
     public WasteBlock(Properties properties) {
         super(properties);
@@ -33,6 +35,18 @@ public class WasteBlock extends Block {
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(LAYERS) - 1];
+    }
+
+    /** Placing the collected item on an existing pile adds a layer to it, like snow. */
+    @Override
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+        return context.getItemInHand().is(asItem()) && state.getValue(LAYERS) < CommonConfig.MAX_LAYERS.get() && !context.isSecondaryUseActive();
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+        return state.is(this) ? state.setValue(LAYERS, Math.min(5, state.getValue(LAYERS) + 1)) : defaultBlockState();
     }
 
     @Override

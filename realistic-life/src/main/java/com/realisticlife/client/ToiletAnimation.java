@@ -61,13 +61,16 @@ public final class ToiletAnimation {
         float blend = blend(life, age);
         ToiletPose pose = life.pose();
         float breath = Mth.sin(age * 0.09F) * 0.03F;
+        float sway = Mth.sin(age * 0.045F) * 0.035F;
+        // An occasional look to the side and a nod keep the figure alive.
+        float glance = Mth.sin(age * 0.021F) * Math.max(0.0F, Mth.sin(age * 0.05F)) * 0.45F;
         switch (pose) {
             case STANDING -> {
                 // Upright, feet apart, hands on the hips.
                 turn(model.rightLeg, 0.0F, 0.0F, 0.10F, blend);
                 turn(model.leftLeg, 0.0F, 0.0F, -0.10F, blend);
-                turn(model.rightArm, 0.35F, -0.6F, 0.42F + breath, blend);
-                turn(model.leftArm, 0.35F, 0.6F, -0.42F - breath, blend);
+                turn(model.rightArm, 0.35F, -0.6F, 0.42F + breath + sway, blend);
+                turn(model.leftArm, 0.35F, 0.6F, -0.42F - breath + sway, blend);
             }
             case SITTING -> {
                 turn(model.rightLeg, -1.41F, 0.20F, 0.05F, blend);
@@ -80,11 +83,14 @@ public final class ToiletAnimation {
                 turn(model.leftLeg, -0.95F, -0.45F, 0.0F, blend);
                 model.rightLeg.z = Mth.lerp(blend, model.rightLeg.z, 4.0F);
                 model.leftLeg.z = Mth.lerp(blend, model.leftLeg.z, 4.0F);
-                turn(model.rightArm, -0.95F + breath, 0.15F, 0.0F, blend);
-                turn(model.leftArm, -0.95F - breath, -0.15F, 0.0F, blend);
+                turn(model.rightArm, -0.95F + breath + sway, 0.15F, 0.0F, blend);
+                turn(model.leftArm, -0.95F - breath + sway, -0.15F, 0.0F, blend);
             }
         }
-        turn(model.body, 0.0F, 0.0F, 0.0F, blend);
+        float lean = pose == ToiletPose.STANDING ? 0.0F : 0.10F + breath * 0.5F;
+        turn(model.body, lean, pose == ToiletPose.STANDING ? sway : 0.0F, 0.0F, blend);
+        turn(model.head, lean + breath, glance, sway * 0.6F, blend);
+        model.hat.copyFrom(model.head);
         model.leftPants.copyFrom(model.leftLeg);
         model.rightPants.copyFrom(model.rightLeg);
         model.leftSleeve.copyFrom(model.leftArm);

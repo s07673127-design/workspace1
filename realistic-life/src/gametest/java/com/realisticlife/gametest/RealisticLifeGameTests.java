@@ -30,6 +30,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -91,6 +92,31 @@ public final class RealisticLifeGameTests {
     }
 
     // ---- environment -----------------------------------------------------------------------------------------------
+
+    @GameTest(template = "empty")
+    public static void collectedWasteIsPlacedLayerByLayer(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        helper.setBlock(SPOT.below(), Blocks.STONE);
+        helper.setBlock(SPOT, Blocks.AIR);
+        ItemStack stack = new ItemStack(ModItems.WASTE.get(), 7);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos floor = helper.absolutePos(SPOT.below());
+        BlockPos pile = helper.absolutePos(SPOT);
+        for (int layer = 1; layer <= 5; layer++) {
+            BlockPos target = layer == 1 ? floor : pile;
+            stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false)));
+            helper.assertBlockProperty(SPOT, WasteBlock.LAYERS, layer);
+            helper.assertTrue(stack.getCount() == 7 - layer, "count " + stack.getCount());
+        }
+        // A full pile stays as it is and nothing can stand on top of it.
+        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pile), Direction.UP, pile, false)));
+        helper.assertBlockProperty(SPOT, WasteBlock.LAYERS, 5);
+        helper.assertBlockPresent(Blocks.AIR, SPOT.above());
+        helper.assertTrue(stack.getCount() == 2, "the full pile took an item");
+        end(helper, player);
+    }
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void waterSourceTurnsAndComesBackAfterTheConfiguredTime(GameTestHelper helper) {

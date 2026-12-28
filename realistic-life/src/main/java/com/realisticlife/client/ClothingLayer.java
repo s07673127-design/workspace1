@@ -20,6 +20,8 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.EnumMap;
@@ -85,24 +87,31 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         }
         villager = MCAClient.useVillagerRenderer(player.getUUID());
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
-        draw(undergarment, UNDERGARMENT, pose, buffers, light, overlay);
-        draw(life, ClothingType.UNDERWEAR, pose, buffers, light, overlay);
+        draw(undergarment, UNDERGARMENT, pose, buffers, light, overlay, false, false);
+        draw(player, life, ClothingType.UNDERWEAR, pose, buffers, light, overlay);
         if (life.isFemale()) {
-            draw(life, ClothingType.BRA, pose, buffers, light, overlay);
+            draw(player, life, ClothingType.BRA, pose, buffers, light, overlay);
         }
-        draw(life, ClothingType.SHIRT, pose, buffers, light, overlay);
-        draw(life, ClothingType.TROUSERS, pose, buffers, light, overlay);
+        draw(player, life, ClothingType.SHIRT, pose, buffers, light, overlay);
+        draw(player, life, ClothingType.TROUSERS, pose, buffers, light, overlay);
     }
 
-    private void draw(PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    /** The raised parts would stick out of armour. */
+    private static boolean isFree(AbstractClientPlayer player, EquipmentSlot slot) {
+        return !(player.getItemBySlot(slot).getItem() instanceof ArmorItem);
+    }
+
+    private void draw(AbstractClientPlayer player, PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
         if (stack.getItem() instanceof ClothingItem) {
-            draw(shapes.get(type), TEXTURES[type.ordinal()][Contamination.stage(stack)], pose, buffers, light, overlay);
+            draw(shapes.get(type), TEXTURES[type.ordinal()][Contamination.stage(stack)], pose, buffers, light, overlay,
+                    type == ClothingType.SHIRT && isFree(player, EquipmentSlot.CHEST),
+                    type == ClothingType.TROUSERS && isFree(player, EquipmentSlot.LEGS) && isFree(player, EquipmentSlot.FEET));
         }
     }
 
     private void draw(Shape shape, ResourceLocation texture, PoseStack pose, MultiBufferSource buffers, int light,
-                      int overlay) {
+                      int overlay, boolean raisedTop, boolean raisedLegs) {
         PlayerModel<AbstractClientPlayer> parent = getParentModel();
         PlayerModel<AbstractClientPlayer> model;
         if (parent instanceof PlayerEntityExtendedModel<AbstractClientPlayer> extended) {
@@ -119,10 +128,13 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
             shape.vanilla().rightLeg.visible = parent.rightLeg.visible;
             model = shape.vanilla();
         }
-        // Clothing textures only use the basic parts.
+        // The outer parts of the model are the vest, the cuffs and the boots.
         model.head.visible = model.hat.visible = false;
-        model.jacket.visible = model.leftSleeve.visible = model.rightSleeve.visible = false;
-        model.leftPants.visible = model.rightPants.visible = false;
+        model.jacket.visible = raisedTop && model.body.visible;
+        model.leftSleeve.visible = raisedTop && model.leftArm.visible;
+        model.rightSleeve.visible = raisedTop && model.rightArm.visible;
+        model.leftPants.visible = raisedLegs && model.leftLeg.visible;
+        model.rightPants.visible = raisedLegs && model.rightLeg.visible;
         VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
         model.renderToBuffer(pose, buffer, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
     }

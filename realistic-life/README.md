@@ -12,7 +12,7 @@ GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.0.0.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.1.0.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
@@ -26,6 +26,7 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
   water. Sources placed with such a bucket stay forever.
 * Solid ground: a puddle that dries up, or a pile of up to five layers. A full pile, water, lava and unsuitable places
   give an item instead. Existing blocks are never replaced.
+* The collected waste item can be placed again; on an existing pile it adds a layer, up to five.
 * Clothing has five stages of dirt. At the last stage (10 urinations or 5 defecations) it falls off and has to be washed:
   right click on a water source, a water cauldron or a filled washing tub.
 * By default underwear and trousers get dirty. The lists `contaminates` in the config can also name `shirt` and `bra`.
@@ -37,6 +38,7 @@ Settings: `config/realisticlife-common.toml` (needs, limits, times, layers, effe
 ## Known limitations
 
 * The outfit that MCA paints on players is hidden, because it would cover the clothing slots. `showMcaOutfit` shows it.
+* The vest, cuffs and boots of the clothing are raised only while no armour covers them.
 * Clothing is not drawn on the arm in first person view.
 * A temporary source in an unloaded chunk turns back as soon as the chunk is loaded again.
 
