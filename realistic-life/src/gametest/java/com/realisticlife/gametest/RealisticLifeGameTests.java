@@ -10,6 +10,7 @@ import com.realisticlife.life.PlayerLife;
 import com.realisticlife.registry.ModBlocks;
 import com.realisticlife.registry.ModFluids;
 import com.realisticlife.registry.ModItems;
+import com.realisticlife.toilet.Stream;
 import com.realisticlife.toilet.ToiletInteraction;
 import com.realisticlife.toilet.ToiletNeed;
 import com.realisticlife.toilet.ToiletPose;
@@ -224,20 +225,68 @@ public final class RealisticLifeGameTests {
     public static void maleCharactersAimWithTheirViewDirection(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         PlayerLife.get(player).setCharacter(false, true);
-        for (int x = 1; x <= 3; x++) {
-            for (int z = 1; z <= 3; z++) {
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) {
                 helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
             }
         }
         player.setPos(helper.absoluteVec(new Vec3(2.5, 2.0, 2.5)));
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             // The test may be placed rotated, therefore the target is derived from the world direction.
-            BlockPos target = helper.absolutePos(SPOT).relative(direction);
             player.setYRot(direction.toYRot());
-            use(player, ToiletNeed.URINATION);
-            helper.assertTrue(helper.getLevel().getBlockState(target).is(ModBlocks.PUDDLE.get()), "nothing " + direction);
+            for (int blocks = 1; blocks <= 2; blocks++) {
+                BlockPos target = helper.absolutePos(SPOT).relative(direction, blocks);
+                player.setXRot(blocks == 1 ? 30.0F : -10.0F);
+                use(player, ToiletNeed.URINATION);
+                helper.assertTrue(helper.getLevel().getBlockState(target).is(ModBlocks.PUDDLE.get()), blocks + " " + direction);
+            }
         }
         helper.assertBlockPresent(Blocks.AIR, SPOT);
+        end(helper, player);
+    }
+
+    @GameTest(template = "empty")
+    public static void bikiniIsOnlyForAdultFemaleCharacters(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        PlayerLife life = PlayerLife.get(player);
+        for (RegistryObject<ClothingItem> item : List.of(ModItems.BIKINI_TOP, ModItems.BIKINI_BOTTOM)) {
+            ItemStack stack = new ItemStack(item.get());
+            int slot = item.get().type().ordinal();
+            life.setCharacter(false, true);
+            helper.assertTrue(!life.clothing().isItemValid(slot, stack), "male");
+            life.setCharacter(true, false);
+            helper.assertTrue(!life.clothing().isItemValid(slot, stack), "child");
+            life.setCharacter(true, true);
+            helper.assertTrue(life.clothing().insertItem(slot, stack, false).isEmpty(), "female");
+        }
+        end(helper, player);
+    }
+
+    @GameTest(template = "empty")
+    public static void streamStopsAtWallsAndNeverExceedsItsRange(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        PlayerLife.get(player).setCharacter(false, true);
+        BlockPos spot = helper.absolutePos(SPOT);
+        player.setPos(Vec3.atBottomCenterOf(spot));
+        helper.getLevel().setBlockAndUpdate(spot.below(), Blocks.STONE.defaultBlockState());
+        player.setYRot(Direction.EAST.toYRot());
+        // Over the edge of the only block: it falls down, but not further away.
+        for (ToiletPose pose : ToiletPose.values()) {
+            for (float pitch = -90.0F; pitch <= 90.0F; pitch += 15.0F) {
+                for (Vec3 point : Stream.trace(player, player.position(), player.getYRot(), pitch, pose, true, 2.0, 1.0F).points()) {
+                    helper.assertTrue(point.subtract(player.position()).horizontalDistance() <= 2.0001, pose + " " + pitch);
+                }
+            }
+        }
+        BlockPos wall = spot.east();
+        helper.getLevel().setBlockAndUpdate(wall, Blocks.STONE.defaultBlockState());
+        helper.getLevel().setBlockAndUpdate(wall.above(), Blocks.STONE.defaultBlockState());
+        Stream stream = Stream.trace(player, player.position(), player.getYRot(), -10.0F, ToiletPose.STANDING, true, 2.0, 1.0F);
+        helper.assertTrue(stream.hit() != null && stream.hit().getBlockPos().equals(wall)
+                && BlockPos.containing(stream.end()).equals(spot), "wall: " + stream.end());
+        player.setXRot(-10.0F);
+        use(player, ToiletNeed.URINATION);
+        helper.assertBlockPresent(ModBlocks.PUDDLE.get(), SPOT);
         end(helper, player);
     }
 
@@ -358,7 +407,8 @@ public final class RealisticLifeGameTests {
             life.setCharacter(female, true);
             for (RegistryObject<ClothingItem> item : ModItems.CLOTHING) {
                 for (int slot = 0; slot < 4; slot++) {
-                    boolean expected = item.get().type().ordinal() == slot && (item.get().type() != ClothingType.BRA || female);
+                    boolean femaleOnly = item.get().type() == ClothingType.BRA || item == ModItems.BIKINI_BOTTOM;
+                    boolean expected = item.get().type().ordinal() == slot && (!femaleOnly || female);
                     helper.assertTrue(life.clothing().isItemValid(slot, new ItemStack(item.get())) == expected,
                             item.getId() + " in " + slot + " female " + female);
                 }

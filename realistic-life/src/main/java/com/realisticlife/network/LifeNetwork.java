@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 
 /** Clients only send wishes; the server checks them and sends the resulting state to everybody who can see it. */
 public final class LifeNetwork {
-    private static final String PROTOCOL = "1";
+    private static final String PROTOCOL = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             RealisticLife.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 

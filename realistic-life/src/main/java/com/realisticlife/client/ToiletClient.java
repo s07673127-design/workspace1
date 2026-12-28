@@ -35,7 +35,11 @@ public final class ToiletClient {
     private static final float TURN_SPEED = 4.0F;
 
     private static boolean wasActive;
+    /** Largest turn of the head to each side of the body. */
+    private static final float MAX_AIM = 80.0F;
+    /** Direction of the body, and the view direction of the last frame. */
     private static float lockedYaw;
+    private static float aimYaw;
 
     private ToiletClient() {
     }
@@ -65,13 +69,23 @@ public final class ToiletClient {
                 minecraft.setScreen(new ToiletScreen());
             }
         }
+        while (ClientSetup.CAMERA_KEY.consumeClick()) {
+            if (isCameraActive()) {
+                ClientConfig.FIRST_PERSON.set(!ClientConfig.FIRST_PERSON.get());
+                ClientConfig.FIRST_PERSON.save();
+            }
+        }
         while (ClientSetup.CLOTHING_KEY.consumeClick()) {
             if (minecraft.screen == null) {
                 LifeNetwork.sendToServer(new LifeNetwork.OpenClothing());
             }
         }
         if (life != null && !wasActive) {
-            lockedYaw = minecraft.player.getYRot();
+            lockedYaw = aimYaw = minecraft.player.getYRot();
+            if (isCameraActive()) {
+                minecraft.player.displayClientMessage(Component.translatable("message.realisticlife.controls",
+                        ClientSetup.CAMERA_KEY.getTranslatedKeyMessage(), ClientSetup.TOILET_KEY.getTranslatedKeyMessage()), true);
+            }
         }
         wasActive = life != null;
     }
@@ -86,7 +100,7 @@ public final class ToiletClient {
         }
     }
 
-    /** Male characters turn with the left and right keys while urinating, nobody walks. Jump and sneak cancel. */
+    /** Male characters aim with the mouse and turn with the left and right keys, nobody walks. Jump and sneak cancel. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onMovementInput(MovementInputUpdateEvent event) {
         PlayerLife life = running();
@@ -98,7 +112,10 @@ public final class ToiletClient {
             LifeNetwork.sendToServer(new LifeNetwork.CancelToilet());
         }
         if (life.action() == ToiletNeed.URINATION && !life.isFemale()) {
-            lockedYaw += (input.right ? TURN_SPEED : 0.0F) - (input.left ? TURN_SPEED : 0.0F);
+            float turn = (input.right ? TURN_SPEED : 0.0F) - (input.left ? TURN_SPEED : 0.0F);
+            lockedYaw += turn;
+            aimYaw += turn;
+            event.getEntity().setYRot(event.getEntity().getYRot() + turn);
         }
         input.forwardImpulse = 0.0F;
         input.leftImpulse = 0.0F;
@@ -108,15 +125,22 @@ public final class ToiletClient {
         event.getEntity().setSprinting(false);
     }
 
-    /** The mouse does not turn the character meanwhile, so the camera in front of it stays calm. */
+    /**
+     * The mouse aims with the head while the body stays where it is. Seen from the front, left and right are swapped,
+     * so that the figure follows the hand.
+     */
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (event.phase == TickEvent.Phase.START && wasActive && player != null && running() != null) {
-            player.setYRot(lockedYaw);
-            player.yBodyRot = Mth.rotLerp(0.3F, player.yBodyRot, lockedYaw);
-            player.yHeadRot = lockedYaw;
-            player.setXRot(0.0F);
+            float moved = Mth.wrapDegrees(player.getYRot() - aimYaw);
+            boolean front = isCameraActive() && !ClientConfig.FIRST_PERSON.get();
+            float offset = Mth.wrapDegrees(aimYaw + (front ? -moved : moved) - lockedYaw);
+            aimYaw = lockedYaw + Mth.clamp(offset, -MAX_AIM, MAX_AIM);
+            player.setYRot(aimYaw);
+            player.yRotO = aimYaw;
+            player.yHeadRot = player.yHeadRotO = aimYaw;
+            player.yBodyRot = player.yBodyRotO = lockedYaw;
         }
     }
 
@@ -134,20 +158,34 @@ public final class ToiletClient {
         }
         Camera camera = event.getCamera();
         Vec3 feet = player.getPosition((float) event.getPartialTick());
-        double height = 1.8 * ToiletAnimation.scale(player);
+        float scale = ToiletAnimation.scale(player);
+        camera.detached = true;
+        if (ClientConfig.FIRST_PERSON.get()) {
+            // From the eyes of the posed figure, a little in front of the neck so that the own body does not cover the view.
+            Vec3 eyes = feet.add(0.0, player.getEyeHeight() * scale - ToiletAnimation.drop(player, (float) event.getPartialTick()), 0.0)
+                    .add(Vec3.directionFromRotation(0.0F, lockedYaw).scale(0.22 * scale));
+            Vec3 neck = new Vec3(feet.x, eyes.y, feet.z);
+            HitResult wall = player.level().clip(new ClipContext(neck, eyes, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
+            Vec3 position = wall.getType() == HitResult.Type.MISS ? eyes : neck;
+            camera.setPosition(position.x, position.y, position.z);
+            event.setYaw(player.getYRot());
+            event.setPitch(player.getXRot());
+            event.setRoll(0.0F);
+            return;
+        }
+        double height = 1.8 * scale;
         // Low and tilted slightly upwards, with the whole figure in view.
         Vec3 focus = feet.add(0.0, height * 0.46, 0.0);
         Vec3 wanted = feet.add(0.0, height * 0.34, 0.0)
-                .add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(CAMERA_DISTANCE));
+                .add(Vec3.directionFromRotation(0.0F, lockedYaw).scale(CAMERA_DISTANCE));
         HitResult hit = player.level().clip(new ClipContext(focus, wanted, ClipContext.Block.VISUAL,
                 ClipContext.Fluid.NONE, player));
         double reach = hit.getType() == HitResult.Type.MISS ? 1.0
                 : Math.max(0.2, hit.getLocation().distanceTo(focus) / wanted.distanceTo(focus) - 0.08);
         Vec3 position = focus.lerp(wanted, reach);
         Vec3 view = focus.subtract(position);
-        camera.detached = true;
         camera.setPosition(position.x, position.y, position.z);
-        event.setYaw(player.getYRot() + 180.0F);
+        event.setYaw(lockedYaw + 180.0F);
         event.setPitch((float) -Math.toDegrees(Math.atan2(view.y, view.horizontalDistance())));
         event.setRoll(0.0F);
     }
@@ -168,6 +206,12 @@ public final class ToiletClient {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
+        if (event.getEntity() == Minecraft.getInstance().player && Minecraft.getInstance().screen == null
+                && isCameraActive() && ClientConfig.FIRST_PERSON.get()) {
+            // The game sets this again before the next time it draws a player.
+            event.getRenderer().getModel().head.visible = false;
+            event.getRenderer().getModel().hat.visible = false;
+        }
         event.getPoseStack().pushPose();
         event.getPoseStack().translate(0.0F, -ToiletAnimation.drop(event.getEntity(), event.getPartialTick()), 0.0F);
     }

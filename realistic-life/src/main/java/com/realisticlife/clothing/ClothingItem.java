@@ -21,13 +21,27 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** One of the four medieval garments. Right click washes it in a water source or puts it on. */
+/** A garment for one of the four clothing slots. Right click washes it in a water source or puts it on. */
 public class ClothingItem extends Item {
     private final ClothingType type;
+    private final String texture;
+    private final boolean femaleOnly;
 
-    public ClothingItem(ClothingType type, Properties properties) {
+    /** @param texture name of the worn textures, followed by the stage of dirt */
+    public ClothingItem(ClothingType type, String texture, boolean femaleOnly, Properties properties) {
         super(properties.stacksTo(1));
         this.type = type;
+        this.texture = texture;
+        this.femaleOnly = femaleOnly;
+    }
+
+    public String texture() {
+        return texture;
+    }
+
+    /** Whether the character, not the state of the item, allows wearing this. */
+    public boolean fits(PlayerLife life) {
+        return type.isAvailable(life) && (!femaleOnly || life.isFemale() && life.isAdult());
     }
 
     public ClothingType type() {

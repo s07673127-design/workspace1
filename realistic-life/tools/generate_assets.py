@@ -81,6 +81,7 @@ HIDE = [(58, 33, 20), (88, 53, 31), (119, 75, 43), (149, 99, 58), (180, 127, 78)
 MOSS = [(34, 49, 24), (53, 74, 35), (73, 100, 46), (96, 127, 59), (124, 155, 79)]
 SLATE = [(28, 34, 53), (41, 51, 77), (55, 70, 102), (71, 89, 126), (95, 115, 153)]
 COAL = [(22, 19, 28), (36, 32, 45), (52, 47, 63), (71, 65, 84), (94, 87, 109)]
+WINE = [(58, 14, 26), (92, 24, 38), (128, 36, 50), (162, 52, 62), (194, 78, 82)]
 BRASS = [(104, 72, 26), (150, 108, 42), (196, 150, 66), (226, 186, 98), (246, 220, 146)]
 
 
@@ -128,21 +129,17 @@ def contour(img, box):
 
 
 def undergarment():
-    """What every character starts with: a closed shirt and long hose of undyed linen."""
+    """What every character starts with: a sleeveless linen top and short breeches. Arms, shins and feet are bare."""
     s = canvas(64)
     lid(s, BODY, FLAX), lid(s, BODY, FLAX, 1, True)
     cloth(s, BODY, 0, 12, FLAX, 1, tone=2.0)
     ring(s, BODY, 9, 10, FLAX[1], 2)
     front(s, BODY, [(3, 0), (4, 0)], FLAX[1])
     front(s, BODY, [(3, 1), (4, 2), (3, 3)], HIDE[2])
-    for box in ARMS:
-        lid(s, box, FLAX)
-        cloth(s, box, 0, 10, FLAX, 3, tone=2.0)
-        ring(s, box, 9, 10, FLAX[1], 4)
     for box in LEGS:
-        lid(s, box, FLAX), lid(s, box, HIDE, 2, True, 1.0)
-        cloth(s, box, 0, 12, FLAX, 5, tone=1.7)
-        ring(s, box, 11, 12, HIDE[1], 6)
+        lid(s, box, FLAX)
+        cloth(s, box, 0, 6, FLAX, 5, tone=1.7)
+        ring(s, box, 5, 6, FLAX[1], 6)
     return s
 
 
@@ -247,6 +244,33 @@ def bra():
     return contour(s, BODY)
 
 
+def bikini_top():
+    """A broad wine red band with straps and a golden hem, worn over the linen."""
+    s = canvas(64)
+    cloth(s, BODY, 2, 7, WINE, 31, tone=2.5, folds=0.15)
+    ring(s, BODY, 6, 7, BRASS[1], 32)
+    u, v, w, h, d = BODY
+    for x in (1, 6):
+        s[v:v + d, u + d + x] = (*WINE[2], 255)
+        for y in (0, 1):
+            s[v + d + y, u + d + x] = s[v + d + y, u + 2 * d + w + x] = (*WINE[2], 255)
+    front(s, BODY, [(3, 5), (4, 5)], BRASS[3])
+    return contour(s, BODY)
+
+
+def bikini_bottom():
+    """High-waisted, with short legs and a tied golden cord."""
+    s = canvas(64)
+    cloth(s, BODY, 8, 12, WINE, 33, tone=2.5, folds=0.15)
+    ring(s, BODY, 8, 9, BRASS[1], 34)
+    front(s, BODY, [(1, 9), (1, 10)], BRASS[3])
+    for box in LEGS:
+        lid(s, box, WINE)
+        cloth(s, box, 0, 3, WINE, 35, tone=2.3, folds=0.15)
+        ring(s, box, 2, 3, WINE[1], 36)
+    return s
+
+
 def icon(rows, palette):
     s = canvas(16)
     for y, row in enumerate(rows):
@@ -259,7 +283,7 @@ def icon(rows, palette):
 
 PAL = {**{c: FLAX[i] for i, c in enumerate("01234")}, **{c: HIDE[i] for i, c in enumerate("ABCDE")},
        **{c: MOSS[i] for i, c in enumerate("MNOPQ")}, **{c: SLATE[i] for i, c in enumerate("STUVW")}, **{c: COAL[i] for i, c in enumerate("56789")},
-       "o": (30, 22, 18), "y": BRASS[3], "Y": BRASS[1], "b": (112, 74, 42), "B": (84, 54, 30), "n": (142, 100, 58)}
+       **{c: WINE[i] for i, c in enumerate("FGHIJ")}, "o": (30, 22, 18), "y": BRASS[3], "Y": BRASS[1], "b": (112, 74, 42), "B": (84, 54, 30), "n": (142, 100, 58)}
 ICONS = {
     "medieval_shirt": [
         "................",
@@ -333,6 +357,42 @@ ICONS = {
         "................",
         "................",
     ],
+    "bikini_top": [
+        "................",
+        "................",
+        "................",
+        "...FFF....FFF...",
+        "...FJF....FHF...",
+        "...FJIF..FHGF...",
+        "..FFJIIFFHHGFF..",
+        "..FJJIIHHHHHGF..",
+        "..FJIIIHHHHGGF..",
+        "..FIIIHyyHHGGF..",
+        "..FYYYYYYYYYYF..",
+        "..FFFFFFFFFFFF..",
+        "................",
+        "................",
+        "................",
+        "................",
+    ],
+    "bikini_bottom": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "..FFFFFFFFFFFF..",
+        "..FYYYYYYYYYYF..",
+        "..FJyIIHHHHHGF..",
+        "..FJyIIHHHHGGF..",
+        "..FJIIHHHHHGGF..",
+        "..FJIIHFFHHGGF..",
+        "..FIIHFFFFHGGF..",
+        "..FGGGF..FGGGF..",
+        "..FFFFF..FFFFF..",
+        "................",
+        "................",
+        "................",
+    ],
     "waste": ["................", "................", "........oo......", "......oonbo.....", ".....onbbBo.....", ".....obbBBo.....",
               "....oonnbboo....", "...onnbbbbbBo...", "...obbbbbbBBo...", "...oBbbbBBBAo...", "..oonnnbbbbboo..", ".onnnbbbbbbbbBo.",
               ".onbbbbbbbbBBBo.", ".oBbbbbbbBBBBAo.", "..oBBBBBBBBAAo..", "...oooooooooo..."],
@@ -356,20 +416,28 @@ def bucket():
 
 
 def textures():
-    worn = {"shirt": shirt(), "trousers": trousers(), "underwear": underpants(), "bra": bra(), "shirt_female": shirt_female()}
+    worn = {"shirt": shirt(), "trousers": trousers(), "underwear": underpants(), "bra": bra(), "shirt_female": shirt_female(),
+            "bikini_top": bikini_top(), "bikini_bottom": bikini_bottom()}
     items = {"shirt": "medieval_shirt", "trousers": "medieval_trousers", "underwear": "medieval_underpants", "bra": "medieval_bra"}
     save("clothing/undergarment", undergarment())
     save("clothing/undergarment_female", contour(undergarment(), BODY))
     for i, (kind, img) in enumerate(worn.items()):
         for stage in range(1, 6):
             save(f"clothing/{kind}_{stage}", dirt(img, stage, 10 + i))
-        if kind not in items:
+        name = kind if kind in ICONS else items.get(kind)
+        if name is None:
             continue
-        small = icon(ICONS[items[kind]], PAL)
+        small = icon(ICONS[name], PAL)
         for stage in range(1, 6):
-            save(f"item/{items[kind]}_{stage}", dirt(small, stage, 20 + i))
+            save(f"item/{name}_{stage}", dirt(small, stage, 20 + i))
     save("item/waste", icon(ICONS["waste"], PAL))
     save("item/urine_bucket", bucket())
+    s = canvas(16)
+    for y in range(16):
+        for x in range(16):
+            shine = 1.0 if x < 5 else 0.9 if x < 11 else 0.76
+            s[y, x] = (*(np.array((246, 214, 92)) * shine * (1.0 if (y + x // 5) % 8 < 5 else 0.9)), 235)
+    save("entity/stream", s)
 
     s = canvas(16)
     # Upper half: sides with a lit upper edge, lower half: tops with a soft swirl.
@@ -450,7 +518,7 @@ def cube(a, b, tex, faces="north south east west up down", **extra):
 
 
 def models():
-    for item in ("medieval_shirt", "medieval_trousers", "medieval_underpants", "medieval_bra"):
+    for item in ("medieval_shirt", "medieval_trousers", "medieval_underpants", "medieval_bra", "bikini_top", "bikini_bottom"):
         for stage in range(1, 6):
             data = {"parent": "item/generated", "textures": {"layer0": f"realisticlife:item/{item}_{stage}"}}
             if stage == 1:
@@ -517,6 +585,8 @@ def data():
     shaped("medieval_trousers", ["WLW", "W W", "W W"], W="#minecraft:wool", L="minecraft:leather")
     shaped("medieval_underpants", ["SSS", "W W"], W="#minecraft:wool", S="minecraft:string")
     shaped("medieval_bra", ["S S", "WSW"], W="#minecraft:wool", S="minecraft:string")
+    shaped("bikini_top", ["S S", "WDW"], W="#minecraft:wool", S="minecraft:string", D="minecraft:red_dye")
+    shaped("bikini_bottom", ["SDS", "W W"], W="#minecraft:wool", S="minecraft:string", D="minecraft:red_dye")
     shaped("washing_tub", ["P P", "PIP"], P="#minecraft:planks", I="minecraft:iron_ingot")
     shaped("privy", ["SSS", "P P", "PPP"], P="#minecraft:planks", S="#minecraft:wooden_slabs")
     put(D / "tags/blocks/toilets.json", {"replace": False, "values": ["realisticlife:privy"]})
@@ -530,6 +600,8 @@ LANG = {
     "item.realisticlife.medieval_trousers": ("Medieval Trousers", "Средневековые штаны"),
     "item.realisticlife.medieval_underpants": ("Medieval Underpants", "Средневековые подштанники"),
     "item.realisticlife.medieval_bra": ("Medieval Bra", "Средневековый лиф"),
+    "item.realisticlife.bikini_top": ("Bikini Top", "Верх бикини"),
+    "item.realisticlife.bikini_bottom": ("Bikini Bottom", "Низ бикини"),
     "item.realisticlife.waste": ("Waste", "Отходы"),
     "item.realisticlife.urine_bucket": ("Urine Bucket", "Ведро мочи"),
     "block.realisticlife.waste": ("Waste", "Отходы"),
@@ -540,6 +612,8 @@ LANG = {
     "block.realisticlife.privy": ("Privy", "Деревянный туалет"),
     "key.categories.realisticlife": ("Realistic Life", "Realistic Life"),
     "key.realisticlife.toilet": ("Toilet Menu / Cancel", "Меню туалета / отмена"),
+    "key.realisticlife.camera": ("Toilet Camera", "Камера туалета"),
+    "message.realisticlife.controls": ("Mouse: aim, %s: camera, %s: stop", "Мышь: прицел, %s: камера, %s: стоп"),
     "key.realisticlife.clothing": ("Clothing", "Одежда"),
     "container.realisticlife.clothing": ("Clothing", "Одежда"),
     "screen.realisticlife.toilet": ("Choose a position", "Выберите позу"),

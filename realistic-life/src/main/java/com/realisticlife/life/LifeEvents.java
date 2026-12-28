@@ -1,6 +1,7 @@
 package com.realisticlife.life;
 
 import com.realisticlife.RealisticLife;
+import com.realisticlife.clothing.ClothingItem;
 import com.realisticlife.clothing.ClothingType;
 import com.realisticlife.compat.McaCompat;
 import com.realisticlife.compat.TanCompat;
@@ -139,11 +140,11 @@ public final class LifeEvents {
         }
     }
 
-    /** After a change of character in MCA, a bra goes back to the inventory instead of staying in a hidden slot. */
+    /** After a change of character in MCA, clothing that no longer fits goes back to the inventory instead of staying in a hidden slot. */
     private static void returnUnavailableClothing(ServerPlayer player, PlayerLife life) {
         for (ClothingType type : ClothingType.VALUES) {
             ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
-            if (!stack.isEmpty() && !type.isAvailable(life)) {
+            if (stack.getItem() instanceof ClothingItem item && !item.fits(life)) {
                 life.clothing().setStackInSlot(type.ordinal(), ItemStack.EMPTY);
                 if (!player.getInventory().add(stack)) {
                     player.drop(stack, false);

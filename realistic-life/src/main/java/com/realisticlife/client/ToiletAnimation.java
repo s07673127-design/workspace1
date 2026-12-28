@@ -2,6 +2,8 @@ package com.realisticlife.client;
 
 import com.realisticlife.config.ClientConfig;
 import com.realisticlife.life.PlayerLife;
+import com.realisticlife.toilet.ToiletInteraction;
+import com.realisticlife.toilet.ToiletNeed;
 import com.realisticlife.toilet.ToiletPose;
 import forge.net.conczin.mca.MCAClient;
 import forge.net.conczin.mca.entity.VillagerLike;
@@ -40,11 +42,7 @@ public final class ToiletAnimation {
         if (life == null) {
             return 0.0F;
         }
-        float drop = switch (life.pose()) {
-            case STANDING -> 0.0F;
-            case SITTING -> 0.58F;
-            case SQUATTING -> 0.27F;
-        };
+        float drop = life.pose().drop(life.action());
         return drop * blend(life, player.tickCount + partialTick) * scale(player);
     }
 
@@ -64,6 +62,7 @@ public final class ToiletAnimation {
         float sway = Mth.sin(age * 0.045F) * 0.035F;
         // An occasional look to the side and a nod keep the figure alive.
         float glance = Mth.sin(age * 0.021F) * Math.max(0.0F, Mth.sin(age * 0.05F)) * 0.45F;
+        float lean = 0.0F;
         switch (pose) {
             case STANDING -> {
                 // Upright, feet apart, hands on the hips.
@@ -73,29 +72,56 @@ public final class ToiletAnimation {
                 turn(model.leftArm, 0.35F, 0.6F, -0.42F - breath + sway, blend);
             }
             case SITTING -> {
-                turn(model.rightLeg, -1.41F, 0.20F, 0.05F, blend);
-                turn(model.leftLeg, -1.41F, -0.20F, -0.05F, blend);
-                turn(model.rightArm, -0.75F + breath, 0.0F, 0.0F, blend);
-                turn(model.leftArm, -0.75F - breath, 0.0F, 0.0F, blend);
+                if (life.action() == ToiletNeed.URINATION) {
+                    // Relaxed on the ground: leaning back on both hands, one leg stretched out to the side.
+                    lean = -0.30F + breath;
+                    turn(model.rightLeg, -1.50F, 0.62F, 0.0F, blend);
+                    turn(model.leftLeg, -1.44F, -0.16F, 0.0F, blend);
+                    turn(model.rightArm, 0.72F, 0.0F, 0.32F, blend);
+                    turn(model.leftArm, 0.66F, 0.0F, -0.26F, blend);
+                } else {
+                    // Like on a low stool: feet on the ground, forearms on the thighs.
+                    lean = 0.24F + breath + strain(life, age);
+                    turn(model.rightLeg, -1.08F, 0.26F, 0.0F, blend);
+                    turn(model.leftLeg, -1.08F, -0.26F, 0.0F, blend);
+                    turn(model.rightArm, -0.88F + breath, -0.10F, 0.0F, blend);
+                    turn(model.leftArm, -0.88F - breath, 0.10F, 0.0F, blend);
+                }
             }
             case SQUATTING -> {
-                turn(model.rightLeg, -0.95F, 0.45F, 0.0F, blend);
-                turn(model.leftLeg, -0.95F, -0.45F, 0.0F, blend);
-                model.rightLeg.z = Mth.lerp(blend, model.rightLeg.z, 4.0F);
-                model.leftLeg.z = Mth.lerp(blend, model.leftLeg.z, 4.0F);
-                turn(model.rightArm, -0.95F + breath + sway, 0.15F, 0.0F, blend);
-                turn(model.leftArm, -0.95F - breath + sway, -0.15F, 0.0F, blend);
+                // Deep squat: hips back, knees apart, body bent forward, arms resting on the knees.
+                lean = 0.42F + breath + (life.action() == ToiletNeed.DEFECATION ? strain(life, age) : 0.0F);
+                turn(model.rightLeg, -1.02F, 0.52F, 0.0F, blend);
+                turn(model.leftLeg, -1.02F, -0.52F, 0.0F, blend);
+                turn(model.rightArm, -1.12F + breath, 0.22F, 0.10F, blend);
+                turn(model.leftArm, -1.12F - breath, -0.22F, -0.10F, blend);
             }
         }
-        float lean = pose == ToiletPose.STANDING ? 0.0F : 0.10F + breath * 0.5F;
         turn(model.body, lean, pose == ToiletPose.STANDING ? sway : 0.0F, 0.0F, blend);
-        turn(model.head, lean + breath, glance, sway * 0.6F, blend);
+        // The body turns around the neck, so the legs have to follow its lower end.
+        for (ModelPart leg : new ModelPart[]{model.rightLeg, model.leftLeg}) {
+            leg.y = Mth.lerp(blend, leg.y, 12.0F * Mth.cos(lean));
+            leg.z = Mth.lerp(blend, leg.z, 12.0F * Mth.sin(lean));
+        }
+        // The head keeps looking where the player looks.
+        model.head.xRot += (breath + Math.max(0.0F, lean) * 0.25F) * blend;
+        model.head.yRot += glance * blend;
         model.hat.copyFrom(model.head);
         model.leftPants.copyFrom(model.leftLeg);
         model.rightPants.copyFrom(model.rightLeg);
         model.leftSleeve.copyFrom(model.leftArm);
         model.rightSleeve.copyFrom(model.rightArm);
         model.jacket.copyFrom(model.body);
+    }
+
+    /** A short bend of the body whenever a lump falls. */
+    private static float strain(PlayerLife life, float age) {
+        float result = 0.0F;
+        for (int lump = 0; lump < ToiletInteraction.LUMPS; lump++) {
+            float time = (age - life.animationStart() - ToiletInteraction.lumpTick(lump, life.actionDuration()) + 14.0F) / 18.0F;
+            result += time > 0.0F && time < 1.0F ? Mth.sin(time * Mth.PI) * 0.14F : 0.0F;
+        }
+        return result;
     }
 
     private static void turn(ModelPart part, float x, float y, float z, float blend) {

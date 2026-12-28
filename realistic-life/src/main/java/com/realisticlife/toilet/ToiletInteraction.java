@@ -22,6 +22,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.ForgeEventFactory;
 import org.joml.Vector3f;
@@ -30,6 +31,10 @@ import org.joml.Vector3f;
 public final class ToiletInteraction {
     private static final double MAX_MOVEMENT = 0.75;
     private static final DustParticleOptions DROPS = new DustParticleOptions(new Vector3f(0.90F, 0.80F, 0.30F), 0.5F);
+
+    /** Ticks until the pose is reached and the stream starts. */
+    public static final int STREAM_DELAY = 8;
+    public static final int LUMPS = 3;
 
     private ToiletInteraction() {
     }
@@ -44,6 +49,11 @@ public final class ToiletInteraction {
             return;
         }
         life.begin(need, life.isAdult() ? pose : ToiletPose.STANDING, CommonConfig.need(need).duration().get() * 20, player.position());
+    }
+
+    /** Start of the fall of a lump; the last one lands shortly before the interaction ends. */
+    public static int lumpTick(int lump, int duration) {
+        return Math.round(duration * (0.35F + 0.25F * lump));
     }
 
     public static void cancel(ServerPlayer player) {
@@ -70,8 +80,16 @@ public final class ToiletInteraction {
             return;
         }
         int ticks = life.advance();
-        if (need == ToiletNeed.URINATION && ticks > 10 && ticks % 4 == 0) {
-            splash(player.serverLevel(), ToiletSurface.find(player, need, life.isFemale()));
+        if (need == ToiletNeed.URINATION && ticks > STREAM_DELAY + 6 && ticks % 4 == 0) {
+            splash(player, life);
+        }
+        if (need == ToiletNeed.DEFECATION) {
+            for (int lump = 0; lump < LUMPS; lump++) {
+                if (ticks == lumpTick(lump, life.actionDuration()) + 6) {
+                    player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.SLIME_BLOCK_FALL,
+                            SoundSource.PLAYERS, 0.35F, 0.9F + lump * 0.1F);
+                }
+            }
         }
         if (ticks >= life.actionDuration()) {
             life.end();
@@ -86,15 +104,19 @@ public final class ToiletInteraction {
         }
     }
 
-    private static void splash(ServerLevel level, ToiletSurface surface) {
-        BlockPos pos = surface.pos();
-        boolean below = surface.kind() == ToiletSurface.Kind.GROUND || surface.kind() == ToiletSurface.Kind.UNSUITABLE;
-        double y = pos.getY() + (below ? 0.08 : 1.0);
-        level.sendParticles(DROPS, pos.getX() + 0.5, y, pos.getZ() + 0.5, 3, 0.12, 0.02, 0.12, 0.0);
-        if (surface.kind() == ToiletSurface.Kind.OTHER_FLUID && level.getFluidState(pos).is(FluidTags.LAVA)) {
-            level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, y, pos.getZ() + 0.5, 2, 0.1, 0.05, 0.1, 0.01);
+    private static void splash(ServerPlayer player, PlayerLife life) {
+        ServerLevel level = player.serverLevel();
+        Stream stream = Stream.trace(player, player.position(), player.getYRot(), player.getXRot(), life.pose(),
+                !life.isFemale(), CommonConfig.STREAM_RANGE.get(), 1.0F);
+        if (stream.hit() == null) {
+            return;
         }
-        level.playSound(null, pos, SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 0.4F, 1.4F);
+        Vec3 end = stream.end();
+        level.sendParticles(DROPS, end.x, end.y, end.z, 3, 0.07, 0.02, 0.07, 0.0);
+        if (level.getFluidState(stream.hit().getBlockPos()).is(FluidTags.LAVA)) {
+            level.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, 2, 0.1, 0.05, 0.1, 0.01);
+        }
+        level.playSound(null, end.x, end.y, end.z, SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 0.4F, 1.4F);
     }
 
     // ---- results ---------------------------------------------------------------------------------------------------

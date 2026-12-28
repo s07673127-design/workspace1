@@ -22,6 +22,7 @@ public final class CommonConfig {
     public static final ForgeConfigSpec.BooleanValue NEGATIVE_EFFECTS;
     public static final ForgeConfigSpec.IntValue TEMPORARY_SECONDS;
     public static final ForgeConfigSpec.IntValue MAX_LAYERS;
+    public static final ForgeConfigSpec.DoubleValue STREAM_RANGE;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -57,6 +58,8 @@ public final class CommonConfig {
         TEMPORARY_SECONDS = builder.comment("Lifetime of temporary sources and puddles.")
                 .defineInRange("temporarySeconds", 180, 1, 86400);
         MAX_LAYERS = builder.comment("Layers that can pile up in one place.").defineInRange("maxLayers", 5, 1, 5);
+        STREAM_RANGE = builder.comment("Blocks that the stream of a male character reaches at most.")
+                .defineInRange("streamRange", 2.0, 0.5, 4.0);
         builder.pop();
         SPEC = builder.build();
     }

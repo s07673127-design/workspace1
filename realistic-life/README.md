@@ -12,7 +12,7 @@ GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.2.0.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.3.0.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
@@ -20,12 +20,15 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
 * **G** opens the menu with both needs and three positions; G, jump or sneak cancels a running interaction. So do damage,
   death, being moved and changing dimension.
 * **O**, or the button above the inventory, opens the four clothing slots. Right click puts clothing on as well.
-* Male characters of MCA turn with the left and right movement keys while urinating and hit the block in front of them.
-  For everybody else the result is directly below.
+* While urinating, male characters aim the stream with the mouse: look up for further (at most two blocks, `streamRange` in
+  the config), down for closer. The left and right movement keys turn the body. For everybody else the result is directly
+  in front of the feet. Everybody sees the same stream, and it wets the place where it ends.
+* **V** switches between the front camera and first person during an interaction; the choice is remembered.
 * Water source: becomes a yellow source for three minutes, then water again. A bucket takes the yellow fluid and leaves the
   water. Sources placed with such a bucket stay forever.
 * Solid ground: a puddle that dries up, or a pile of up to five layers. A full pile, water, lava and unsuitable places
   give an item instead. Existing blocks are never replaced.
+* Bikini top and bottom are a second set of underwear for adult female characters, worn over the linen base layer.
 * The collected waste item can be placed again; on an existing pile it adds a layer, up to five.
 * Adult female characters wear a closed, fitted cut of the shirt that follows the body shape set in MCA.
 * Clothing has five stages of dirt. At the last stage (10 urinations or 5 defecations) it falls off and has to be washed:

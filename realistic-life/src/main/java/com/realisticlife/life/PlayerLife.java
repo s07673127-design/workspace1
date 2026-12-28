@@ -34,6 +34,7 @@ public final class PlayerLife {
     private int actionTicks;
     private int actionDuration;
     private Vec3 actionStart = Vec3.ZERO;
+    private double streamRange = 2.0;
     /** Client: entity age at which the interaction started. */
     private int animationStart;
 
@@ -98,7 +99,7 @@ public final class PlayerLife {
     }
 
     public boolean canWear(ItemStack stack) {
-        return stack.getItem() instanceof ClothingItem item && item.type().isAvailable(this)
+        return stack.getItem() instanceof ClothingItem item && item.fits(this)
                 && !Contamination.isRuined(stack);
     }
 
@@ -123,6 +124,11 @@ public final class PlayerLife {
 
     public Vec3 actionStart() {
         return actionStart;
+    }
+
+    /** Client: range configured on the server. */
+    public double streamRange() {
+        return streamRange;
     }
 
     public int animationStart() {
@@ -189,6 +195,7 @@ public final class PlayerLife {
             tag.putInt("Pose", pose.ordinal());
             tag.putInt("Ticks", actionTicks);
             tag.putInt("Duration", actionDuration);
+            tag.putDouble("Range", CommonConfig.STREAM_RANGE.get());
         }
         return tag;
     }
@@ -203,6 +210,7 @@ public final class PlayerLife {
             action = ToiletNeed.values()[Mth.clamp(tag.getInt("Action"), 0, 1)];
             pose = ToiletPose.values()[Mth.clamp(tag.getInt("Pose"), 0, 2)];
             actionDuration = tag.getInt("Duration");
+            streamRange = tag.getDouble("Range");
         } else {
             action = null;
         }

@@ -33,6 +33,9 @@ public final class ClientSetup {
     public static final KeyMapping CLOTHING_KEY = new KeyMapping("key.realisticlife.clothing", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, CATEGORY);
 
+    public static final KeyMapping CAMERA_KEY = new KeyMapping("key.realisticlife.camera", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
+
     private ClientSetup() {
     }
 
@@ -53,6 +56,7 @@ public final class ClientSetup {
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(TOILET_KEY);
         event.register(CLOTHING_KEY);
+        event.register(CAMERA_KEY);
     }
 
     /** Above the air bar, below which Tough As Nails draws its thirst. */

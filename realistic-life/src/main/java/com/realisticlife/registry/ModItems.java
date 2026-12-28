@@ -24,7 +24,10 @@ public final class ModItems {
     public static final RegistryObject<ClothingItem> TROUSERS = clothing("medieval_trousers", ClothingType.TROUSERS);
     public static final RegistryObject<ClothingItem> UNDERPANTS = clothing("medieval_underpants", ClothingType.UNDERWEAR);
     public static final RegistryObject<ClothingItem> BRA = clothing("medieval_bra", ClothingType.BRA);
-    public static final List<RegistryObject<ClothingItem>> CLOTHING = List.of(SHIRT, TROUSERS, UNDERPANTS, BRA);
+    public static final RegistryObject<ClothingItem> BIKINI_TOP = bikini("bikini_top", ClothingType.BRA);
+    public static final RegistryObject<ClothingItem> BIKINI_BOTTOM = bikini("bikini_bottom", ClothingType.UNDERWEAR);
+    public static final List<RegistryObject<ClothingItem>> CLOTHING =
+            List.of(SHIRT, TROUSERS, UNDERPANTS, BRA, BIKINI_TOP, BIKINI_BOTTOM);
 
     public static final RegistryObject<Item> WASTE =
             ITEMS.register("waste", () -> new BlockItem(ModBlocks.WASTE.get(), new Item.Properties().fireResistant()));
@@ -44,6 +47,11 @@ public final class ModItems {
     }
 
     private static RegistryObject<ClothingItem> clothing(String name, ClothingType type) {
-        return ITEMS.register(name, () -> new ClothingItem(type, new Item.Properties()));
+        return ITEMS.register(name, () -> new ClothingItem(type, type.id(), false, new Item.Properties()));
+    }
+
+    /** Only for adult female characters. */
+    private static RegistryObject<ClothingItem> bikini(String name, ClothingType type) {
+        return ITEMS.register(name, () -> new ClothingItem(type, name, true, new Item.Properties()));
     }
 }

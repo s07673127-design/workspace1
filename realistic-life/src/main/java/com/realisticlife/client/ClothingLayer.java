@@ -25,6 +25,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -36,21 +37,8 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     private static final ResourceLocation UNDERGARMENT = RealisticLife.id("textures/clothing/undergarment.png");
     private static final ResourceLocation UNDERGARMENT_FEMALE =
             RealisticLife.id("textures/clothing/undergarment_female.png");
-    private static final ResourceLocation[] SHIRT_FEMALE = new ResourceLocation[Contamination.RUINED + 1];
-    private static final ResourceLocation[][] TEXTURES =
-            new ResourceLocation[ClothingType.VALUES.length][Contamination.RUINED + 1];
-
-    static {
-        for (int stage = Contamination.CLEAN; stage <= Contamination.RUINED; stage++) {
-            SHIRT_FEMALE[stage] = RealisticLife.id("textures/clothing/shirt_female_" + stage + ".png");
-        }
-        for (ClothingType type : ClothingType.VALUES) {
-            for (int stage = Contamination.CLEAN; stage <= Contamination.RUINED; stage++) {
-                TEXTURES[type.ordinal()][stage] =
-                        RealisticLife.id("textures/clothing/" + type.id() + "_" + stage + ".png");
-            }
-        }
-    }
+    /** Worn textures by name, one for each stage of dirt. */
+    private static final Map<String, ResourceLocation[]> TEXTURES = new HashMap<>();
 
     private final Shape undergarment;
     /** Whether the player being drawn has the villager body. */
@@ -102,6 +90,16 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         draw(player, life, ClothingType.TROUSERS, pose, buffers, light, overlay);
     }
 
+    private static ResourceLocation texture(String name, int stage) {
+        return TEXTURES.computeIfAbsent(name, key -> {
+            ResourceLocation[] stages = new ResourceLocation[Contamination.RUINED + 1];
+            for (int i = Contamination.CLEAN; i <= Contamination.RUINED; i++) {
+                stages[i] = RealisticLife.id("textures/clothing/" + key + "_" + i + ".png");
+            }
+            return stages;
+        })[stage];
+    }
+
     /** Adult female characters wear the fitted cut. */
     private static boolean hasFemaleCut(PlayerLife life) {
         return life.isFemale() && life.isAdult();
@@ -114,10 +112,9 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
 
     private void draw(AbstractClientPlayer player, PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
-        if (stack.getItem() instanceof ClothingItem) {
-            ResourceLocation[] textures = type == ClothingType.SHIRT && hasFemaleCut(life) ? SHIRT_FEMALE
-                    : TEXTURES[type.ordinal()];
-            draw(shapes.get(type), textures[Contamination.stage(stack)], pose, buffers, light, overlay,
+        if (stack.getItem() instanceof ClothingItem item) {
+            String name = type == ClothingType.SHIRT && hasFemaleCut(life) ? "shirt_female" : item.texture();
+            draw(shapes.get(type), texture(name, Contamination.stage(stack)), pose, buffers, light, overlay,
                     type == ClothingType.SHIRT && isFree(player, EquipmentSlot.CHEST),
                     type == ClothingType.TROUSERS && isFree(player, EquipmentSlot.LEGS) && isFree(player, EquipmentSlot.FEET));
         }

@@ -12,6 +12,7 @@ public final class ClientConfig {
     public static final ForgeConfigSpec.IntValue DEFECATION_Y;
     public static final ForgeConfigSpec.BooleanValue TOILET_ANIMATIONS;
     public static final ForgeConfigSpec.BooleanValue TOILET_CAMERA;
+    public static final ForgeConfigSpec.BooleanValue FIRST_PERSON;
     public static final ForgeConfigSpec.BooleanValue SHOW_MCA_OUTFIT;
 
     static {
@@ -26,7 +27,9 @@ public final class ClientConfig {
         builder.pop();
         builder.push("toilet");
         TOILET_ANIMATIONS = builder.define("animations", true);
-        TOILET_CAMERA = builder.comment("Front camera during a toilet interaction.").define("camera", true);
+        TOILET_CAMERA = builder.comment("Special camera during a toilet interaction.").define("camera", true);
+        FIRST_PERSON = builder.comment("First person with visible body instead of the front camera. The camera key changes this.")
+                .define("firstPersonCamera", false);
         builder.pop();
         builder.push("clothing");
         SHOW_MCA_OUTFIT = builder.comment("Also draw the outfit painted by Minecraft Comes Alive below the clothing.")
