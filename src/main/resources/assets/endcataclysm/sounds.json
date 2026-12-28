@@ -1,0 +1,83 @@
+{
+  "ambient.fog": {
+    "subtitle": "subtitles.endcataclysm.ambient.fog",
+    "sounds": [
+      "endcataclysm:ambient/fog"
+    ]
+  },
+  "ambient.rain": {
+    "subtitle": "subtitles.endcataclysm.ambient.rain",
+    "sounds": [
+      "endcataclysm:ambient/rain"
+    ]
+  },
+  "ambient.wind": {
+    "subtitle": "subtitles.endcataclysm.ambient.wind",
+    "sounds": [
+      "endcataclysm:ambient/wind"
+    ]
+  },
+  "ambient.aurora": {
+    "subtitle": "subtitles.endcataclysm.ambient.aurora",
+    "sounds": [
+      "endcataclysm:ambient/aurora"
+    ]
+  },
+  "ambient.storm": {
+    "subtitle": "subtitles.endcataclysm.ambient.storm",
+    "sounds": [
+      "endcataclysm:ambient/storm"
+    ]
+  },
+  "storm.thunder": {
+    "subtitle": "subtitles.endcataclysm.storm.thunder",
+    "sounds": [
+      "endcataclysm:storm/thunder_1",
+      "endcataclysm:storm/thunder_2",
+      "endcataclysm:storm/thunder_3"
+    ]
+  },
+  "storm.thunder_distant": {
+    "subtitle": "subtitles.endcataclysm.storm.thunder_distant",
+    "sounds": [
+      "endcataclysm:storm/thunder_distant_1",
+      "endcataclysm:storm/thunder_distant_2"
+    ]
+  },
+  "quake.rumble": {
+    "subtitle": "subtitles.endcataclysm.quake.rumble",
+    "sounds": [
+      "endcataclysm:quake/rumble"
+    ]
+  },
+  "quake.wave": {
+    "subtitle": "subtitles.endcataclysm.quake.wave",
+    "sounds": [
+      "endcataclysm:quake/wave"
+    ]
+  },
+  "supernova.charge": {
+    "subtitle": "subtitles.endcataclysm.supernova.charge",
+    "sounds": [
+      "endcataclysm:supernova/charge"
+    ]
+  },
+  "supernova.swell": {
+    "subtitle": "subtitles.endcataclysm.supernova.swell",
+    "sounds": [
+      "endcataclysm:supernova/swell"
+    ]
+  },
+  "supernova.blast": {
+    "subtitle": "subtitles.endcataclysm.supernova.blast",
+    "sounds": [
+      "endcataclysm:supernova/blast"
+    ]
+  },
+  "supernova.aftermath": {
+    "subtitle": "subtitles.endcataclysm.supernova.aftermath",
+    "sounds": [
+      "endcataclysm:supernova/aftermath"
+    ]
+  }
+}
