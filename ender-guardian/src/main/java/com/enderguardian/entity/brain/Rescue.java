@@ -67,7 +67,7 @@ public final class Rescue implements Behaviour {
 
     @Override
     public boolean wantsToRun() {
-        if (player == null) {
+        if (player == null && !dragon.isVehicle()) {
             for (ServerPlayer candidate : dragon.brain().nearby(96.0)) {
                 if (isNeeded(candidate)) {
                     player = candidate;
@@ -76,7 +76,7 @@ public final class Rescue implements Behaviour {
                     break;
                 }
             }
-        } else if (player.isRemoved() || !player.isAlive() || player.level() != dragon.level()) {
+        } else if (player != null && (player.isRemoved() || !player.isAlive() || player.level() != dragon.level())) {
             finish();
         }
         return player != null;
@@ -264,12 +264,12 @@ public final class Rescue implements Behaviour {
         }
     }
 
-    /** Sneaking does not open her claws. */
+    /** Sneaking, see {@link DragonBrain#letsGo}. */
     @SubscribeEvent
     public static void onDismount(EntityMountEvent event) {
         if (event.isDismounting() && !event.getLevel().isClientSide && event.getEntityBeingMounted() instanceof GuardianDragon dragon
                 && !dragon.isRemoved() && event.getEntityMounting() instanceof ServerPlayer player && player.isAlive() && !player.isRemoved()
-                && dragon.brain().rescue().isSaving(player)) {
+                && !dragon.brain().letsGo(player)) {
             event.setCanceled(true);
         }
     }

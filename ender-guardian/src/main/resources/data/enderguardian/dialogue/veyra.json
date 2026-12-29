@@ -134,6 +134,80 @@
         ]
       },
       {
+        "text": "option.enderguardian.song",
+        "next": "song",
+        "if": [
+          "level>=1",
+          "!flag:song"
+        ],
+        "do": [
+          "song"
+        ]
+      },
+      {
+        "text": "option.enderguardian.together",
+        "next": "together",
+        "if": [
+          "level>=1"
+        ]
+      },
+      {
+        "text": "option.enderguardian.fight",
+        "next": "war_confirm"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "song": {
+    "voice": "song_gift",
+    "options": [
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      },
+      {
+        "text": "option.enderguardian.bye",
+        "do": [
+          "bye"
+        ]
+      }
+    ]
+  },
+  "together": {
+    "options": [
+      {
+        "text": "option.enderguardian.ride",
+        "if": [
+          "level>=4"
+        ],
+        "do": [
+          "ride"
+        ]
+      },
+      {
+        "text": "option.enderguardian.play",
+        "if": [
+          "level>=2"
+        ],
+        "do": [
+          "play"
+        ]
+      },
+      {
+        "text": "option.enderguardian.rest",
+        "if": [
+          "level>=4"
+        ],
+        "do": [
+          "rest"
+        ]
+      },
+      {
         "text": "option.enderguardian.escort",
         "if": [
           "level>=3",
@@ -181,14 +255,8 @@
         ]
       },
       {
-        "text": "option.enderguardian.fight",
-        "next": "war_confirm"
-      },
-      {
-        "text": "option.enderguardian.bye",
-        "do": [
-          "bye"
-        ]
+        "text": "option.enderguardian.back",
+        "next": "menu"
       }
     ]
   },

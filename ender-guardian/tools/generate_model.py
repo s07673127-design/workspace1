@@ -31,11 +31,11 @@ def both(name, parent, pivot, *boxes, rot=(0, 0, 0)):
 
 
 # ---- torso -----------------------------------------------------------------------------------------------------------
-part("chest", "root", (0, -32, 0), (-8, -8, -17, 16, 15, 17, "scale"), (-6, 5, -16, 12, 4, 16, "belly"), (-6, -5, -18.5, 12, 11, 3, "belly"),
+part("chest", "root", (0, -32, 0), (-8, -8, -17, 16, 15, 17, "scale"), (-6, 5, -16, 12, 4, 16, "front"), (-6, -5, -18.5, 12, 11, 3, "front"),
      (-1, -12, -14, 2, 5, 5, "spike"), (-1, -11, -6, 2, 4, 5, "spike"),
      # shoulders
      (-9.5, -6, -15, 3, 11, 11, "scale"), (6.5, -6, -15, 3, 11, 11, "scale"))
-part("hips", "chest", (0, 0, 0), (-7, -7, -1, 14, 13, 17, "scale"), (-5, 4.5, -1, 10, 3, 15, "belly"),
+part("hips", "chest", (0, 0, 0), (-7, -7, -1, 14, 13, 17, "scale"), (-5, 4.5, -1, 10, 3, 15, "front"),
      (-1, -10.5, 2, 2, 4, 5, "spike"), (-1, -10, 10, 2, 4, 4, "spike"))
 # ---- regalia: a violet mantle with golden clasps
 part("collar", "chest", (0, -2, -16), (-6.5, -7, -2.5, 13, 13, 3, "cloth"), (-2.5, 3.5, -4, 5, 5, 2, "clasp"))
@@ -133,6 +133,23 @@ def paint(material, face, p, uv, size, seed):
             c = VIOLET[1] * 0.8
         elif plate > 3:
             c = shade(GREY, t + 0.9)
+        return (*c, 255), glow
+    if material == "front":
+        # Chest and stomach: dark armour like the rest of her body, broad plates with a pale edge and a row of violet stars.
+        along = z if face in ("up", "down", "west", "east") and d > h else y
+        length = d if face in ("up", "down", "west", "east") and d > h else h
+        pixel = int(along * length)
+        middle = abs(x - 0.5) * w if face not in ("west", "east") else 99
+        # Every plate is an arrow that points backwards.
+        plate = (pixel + int(min(middle, 6) * 0.7)) % 5
+        t = 2.7 + light * 0.5 - 0.16 * min(middle, 6) + (n - 0.5) * 0.7
+        c = shade(DARK, t)
+        if plate == 0:
+            c = shade(DARK, 0.2)
+        elif plate == 1:
+            c = shade(DARK, t + 1.6) if middle > 1.5 else shade(GREY, 1.2 + (n - 0.5))
+        elif plate == 3 and middle < 0.8:
+            c, glow = VIOLET[4], (*VIOLET[3], 210)
         return (*c, 255), glow
     if material in ("spike", "claw"):
         t = (2.0 if material == "spike" else 3.4) + light - 1.4 * (y if material == "claw" else 1 - y) * -1 + (n - 0.5) * 0.5 - 0.7

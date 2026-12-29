@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "CDC",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "C": {
+      "item": "minecraft:chorus_fruit"
+    },
+    "D": {
+      "tag": "minecraft:music_discs"
+    }
+  },
+  "result": {
+    "item": "enderguardian:music_disc_ender_song"
+  }
+}

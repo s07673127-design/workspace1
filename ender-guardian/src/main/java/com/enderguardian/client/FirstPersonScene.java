@@ -10,9 +10,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -23,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
 @Mod.EventBusSubscriber(modid = EnderGuardian.MOD_ID, value = Dist.CLIENT)
 final class FirstPersonScene {
     private static final double REACH = 40.0;
+    private static final double RIDER_ZOOM = 15.0;
+    private static final int LOOK_AT_HER = 60;
     private static final float FADE = 0.07F;
 
     @Nullable
@@ -32,14 +36,34 @@ final class FirstPersonScene {
     private static boolean running;
     private static float flash;
     private static float flashBefore;
+    private static float dark;
+    private static float darkBefore;
+    private static int resting;
 
     private FirstPersonScene() {
+    }
+
+    /** The player lies down as in a bed, and it slowly gets dark. */
+    private static void rest(@Nullable LocalPlayer player, @Nullable GuardianDragon dragon) {
+        boolean sleeps = player != null && dragon != null && dragon.action() == DragonAction.REST && player.getVehicle() == dragon;
+        darkBefore = dark;
+        dark = Mth.clamp(dark + (sleeps && resting > LOOK_AT_HER * 2 ? 0.006F : -0.05F), 0.0F, 0.78F);
+        if (sleeps) {
+            if (resting++ == 0) {
+                player.setForcedPose(Pose.SLEEPING);
+            }
+        } else if (resting > 0) {
+            resting = 0;
+            if (player != null) {
+                player.setForcedPose(null);
+            }
+        }
     }
 
     @Nullable
     private static GuardianDragon dragonOf(LocalPlayer player) {
         if (player.getVehicle() instanceof GuardianDragon carrier) {
-            return carrier;
+            return carrier.action() == DragonAction.RIDE ? null : carrier;
         }
         for (GuardianDragon dragon : player.level().getEntitiesOfClass(GuardianDragon.class, player.getBoundingBox().inflate(REACH))) {
             DragonAction action = dragon.action();
@@ -61,6 +85,7 @@ final class FirstPersonScene {
         flash = Math.max(0.0F, flash - FADE);
         GuardianDragon dragon = player == null || !player.isAlive() ? null : dragonOf(player);
         watchTeleport(player, dragon);
+        rest(player, dragon);
         boolean run = dragon != null && ClientConfig.FIRST_PERSON.get();
         if (run != running) {
             running = run;
@@ -72,7 +97,8 @@ final class FirstPersonScene {
                 before = null;
             }
         }
-        if (run) {
+        // Under her wing the player may look around.
+        if (run && resting < LOOK_AT_HER) {
             turn(player, target(player, dragon), dragon.action().isHealing() ? 0.16F : 0.22F);
         }
     }
@@ -80,7 +106,12 @@ final class FirstPersonScene {
     /** Held: her chest and both front limbs, with her head above. Otherwise her face. */
     private static Vec3 target(LocalPlayer player, GuardianDragon dragon) {
         if (player.getVehicle() == dragon) {
-            return dragon.position().add(0.0, 2.7, 0.0);
+            Vec3 forward = Vec3.directionFromRotation(0.0F, dragon.getYRot());
+            return switch (dragon.action()) {
+                case PLAY, PLAY_LICK -> dragon.position().add(forward.scale(2.0)).add(0.0, 6.4, 0.0);
+                case REST -> dragon.position().add(forward.scale(5.0)).add(Vec3.directionFromRotation(0.0F, dragon.getYRot() + 90.0F).scale(3.5)).add(0.0, 1.0, 0.0);
+                default -> dragon.position().add(0.0, 2.7, 0.0);
+            };
         }
         return dragon.action() == DragonAction.REACH ? dragon.position().add(0.0, 3.0, 0.0) : dragon.face().add(0.0, dragon.action() == DragonAction.GAZE ? 1.3 : 0.5, 0.0);
     }
@@ -114,8 +145,20 @@ final class FirstPersonScene {
         }
     }
 
+    @SubscribeEvent
+    public static void onCamera(ViewportEvent.ComputeCameraAngles event) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player != null && player.getVehicle() instanceof GuardianDragon dragon && dragon.action() == DragonAction.RIDE && event.getCamera().isDetached()) {
+            event.getCamera().move(4.0 - event.getCamera().getMaxZoom(RIDER_ZOOM), 1.5, 0.0);
+        }
+    }
+
     /** The blink of an eye between the void and the island. */
     static void renderFlash(ForgeGui gui, GuiGraphics graphics, float partialTick, int width, int height) {
+        float night = Mth.lerp(partialTick, darkBefore, dark);
+        if (night > 0.0F) {
+            graphics.fill(0, 0, width, height, Math.round(255.0F * night) << 24 | 0x06020C);
+        }
         float strength = Mth.lerp(partialTick, flashBefore, flash);
         if (strength > 0.0F) {
             int alpha = Math.round(255.0F * Mth.clamp(strength * 1.3F, 0.0F, 1.0F));

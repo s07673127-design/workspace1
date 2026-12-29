@@ -250,3 +250,69 @@ protect|angry|Wrong island. Wrong human. Wrong dragon.|Не тот остров.
 protect_done|curious|Are you all right? Good. That one was not very tasty.|Всё хорошо? Отлично. А вот это было не слишком вкусно.
 called|happy|You called, and here I am. I was barely halfway across the sky.|Ты зовёшь, и вот я здесь. Я была всего лишь на другом конце неба.
 called|curious|Yes? I hope it is something interesting.|Да? Надеюсь, что-то интересное.
+sit_down|happy|I will sit for a while. My feet are older than your kingdoms.|Посижу немного. Мои лапы старше ваших королевств.
+sit_down|neutral|Come, sit with me. The void looks better from down here.|Садись рядом. Отсюда пустота красивее.
+sit_down|curious|Do I sit like your dogs? I have seen drawings.|Я сижу, как ваши собаки? Я видела рисунки.
+plant|happy|A little chorus, right here. This island was always too empty.|Немного хоруса, прямо здесь. На этом острове всегда было пусто.
+plant|neutral|Grow, little one. I will be hungry later.|Расти, малыш. Позже я проголодаюсь.
+plant|curious|You farm wheat. I farm chorus. We are not so different.|Вы растите пшеницу. Я ращу хорус. Мы не так уж отличаемся.
+eat|happy|Mm. Sweet, sour, and slightly somewhere else.|М-м. Сладко, кисло и немного где-то ещё.
+eat|curious|Excuse me. Dragon at dinner.|Прошу прощения. Дракон обедает.
+eat|happy|Chorus fruit. The only meal that tries to leave.|Плод хоруса. Единственный обед, который пытается сбежать.
+eat|happy|Crunchy. Just as my mother used to grow them.|Хрустит. Совсем как те, что растила моя мать.
+share|happy|Here, one for you. Do not teleport into a wall.|Держи, это тебе. Только не телепортируйся в стену.
+share|happy|I saved you a piece. That is what friends do, yes?|Я оставила тебе кусочек. Так делают друзья, да?
+bored|curious|I am bored. You are small, and close. Come here!|Мне скучно. Ты маленький человек, и ты рядом. Иди сюда!
+bored|happy|Ten thousand years of silence. I demand entertainment.|Десять тысяч лет тишины. Я требую развлечений.
+bored|curious|You look busy. Let me fix that.|У тебя занятой вид. Сейчас исправлю.
+play_yes|happy|Finally! Up you go.|Наконец-то! Поднимаю.
+play_yes|happy|I hoped you would ask. Hold on.|Я надеялась, что ты попросишь. Держись.
+play_lick|happy|You have dust on your nose. There. Gone.|У тебя пыль на носу. Вот. Всё.
+play_lick|happy|Ha! Your hair stands up now. It suits you.|Ха! Теперь волосы торчат. Тебе идёт.
+play_lick|curious|Do not make that face. It was only one lick.|Не делай такое лицо. Я лизнула всего один раз.
+joke|happy|Why did the Enderman stay at home? He did not want to be seen.|Почему эндермен остался дома? Не хотел, чтобы его видели.
+joke|curious|What do you call a creeper at a birthday party? Uninvited.|Как назвать крипера на дне рождения? Незваный.
+joke|happy|A skeleton walks into a cave. No guts, but he does it anyway.|Скелет заходит в пещеру. Храбрости в нём ни на грош, а он всё равно идёт.
+joke|happy|I could drop you now. That is the joke. You should see your face.|Я могла бы сейчас тебя уронить. Это шутка. Жаль, ты не видишь своё лицо.
+joke|curious|How many humans does it take to defeat a dragon? I do not know. They never came back to tell me.|Сколько людей нужно, чтобы победить дракона? Не знаю. Никто не вернулся рассказать.
+joke|happy|You are so light. Do you eat at all, or only collect cobblestone?|Какой ты лёгкий человек. Ты вообще ешь или только собираешь булыжник?
+rps_start|happy|Rock, paper, scissors! Choose well. I have had ten thousand years of practice.|Камень, ножницы, бумага! Выбирай с умом. Я тренируюсь десять тысяч лет.
+rps_start|curious|Let us play. Rock, paper, or scissors? No peeking at my claws.|Сыграем. Камень, ножницы или бумага? На когти не смотреть.
+rps_win|happy|I win! The dragon always wins. Again?|Я победила! Дракон всегда побеждает. Ещё раз?
+rps_win|happy|Ha! Mine. Do not cry, little one. Once more?|Ха! Моя взяла. Не плачь, малявка. Ещё разок?
+rps_lose|curious|What? You won? You looked at my claws!|Что? Победа твоя? Ты смотришь на мои когти!
+rps_lose|sad|Beaten by a human. Tell nobody. Again!|Проиграла человеку. Никому не говори. Ещё раз!
+rps_draw|curious|The same! Do you read my mind?|Одинаково! Ты читаешь мои мысли?
+rps_draw|happy|A draw. Great minds, great claws. Again.|Ничья. Великие умы, великие когти. Ещё раз.
+play_done|happy|Down you go. Thank you. That was fun.|Опускаю. Спасибо. Было весело.
+play_done|happy|Enough for today. My bad mood is gone.|На сегодня хватит. Скуки как не бывало.
+rest_ask|protective|You have been awake for far too long. Come and rest with me.|Ты слишком долго не спишь. Пойдём, отдохни со мной.
+rest_ask|happy|Your eyes are closing, little one. Rest under my wing for a while?|У тебя глаза закрываются, малявка. Отдохнёшь под моим крылом?
+rest_yes|happy|Good. My wing is warmer than any bed.|Хорошо. Моё крыло теплее любой постели.
+rest_yes|happy|A wise answer. Come, I will carry you.|Мудрый ответ. Иди сюда, я отнесу тебя.
+rest_force|protective|That was not really a question. Up you go!|На самом деле это был не вопрос. Поднимаю!
+rest_force|happy|No? Then I will carry you. Dragons are very stubborn.|Нет? Тогда я тебя унесу. Драконы очень упрямы.
+rest_down|happy|There. My wing is your blanket. Sleep now.|Вот так. Моё крыло тебе одеяло. Теперь спи.
+rest_down|neutral|Close your eyes. Nothing in this world gets past me.|Закрой глаза. Мимо меня здесь никто не пройдёт.
+rest_wake|happy|Good morning, little one. You snore. I did not mind.|Доброе утро, малявка. Ты храпишь. Мне не мешало.
+rest_wake|happy|Awake? You look better already.|Уже не спишь? Выглядишь куда лучше.
+rest_leave|sad|Up already? As you wish. The blanket stays here.|Уже встаёшь? Как хочешь. Одеяло остаётся здесь.
+ride_up|happy|Climb on. Hold the spikes, not the wings.|Забирайся. Держись за шипы, не за крылья.
+ride_up|happy|You are the first human on my back. Make it worth it.|Ты первый человек на моей спине. Не подведи.
+ride_talk|happy|Faster? I can go faster!|Быстрее? Я могу быстрее!
+ride_talk|happy|Look at that! All of it is ours today.|Смотри! Сегодня всё это наше.
+ride_talk|curious|Are you still up there? You weigh nothing.|Ты там ещё? Я тебя совсем не чувствую.
+ride_talk|neutral|I have flown here alone for so long. This is better.|Я так долго летала здесь одна. Так лучше.
+ride_down|happy|Down we go. Mind the last step.|Снижаемся. Осторожно, последняя ступенька.
+ride_down|happy|A good flight. Come back soon.|Хороший полёт. Возвращайся скорее.
+ride_nowhere|curious|Here? There is nothing below us! Find me some ground first.|Здесь? Под нами ничего нет! Сначала найди мне землю.
+ride_soon|neutral|My wings are getting heavy. Not much longer, little one.|Крылья тяжелеют. Осталось недолго, малявка.
+ride_tired|sad|I am exhausted. An hour in the air, and I am not young. We are going home, and we are going to sleep.|Я выбилась из сил. Час в воздухе, а я не молода. Мы летим домой и ложимся спать.
+ride_tired|sad|Enough. I cannot feel my wings. I need sleep, and you are coming with me.|Хватит. Я не чувствую крыльев. Мне нужен сон, и ты идёшь со мной.
+ride_no|sad|Not now. I am too tired to fly. Let me sleep first.|Не сейчас. Я слишком устала, чтобы летать. Дай мне сначала поспать.
+song_gift|happy|I made a song once. Take it. Play it, and I may dance.|Когда-то я сочинила песню. Возьми. Включи её, и я, может быть, станцую.
+dance|happy|My song! Stand back. I need room.|Моя песня! Отойди. Мне нужно место.
+dance|happy|Oh, I cannot stand still when I hear this!|Ох, не могу стоять спокойно, когда слышу это!
+dance|happy|Watch closely. No dragon has danced for ten thousand years.|Смотри внимательно. Драконы не танцевали десять тысяч лет.
+dance_done|happy|Did you see that? My tail still has rhythm.|Видишь? Мой хвост ещё чувствует ритм.
+dance_done|curious|Do not tell the Endermen. They think I am serious.|Не говори эндерменам. Они считают меня серьёзной.

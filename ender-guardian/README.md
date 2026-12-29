@@ -1,4 +1,4 @@
-# Ender Guardian 1.1.0
+# Ender Guardian 1.2.0
 
 Minecraft 1.20.1, Forge 47.4 or newer. The Ender Dragon becomes a character with a voice, trust, quests, protection, a rescue
 from the void and healing.
@@ -18,7 +18,7 @@ from the void and healing.
 | Acquaintance | 15 | simple quests, talks now and then |
 | Trusted | 35 | tells her name, warns of danger |
 | Ally | 60 | attacks what hunts the player, flies along |
-| Guardian | 90 | shields with her wings, catches the player above the void and teleports back to the island |
+| Guardian | 90 | shields with her wings, catches the player above the void and teleports back to the island, lets the player ride on her back |
 
 From the first peaceful word on she heals at every level: one gentle lick from half health up, three licks below that. Asking her
 works at any time. "Wait here" makes her stay, "Get some sleep" lets her lie down; she also falls asleep by herself. Whoever hits her
@@ -27,6 +27,20 @@ be switched off with `firstPersonScenes` in the client configuration.
 
 There are 21 quests in `data/enderguardian/quests`; a data pack can change them. Choosing war starts the vanilla boss fight for
 the whole world. After her death four end crystals bring her back, and she meets everybody anew.
+
+## Life with her
+
+- She sits down when she has nothing to do, plants up to six chorus plants on the main island and eats from them.
+- From "Trusted" on she lifts the player with her front limbs when she is bored: a lick, a joke, or rock, paper, scissors.
+- Guardians can ride her (`H`, "Let us do something together"): look and move to steer, jump to rise, sneak to land. After an hour in the
+  air she is exhausted, carries the rider to the island and sleeps; until she has slept she does not fly anybody.
+- Now and then she demands that a guardian takes a nap under her wing. "No" is not accepted, but sneaking always ends the nap, the
+  game and the flight.
+- She gives the player the music disc "Ender Song" when asked about songs, and dances to it beside a jukebox. The disc can also be
+  crafted: any music disc, four chorus fruits, four popped chorus fruits.
+
+Times can be changed in `serverconfig/enderguardian-server.toml` (`playPause`, `restMinutes`, `mealPause`, `plantChorus`, `rideMinutes`,
+`rideSpeed`).
 
 ## Tests
 

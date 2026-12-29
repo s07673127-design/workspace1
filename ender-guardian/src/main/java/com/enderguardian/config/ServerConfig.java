@@ -15,6 +15,13 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue SHIELD_COOLDOWN;
     public static final ForgeConfigSpec.IntValue IDLE_TALK;
 
+    public static final ForgeConfigSpec.IntValue PLAY_PAUSE;
+    public static final ForgeConfigSpec.IntValue REST_MINUTES;
+    public static final ForgeConfigSpec.IntValue MEAL_PAUSE;
+    public static final ForgeConfigSpec.BooleanValue PLANT_CHORUS;
+    public static final ForgeConfigSpec.IntValue RIDE_MINUTES;
+    public static final ForgeConfigSpec.DoubleValue RIDE_SPEED;
+
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         TRUST_FACTOR = builder.comment("Multiplies all trust that is gained.").defineInRange("trustFactor", 1.0, 0.1, 10.0);
@@ -29,6 +36,16 @@ public final class ServerConfig {
                 .defineInRange("shieldCooldown", 60, 0, 86400);
         IDLE_TALK = builder.comment("Average number of seconds between remarks she makes on her own. 0 turns them off.")
                 .defineInRange("idleTalk", 240, 0, 86400);
+        PLAY_PAUSE = builder.comment("Average number of seconds until she is bored and lifts a trusted player to play. 0: only when asked.")
+                .defineInRange("playPause", 420, 0, 86400);
+        REST_MINUTES = builder.comment("Average number of minutes until she demands that a guardian rests with her. 0: only when asked.")
+                .defineInRange("restMinutes", 30, 0, 1440);
+        MEAL_PAUSE = builder.comment("Average number of seconds between her meals. 0: she never eats and never plants anything.")
+                .defineInRange("mealPause", 240, 0, 86400);
+        PLANT_CHORUS = builder.comment("She plants up to six chorus plants on empty end stone of the main island.").define("plantChorus", true);
+        RIDE_MINUTES = builder.comment("Minutes in the air on her back until she is exhausted, carries the rider home and sleeps. 0: never.")
+                .defineInRange("rideMinutes", 60, 0, 1440);
+        RIDE_SPEED = builder.comment("Speed with a rider, in blocks per tick.").defineInRange("rideSpeed", 1.1, 0.2, 3.0);
         SPEC = builder.build();
     }
 

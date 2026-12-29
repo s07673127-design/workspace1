@@ -24,6 +24,15 @@ public final class DragonPose {
     public float heal;
     public float shield;
     public float sleep;
+    public float sit;
+    public float eat;
+    public float play;
+    public float playLick;
+    public float ride;
+    public float rest;
+    public float dance;
+    /** Ticks since the dance began; ten are one beat. */
+    public float dancing;
     /** Way of the tongue from 0 to 1 and number of the lick, see {@link com.enderguardian.entity.Licks}. */
     public float stroke;
     public int lick;

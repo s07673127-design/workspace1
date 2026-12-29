@@ -20,6 +20,8 @@ public final class DragonModel {
     /** Neck of the sleeping dragon: down to the ground, then around to her side. */
     private static final float[] ASLEEP = {0.52F, 0.22F, -0.14F, -0.24F, -0.22F, -0.10F};
     private static final float SLEEP_DROP = 1.2F;
+    /** Ticks of a beat of the song she dances to. */
+    private static final float BEAT = 10.0F;
     private static final float BODY_HEIGHT = 1.9F;
 
     /** The parts that exist once on each side; side is 1 on the right and -1 on the left. */
@@ -78,12 +80,17 @@ public final class DragonModel {
         float hover = air * (1.0F - pose.speed);
         float breath = Mth.sin(pose.age * 0.07F);
         bodyPitch = air * pose.pitch - hover * 0.42F - pose.hold * 0.18F - pose.roar * air * 0.25F;
+        bodyPitch = bodyPitch * (1.0F - pose.ride * 0.65F) - pose.ground * (pose.dance * 0.95F + pose.play * 0.80F + pose.sit * 0.55F);
         bodyRoll = pose.roll * air;
         float beat = Mth.sin(pose.flap);
         bodyRise = -beat * air * (0.12F + 0.22F * (1.0F - pose.speed)) + pose.walk * Mth.abs(Mth.sin(pose.stride)) * 0.06F
                 + pose.sleep * SLEEP_DROP;
+        float beats = pose.dancing / BEAT * Mth.PI;
+        bodyRise = bodyRise * (1.0F - pose.ride * 0.8F) + pose.ground * (pose.sit * 0.22F + pose.play * 0.10F - pose.dance * (0.42F + 0.10F * Mth.abs(Mth.sin(beats))));
         chest.yScale = 1.0F + breath * (0.008F + pose.sleep * 0.03F);
         chest.zRot = pose.walk * Mth.sin(pose.stride) * 0.04F;
+        chest.zRot += pose.dance * Mth.sin(beats) * 0.12F;
+        chest.yRot = pose.dance * Mth.sin(beats * 0.5F) * 0.16F;
         hips.zRot = -chest.zRot * 1.5F;
         hips.xRot = hover * 0.12F;
         neckAndHead(pose, air, breath);
@@ -112,12 +119,38 @@ public final class DragonModel {
             neck[i].xRot = mix(pose.sleep, neck[i].xRot, ASLEEP[i]);
             neck[i].yRot = mix(pose.sleep, neck[i].yRot, 0.24F);
         }
+        // Sitting or on her hind legs the neck still rises, and the head looks ahead or down at whoever she holds.
+        float upright = pose.ground * Math.max(pose.dance, Math.max(pose.play, pose.sit));
+        neck[0].xRot += upright * -bodyPitch * 0.75F;
+        neck[0].xRot -= pose.play * 0.22F;
+        neck[1].xRot += pose.playLick * 0.14F;
+        neck[2].xRot += pose.playLick * 0.12F;
+        neck[3].xRot += pose.playLick * 0.04F;
+        if (pose.dance > 0.0F) {
+            float beats = pose.dancing / BEAT * Mth.PI;
+            for (int i = 0; i < NECK; i++) {
+                neck[i].zRot += pose.dance * Mth.sin(beats - i * 0.35F) * 0.09F;
+                neck[i].xRot += pose.dance * Mth.sin(beats * 2.0F - i * 0.4F) * 0.03F;
+            }
+        }
+        // Low and straight ahead, so that a rider can see where they fly.
+        for (int i = 0; i < NECK; i++) {
+            neck[i].xRot = mix(pose.ride, neck[i].xRot, i == 0 ? 0.30F : i < 3 ? 0.04F : -0.08F);
+            neck[i].yRot *= 1.0F - pose.ride * 0.6F;
+        }
+        // Down to the chorus plant and back, chewing.
+        for (int i = 0; i < 3; i++) {
+            neck[i].xRot += pose.eat * (0.10F + 0.03F * Mth.sin(pose.age * 0.16F));
+        }
         float talk = pose.mouth;
         head.xRot = mix(straight, pose.lookPitch + level * 0.4F + (proud - 1.0F) * -0.12F, pose.lookPitch * 0.15F) + Mth.sin(pose.age * 0.23F) * 0.03F * Math.min(1.0F, talk * 3.0F)
                 - pose.roar * 0.55F + pose.sad * 0.22F;
         head.yRot = yaw * mix(straight, 0.31F, 0.05F);
         head.zRot = pose.curious * 0.26F + pose.gaze * 0.12F + Mth.sin(pose.age * 0.11F) * 0.04F * pose.happy;
         jaw.xRot = 0.03F + talk * 0.42F + pose.roar * 0.85F + pose.bite * 0.75F + pose.angry * 0.10F + pose.heal * 0.38F;
+        jaw.xRot += pose.eat * (0.22F + 0.20F * Mth.sin(pose.age * 0.75F));
+        head.xRot += pose.play * 0.16F + pose.eat * 0.05F * Mth.sin(pose.age * 0.75F);
+        head.zRot += pose.dance * Mth.sin(pose.dancing / BEAT * Mth.PI) * 0.16F;
         lick(pose);
         head.xRot = mix(pose.sleep, head.xRot, 0.02F);
         head.yRot = mix(pose.sleep, head.yRot, 0.15F);
@@ -127,14 +160,16 @@ public final class DragonModel {
 
     /** First from the chin to the forehead, then over the cheek, last over the top of the head. */
     private void lick(DragonPose pose) {
-        float out = Mth.sin(pose.stroke * Mth.PI) * pose.heal;
-        float sweep = Mth.sin(pose.stroke * Mth.TWO_PI) * pose.heal;
+        float licking = Math.max(pose.heal, pose.playLick);
+        float out = Mth.sin(pose.stroke * Mth.PI) * licking;
+        float sweep = Mth.sin(pose.stroke * Mth.TWO_PI) * licking;
+        jaw.xRot += pose.playLick * 0.38F;
         // The mouth is at eye level and wide open, so that whoever is licked sees her face and her tongue.
         neck[0].xRot -= pose.heal * 0.05F;
         jaw.xRot += out * 0.16F;
         tongue.z -= out * 4.0F;
         tongue.zScale = 1.0F + out * 1.35F;
-        tongue.xScale = 1.0F + pose.heal * 0.35F;
+        tongue.xScale = 1.0F + licking * 0.35F;
         tongue.xRot = -out * 0.30F + sweep * 0.28F;
         switch (pose.lick) {
             case 0 -> head.xRot += sweep * 0.12F;
@@ -161,6 +196,11 @@ public final class DragonModel {
             float rest = i == 0 ? -0.62F : i == 1 ? -0.25F : i < 5 ? 0.13F : i == 5 ? 0.20F : i == 6 ? 0.12F : 0.03F;
             float fly = Mth.sin(pose.flap - i * 0.5F) * 0.05F - pose.speed * 0.01F - (1.0F - pose.speed) * 0.05F;
             tail[i].xRot = mix(air, rest, fly) + pose.tailPitch[i];
+            if (i == 0) {
+                // Upright she still leaves the tail on the ground.
+                tail[i].xRot += pose.ground * (pose.dance + pose.play + pose.sit) * -bodyPitch * 0.8F;
+            }
+            tail[i].yRot += pose.dance * Mth.sin(pose.dancing / BEAT * Mth.PI - i * 0.45F) * 0.13F;
             float lying = i == 0 ? -0.30F : i == 1 ? -0.05F : i == 2 ? 0.22F : i == 3 ? 0.13F : 0.0F;
             tail[i].xRot = mix(pose.sleep, tail[i].xRot, lying);
             tail[i].yRot = mix(pose.sleep, tail[i].yRot, 0.24F + wave * 0.01F);
@@ -183,6 +223,14 @@ public final class DragonModel {
         side.shin.xRot = mix(air, backLift * 0.50F, 0.35F + hover * 0.25F);
         side.foot.xRot = mix(air, -backLift * 0.25F, 0.75F);
         side.arm.zRot = s * 0.04F;
+        // On her haunches: the hind legs fold under her, the front limbs stay straight.
+        float haunches = pose.ground * Math.min(1.0F, pose.sit + pose.play);
+        side.thigh.xRot = mix(haunches, side.thigh.xRot, -1.32F - bodyPitch);
+        side.thigh.yRot = s * haunches * 0.22F;
+        side.shin.xRot = mix(haunches, side.shin.xRot, 1.38F);
+        side.foot.xRot = mix(haunches, side.foot.xRot, -0.06F);
+        side.arm.xRot = mix(pose.ground * pose.sit, side.arm.xRot, -bodyPitch + 0.03F);
+        dance(side, pose);
         side.arm.xRot = mix(pose.sleep, side.arm.xRot, 0.75F);
         side.forearm.xRot = mix(pose.sleep, side.forearm.xRot, -2.25F);
         side.hand.xRot = mix(pose.sleep, side.hand.xRot, 1.45F);
@@ -194,8 +242,36 @@ public final class DragonModel {
         side.forearm.xRot = mix(grab, side.forearm.xRot, mix(pose.hold, -0.25F, -0.42F));
         side.hand.xRot = mix(grab, side.hand.xRot, mix(pose.hold, -0.7F, 0.25F));
         side.arm.yRot = grab * s * mix(pose.hold, -0.12F, 0.20F);
-        side.forearm.zRot = pose.hold * -s * 0.10F;
-        side.hand.zRot = pose.hold * -s * 0.55F;
+        side.forearm.zRot += pose.hold * -s * 0.10F;
+        side.hand.zRot += pose.hold * -s * 0.55F;
+        // Held up in front of her face.
+        side.arm.xRot = mix(pose.play, side.arm.xRot, -1.26F - bodyPitch);
+        side.forearm.xRot = mix(pose.play, side.forearm.xRot, -0.22F);
+        side.hand.xRot = mix(pose.play, side.hand.xRot, 0.20F);
+        side.arm.yRot += pose.play * s * 0.16F;
+        side.hand.zRot += pose.play * -s * 0.50F;
+    }
+
+    /** Upright on her hind legs, both front limbs wide open: they wave in turn, and she steps from one foot to the other. */
+    private void dance(Side side, DragonPose pose) {
+        int s = side.side;
+        float weight = pose.ground * pose.dance;
+        if (weight <= 0.0F) {
+            return;
+        }
+        float beats = pose.dancing / BEAT * Mth.PI;
+        float wave = Mth.sin(beats + (s > 0 ? 0.0F : Mth.PI));
+        float step = Math.max(0.0F, wave);
+        side.arm.xRot = mix(weight, side.arm.xRot, -bodyPitch * 0.35F);
+        side.arm.zRot = mix(weight, side.arm.zRot, s * (1.52F + wave * 0.42F));
+        side.forearm.xRot = mix(weight, side.forearm.xRot, -0.12F);
+        side.forearm.zRot = weight * s * (0.18F + Mth.sin(beats - 0.7F + (s > 0 ? 0.0F : Mth.PI)) * 0.40F);
+        side.hand.xRot = mix(weight, side.hand.xRot, 0.0F);
+        side.hand.zRot = weight * s * (-0.55F + Mth.sin(beats - 1.4F + (s > 0 ? 0.0F : Mth.PI)) * 0.35F);
+        side.thigh.xRot = mix(weight, side.thigh.xRot, -bodyPitch - 0.12F - step * 0.42F);
+        side.thigh.zRot = weight * s * 0.10F;
+        side.shin.xRot = mix(weight, side.shin.xRot, 0.20F + step * 0.75F);
+        side.foot.xRot = mix(weight, side.foot.xRot, -0.08F - step * 0.20F);
     }
 
     private void wing(Side side, DragonPose pose, float air, float beat) {
@@ -218,6 +294,20 @@ public final class DragonModel {
         middle = mix(pose.shield, middle, -0.75F);
         tip = mix(pose.shield, tip, -0.70F);
         sweep = mix(pose.shield, sweep, -0.85F);
+        // While she dances the wings hang half open behind her.
+        float show = pose.ground * pose.dance;
+        open = Math.max(open, show * 0.75F);
+        up = mix(show, up, 0.10F + Mth.sin(pose.dancing / BEAT * Mth.PI + (s > 0 ? 0.0F : Mth.PI)) * 0.16F);
+        middle = mix(show, middle, -0.35F);
+        tip = mix(show, tip, -0.40F);
+        sweep = mix(show, sweep, 0.55F);
+        // The wing on the side of her guest is a blanket.
+        float blanket = s > 0 ? pose.rest : 0.0F;
+        open = Math.max(open, blanket * 0.80F);
+        up = mix(blanket, up, -0.12F);
+        middle = mix(blanket, middle, -0.22F);
+        tip = mix(blanket, tip, -0.25F);
+        sweep = mix(blanket, sweep, -0.35F);
         // Standing: the bones fold into a Z beside the body, the skin hangs down and gathers.
         side.wing.xRot = mix(open, -1.32F + raise * 0.3F, 0.0F);
         side.wing.yRot = s * mix(open, 0.98F - raise * 0.6F, sweep);

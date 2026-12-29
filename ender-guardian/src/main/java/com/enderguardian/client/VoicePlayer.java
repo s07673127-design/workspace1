@@ -146,7 +146,8 @@ final class VoicePlayer {
         int wide = Math.max(font.width(packet.speaker()), lines.stream().mapToInt(font::width).max().orElse(0)) + 16;
         int tall = lines.size() * 10 + 17;
         int x = (width - wide) / 2;
-        int y = height - 74 - tall;
+        // Above the hint over the hotbar, which moves up with the hearts of whoever carries the player.
+        int y = height - Math.max(74, Math.max(gui.leftHeight, gui.rightHeight) + 24) - tall;
         graphics.fill(x, y, x + wide, y + tall, alpha * 5 / 8 << 24 | 0x0C0716);
         graphics.fill(x, y, x + 2, y + tall, alpha << 24 | GuardianGui.VIOLET & 0xFFFFFF);
         graphics.drawString(font, packet.speaker(), x + 8, y + 4, alpha << 24 | GuardianGui.GOLD & 0xFFFFFF);

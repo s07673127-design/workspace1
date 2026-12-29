@@ -14,7 +14,7 @@ public final class Licks {
     }
 
     public static int count(DragonAction action) {
-        return action == DragonAction.HEAL ? 3 : action == DragonAction.LICK ? 1 : 0;
+        return action == DragonAction.HEAL ? 3 : action == DragonAction.LICK || action == DragonAction.PLAY_LICK ? 1 : 0;
     }
 
     public static int length(DragonAction action) {

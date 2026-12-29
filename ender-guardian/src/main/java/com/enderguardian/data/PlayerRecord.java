@@ -38,7 +38,12 @@ public final class PlayerRecord {
     /** Her question was already heard once. */
     public static final String ASKED = "asked";
 
+    /** She has demanded a nap or played with the player before; the first time has to wait a little. */
+    public static final String RESTS = "rests";
+    public static final String PLAYS = "plays";
+
     private int trust;
+    private int flown;
     private final Set<String> flags = new LinkedHashSet<>();
     private final Map<ResourceLocation, QuestProgress> quests = new LinkedHashMap<>();
     private final Set<ResourceLocation> completed = new LinkedHashSet<>();
@@ -56,6 +61,23 @@ public final class PlayerRecord {
         int before = trust;
         trust = Mth.clamp(value, 0, TrustLevel.MAX);
         return trust - before;
+    }
+
+    /** Ticks in the air on her back since she slept the last time. */
+    public int flown() {
+        return flown;
+    }
+
+    public int fly() {
+        return ++flown;
+    }
+
+    public void setFlown(int ticks) {
+        flown = ticks;
+    }
+
+    public void refresh() {
+        flown = 0;
     }
 
     public TrustLevel level() {
@@ -132,6 +154,7 @@ public final class PlayerRecord {
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Trust", trust);
+        tag.putInt("Flown", flown);
         tag.put("Flags", strings(flags));
         tag.put("Seen", strings(seen));
         ListTag done = new ListTag();
@@ -153,6 +176,7 @@ public final class PlayerRecord {
     static PlayerRecord load(CompoundTag tag) {
         PlayerRecord record = new PlayerRecord();
         record.setTrust(tag.getInt("Trust"));
+        record.flown = tag.getInt("Flown");
         record.flags.addAll(strings(tag, "Flags"));
         record.seen.addAll(strings(tag, "Seen"));
         strings(tag, "Completed").forEach(id -> record.completed.add(ResourceLocation.parse(id)));

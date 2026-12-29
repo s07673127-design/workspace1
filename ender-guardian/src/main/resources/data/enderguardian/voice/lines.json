@@ -1300,5 +1300,327 @@
       "mood": "neutral",
       "ticks": 50
     }
+  ],
+  "sit_down": [
+    {
+      "mood": "happy",
+      "ticks": 74
+    },
+    {
+      "mood": "neutral",
+      "ticks": 69
+    },
+    {
+      "mood": "curious",
+      "ticks": 61
+    }
+  ],
+  "plant": [
+    {
+      "mood": "happy",
+      "ticks": 78
+    },
+    {
+      "mood": "neutral",
+      "ticks": 55
+    },
+    {
+      "mood": "curious",
+      "ticks": 71
+    }
+  ],
+  "eat": [
+    {
+      "mood": "happy",
+      "ticks": 62
+    },
+    {
+      "mood": "curious",
+      "ticks": 45
+    },
+    {
+      "mood": "happy",
+      "ticks": 63
+    },
+    {
+      "mood": "happy",
+      "ticks": 57
+    }
+  ],
+  "share": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 64
+    }
+  ],
+  "bored": [
+    {
+      "mood": "curious",
+      "ticks": 63
+    },
+    {
+      "mood": "happy",
+      "ticks": 73
+    },
+    {
+      "mood": "curious",
+      "ticks": 46
+    }
+  ],
+  "play_yes": [
+    {
+      "mood": "happy",
+      "ticks": 36
+    },
+    {
+      "mood": "happy",
+      "ticks": 45
+    }
+  ],
+  "play_lick": [
+    {
+      "mood": "happy",
+      "ticks": 56
+    },
+    {
+      "mood": "happy",
+      "ticks": 54
+    },
+    {
+      "mood": "curious",
+      "ticks": 58
+    }
+  ],
+  "joke": [
+    {
+      "mood": "happy",
+      "ticks": 71
+    },
+    {
+      "mood": "curious",
+      "ticks": 69
+    },
+    {
+      "mood": "happy",
+      "ticks": 82
+    },
+    {
+      "mood": "happy",
+      "ticks": 74
+    },
+    {
+      "mood": "curious",
+      "ticks": 117
+    },
+    {
+      "mood": "happy",
+      "ticks": 84
+    }
+  ],
+  "rps_start": [
+    {
+      "mood": "happy",
+      "ticks": 102
+    },
+    {
+      "mood": "curious",
+      "ticks": 88
+    }
+  ],
+  "rps_win": [
+    {
+      "mood": "happy",
+      "ticks": 59
+    },
+    {
+      "mood": "happy",
+      "ticks": 56
+    }
+  ],
+  "rps_lose": [
+    {
+      "mood": "curious",
+      "ticks": 50
+    },
+    {
+      "mood": "sad",
+      "ticks": 66
+    }
+  ],
+  "rps_draw": [
+    {
+      "mood": "curious",
+      "ticks": 43
+    },
+    {
+      "mood": "happy",
+      "ticks": 59
+    }
+  ],
+  "play_done": [
+    {
+      "mood": "happy",
+      "ticks": 52
+    },
+    {
+      "mood": "happy",
+      "ticks": 55
+    }
+  ],
+  "rest_ask": [
+    {
+      "mood": "protective",
+      "ticks": 65
+    },
+    {
+      "mood": "happy",
+      "ticks": 77
+    }
+  ],
+  "rest_yes": [
+    {
+      "mood": "happy",
+      "ticks": 49
+    },
+    {
+      "mood": "happy",
+      "ticks": 52
+    }
+  ],
+  "rest_force": [
+    {
+      "mood": "protective",
+      "ticks": 53
+    },
+    {
+      "mood": "happy",
+      "ticks": 68
+    }
+  ],
+  "rest_down": [
+    {
+      "mood": "happy",
+      "ticks": 54
+    },
+    {
+      "mood": "neutral",
+      "ticks": 64
+    }
+  ],
+  "rest_wake": [
+    {
+      "mood": "happy",
+      "ticks": 66
+    },
+    {
+      "mood": "happy",
+      "ticks": 41
+    }
+  ],
+  "rest_leave": [
+    {
+      "mood": "sad",
+      "ticks": 68
+    }
+  ],
+  "ride_up": [
+    {
+      "mood": "happy",
+      "ticks": 54
+    },
+    {
+      "mood": "happy",
+      "ticks": 63
+    }
+  ],
+  "ride_talk": [
+    {
+      "mood": "happy",
+      "ticks": 41
+    },
+    {
+      "mood": "happy",
+      "ticks": 49
+    },
+    {
+      "mood": "curious",
+      "ticks": 46
+    },
+    {
+      "mood": "neutral",
+      "ticks": 69
+    }
+  ],
+  "ride_down": [
+    {
+      "mood": "happy",
+      "ticks": 45
+    },
+    {
+      "mood": "happy",
+      "ticks": 40
+    }
+  ],
+  "ride_nowhere": [
+    {
+      "mood": "curious",
+      "ticks": 75
+    }
+  ],
+  "ride_soon": [
+    {
+      "mood": "neutral",
+      "ticks": 68
+    }
+  ],
+  "ride_tired": [
+    {
+      "mood": "sad",
+      "ticks": 138
+    },
+    {
+      "mood": "sad",
+      "ticks": 96
+    }
+  ],
+  "ride_no": [
+    {
+      "mood": "sad",
+      "ticks": 79
+    }
+  ],
+  "song_gift": [
+    {
+      "mood": "happy",
+      "ticks": 69
+    }
+  ],
+  "dance": [
+    {
+      "mood": "happy",
+      "ticks": 46
+    },
+    {
+      "mood": "happy",
+      "ticks": 51
+    },
+    {
+      "mood": "happy",
+      "ticks": 80
+    }
+  ],
+  "dance_done": [
+    {
+      "mood": "happy",
+      "ticks": 57
+    },
+    {
+      "mood": "curious",
+      "ticks": 60
+    }
   ]
 }

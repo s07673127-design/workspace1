@@ -29,6 +29,9 @@ final class Companion implements Behaviour {
     private Mood mood = Mood.CIRCLE;
     private int time;
     private int called;
+    /** Ticks she has been standing in one place. */
+    private int standing;
+    private boolean wantsToSit;
     private double angle;
     private boolean mumbled;
 
@@ -104,6 +107,11 @@ final class Companion implements Behaviour {
         mood = next;
         time = ticks;
         spot = null;
+        standing = 0;
+        wantsToSit = dragon.getRandom().nextInt(3) > 0;
+        if (dragon.action() == DragonAction.SIT) {
+            dragon.act(DragonAction.NONE, 0);
+        }
     }
 
     @Override
@@ -117,6 +125,9 @@ final class Companion implements Behaviour {
     @Override
     public void stop() {
         wake(null);
+        if (dragon.action() == DragonAction.SIT && !DialogueService.isTalking(dragon)) {
+            dragon.act(DragonAction.NONE, 0);
+        }
         mood = Mood.SIT;
     }
 
@@ -142,6 +153,7 @@ final class Companion implements Behaviour {
                 spot = dragon.isGrounded() ? dragon.position() : Spots.beside(dragon, player, Spots.from(player, dragon), 10.0);
             }
             dragon.landAt(spot, 0.8);
+            settle(player, true);
         } else if (--time <= 0 && !escort && level.atLeast(TrustLevel.ACQUAINTANCE) && called == 0 && dragon.isGrounded()
                 && dragon.getRandom().nextInt(5) == 0 && Protect.threats(player, 24.0).isEmpty()) {
             sleep(player);
@@ -207,6 +219,18 @@ final class Companion implements Behaviour {
         }
         if (dragon.landAt(spot, away > 30.0 ? 1.6 : 0.8) && !dragon.isGrounded()) {
             choose(Mood.CIRCLE, 200);
+        }
+        settle(player, wantsToSit);
+    }
+
+    /** After a moment in one place she sits down like a cat, sometimes with a remark. */
+    private void settle(ServerPlayer player, boolean sits) {
+        standing = dragon.isGrounded() ? standing + 1 : 0;
+        if (sits && standing > 50 && dragon.action() == DragonAction.NONE) {
+            dragon.act(DragonAction.SIT, 100000);
+            if (player.distanceTo(dragon) < 24.0F && dragon.getRandom().nextInt(3) == 0) {
+                Voice.remark(player, "sit_down", 300);
+            }
         }
     }
 

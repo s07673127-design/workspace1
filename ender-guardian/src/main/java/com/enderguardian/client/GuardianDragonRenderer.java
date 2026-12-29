@@ -79,7 +79,15 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         pose.heal = motion.action(DragonAction.HEAL, partialTick) + motion.action(DragonAction.LICK, partialTick);
         pose.stroke = motion.stroke(partialTick);
         pose.lick = motion.lick();
-        pose.sleep = motion.action(DragonAction.SLEEP, partialTick);
+        pose.rest = motion.action(DragonAction.REST, partialTick);
+        pose.sleep = Math.min(1.0F, motion.action(DragonAction.SLEEP, partialTick) + pose.rest);
+        pose.sit = motion.action(DragonAction.SIT, partialTick);
+        pose.eat = motion.action(DragonAction.EAT, partialTick);
+        pose.playLick = motion.action(DragonAction.PLAY_LICK, partialTick);
+        pose.play = Math.min(1.0F, motion.action(DragonAction.PLAY, partialTick) + pose.playLick);
+        pose.ride = motion.action(DragonAction.RIDE, partialTick);
+        pose.dance = motion.action(DragonAction.DANCE, partialTick);
+        pose.dancing = motion.acting(partialTick);
         pose.shield = motion.action(DragonAction.SHIELD, partialTick);
         pose.curious = motion.emotion(Emotion.CURIOUS, partialTick);
         pose.happy = motion.emotion(Emotion.HAPPY, partialTick);

@@ -5,9 +5,11 @@ import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.data.WorldMode;
 import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.entity.brain.Play;
 import com.enderguardian.network.GuardianNetwork;
 import com.enderguardian.quest.Quest;
 import com.enderguardian.quest.QuestService;
+import com.enderguardian.registry.ModRegistry;
 import com.enderguardian.trust.Trust;
 import com.enderguardian.trust.TrustLevel;
 import com.enderguardian.voice.Voice;
@@ -17,6 +19,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -49,6 +52,9 @@ public final class DialogueService {
         private final GuardianDragon dragon;
         private List<Choice> choices = List.of();
         private String line = "";
+        /** What closing the window means, if it is an answer. */
+        @Nullable
+        private Runnable onLeave;
 
         private Session(GuardianDragon dragon) {
             this.dragon = dragon;
@@ -62,6 +68,10 @@ public final class DialogueService {
 
     public static boolean isTalking(ServerPlayer player) {
         return SESSIONS.containsKey(player.getUUID());
+    }
+
+    public static boolean isTalking(GuardianDragon dragon) {
+        return partnerOf(dragon) != null;
     }
 
     /** One of the players who talk to her. */
@@ -78,7 +88,7 @@ public final class DialogueService {
     // ---- start and end ---------------------------------------------------------------------------------------------
 
     public static void open(ServerPlayer player, GuardianDragon dragon) {
-        if (!GuardianData.get(player.server).mode().isCalm() || !player.isAlive() || dragon.brain().rescue().isSaving(player)) {
+        if (!GuardianData.get(player.server).mode().isCalm() || !player.isAlive() || dragon.brain().rescue().isSaving(player) || player.getVehicle() == dragon) {
             return;
         }
         SESSIONS.put(player.getUUID(), new Session(dragon));
@@ -213,6 +223,10 @@ public final class DialogueService {
         if (answer == LEAVE) {
             boolean known = GuardianData.of(player).hasFlag(PlayerRecord.MET);
             SESSIONS.remove(player.getUUID());
+            if (session.onLeave != null) {
+                session.onLeave.run();
+                return;
+            }
             if (known) {
                 Voice.remark(player, "bye_" + Trust.level(player).ordinal(), 10);
             }
@@ -264,6 +278,34 @@ public final class DialogueService {
                     }
                     return;
                 }
+                case "ride" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().ride(player);
+                    }
+                    return;
+                }
+                case "rest" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().rest().begin(player, "rest_yes");
+                    }
+                    return;
+                }
+                case "play" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().play().begin(player, "play_yes");
+                    }
+                    return;
+                }
+                case "song" -> {
+                    ItemStack disc = new ItemStack(ModRegistry.ENDER_SONG.get());
+                    if (!player.getInventory().add(disc)) {
+                        player.drop(disc, false);
+                    }
+                    record.setFlag("song");
+                }
                 case "stay" -> {
                     boolean waits = !record.clearFlag(PlayerRecord.STAY);
                     if (waits) {
@@ -284,6 +326,53 @@ public final class DialogueService {
         } else {
             show(player, next);
         }
+    }
+
+    // ---- her own questions -----------------------------------------------------------------------------------------
+
+    /** A question without a node. Every answer ends the conversation unless it asks something again. */
+    private static void ask(ServerPlayer player, GuardianDragon dragon, String topic, List<Component> details, List<Choice> answers, Runnable onLeave) {
+        Session session = new Session(dragon);
+        SESSIONS.put(player.getUUID(), session);
+        speak(player, topic);
+        session.onLeave = onLeave;
+        present(player, details, answers.stream().map(answer -> new Choice(answer.label, answer.style, () -> {
+            answer.action.run();
+            if (SESSIONS.get(player.getUUID()) == session) {
+                end(player);
+            }
+        })).toList());
+    }
+
+    public static void close(ServerPlayer player) {
+        end(player);
+    }
+
+    /** "No" is an answer she does not accept, but nobody has to stay. */
+    public static void demandRest(ServerPlayer player, GuardianDragon dragon) {
+        Runnable refuse = () -> dragon.brain().rest().begin(player, "rest_force");
+        ask(player, dragon, "rest_ask", List.of(), List.of(
+                new Choice(Component.translatable("option.enderguardian.rest_yes"), DialogueView.Style.NORMAL, () -> dragon.brain().rest().begin(player, "rest_yes")),
+                new Choice(Component.translatable("option.enderguardian.rest_no"), DialogueView.Style.QUIET, refuse)), refuse);
+    }
+
+    /** Rock, paper, scissors, as often as the player wants. */
+    public static void playHands(ServerPlayer player, GuardianDragon dragon, String topic, @Nullable Play.Hand hers) {
+        List<Choice> hands = new ArrayList<>();
+        for (Play.Hand hand : Play.Hand.values()) {
+            hands.add(new Choice(hand.title(), DialogueView.Style.QUEST, () -> {
+                Play.Hand answer = Play.Hand.values()[dragon.getRandom().nextInt(3)];
+                int result = hand.against(answer);
+                if (result > 0 && GuardianData.of(player).tryCooldown("rps", player.level().getGameTime(), 300)) {
+                    Trust.change(player, 1);
+                }
+                playHands(player, dragon, result > 0 ? "rps_lose" : result < 0 ? "rps_win" : "rps_draw", answer);
+            }));
+        }
+        Runnable nothing = () -> {
+        };
+        hands.add(new Choice(Component.translatable("option.enderguardian.put_down"), DialogueView.Style.QUIET, nothing));
+        ask(player, dragon, topic, hers == null ? List.of() : List.of(Component.translatable("gui.enderguardian.her_hand", hers.title())), hands, nothing);
     }
 
     public static void makePeace(ServerPlayer player) {

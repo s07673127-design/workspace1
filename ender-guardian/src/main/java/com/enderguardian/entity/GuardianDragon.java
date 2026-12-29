@@ -52,6 +52,8 @@ public final class GuardianDragon extends Mob {
     private int lookTicks;
     @Nullable
     private Vec3 dismountAt;
+    /** Right, up and forward of a carried player, seen from her feet; glides from one hold to the next. */
+    private Vec3 seat = seatFor(DragonAction.NONE);
 
     public GuardianDragon(EntityType<? extends GuardianDragon> type, Level level) {
         super(type, level);
@@ -158,6 +160,14 @@ public final class GuardianDragon extends Mob {
         return height;
     }
 
+    /** Leaves the ground, or gets up. */
+    public void takeOff() {
+        entityData.set(GROUNDED, false);
+        if (action() == DragonAction.SIT) {
+            act(DragonAction.NONE, 0);
+        }
+    }
+
     /**
      * One tick of flight towards a point, slowing down in front of it.
      *
@@ -165,7 +175,7 @@ public final class GuardianDragon extends Mob {
      * @param careful fly around pillars and stay above the ground
      */
     public void flyTo(Vec3 target, double speed, double agility, boolean careful) {
-        entityData.set(GROUNDED, false);
+        takeOff();
         Vec3 to = target.subtract(position());
         double distance = to.length();
         Vec3 wanted = distance < 0.05 ? Vec3.ZERO : to.scale(Math.min(speed, distance * 0.14 + 0.02) / distance);
@@ -234,6 +244,9 @@ public final class GuardianDragon extends Mob {
         if (!isGrounded() || Math.abs(ground - getY()) > 1.6 || Math.abs(here - getY()) > 1.6) {
             return false;
         }
+        if (action() == DragonAction.SIT) {
+            act(DragonAction.NONE, 0);
+        }
         turn(step, 4.0F);
         if (Math.abs(Mth.wrapDegrees(yawOf(step) - getYRot())) < 50.0F) {
             setPos(getX() + step.x, Mth.lerp(0.25, getY(), here), getZ() + step.z);
@@ -278,6 +291,8 @@ public final class GuardianDragon extends Mob {
     @Override
     public void tick() {
         noPhysics = true;
+        Vec3 wanted = seatFor(action());
+        seat = isVehicle() ? seat.lerp(wanted, 0.14) : wanted;
         super.tick();
         if (level().isClientSide) {
             motion.tick(this);
@@ -316,6 +331,20 @@ public final class GuardianDragon extends Mob {
 
     // ---- carrying a player -----------------------------------------------------------------------------------------
 
+    private static Vec3 seatFor(DragonAction action) {
+        return switch (action) {
+            case RIDE -> new Vec3(0.0, 3.55, 0.35);
+            case PLAY, PLAY_LICK -> new Vec3(0.0, 2.5, 4.5);
+            case REST -> new Vec3(2.4, 0.0, 2.2);
+            default -> new Vec3(0.0, HOLD_UP, HOLD_FORWARD);
+        };
+    }
+
+    private Vec3 seatOffset() {
+        return Vec3.directionFromRotation(0.0F, getYRot()).scale(seat.z).add(Vec3.directionFromRotation(0.0F, getYRot() + 90.0F).scale(seat.x))
+                .add(0.0, seat.y, 0.0);
+    }
+
     public Vec3 holdOffset() {
         return Vec3.directionFromRotation(0.0F, getYRot()).scale(HOLD_FORWARD).add(0.0, HOLD_UP, 0.0);
     }
@@ -323,7 +352,7 @@ public final class GuardianDragon extends Mob {
     @Override
     protected void positionRider(Entity passenger, Entity.MoveFunction move) {
         if (hasPassenger(passenger)) {
-            Vec3 hold = position().add(holdOffset());
+            Vec3 hold = position().add(seatOffset());
             move.accept(passenger, hold.x, hold.y, hold.z);
             passenger.fallDistance = 0.0F;
         }
@@ -331,7 +360,7 @@ public final class GuardianDragon extends Mob {
 
     @Override
     public boolean shouldRiderSit() {
-        return false;
+        return action() == DragonAction.RIDE;
     }
 
     public void setDismountAt(@Nullable Vec3 position) {

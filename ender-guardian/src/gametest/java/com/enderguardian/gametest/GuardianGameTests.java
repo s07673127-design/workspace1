@@ -9,6 +9,7 @@ import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
 import com.enderguardian.entity.Licks;
+import com.enderguardian.entity.brain.Play;
 import com.enderguardian.quest.Quest;
 import com.enderguardian.quest.QuestManager;
 import com.enderguardian.quest.QuestService;
@@ -225,8 +226,38 @@ public final class GuardianGameTests {
                     touches++;
                 }
             }
-            check(touches == (action == DragonAction.HEAL ? 3 : action == DragonAction.LICK ? 1 : 0), action + " touches " + touches + " times");
+            check(touches == (action == DragonAction.HEAL ? 3 : action == DragonAction.LICK || action == DragonAction.PLAY_LICK ? 1 : 0), action + " touches " + touches + " times");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = EMPTY, batch = "hands")
+    public static void rockPaperScissorsIsFair(GameTestHelper helper) {
+        check(Play.Hand.ROCK.against(Play.Hand.SCISSORS) == 1 && Play.Hand.PAPER.against(Play.Hand.ROCK) == 1
+                && Play.Hand.SCISSORS.against(Play.Hand.PAPER) == 1, "A winning hand does not win");
+        for (Play.Hand mine : Play.Hand.values()) {
+            for (Play.Hand hers : Play.Hand.values()) {
+                check(mine.against(hers) == -hers.against(mine), mine + " against " + hers + " has two results");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY, batch = "saved")
+    public static void flightTimeAndGardenAreSaved(GameTestHelper helper) {
+        ServerPlayer player = visitor(helper, 95);
+        PlayerRecord record = GuardianData.of(player);
+        record.setFlown(41);
+        record.fly();
+        GuardianData data = GuardianData.get(player.server);
+        BlockPos root = PLATFORM.offset(1, 1, 1);
+        data.garden().add(root);
+        GuardianData copy = GuardianData.load(data.save(new CompoundTag()));
+        data.garden().remove(root);
+        check(copy.garden().contains(root), "She forgot her garden");
+        check(copy.record(player.getUUID()).flown() == 42, "The time in the air was lost");
+        record.refresh();
+        check(record.flown() == 0, "Sleep did not help");
+        leave(helper, player);
     }
 }

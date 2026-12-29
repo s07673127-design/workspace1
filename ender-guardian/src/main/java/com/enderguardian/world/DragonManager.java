@@ -111,7 +111,7 @@ public final class DragonManager {
 
     private static void leave() {
         if (dragon != null) {
-            dragon.brain().rescue().finish();
+            dragon.brain().releaseAll();
             dragon.discard();
             dragon = null;
         }
@@ -152,7 +152,7 @@ public final class DragonManager {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (isPresent() && event.getEntity() instanceof ServerPlayer player) {
-            dragon.brain().rescue().onLogout(player);
+            dragon.brain().onLogout(player);
         }
     }
 

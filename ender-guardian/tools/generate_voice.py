@@ -2,7 +2,7 @@
 """Speaks every line of voice_lines.txt with the Kokoro voice model and writes one OGG file per line.
 
   pip install kokoro-onnx soundfile scipy      (ffmpeg with libvorbis must be installed)
-  python3 tools/generate_voice.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin> [part of a name ...]
+  python3 tools/generate_voice.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin> [start of a name ...]
 
 Any file in assets/enderguardian/sounds/voice can be replaced by a recording with the same name; run
 `python3 tools/generate_voice.py --envelopes` afterwards so that the mouth moves with the new recording.
@@ -85,7 +85,7 @@ if __name__ == "__main__":
         model = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
         voice = 0.7 * model.get_voice_style("af_heart") + 0.3 * model.get_voice_style("af_bella")
         for name, _, mood, text, _ in lines():
-            if not wanted or any(w in name for w in wanted):
+            if not wanted or any(name.startswith(w) for w in wanted):
                 x = speak(model, voice, text, mood)
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "libvorbis",
                                 "-q:a", "2", "-map_metadata", "-1", str(OUT / f"{name}.ogg")], input=x.astype("<f4").tobytes(), check=True)

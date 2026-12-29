@@ -46,7 +46,11 @@ relic = draw(["................", "......kkkk......", "....kkggggkk....", "...kg
               "..kgk......kgk..", "..kggk....kggk..", "...kggkkkkggk...", "....kggvvggk....", ".....kvwwvk.....", ".....kvwvvk.....", "......kvvk......",
               ".......kk......."],
              {"k": (60, 36, 20), "g": (200, 148, 60), "h": (252, 226, 150), "v": (150, 64, 196), "w": (240, 190, 255)})
-for folder, name, image in (("block", "memory_stone", side), ("block", "memory_stone_top", top), ("item", "dragon_relic", relic)):
+disc = draw(["................", "................", "................", "................", "................", ".....kkkkkk.....", "...kkddddddkk...",
+             "..kddldddddddk..", "..kdlddvwvdddk..", "..kdddvwkwvddk..", "..kddddvwvdldk..", "..kdddddddlddk..", "...kkddddddkk...", ".....kkkkkk.....",
+             "................", "................"],
+            {"k": (18, 12, 26), "d": (38, 28, 54), "l": (74, 58, 100), "v": (150, 64, 196), "w": (240, 190, 255)})
+for folder, name, image in (("block", "memory_stone", side), ("block", "memory_stone_top", top), ("item", "dragon_relic", relic), ("item", "music_disc_ender_song", disc)):
     (TEX / folder).mkdir(parents=True, exist_ok=True)
     Image.fromarray(image, "RGBA").save(TEX / folder / f"{name}.png")
 big = np.zeros((128, 128, 4), np.uint8)

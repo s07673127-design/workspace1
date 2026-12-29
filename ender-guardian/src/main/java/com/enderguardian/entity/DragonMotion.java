@@ -53,7 +53,8 @@ public final class DragonMotion {
             float speed = switch (action) {
                 case BITE -> 0.45F;
                 case HEAL, LICK, GAZE -> 0.09F;
-                case SLEEP -> 0.05F;
+                case SLEEP, REST -> 0.05F;
+                case SIT, PLAY, PLAY_LICK, DANCE -> 0.10F;
                 default -> 0.16F;
             };
             ease(ACTIONS + action.ordinal(), dragon.action() == action ? 1.0F : 0.0F, speed);
@@ -140,6 +141,11 @@ public final class DragonMotion {
     /** Way of the tongue from 0 to 1, see {@link Licks}. */
     public float stroke(float partialTick) {
         return Licks.stroke(acting, actingTime + partialTick);
+    }
+
+    /** Ticks since she began what she is doing. */
+    public float acting(float partialTick) {
+        return actingTime + partialTick;
     }
 
     public int lick() {

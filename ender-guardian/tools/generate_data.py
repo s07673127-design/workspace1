@@ -33,6 +33,7 @@ for name, topic, mood, en, ru in lines():
     sounds[f"voice.{name}"] = {"category": "voice", "subtitle": "subtitles.enderguardian.voice",
                                "sounds": [{"name": f"enderguardian:voice/{name}", "attenuation_distance": 48}]}
     index.setdefault(topic, []).append({"mood": mood, "ticks": len(envelopes[name])})
+sounds["ender_song"] = {"sounds": [{"name": "enderguardian:records/ender_song", "stream": True}]}
 write(ASSETS / "sounds.json", sounds)
 write(DATA / "voice/lines.json", index)
 
@@ -77,12 +78,19 @@ node("menu", None,
      ("sky", "You look as if you had a question.", "Кажется, тебе хочется о чём-то спросить.", "ask_sky", "level>=1 !flag:sky", ""),
      ("sky", "", "", "ask_sea", "level>=2 flag:sky !flag:sea", ""),
      ("sky", "", "", "ask_home", "level>=3 flag:sea !flag:home", ""),
+     ("song", "Do you know any songs?", "Ты знаешь какие-нибудь песни?", "song", "level>=1 !flag:song", "song"),
+     ("together", "Let us do something together.", "Давай займёмся чем-нибудь вместе.", "together", "level>=1", ""),
+     ("fight", "Our peace is over.", "Нашему миру конец.", "war_confirm", "", ""), BYE)
+node("song", "song_gift", BACK, BYE)
+node("together", None,
+     ("ride", "Let me ride on your back.", "Дай мне полетать на твоей спине.", None, "level>=4", "ride"),
+     ("play", "I am bored. Play with me.", "Мне скучно. Поиграй со мной.", None, "level>=2", "play"),
+     ("rest", "Let us rest for a while.", "Давай немного отдохнём.", None, "level>=4", "rest"),
      ("escort", "Fly with me for a while.", "Лети со мной.", None, "level>=3 !flag:escort", "escort"),
      ("escort_off", "You do not have to follow me any longer.", "Можешь больше меня не сопровождать.", None, "flag:escort", "escort"),
      ("stay", "Wait here for me.", "Подожди меня здесь.", None, "level>=2 !flag:stay", "stay"),
      ("stay_off", "You can move again.", "Можешь больше не ждать.", None, "flag:stay", "stay"),
-     ("sleep", "You look tired. Get some sleep.", "Ты выглядишь устало. Поспи.", None, "level>=1", "sleep"),
-     ("fight", "Our peace is over.", "Нашему миру конец.", "war_confirm", "", ""), BYE)
+     ("sleep", "You look tired. Get some sleep.", "Ты выглядишь устало. Поспи.", None, "level>=1", "sleep"), BACK)
 node("war_confirm", "war_confirm", ("fight_yes", "Draw your claws, dragon.", "Выпускай когти, дракон.", None, "", "war"),
      ("fight_no", "Forgive me. I did not mean it.", "Прости. Это было не всерьёз.", "menu", "", ""))
 node("lore", None, ASK_END,
@@ -265,6 +273,19 @@ for key, en, ru in [
     ("message.enderguardian.stone_silent", "The stone is silent. It does not know you.", "Камень молчит. Он вас не знает."),
     ("message.enderguardian.stone_known", "You have already woken this stone.", "Этот камень уже пробуждён вами."),
     ("message.enderguardian.wave", "Wave %1$s of %2$s", "Волна %1$s из %2$s"),
+    ("option.enderguardian.rest_yes", "All right. Let us rest.", "Хорошо. Давай отдохнём."),
+    ("option.enderguardian.rest_no", "No, I am not tired.", "Нет, я не хочу спать."),
+    ("option.enderguardian.put_down", "Put me down, please.", "Опусти меня, пожалуйста."),
+    ("gui.enderguardian.hand.rock", "Rock", "Камень"), ("gui.enderguardian.hand.paper", "Paper", "Бумага"),
+    ("gui.enderguardian.hand.scissors", "Scissors", "Ножницы"),
+    ("gui.enderguardian.her_hand", "Her claws show: %s", "Её когти показывают: %s"),
+    ("message.enderguardian.ride", "Look and move to steer, jump to rise, sneak to land", "Управление: взгляд и движение, прыжок — вверх, присесть — посадка"),
+    ("message.enderguardian.rest", "Sneak to get down", "Присядьте, чтобы слезть"),
+    ("message.enderguardian.get_down", "Sneak to get down", "Присядьте, чтобы слезть"),
+    ("message.enderguardian.get_up", "Sneak to get up", "Присядьте, чтобы встать"),
+    ("message.enderguardian.home", "She is exhausted and carries you home", "Она выбилась из сил и несёт вас домой"),
+    ("item.enderguardian.music_disc_ender_song", "Music Disc", "Пластинка"),
+    ("item.enderguardian.music_disc_ender_song.desc", "Veyra - Ender Song", "Вейра — Ender Song"),
     ("command.enderguardian.trust", "Trust of %1$s: %2$s", "Доверие %1$s: %2$s"),
     ("message.enderguardian.warning", "Warning %1$s of %2$s: do not hit the dragon!", "Предупреждение %1$s из %2$s: не бейте дракона!"),
     ("command.enderguardian.mode", "World state: %s", "Состояние мира: %s"),
@@ -286,6 +307,13 @@ write(ASSETS / "models/block/memory_stone.json", {
 write(ASSETS / "blockstates/memory_stone.json", {"variants": {"": {"model": "enderguardian:block/memory_stone"}}})
 write(ASSETS / "models/item/memory_stone.json", {"parent": "enderguardian:block/memory_stone"})
 write(ASSETS / "models/item/dragon_relic.json", {"parent": "item/generated", "textures": {"layer0": "enderguardian:item/dragon_relic"}})
+write(ASSETS / "models/item/music_disc_ender_song.json", {"parent": "item/template_music_disc",
+                                                          "textures": {"layer0": "enderguardian:item/music_disc_ender_song"}})
+write(DATA.parent / "minecraft/tags/items/music_discs.json", {"values": ["enderguardian:music_disc_ender_song"]})
+write(DATA / "recipes/music_disc_ender_song.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PCP", "CDC", "PCP"],
+    "key": {"P": {"item": "minecraft:popped_chorus_fruit"}, "C": {"item": "minecraft:chorus_fruit"}, "D": {"tag": "minecraft:music_discs"}},
+    "result": {"item": "enderguardian:music_disc_ender_song"}})
 write(DATA / "tags/worldgen/biome/has_structure/dragon_shrine.json", {"values": ["minecraft:end_highlands", "minecraft:end_midlands"]})
 write(DATA / "worldgen/structure/dragon_shrine.json", {
     "type": "enderguardian:dragon_shrine", "biomes": "#enderguardian:has_structure/dragon_shrine", "spawn_overrides": {},

@@ -83,7 +83,7 @@ final class DialogueScreen extends Screen {
         Entity dragon = minecraft == null || minecraft.level == null ? null : minecraft.level.getEntity(view.entity());
         if (dragon == null || minecraft.player == null || !minecraft.player.isAlive()) {
             onClose();
-        } else if (turning > 0 && ClientConfig.TURN_VIEW.get()) {
+        } else if (turning > 0 && ClientConfig.TURN_VIEW.get() && minecraft.player.getVehicle() != dragon) {
             turning--;
             Vec3 to = dragon.position().add(0.0, 4.9, 0.0).subtract(minecraft.player.getEyePosition());
             float yaw = (float) Math.toDegrees(Mth.atan2(-to.x, to.z));

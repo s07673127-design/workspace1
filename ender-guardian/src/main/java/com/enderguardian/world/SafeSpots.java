@@ -140,6 +140,12 @@ public final class SafeSpots {
         return isSafe(player.serverLevel(), BlockPos.containing(place)) ? place : lastSafe(player);
     }
 
+    /** The same column, on top of whatever is there. Above the void the place itself. */
+    public static Vec3 ground(ServerLevel level, Vec3 place) {
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(place));
+        return top.getY() <= level.getMinBuildHeight() ? place : new Vec3(place.x, top.getY(), place.z);
+    }
+
     private static Vec3 search(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         BlockPos centre = player.blockPosition();
@@ -155,9 +161,13 @@ public final class SafeSpots {
                 }
             }
         }
-        // No island near: the main island beside the fountain always has room.
+        return home(level);
+    }
+
+    /** The main island beside the fountain always has room. */
+    public static Vec3 home(ServerLevel level) {
         BlockPos fountain = EndPodiumFeature.getLocation(BlockPos.ZERO);
-        for (int distance = 6; distance < 40; distance++) {
+        for (int distance = 12; distance < 40; distance++) {
             BlockPos place = fountain.offset(distance, 0, 0);
             level.getChunk(place);
             BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, place);
@@ -165,7 +175,7 @@ public final class SafeSpots {
                 return Vec3.atBottomCenterOf(top);
             }
         }
-        return Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, fountain.offset(6, 0, 0)));
+        return Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, fountain.offset(12, 0, 0)));
     }
 
     /** No damage at all for a moment after she put the player down. */
