@@ -1,0 +1,2342 @@
+{
+ "entity.zombie.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.ambient",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.zombie.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.zombie.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.zombie.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.zombie.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits/step1",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step2",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step3",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step4",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step5",
+    "volume": 1.0,
+    "pitch": 1.0,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.husk.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.ambient",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 0.94,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.husk.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.husk.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.husk.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.husk.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits/step1",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step2",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step3",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step4",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step5",
+    "volume": 1.0,
+    "pitch": 0.94,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.ambient",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits/step1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.skeleton.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.skeleton.ambient",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 1.04,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/bow1",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow2",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow3",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow4",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow5",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow6",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow7",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow8",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow9",
+    "volume": 0.9,
+    "pitch": 1.04,
+    "weight": 2
+   }
+  ]
+ },
+ "entity.skeleton.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.skeleton.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.skeleton.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.skeleton.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.skeleton.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits/step1",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step2",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step3",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step4",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step5",
+    "volume": 1.0,
+    "pitch": 1.04,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.stray.ambient": {
+  "replace": true,
+  "subtitle": "subtitles.entity.stray.ambient",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 0.97,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/bow1",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow2",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow3",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow4",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow5",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow6",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow7",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow8",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   },
+   {
+    "name": "bandits/bow9",
+    "volume": 0.9,
+    "pitch": 0.97,
+    "weight": 2
+   }
+  ]
+ },
+ "entity.stray.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.entity.stray.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.stray.death": {
+  "replace": true,
+  "subtitle": "subtitles.entity.stray.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.stray.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits/step1",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step2",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step3",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step4",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   },
+   {
+    "name": "bandits/step5",
+    "volume": 1.0,
+    "pitch": 0.97,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.ambient_water": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.ambient_water",
+  "sounds": [
+   {
+    "name": "bandits/murmur1",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur2",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur3",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur4",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur5",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur6",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur7",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur8",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur9",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/murmur10",
+    "volume": 0.8,
+    "pitch": 0.9,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/whistle3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins1",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins2",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/coins3",
+    "volume": 0.7,
+    "pitch": 1.0,
+    "weight": 5
+   },
+   {
+    "name": "bandits/line1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line9",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line10",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line11",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line12",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line13",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line14",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line15",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line16",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line17",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/line18",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.hurt_water": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.hurt",
+  "sounds": [
+   {
+    "name": "bandits/hurt1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt9",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt10",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt11",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/hurt12",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ },
+ "entity.drowned.death_water": {
+  "replace": true,
+  "subtitle": "subtitles.entity.drowned.death",
+  "sounds": [
+   {
+    "name": "bandits/death1",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death2",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death3",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death4",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death5",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death6",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death7",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   },
+   {
+    "name": "bandits/death8",
+    "volume": 1.0,
+    "pitch": 0.9,
+    "weight": 1
+   }
+  ]
+ }
+}
