@@ -12,6 +12,9 @@ import com.enderguardian.voice.Voice;
 import com.enderguardian.world.DragonManager;
 import com.enderguardian.world.SafeSpots;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -21,18 +24,19 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
-/** Catches a player who falls into the void with her front limbs and carries them back to solid ground. */
+/** Catches a player who falls into the void with her front limbs and teleports with them to the End island they came from. */
 @Mod.EventBusSubscriber(modid = EnderGuardian.MOD_ID)
 public final class Rescue implements Behaviour {
     private static final String COOLDOWN = "rescue";
     private static final int APPROACH_LIMIT = 160;
     private static final int CARRY_LIMIT = 500;
-    private static final int HOLD_TIME = 34;
+    private static final int HOLD_TIME = 70;
     private static final int GAZE_TIME = 90;
     private static final double FLIGHT_SPEED = 3.2;
-    private static final double LIFT = 7.0;
+    private static final int CHARGE = 24;
+    private static final double LIFT = 5.0;
 
-    private enum Phase { APPROACH, HOLD, RISE, CARRY, LOWER, GAZE }
+    private enum Phase { APPROACH, HOLD, LOWER, GAZE }
 
     private final GuardianDragon dragon;
     @Nullable
@@ -117,23 +121,14 @@ public final class Rescue implements Behaviour {
                 // The fall is caught softly: the speed fades out, then she beats her wings and hangs still.
                 dragon.setVelocity(dragon.velocity().scale(0.80));
                 dragon.setPos(dragon.position().add(dragon.velocity()));
+                if (time == HOLD_TIME - 45) {
+                    Voice.queue(saved, "rescue_port");
+                }
+                if (time >= HOLD_TIME - CHARGE) {
+                    portal(saved, 6);
+                }
                 if (time >= HOLD_TIME) {
-                    next(Phase.RISE);
-                }
-            }
-            case RISE -> {
-                // Straight up where the player came down, so that no island is in the way.
-                double height = safe.y + LIFT;
-                dragon.flyTo(new Vec3(dragon.getX(), height + 1.0, dragon.getZ()), 1.5, 0.08, false);
-                if (dragon.getY() > height - 0.5) {
-                    next(Phase.CARRY);
-                }
-            }
-            case CARRY -> {
-                Vec3 above = seat(safe).add(0.0, LIFT, 0.0);
-                dragon.flyTo(above, 1.0, 0.08, false);
-                if (above.subtract(dragon.position()).horizontalDistance() < 1.2) {
-                    safe = SafeSpots.confirm(saved, safe);
+                    blink(saved);
                     next(Phase.LOWER);
                 }
             }
@@ -146,6 +141,21 @@ public final class Rescue implements Behaviour {
             }
             default -> gaze(saved);
         }
+    }
+
+    /** Both vanish from the void and appear a few blocks above solid ground, the player still between her front limbs. */
+    private void blink(ServerPlayer saved) {
+        safe = SafeSpots.confirm(saved, safe);
+        saved.serverLevel().getChunk(BlockPos.containing(safe));
+        saved.level().playSound(null, dragon.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 1.5F, 0.6F);
+        dragon.blinkTo(seat(safe).add(0.0, LIFT, 0.0));
+        saved.serverLevel().getChunkSource().move(saved);
+        saved.level().playSound(null, dragon.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 1.5F, 0.6F);
+        portal(saved, 90);
+    }
+
+    private static void portal(ServerPlayer saved, int amount) {
+        saved.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL, saved.getX(), saved.getY() + 1.0, saved.getZ(), amount, 1.4, 1.6, 1.4, 0.06);
     }
 
     /** Where she has to be so that the held player is at the given place. */
@@ -196,7 +206,7 @@ public final class Rescue implements Behaviour {
         dragon.act(DragonAction.GAZE, GAZE_TIME);
         dragon.feel(Emotion.HAPPY, GAZE_TIME);
         Vec3 behind = Vec3.directionFromRotation(0.0F, dragon.getYRot()).scale(-1.0);
-        seat = Spots.beside(dragon, saved, behind, 7.6);
+        seat = Spots.beside(dragon, saved, behind, 8.8);
         next(Phase.GAZE);
         SafeSpots.protect(saved, 60);
     }

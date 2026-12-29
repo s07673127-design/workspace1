@@ -46,7 +46,7 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
 
     /** Eyes and rings: a calm violet that pulses, brighter when she speaks, burning red when she is angry. */
     static void glow(DragonModel model, PoseStack stack, MultiBufferSource buffers, DragonPose pose) {
-        float strength = Math.min(1.0F, 0.70F + Mth.sin(pose.age * 0.06F) * 0.08F + pose.mouth * 0.2F + pose.angry * 0.3F + pose.heal * 0.25F);
+        float strength = Math.min(1.0F, 0.70F + Mth.sin(pose.age * 0.06F) * 0.08F + pose.mouth * 0.2F + pose.angry * 0.3F + pose.heal * 0.25F) * (1.0F - pose.sleep * 0.55F);
         model.render(stack, buffers.getBuffer(RenderType.eyes(GLOW)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, strength,
                 strength * (1.0F - pose.angry * 0.85F), strength * (1.0F - pose.angry * 0.75F), 1.0F);
     }
@@ -76,7 +76,10 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         pose.reach = motion.action(DragonAction.REACH, partialTick);
         pose.hold = motion.action(DragonAction.HOLD, partialTick);
         pose.gaze = motion.action(DragonAction.GAZE, partialTick);
-        pose.heal = motion.action(DragonAction.HEAL, partialTick);
+        pose.heal = motion.action(DragonAction.HEAL, partialTick) + motion.action(DragonAction.LICK, partialTick);
+        pose.stroke = motion.stroke(partialTick);
+        pose.lick = motion.lick();
+        pose.sleep = motion.action(DragonAction.SLEEP, partialTick);
         pose.shield = motion.action(DragonAction.SHIELD, partialTick);
         pose.curious = motion.emotion(Emotion.CURIOUS, partialTick);
         pose.happy = motion.emotion(Emotion.HAPPY, partialTick);

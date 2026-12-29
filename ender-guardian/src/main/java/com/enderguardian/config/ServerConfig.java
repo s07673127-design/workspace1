@@ -22,7 +22,7 @@ public final class ServerConfig {
                 "leave the End and reach the outer islands without killing her.").define("openTheWay", true);
         VOID_RESCUE = builder.comment("At the highest trust the dragon catches players who fall into the void.").define("voidRescue", true);
         RESCUE_COOLDOWN = builder.comment("Seconds until she can catch the same player again.").defineInRange("rescueCooldown", 300, 0, 86400);
-        HEAL_COOLDOWN = builder.comment("Seconds until she can heal the same player again.").defineInRange("healCooldown", 180, 0, 86400);
+        HEAL_COOLDOWN = builder.comment("Seconds until she heals the same player again by herself. Whoever asks her never has to wait.").defineInRange("healPause", 8, 0, 86400);
         HEAL_AMOUNT = builder.comment("Health points she restores (2 = one heart).").defineInRange("healAmount", 10.0, 1.0, 100.0);
         BITE_DAMAGE = builder.comment("Damage of her bite when she protects a player.").defineInRange("biteDamage", 12.0, 0.0, 200.0);
         SHIELD_COOLDOWN = builder.comment("Seconds until she can shield the same player with her wings again.")

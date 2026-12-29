@@ -28,6 +28,8 @@ public final class PlayerRecord {
     public static final String FOUGHT = "fought";
     public static final String KNOWS_NAME = "name";
     public static final String ESCORT = "escort";
+    /** She was told to wait where she is. */
+    public static final String STAY = "stay";
     /** The player died since the last greeting. */
     public static final String DIED = "died";
     public static final String RESCUED = "rescued";

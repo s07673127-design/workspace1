@@ -87,7 +87,7 @@ public final class DialogueService {
             boolean asked = !record.setFlag(PlayerRecord.ASKED);
             show(player, record.hasFlag(PlayerRecord.FOUGHT) ? "first_return" : asked ? "first_again" : "first_meeting");
         } else {
-            speak(player, greeting(player, record));
+            speak(player, dragon.brain().isSleeping() ? "wake" : greeting(player, record));
             show(player, MENU);
         }
     }
@@ -244,13 +244,7 @@ public final class DialogueService {
                     return;
                 }
                 case "heal" -> {
-                    if (player.getHealth() >= player.getMaxHealth()) {
-                        speak(player, "heal_none");
-                        next = MENU;
-                    } else if (!record.isReady("heal", player.level().getGameTime())) {
-                        speak(player, "heal_wait");
-                        next = MENU;
-                    } else if (session != null) {
+                    if (session != null) {
                         session.dragon.brain().requestHeal(player);
                     }
                 }
@@ -258,9 +252,26 @@ public final class DialogueService {
                     boolean started = !record.clearFlag(PlayerRecord.ESCORT);
                     if (started) {
                         record.setFlag(PlayerRecord.ESCORT);
+                        record.clearFlag(PlayerRecord.STAY);
                     }
                     end(player);
                     Voice.say(player, started ? "escort_on" : "escort_off");
+                }
+                case "sleep" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().sleep(player);
+                    }
+                    return;
+                }
+                case "stay" -> {
+                    boolean waits = !record.clearFlag(PlayerRecord.STAY);
+                    if (waits) {
+                        record.setFlag(PlayerRecord.STAY);
+                        record.clearFlag(PlayerRecord.ESCORT);
+                    }
+                    end(player);
+                    Voice.say(player, waits ? "stay_on" : "stay_off");
                 }
                 case "flag" -> record.setFlag(parts[1]);
                 case "trust" -> Trust.change(player, Integer.parseInt(parts[1]));

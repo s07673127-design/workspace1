@@ -57,9 +57,6 @@ level_2|happy|I believe I trust you, human. My name is Veyra. Few have ever hear
 level_3|happy|You are an ally of the End now. Whoever hunts you, hunts me.|Теперь ты в союзе с Краем. Кто охотится на тебя, охотится на меня.
 level_4|happy|In ten thousand years I have called no one my companion. Until today.|За десять тысяч лет я никого не называла спутником. До сегодняшнего дня.
 level_down|sad|Trust is a wing. You have just torn it a little.|Доверие — как крыло. И сейчас оно немного надорвано.
-hit_warn|sad|That hurt. Not the blade. The meaning.|Это больно. Не удар. То, что он значит.
-hit_warn|angry|Do that again, and we are finished talking.|Ещё раз — и разговоры окончены.
-hit_last|angry|This is my last warning, human.|Это моё последнее предупреждение, человек.
 enderman_killed|sad|That one had done nothing to you.|Он ничего тебе не сделал.
 crystal_broken|sad|Those crystals are older than your oceans. Leave them be.|Эти кристаллы старше ваших океанов. Не трогай их.
 happy_calm|happy|You looked away so that he would not be afraid. I noticed.|Ты не смотришь ему в глаза, чтобы он не боялся. Я это заметила.
@@ -89,7 +86,6 @@ player_back|happy|You came back. I did not think I would be so glad.|Ты сно
 heal|happy|You are injured. Allow me to help.|Ты в крови. Позволь мне помочь.
 heal|happy|Hold still. This may tickle.|Не шевелись. Может быть щекотно.
 heal|happy|There. Do not make a habit of this.|Вот так. Только не привыкай.
-heal_wait|neutral|Not yet. My magic needs time to return.|Не сейчас. Моей магии нужно время, чтобы восстановиться.
 heal_none|curious|You are perfectly well. Are you only here to be pampered?|С тобой всё в порядке. Просто хочешь ласки?
 rescue_catch|protective|Hold on, little one. I have you!|Держись, малявка. Поймала!
 rescue_catch|protective|Not today, void!|Не сегодня, пустота!
@@ -179,3 +175,78 @@ q_deep_give|protective|Something old has climbed out of the void, and it knows m
 q_deep_done|happy|It knew my name. Now it knows yours, too.|Оно знало моё имя. Теперь оно знает и твоё.
 q_patrol_give|neutral|My borders need watching. Clear out whatever crawls.|За моими границами нужно присматривать. Очисти их от всего, что ползает.
 q_patrol_done|neutral|Good. The islands sleep soundly.|Хорошо. Острова спят спокойно.
+hit_1|curious|Ow. Was that an accident? Let us say it was. That is one.|Ай. Это вышло случайно? Допустим. Это раз.
+hit_1|neutral|Careful with that hand, human. This is my first warning.|Осторожнее с рукой, человек. Это первое предупреждение.
+hit_1|sad|That hurt. Not the blow. The meaning. I will warn you only three times.|Это больно. Не удар, а то, что он значит. Я предупреждаю только три раза.
+hit_2|angry|Again? That is two. I am losing my patience.|Опять? Это два. Моё терпение кончается.
+hit_2|sad|I let the first one pass. This is my second warning.|Первый удар я простила. Это второе предупреждение.
+hit_2|angry|Do you want to see what a dragon does when she is angry? That is two.|Хочешь увидеть, что делает дракон в гневе? Это два.
+hit_3|angry|Three. This is my last warning, human.|Три. Это последнее предупреждение, человек.
+hit_3|angry|Strike me once more, and there will be war.|Ещё один удар — и будет война.
+hit_3|angry|I have counted to three. I will not count to four.|Я досчитала до трёх. До четырёх считать не буду.
+lick_gentle|happy|Only a scratch. Come here, I will take care of it.|Всего лишь царапина. Иди сюда, я помогу.
+lick_gentle|happy|Hold still for a moment. There is something on your cheek.|Постой минутку. У тебя что-то на щеке.
+lick_gentle|curious|A small wound. Small wounds need only a little magic.|Маленькая рана. Ей нужно лишь чуть-чуть магии.
+lick_gentle|happy|You look tired. Let me help a little.|Ты выглядишь устало. Давай немного помогу.
+heal|protective|That looks bad. Stay with me, and do not move.|Выглядит плохо. Останься со мной и не двигайся.
+heal|protective|Oh, little one. What did they do to you? Come, let me see.|Ох, малявка. Что же с тобой сделали? Дай посмотреть.
+heal|happy|Three times, and you will be as good as new. An old dragon remedy.|Три раза, и всё заживёт. Старое драконье средство.
+heal_done|happy|Better? You look better. Your hair, perhaps, does not.|Лучше? Выглядишь лучше. Причёска, пожалуй, нет.
+heal_done|happy|There you are. All patched up.|Ну вот. Всё как новое.
+heal_done|curious|You taste of dust and adventure. Mostly dust.|На вкус ты как пыль и приключения. В основном пыль.
+heal_done|happy|That should hold. Try not to undo it within the hour.|Должно зажить. Постарайся не испортить это за час.
+sleep_start|happy|I will close my eyes for a while. Wake me if the sky falls.|Прикрою глаза ненадолго. Разбуди, если небо упадёт.
+sleep_start|neutral|Even eternity needs a nap.|Даже вечности нужно вздремнуть.
+sleep_start|happy|It is quiet tonight. Good. I am so very sleepy.|Сегодня тихо. Хорошо. Я ужасно хочу спать.
+sleep_start|curious|Do you mind if I rest here? The stone is still warm.|Не против, если я тут отдохну? Камень ещё тёплый.
+sleep_talk|neutral|No, mother. Five more centuries.|Нет, мама. Ещё пять столетий.
+sleep_talk|happy|So many chickens. All of them flying.|Столько куриц. И все летают.
+sleep_talk|neutral|Not the egg. Leave the egg alone.|Только не яйцо. Не трогайте яйцо.
+sleep_talk|happy|Warm. So warm. Is that the sun?|Тепло. Как тепло. Это солнце?
+sleep_talk|curious|The Endermen are singing again. Tell them they are off key.|Эндермены опять поют. Скажите им, что они фальшивят.
+wake|curious|Mm? What is it? I was dreaming.|М-м? Что такое? Мне снился сон.
+wake|happy|Good morning. Or evening. It is hard to tell in this place.|Доброе утро. Или вечер. Здесь трудно понять.
+wake|happy|Ah. That was a good rest. Did I miss anything?|Ах. Хорошо отдохнула. Я что-нибудь пропустила?
+wake|neutral|I was not asleep. I was thinking, with my eyes closed.|Я не спала. Я думала с закрытыми глазами.
+stay_on|neutral|Very well. I will wait right here.|Хорошо. Я подожду прямо здесь.
+stay_on|happy|As you ask. This rock and I will become good friends.|Как скажешь. Мы с этим камнем подружимся.
+stay_off|happy|Finally. My wings were getting stiff.|Наконец-то. У меня уже крылья затекли.
+stay_off|curious|Shall we? I have looked at this rock long enough.|Идём? Я уже насмотрелась на этот камень.
+rescue_catch|protective|Got you! Do not look down.|Поймала! Не смотри вниз.
+rescue_catch|protective|Oh no, you do not! Not on my watch.|Ну уж нет! Только не при мне.
+rescue_catch|happy|Caught you. You really must stop doing this.|Поймала. Тебе правда пора это бросить.
+rescue_port|protective|Close your eyes. We are going home.|Закрой глаза. Мы возвращаемся домой.
+rescue_port|happy|Hold on tight. This will feel a little strange.|Держись крепче. Будет немного странно.
+rescue_port|neutral|I know a faster way than flying.|Я знаю способ быстрее, чем лететь.
+rescue_place|happy|Solid ground. You remember it, yes? It is the part that does not move.|Твёрдая земля. Помнишь её? Это та часть, которая не двигается.
+rescue_place|protective|You are safe. Breathe. I am not going anywhere.|Всё позади. Дыши. Я никуда не ухожу.
+greet_0|neutral|You walk loudly for someone so small.|Для такого малого роста ты ходишь очень громко.
+greet_1|happy|I was wondering whether you would come today.|А я гадала, придёшь ли ты сегодня.
+greet_2|happy|Ah, a friendly face. The only one for a thousand islands.|А, дружелюбное лицо. Единственное на тысячу островов.
+greet_3|happy|You are here! I mean, good. You are here.|Ты здесь! То есть, хорошо. Ты здесь.
+greet_4|happy|There is my favourite human. Do not let it go to your head.|А вот и мой любимый человек. Только не зазнавайся.
+bye_0|curious|Leaving in one piece. Consider yourself lucky.|Уходишь в целости. Считай, что повезло.
+bye_1|happy|That was almost pleasant. Goodbye, human.|Это было почти приятно. До свидания, человек.
+bye_2|happy|Come back soon. Bring stories.|Возвращайся скорее. И приноси истории.
+bye_3|happy|Safe travels, friend. I will keep the sky clear for you.|Счастливого пути. Я присмотрю за небом.
+bye_4|sad|The islands are too quiet when you are gone.|Без тебя на островах слишком тихо.
+idle_0|neutral|I see everything you do here. Everything.|Я вижу всё, что ты здесь делаешь. Всё.
+idle_0|curious|Humans. Always digging. What do you expect to find?|Люди. Вечно копаете. Что вы надеетесь найти?
+idle_0|neutral|You may look at the view. Looking is free.|Можешь любоваться видом. Смотреть можно бесплатно.
+idle_1|curious|Why do you jump so much when you walk?|Почему вы так много прыгаете на ходу?
+idle_1|happy|An Enderman gave me a block of dirt today. I believe it was a present.|Сегодня эндермен принёс мне блок земли. Кажется, это был подарок.
+idle_1|neutral|Purple is not the only colour here. But it is the best one.|Фиолетовый здесь не единственный цвет. Но самый лучший.
+idle_2|curious|Is it true that you keep wolves in your houses? On purpose?|Правда, что вы держите волков дома? Нарочно?
+idle_2|happy|I can count every star from here. There are none. It does not take long.|Отсюда я могу сосчитать все звёзды. Их нет. Это недолго.
+idle_2|neutral|My left wing aches. That usually means visitors.|Левое крыло ноет. Обычно это к гостям.
+idle_3|happy|Do you hear that? No? Exactly. Is it not wonderful?|Слышишь? Нет? Вот именно. Разве не чудесно?
+idle_3|curious|If I came to your world, would they let me sit on a roof?|Если бы я попала в ваш мир, мне бы разрешили посидеть на крыше?
+idle_3|happy|I practised being frightening this morning. The Endermen applauded.|Утром я училась быть страшной. Эндермены аплодировали.
+idle_4|happy|I have lived ten thousand years, and the last few days were the best ones.|Я живу десять тысяч лет, и последние дни были лучшими.
+idle_4|curious|What will you build next? Make it tall. I like to land on tall things.|Что построишь дальше? Сделай повыше. Люблю садиться на высокое.
+idle_4|happy|Look at us. A dragon and a human. The old songs never mentioned this.|Посмотри на нас. Дракон и человек. В старых песнях такого не было.
+protect|protective|Get away from my friend!|Прочь от моего друга!
+protect|angry|Wrong island. Wrong human. Wrong dragon.|Не тот остров. Не тот человек. Не тот дракон.
+protect_done|curious|Are you all right? Good. That one was not very tasty.|Всё хорошо? Отлично. А вот это было не слишком вкусно.
+called|happy|You called, and here I am. I was barely halfway across the sky.|Ты зовёшь, и вот я здесь. Я была всего лишь на другом конце неба.
+called|curious|Yes? I hope it is something interesting.|Да? Надеюсь, что-то интересное.

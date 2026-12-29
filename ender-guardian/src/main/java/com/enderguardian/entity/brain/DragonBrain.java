@@ -70,6 +70,14 @@ public final class DragonBrain {
         heal.request(player);
     }
 
+    public void sleep(ServerPlayer player) {
+        companion.sleep(player);
+    }
+
+    public boolean isSleeping() {
+        return companion.isSleeping();
+    }
+
     /** The player called her. */
     public void comeTo(ServerPlayer player) {
         companion.comeTo(player);

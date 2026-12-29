@@ -23,6 +23,10 @@ public final class DragonPose {
     public float gaze;
     public float heal;
     public float shield;
+    public float sleep;
+    /** Way of the tongue from 0 to 1 and number of the lick, see {@link com.enderguardian.entity.Licks}. */
+    public float stroke;
+    public int lick;
 
     public float curious;
     public float happy;

@@ -6,7 +6,9 @@ import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.data.QuestProgress;
 import com.enderguardian.data.WorldMode;
 import com.enderguardian.dialogue.DialogueService;
+import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.entity.Licks;
 import com.enderguardian.quest.Quest;
 import com.enderguardian.quest.QuestManager;
 import com.enderguardian.quest.QuestService;
@@ -159,15 +161,15 @@ public final class GuardianGameTests {
     }
 
     @GameTest(template = EMPTY, batch = "strikes")
-    public static void theThirdBlowMeansWar(GameTestHelper helper) {
+    public static void warComesAfterThreeWarnings(GameTestHelper helper) {
         ServerPlayer player = visitor(helper, 50);
         GuardianDragon dragon = ModRegistry.GUARDIAN_DRAGON.get().create(end(helper));
-        for (int blow = 0; blow < 3; blow++) {
+        for (int blow = 0; blow < 4; blow++) {
             GuardianData.of(player).startCooldown("struck", end(helper).getGameTime(), 0);
             check(GuardianData.get(player.server).mode() == WorldMode.PEACE, "War after " + blow + " blows");
             PeaceEvents.onDragonStruck(dragon, player);
         }
-        check(GuardianData.get(player.server).mode() == WorldMode.WAR, "Still peace after three blows");
+        check(GuardianData.get(player.server).mode() == WorldMode.WAR, "Still peace after four blows");
         check(GuardianData.of(player).trust() == 0, "Trust survived the war");
         leave(helper, player);
     }
@@ -211,5 +213,20 @@ public final class GuardianGameTests {
         DialogueService.choose(player, 1);
         check(GuardianData.get(player.server).mode() == WorldMode.PEACE && GuardianData.of(player).hasFlag(PlayerRecord.MET), "Peace was not made");
         leave(helper, player);
+    }
+
+    @GameTest(template = EMPTY, batch = "licks")
+    public static void scratchesNeedOneLickAndWoundsThree(GameTestHelper helper) {
+        for (DragonAction action : DragonAction.values()) {
+            int touches = 0;
+            for (int time = 0; time < Licks.length(action); time++) {
+                if (Licks.touches(action, time)) {
+                    check(Licks.stroke(action, time) > 0.0F, "The tongue is not out when it touches");
+                    touches++;
+                }
+            }
+            check(touches == (action == DragonAction.HEAL ? 3 : action == DragonAction.LICK ? 1 : 0), action + " touches " + touches + " times");
+        }
+        helper.succeed();
     }
 }

@@ -34,8 +34,8 @@ import org.jetbrains.annotations.Nullable;
 public final class GuardianDragon extends Mob {
     public static final float SCALE = 1.6F;
     /** Where the feet of a carried player are, seen from her own feet. */
-    public static final double HOLD_FORWARD = 2.6;
-    public static final double HOLD_UP = 0.9;
+    public static final double HOLD_FORWARD = 3.5;
+    public static final double HOLD_UP = 0.5;
     private static final double NO_GROUND = Double.NEGATIVE_INFINITY;
 
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.BYTE);
@@ -125,7 +125,7 @@ public final class GuardianDragon extends Mob {
         Entity target = lookTarget();
         Vec3 forward = Vec3.directionFromRotation(0.0F, getYRot());
         DragonAction action = action();
-        if (target != null && (action == DragonAction.HEAL || action == DragonAction.GAZE)) {
+        if (target != null && (action.isHealing() || action == DragonAction.GAZE)) {
             Vec3 neck = position().add(forward.scale(1.5)).add(0.0, 3.6, 0.0);
             Vec3 to = target.getEyePosition().subtract(neck);
             return neck.add(to.normalize().scale(Math.min(5.0, Math.max(0.0, to.length() - 0.8))));
@@ -253,6 +253,26 @@ public final class GuardianDragon extends Mob {
             setYRot(getYRot() + Mth.clamp(Mth.wrapDegrees(yawOf(wanted) - getYRot()), -maximum, maximum));
         }
         yBodyRot = yHeadRot = getYRot();
+    }
+
+    /** Through the void like an Enderman, together with whoever she holds. */
+    public void blinkTo(Vec3 target) {
+        velocity = Vec3.ZERO;
+        teleportTo(target.x, target.y, target.z);
+    }
+
+    /** After a teleport she is there at once, she must not be seen racing over the sky. */
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        if (distanceToSqr(x, y, z) > 400.0) {
+            setPos(x, y, z);
+            xo = xOld = x;
+            yo = yOld = y;
+            zo = zOld = z;
+            setYRot(yaw);
+            yRotO = yaw;
+        }
+        super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
     }
 
     @Override

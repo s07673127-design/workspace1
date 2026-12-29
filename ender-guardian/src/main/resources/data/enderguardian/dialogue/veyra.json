@@ -95,9 +95,6 @@
       },
       {
         "text": "option.enderguardian.heal",
-        "if": [
-          "level>=4"
-        ],
         "do": [
           "heal"
         ]
@@ -153,6 +150,34 @@
         ],
         "do": [
           "escort"
+        ]
+      },
+      {
+        "text": "option.enderguardian.stay",
+        "if": [
+          "level>=2",
+          "!flag:stay"
+        ],
+        "do": [
+          "stay"
+        ]
+      },
+      {
+        "text": "option.enderguardian.stay_off",
+        "if": [
+          "flag:stay"
+        ],
+        "do": [
+          "stay"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sleep",
+        "if": [
+          "level>=1"
+        ],
+        "do": [
+          "sleep"
         ]
       },
       {

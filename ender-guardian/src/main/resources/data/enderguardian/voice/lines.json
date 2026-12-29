@@ -2,691 +2,801 @@
   "first_meeting": [
     {
       "mood": "curious",
-      "ticks": 49
+      "ticks": 41
     }
   ],
   "first_again": [
     {
       "mood": "neutral",
-      "ticks": 62
+      "ticks": 59
     },
     {
       "mood": "curious",
-      "ticks": 64
+      "ticks": 62
     }
   ],
   "first_return": [
     {
       "mood": "angry",
-      "ticks": 115
+      "ticks": 120
     }
   ],
   "war_start": [
     {
       "mood": "angry",
-      "ticks": 57
+      "ticks": 55
     },
     {
       "mood": "angry",
-      "ticks": 77
+      "ticks": 76
     }
   ],
   "war_betray": [
     {
       "mood": "angry",
-      "ticks": 57
+      "ticks": 53
     }
   ],
   "war_crystal": [
     {
       "mood": "angry",
-      "ticks": 48
+      "ticks": 47
     },
     {
       "mood": "angry",
-      "ticks": 54
+      "ticks": 55
     }
   ],
   "war_hurt": [
     {
       "mood": "angry",
-      "ticks": 50
+      "ticks": 45
     },
     {
       "mood": "angry",
-      "ticks": 43
+      "ticks": 34
     }
   ],
   "war_kill": [
     {
       "mood": "neutral",
-      "ticks": 44
+      "ticks": 39
     }
   ],
   "war_death": [
     {
       "mood": "sad",
-      "ticks": 61
+      "ticks": 46
     }
   ],
   "peace_accept": [
     {
       "mood": "curious",
-      "ticks": 102
+      "ticks": 103
     }
   ],
   "peace_return": [
     {
       "mood": "neutral",
-      "ticks": 106
+      "ticks": 111
     }
   ],
   "peace_way": [
     {
       "mood": "neutral",
-      "ticks": 117
+      "ticks": 119
     }
   ],
   "greet_0": [
     {
       "mood": "neutral",
-      "ticks": 47
+      "ticks": 42
     },
     {
       "mood": "neutral",
-      "ticks": 55
+      "ticks": 48
     },
     {
       "mood": "curious",
+      "ticks": 46
+    },
+    {
+      "mood": "neutral",
       "ticks": 48
     }
   ],
   "greet_1": [
     {
       "mood": "neutral",
-      "ticks": 48
+      "ticks": 41
     },
     {
       "mood": "curious",
-      "ticks": 55
+      "ticks": 53
     },
     {
       "mood": "neutral",
-      "ticks": 63
+      "ticks": 62
+    },
+    {
+      "mood": "happy",
+      "ticks": 48
     }
   ],
   "greet_2": [
     {
       "mood": "happy",
-      "ticks": 74
+      "ticks": 71
     },
     {
       "mood": "happy",
-      "ticks": 57
+      "ticks": 55
     },
     {
       "mood": "curious",
-      "ticks": 48
+      "ticks": 40
+    },
+    {
+      "mood": "happy",
+      "ticks": 78
     }
   ],
   "greet_3": [
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 61
     },
     {
       "mood": "happy",
-      "ticks": 59
+      "ticks": 53
     },
     {
       "mood": "curious",
       "ticks": 51
+    },
+    {
+      "mood": "happy",
+      "ticks": 50
     }
   ],
   "greet_4": [
     {
       "mood": "happy",
-      "ticks": 46
+      "ticks": 42
     },
     {
       "mood": "happy",
-      "ticks": 90
+      "ticks": 89
     },
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 62
+    },
+    {
+      "mood": "happy",
+      "ticks": 69
     }
   ],
   "greet_hurt": [
     {
       "mood": "curious",
-      "ticks": 65
+      "ticks": 63
     }
   ],
   "greet_grudge": [
     {
       "mood": "sad",
-      "ticks": 95
+      "ticks": 79
     }
   ],
   "bye_0": [
     {
       "mood": "neutral",
-      "ticks": 45
+      "ticks": 42
     },
     {
       "mood": "neutral",
-      "ticks": 55
+      "ticks": 45
+    },
+    {
+      "mood": "curious",
+      "ticks": 62
     }
   ],
   "bye_1": [
     {
       "mood": "neutral",
-      "ticks": 41
+      "ticks": 35
     },
     {
       "mood": "curious",
-      "ticks": 79
+      "ticks": 76
+    },
+    {
+      "mood": "happy",
+      "ticks": 56
     }
   ],
   "bye_2": [
     {
       "mood": "happy",
-      "ticks": 54
+      "ticks": 49
     },
     {
       "mood": "neutral",
-      "ticks": 75
+      "ticks": 72
+    },
+    {
+      "mood": "happy",
+      "ticks": 43
     }
   ],
   "bye_3": [
     {
       "mood": "happy",
-      "ticks": 41
+      "ticks": 34
     },
     {
       "mood": "neutral",
-      "ticks": 68
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 70
     }
   ],
   "bye_4": [
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 61
     },
     {
       "mood": "happy",
-      "ticks": 47
+      "ticks": 43
+    },
+    {
+      "mood": "sad",
+      "ticks": 51
     }
   ],
   "no_quest": [
     {
       "mood": "neutral",
-      "ticks": 78
+      "ticks": 75
     }
   ],
   "quest_board_0": [
     {
       "mood": "neutral",
-      "ticks": 67
+      "ticks": 64
     }
   ],
   "quest_board_1": [
     {
       "mood": "curious",
-      "ticks": 88
+      "ticks": 82
     }
   ],
   "quest_board_2": [
     {
       "mood": "neutral",
-      "ticks": 61
+      "ticks": 54
     }
   ],
   "quest_board_3": [
     {
       "mood": "neutral",
-      "ticks": 72
+      "ticks": 71
     }
   ],
   "quest_board_4": [
     {
       "mood": "neutral",
-      "ticks": 61
+      "ticks": 60
     }
   ],
   "quest_wait": [
     {
       "mood": "curious",
-      "ticks": 66
+      "ticks": 62
     },
     {
       "mood": "neutral",
-      "ticks": 44
+      "ticks": 40
     }
   ],
   "quest_ready": [
     {
       "mood": "happy",
-      "ticks": 71
+      "ticks": 62
     }
   ],
   "level_1": [
     {
       "mood": "curious",
-      "ticks": 55
+      "ticks": 49
     }
   ],
   "level_2": [
     {
       "mood": "happy",
-      "ticks": 89
+      "ticks": 91
     }
   ],
   "level_3": [
     {
       "mood": "happy",
-      "ticks": 77
+      "ticks": 72
     }
   ],
   "level_4": [
     {
       "mood": "happy",
-      "ticks": 100
+      "ticks": 94
     }
   ],
   "level_down": [
     {
       "mood": "sad",
-      "ticks": 67
-    }
-  ],
-  "hit_warn": [
-    {
-      "mood": "sad",
-      "ticks": 58
-    },
-    {
-      "mood": "angry",
-      "ticks": 49
-    }
-  ],
-  "hit_last": [
-    {
-      "mood": "angry",
-      "ticks": 48
+      "ticks": 61
     }
   ],
   "enderman_killed": [
     {
       "mood": "sad",
-      "ticks": 53
+      "ticks": 37
     }
   ],
   "crystal_broken": [
     {
       "mood": "sad",
-      "ticks": 94
+      "ticks": 78
     }
   ],
   "happy_calm": [
     {
       "mood": "happy",
-      "ticks": 75
+      "ticks": 69
     }
   ],
   "idle_1": [
     {
       "mood": "curious",
-      "ticks": 68
+      "ticks": 62
     },
     {
       "mood": "neutral",
-      "ticks": 70
+      "ticks": 65
+    },
+    {
+      "mood": "curious",
+      "ticks": 43
+    },
+    {
+      "mood": "happy",
+      "ticks": 87
+    },
+    {
+      "mood": "neutral",
+      "ticks": 73
     }
   ],
   "idle_2": [
     {
       "mood": "curious",
-      "ticks": 92
+      "ticks": 86
     },
     {
       "mood": "neutral",
-      "ticks": 74
+      "ticks": 70
+    },
+    {
+      "mood": "curious",
+      "ticks": 72
+    },
+    {
+      "mood": "happy",
+      "ticks": 91
+    },
+    {
+      "mood": "neutral",
+      "ticks": 65
     }
   ],
   "idle_3": [
+    {
+      "mood": "happy",
+      "ticks": 67
+    },
+    {
+      "mood": "curious",
+      "ticks": 71
+    },
     {
       "mood": "happy",
       "ticks": 69
     },
     {
       "mood": "curious",
-      "ticks": 77
-    }
-  ],
-  "idle_4": [
-    {
-      "mood": "happy",
-      "ticks": 73
+      "ticks": 66
     },
-    {
-      "mood": "happy",
-      "ticks": 64
-    }
-  ],
-  "danger_warn": [
-    {
-      "mood": "protective",
-      "ticks": 45
-    },
-    {
-      "mood": "protective",
-      "ticks": 28
-    }
-  ],
-  "danger_many": [
-    {
-      "mood": "protective",
-      "ticks": 48
-    }
-  ],
-  "danger_edge": [
-    {
-      "mood": "protective",
-      "ticks": 45
-    }
-  ],
-  "danger_fall": [
-    {
-      "mood": "protective",
-      "ticks": 36
-    }
-  ],
-  "protect": [
-    {
-      "mood": "protective",
-      "ticks": 37
-    },
-    {
-      "mood": "angry",
-      "ticks": 37
-    }
-  ],
-  "protect_done": [
-    {
-      "mood": "happy",
-      "ticks": 43
-    },
-    {
-      "mood": "happy",
-      "ticks": 33
-    }
-  ],
-  "shield": [
-    {
-      "mood": "protective",
-      "ticks": 38
-    }
-  ],
-  "hurt_0": [
-    {
-      "mood": "neutral",
-      "ticks": 42
-    }
-  ],
-  "hurt_2": [
-    {
-      "mood": "curious",
-      "ticks": 68
-    }
-  ],
-  "hurt_3": [
-    {
-      "mood": "protective",
-      "ticks": 57
-    }
-  ],
-  "player_died": [
-    {
-      "mood": "sad",
-      "ticks": 44
-    }
-  ],
-  "player_back": [
-    {
-      "mood": "happy",
-      "ticks": 65
-    }
-  ],
-  "heal": [
-    {
-      "mood": "happy",
-      "ticks": 49
-    },
-    {
-      "mood": "happy",
-      "ticks": 45
-    },
-    {
-      "mood": "happy",
-      "ticks": 48
-    }
-  ],
-  "heal_wait": [
-    {
-      "mood": "neutral",
-      "ticks": 61
-    }
-  ],
-  "heal_none": [
-    {
-      "mood": "curious",
-      "ticks": 73
-    }
-  ],
-  "rescue_catch": [
-    {
-      "mood": "protective",
-      "ticks": 43
-    },
-    {
-      "mood": "protective",
-      "ticks": 34
-    }
-  ],
-  "rescue_place": [
-    {
-      "mood": "happy",
-      "ticks": 74
-    },
-    {
-      "mood": "curious",
-      "ticks": 71
-    },
-    {
-      "mood": "happy",
-      "ticks": 72
-    },
-    {
-      "mood": "sad",
-      "ticks": 63
-    }
-  ],
-  "found_city": [
-    {
-      "mood": "curious",
-      "ticks": 87
-    }
-  ],
-  "in_city": [
-    {
-      "mood": "neutral",
-      "ticks": 75
-    },
-    {
-      "mood": "curious",
-      "ticks": 80
-    }
-  ],
-  "found_shrine": [
-    {
-      "mood": "sad",
-      "ticks": 62
-    },
-    {
-      "mood": "curious",
-      "ticks": 53
-    }
-  ],
-  "found_island": [
-    {
-      "mood": "curious",
-      "ticks": 71
-    }
-  ],
-  "memory_1": [
-    {
-      "mood": "sad",
-      "ticks": 98
-    }
-  ],
-  "memory_2": [
-    {
-      "mood": "sad",
-      "ticks": 112
-    }
-  ],
-  "memory_3": [
-    {
-      "mood": "neutral",
-      "ticks": 124
-    }
-  ],
-  "memory_4": [
-    {
-      "mood": "happy",
-      "ticks": 101
-    }
-  ],
-  "memory_5": [
-    {
-      "mood": "happy",
-      "ticks": 81
-    }
-  ],
-  "lore_0": [
-    {
-      "mood": "neutral",
-      "ticks": 97
-    }
-  ],
-  "lore_0b": [
-    {
-      "mood": "neutral",
-      "ticks": 117
-    }
-  ],
-  "lore_1": [
-    {
-      "mood": "neutral",
-      "ticks": 100
-    }
-  ],
-  "lore_2": [
-    {
-      "mood": "neutral",
-      "ticks": 127
-    }
-  ],
-  "lore_3": [
-    {
-      "mood": "sad",
-      "ticks": 138
-    }
-  ],
-  "lore_4": [
-    {
-      "mood": "happy",
-      "ticks": 117
-    }
-  ],
-  "trust_0": [
-    {
-      "mood": "neutral",
-      "ticks": 93
-    }
-  ],
-  "trust_1": [
-    {
-      "mood": "curious",
-      "ticks": 87
-    }
-  ],
-  "trust_2": [
-    {
-      "mood": "happy",
-      "ticks": 88
-    }
-  ],
-  "trust_3": [
-    {
-      "mood": "happy",
-      "ticks": 73
-    }
-  ],
-  "trust_4": [
-    {
-      "mood": "happy",
-      "ticks": 84
-    }
-  ],
-  "ask_sky": [
-    {
-      "mood": "curious",
-      "ticks": 58
-    }
-  ],
-  "ask_sky_warm": [
-    {
-      "mood": "happy",
-      "ticks": 47
-    }
-  ],
-  "ask_sky_burn": [
-    {
-      "mood": "curious",
-      "ticks": 61
-    }
-  ],
-  "ask_sea": [
-    {
-      "mood": "curious",
-      "ticks": 101
-    }
-  ],
-  "ask_sea_life": [
     {
       "mood": "happy",
       "ticks": 78
     }
   ],
+  "idle_4": [
+    {
+      "mood": "happy",
+      "ticks": 68
+    },
+    {
+      "mood": "happy",
+      "ticks": 62
+    },
+    {
+      "mood": "happy",
+      "ticks": 82
+    },
+    {
+      "mood": "curious",
+      "ticks": 84
+    },
+    {
+      "mood": "happy",
+      "ticks": 92
+    }
+  ],
+  "danger_warn": [
+    {
+      "mood": "protective",
+      "ticks": 40
+    },
+    {
+      "mood": "protective",
+      "ticks": 23
+    }
+  ],
+  "danger_many": [
+    {
+      "mood": "protective",
+      "ticks": 45
+    }
+  ],
+  "danger_edge": [
+    {
+      "mood": "protective",
+      "ticks": 43
+    }
+  ],
+  "danger_fall": [
+    {
+      "mood": "protective",
+      "ticks": 30
+    }
+  ],
+  "protect": [
+    {
+      "mood": "protective",
+      "ticks": 30
+    },
+    {
+      "mood": "angry",
+      "ticks": 34
+    },
+    {
+      "mood": "protective",
+      "ticks": 30
+    },
+    {
+      "mood": "angry",
+      "ticks": 55
+    }
+  ],
+  "protect_done": [
+    {
+      "mood": "happy",
+      "ticks": 34
+    },
+    {
+      "mood": "happy",
+      "ticks": 24
+    },
+    {
+      "mood": "curious",
+      "ticks": 68
+    }
+  ],
+  "shield": [
+    {
+      "mood": "protective",
+      "ticks": 30
+    }
+  ],
+  "hurt_0": [
+    {
+      "mood": "neutral",
+      "ticks": 36
+    }
+  ],
+  "hurt_2": [
+    {
+      "mood": "curious",
+      "ticks": 67
+    }
+  ],
+  "hurt_3": [
+    {
+      "mood": "protective",
+      "ticks": 58
+    }
+  ],
+  "player_died": [
+    {
+      "mood": "sad",
+      "ticks": 39
+    }
+  ],
+  "player_back": [
+    {
+      "mood": "happy",
+      "ticks": 61
+    }
+  ],
+  "heal": [
+    {
+      "mood": "happy",
+      "ticks": 43
+    },
+    {
+      "mood": "happy",
+      "ticks": 40
+    },
+    {
+      "mood": "happy",
+      "ticks": 42
+    },
+    {
+      "mood": "protective",
+      "ticks": 54
+    },
+    {
+      "mood": "protective",
+      "ticks": 65
+    },
+    {
+      "mood": "happy",
+      "ticks": 85
+    }
+  ],
+  "heal_none": [
+    {
+      "mood": "curious",
+      "ticks": 65
+    }
+  ],
+  "rescue_catch": [
+    {
+      "mood": "protective",
+      "ticks": 42
+    },
+    {
+      "mood": "protective",
+      "ticks": 26
+    },
+    {
+      "mood": "protective",
+      "ticks": 37
+    },
+    {
+      "mood": "protective",
+      "ticks": 50
+    },
+    {
+      "mood": "happy",
+      "ticks": 49
+    }
+  ],
+  "rescue_place": [
+    {
+      "mood": "happy",
+      "ticks": 67
+    },
+    {
+      "mood": "curious",
+      "ticks": 69
+    },
+    {
+      "mood": "happy",
+      "ticks": 68
+    },
+    {
+      "mood": "sad",
+      "ticks": 54
+    },
+    {
+      "mood": "happy",
+      "ticks": 96
+    },
+    {
+      "mood": "protective",
+      "ticks": 61
+    }
+  ],
+  "found_city": [
+    {
+      "mood": "curious",
+      "ticks": 83
+    }
+  ],
+  "in_city": [
+    {
+      "mood": "neutral",
+      "ticks": 70
+    },
+    {
+      "mood": "curious",
+      "ticks": 77
+    }
+  ],
+  "found_shrine": [
+    {
+      "mood": "sad",
+      "ticks": 51
+    },
+    {
+      "mood": "curious",
+      "ticks": 49
+    }
+  ],
+  "found_island": [
+    {
+      "mood": "curious",
+      "ticks": 70
+    }
+  ],
+  "memory_1": [
+    {
+      "mood": "sad",
+      "ticks": 91
+    }
+  ],
+  "memory_2": [
+    {
+      "mood": "sad",
+      "ticks": 102
+    }
+  ],
+  "memory_3": [
+    {
+      "mood": "neutral",
+      "ticks": 123
+    }
+  ],
+  "memory_4": [
+    {
+      "mood": "happy",
+      "ticks": 105
+    }
+  ],
+  "memory_5": [
+    {
+      "mood": "happy",
+      "ticks": 76
+    }
+  ],
+  "lore_0": [
+    {
+      "mood": "neutral",
+      "ticks": 93
+    }
+  ],
+  "lore_0b": [
+    {
+      "mood": "neutral",
+      "ticks": 116
+    }
+  ],
+  "lore_1": [
+    {
+      "mood": "neutral",
+      "ticks": 101
+    }
+  ],
+  "lore_2": [
+    {
+      "mood": "neutral",
+      "ticks": 131
+    }
+  ],
+  "lore_3": [
+    {
+      "mood": "sad",
+      "ticks": 130
+    }
+  ],
+  "lore_4": [
+    {
+      "mood": "happy",
+      "ticks": 118
+    }
+  ],
+  "trust_0": [
+    {
+      "mood": "neutral",
+      "ticks": 94
+    }
+  ],
+  "trust_1": [
+    {
+      "mood": "curious",
+      "ticks": 79
+    }
+  ],
+  "trust_2": [
+    {
+      "mood": "happy",
+      "ticks": 80
+    }
+  ],
+  "trust_3": [
+    {
+      "mood": "happy",
+      "ticks": 68
+    }
+  ],
+  "trust_4": [
+    {
+      "mood": "happy",
+      "ticks": 82
+    }
+  ],
+  "ask_sky": [
+    {
+      "mood": "curious",
+      "ticks": 57
+    }
+  ],
+  "ask_sky_warm": [
+    {
+      "mood": "happy",
+      "ticks": 43
+    }
+  ],
+  "ask_sky_burn": [
+    {
+      "mood": "curious",
+      "ticks": 57
+    }
+  ],
+  "ask_sea": [
+    {
+      "mood": "curious",
+      "ticks": 99
+    }
+  ],
+  "ask_sea_life": [
+    {
+      "mood": "happy",
+      "ticks": 75
+    }
+  ],
   "ask_sea_joke": [
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 62
     }
   ],
   "ask_home": [
     {
       "mood": "curious",
-      "ticks": 81
+      "ticks": 74
     }
   ],
   "ask_home_you": [
     {
       "mood": "happy",
-      "ticks": 60
+      "ticks": 59
     }
   ],
   "ask_home_adventure": [
@@ -698,31 +808,31 @@
   "recall_sky_warm": [
     {
       "mood": "happy",
-      "ticks": 86
+      "ticks": 75
     }
   ],
   "recall_sky_burn": [
     {
       "mood": "curious",
-      "ticks": 91
+      "ticks": 80
     }
   ],
   "recall_home_you": [
     {
       "mood": "happy",
-      "ticks": 75
+      "ticks": 73
     }
   ],
   "recall_rescue": [
     {
       "mood": "curious",
-      "ticks": 65
+      "ticks": 61
     }
   ],
   "escort_on": [
     {
       "mood": "protective",
-      "ticks": 42
+      "ticks": 37
     }
   ],
   "escort_off": [
@@ -734,239 +844,247 @@
   "called": [
     {
       "mood": "curious",
-      "ticks": 27
+      "ticks": 21
     },
     {
       "mood": "happy",
-      "ticks": 41
+      "ticks": 37
+    },
+    {
+      "mood": "happy",
+      "ticks": 84
+    },
+    {
+      "mood": "curious",
+      "ticks": 49
     }
   ],
   "war_confirm": [
     {
       "mood": "sad",
-      "ticks": 74
+      "ticks": 69
     }
   ],
   "q_heart_give": [
     {
       "mood": "neutral",
-      "ticks": 115
+      "ticks": 113
     }
   ],
   "q_heart_done": [
     {
       "mood": "curious",
-      "ticks": 74
+      "ticks": 68
     }
   ],
   "q_eyes_give": [
     {
       "mood": "neutral",
-      "ticks": 100
+      "ticks": 95
     }
   ],
   "q_eyes_done": [
     {
       "mood": "happy",
-      "ticks": 55
+      "ticks": 52
     }
   ],
   "q_gate_give": [
     {
       "mood": "curious",
-      "ticks": 112
+      "ticks": 116
     }
   ],
   "q_gate_done": [
     {
       "mood": "happy",
-      "ticks": 97
+      "ticks": 95
     }
   ],
   "q_chorus_give": [
     {
       "mood": "neutral",
-      "ticks": 96
+      "ticks": 92
     }
   ],
   "q_chorus_done": [
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 56
     }
   ],
   "q_flower_give": [
     {
       "mood": "curious",
-      "ticks": 106
+      "ticks": 109
     }
   ],
   "q_flower_done": [
     {
       "mood": "happy",
-      "ticks": 64
+      "ticks": 60
     }
   ],
   "q_guests_give": [
     {
       "mood": "protective",
-      "ticks": 93
+      "ticks": 99
     }
   ],
   "q_guests_done": [
     {
       "mood": "happy",
-      "ticks": 60
+      "ticks": 55
     }
   ],
   "q_city_give": [
     {
       "mood": "curious",
-      "ticks": 112
+      "ticks": 113
     }
   ],
   "q_city_done": [
     {
       "mood": "sad",
-      "ticks": 89
+      "ticks": 78
     }
   ],
   "q_shell_give": [
     {
       "mood": "neutral",
-      "ticks": 102
+      "ticks": 100
     }
   ],
   "q_shell_done": [
     {
       "mood": "curious",
-      "ticks": 62
+      "ticks": 63
     }
   ],
   "q_shrine_give": [
     {
       "mood": "sad",
-      "ticks": 162
+      "ticks": 151
     }
   ],
   "q_shrine_done": [
     {
       "mood": "sad",
-      "ticks": 93
+      "ticks": 80
     }
   ],
   "q_sweet_give": [
     {
       "mood": "curious",
-      "ticks": 124
+      "ticks": 123
     }
   ],
   "q_sweet_done": [
     {
       "mood": "happy",
-      "ticks": 84
+      "ticks": 74
     }
   ],
   "q_line_give": [
     {
       "mood": "protective",
-      "ticks": 93
+      "ticks": 92
     }
   ],
   "q_line_done": [
     {
       "mood": "happy",
-      "ticks": 60
+      "ticks": 59
     }
   ],
   "q_song_give": [
     {
       "mood": "curious",
-      "ticks": 94
+      "ticks": 87
     }
   ],
   "q_song_done": [
     {
       "mood": "happy",
-      "ticks": 51
+      "ticks": 44
     }
   ],
   "q_clear_give": [
     {
       "mood": "protective",
-      "ticks": 88
+      "ticks": 81
     }
   ],
   "q_clear_done": [
     {
       "mood": "neutral",
-      "ticks": 99
+      "ticks": 94
     }
   ],
   "q_three_give": [
     {
       "mood": "sad",
-      "ticks": 115
+      "ticks": 105
     }
   ],
   "q_three_done": [
     {
       "mood": "sad",
-      "ticks": 100
+      "ticks": 93
     }
   ],
   "q_relic_give": [
     {
       "mood": "curious",
-      "ticks": 112
+      "ticks": 116
     }
   ],
   "q_relic_done": [
     {
       "mood": "happy",
-      "ticks": 95
+      "ticks": 97
     }
   ],
   "q_light_give": [
     {
       "mood": "neutral",
-      "ticks": 102
+      "ticks": 104
     }
   ],
   "q_light_done": [
     {
       "mood": "happy",
-      "ticks": 85
+      "ticks": 79
     }
   ],
   "q_far_give": [
     {
       "mood": "curious",
-      "ticks": 114
+      "ticks": 107
     }
   ],
   "q_far_done": [
     {
       "mood": "curious",
-      "ticks": 69
+      "ticks": 64
     }
   ],
   "q_wings_give": [
     {
       "mood": "protective",
-      "ticks": 96
+      "ticks": 94
     }
   ],
   "q_wings_done": [
     {
       "mood": "happy",
-      "ticks": 77
+      "ticks": 78
     }
   ],
   "q_last_give": [
     {
       "mood": "sad",
-      "ticks": 132
+      "ticks": 130
     }
   ],
   "q_last_done": [
@@ -978,25 +1096,209 @@
   "q_deep_give": [
     {
       "mood": "protective",
-      "ticks": 104
+      "ticks": 106
     }
   ],
   "q_deep_done": [
     {
       "mood": "happy",
-      "ticks": 57
+      "ticks": 56
     }
   ],
   "q_patrol_give": [
     {
       "mood": "neutral",
-      "ticks": 77
+      "ticks": 67
     }
   ],
   "q_patrol_done": [
     {
       "mood": "neutral",
+      "ticks": 44
+    }
+  ],
+  "hit_1": [
+    {
+      "mood": "curious",
+      "ticks": 72
+    },
+    {
+      "mood": "neutral",
+      "ticks": 72
+    },
+    {
+      "mood": "sad",
+      "ticks": 93
+    }
+  ],
+  "hit_2": [
+    {
+      "mood": "angry",
+      "ticks": 63
+    },
+    {
+      "mood": "sad",
+      "ticks": 75
+    },
+    {
+      "mood": "angry",
+      "ticks": 76
+    }
+  ],
+  "hit_3": [
+    {
+      "mood": "angry",
+      "ticks": 51
+    },
+    {
+      "mood": "angry",
+      "ticks": 53
+    },
+    {
+      "mood": "angry",
+      "ticks": 63
+    }
+  ],
+  "lick_gentle": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "curious",
+      "ticks": 73
+    },
+    {
+      "mood": "happy",
+      "ticks": 48
+    }
+  ],
+  "heal_done": [
+    {
+      "mood": "happy",
+      "ticks": 66
+    },
+    {
+      "mood": "happy",
+      "ticks": 38
+    },
+    {
+      "mood": "curious",
+      "ticks": 65
+    },
+    {
+      "mood": "happy",
+      "ticks": 63
+    }
+  ],
+  "sleep_start": [
+    {
+      "mood": "happy",
+      "ticks": 75
+    },
+    {
+      "mood": "neutral",
+      "ticks": 39
+    },
+    {
+      "mood": "happy",
+      "ticks": 67
+    },
+    {
+      "mood": "curious",
+      "ticks": 65
+    }
+  ],
+  "sleep_talk": [
+    {
+      "mood": "neutral",
+      "ticks": 48
+    },
+    {
+      "mood": "happy",
+      "ticks": 52
+    },
+    {
+      "mood": "neutral",
       "ticks": 47
+    },
+    {
+      "mood": "happy",
+      "ticks": 49
+    },
+    {
+      "mood": "curious",
+      "ticks": 66
+    }
+  ],
+  "wake": [
+    {
+      "mood": "curious",
+      "ticks": 46
+    },
+    {
+      "mood": "happy",
+      "ticks": 72
+    },
+    {
+      "mood": "happy",
+      "ticks": 57
+    },
+    {
+      "mood": "neutral",
+      "ticks": 70
+    }
+  ],
+  "stay_on": [
+    {
+      "mood": "neutral",
+      "ticks": 45
+    },
+    {
+      "mood": "happy",
+      "ticks": 70
+    }
+  ],
+  "stay_off": [
+    {
+      "mood": "happy",
+      "ticks": 51
+    },
+    {
+      "mood": "curious",
+      "ticks": 55
+    }
+  ],
+  "rescue_port": [
+    {
+      "mood": "protective",
+      "ticks": 44
+    },
+    {
+      "mood": "happy",
+      "ticks": 60
+    },
+    {
+      "mood": "neutral",
+      "ticks": 38
+    }
+  ],
+  "idle_0": [
+    {
+      "mood": "neutral",
+      "ticks": 52
+    },
+    {
+      "mood": "curious",
+      "ticks": 68
+    },
+    {
+      "mood": "neutral",
+      "ticks": 50
     }
   ]
 }

@@ -17,8 +17,8 @@ OUT = ROOT.parent / "src/main/resources/assets/enderguardian/sounds/voice"
 ENVELOPES = ROOT.parent / "src/main/resources/assets/enderguardian/voice_envelopes.json"
 RATE = 44100
 # speaking rate and pitch in semitones
-MOODS = {"neutral": (0.88, -2.6), "curious": (0.90, -2.1), "happy": (0.90, -1.9), "sad": (0.80, -2.9), "angry": (0.93, -3.6),
-         "protective": (1.0, -2.6)}
+MOODS = {"neutral": (0.93, -1.2), "curious": (0.95, -0.8), "happy": (0.95, -0.6), "sad": (0.86, -1.5), "angry": (0.97, -2.2),
+         "protective": (1.04, -1.2)}
 
 
 def lines():
@@ -39,7 +39,7 @@ def reverb(x, seconds=0.9, seed=7):
     tail = sosfilt(butter(2, [250, 4200], "band", fs=RATE, output="sos"), tail)
     tail[: int(0.018 * RATE)] = 0
     wet = fftconvolve(np.pad(x, (0, len(t))), tail / np.sqrt((tail ** 2).sum()))[: len(x) + len(t)]
-    return np.pad(x, (0, len(t))) + 0.16 * wet
+    return np.pad(x, (0, len(t))) + 0.10 * wet
 
 
 def shift(x, semitones):
@@ -52,12 +52,12 @@ def shift(x, semitones):
 def speak(model, voice, text, mood):
     from scipy.signal import butter, resample_poly, sosfilt
     speed, pitch = MOODS[mood]
-    raw, rate = model.create(text, voice=voice, speed=speed, lang="en-gb")
+    raw, rate = model.create(text, voice=voice, speed=speed, lang="en-us")
     x = resample_poly(raw, RATE, rate)
     x = shift(x, pitch)
     low = sosfilt(butter(2, 900, fs=RATE, output="sos"), shift(x, -12))
     n = min(len(x), len(low))
-    x = x[:n] + (0.26 if mood == "angry" else 0.13) * low[:n]          # a trace of something much larger
+    x = x[:n] + (0.22 if mood == "angry" else 0.06) * low[:n]          # a trace of something much larger
     x = np.concatenate([np.zeros(int(0.04 * RATE)), x])
     x = reverb(x)
     loud = np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))
@@ -83,7 +83,7 @@ if __name__ == "__main__":
         from kokoro_onnx import Kokoro
         folder, wanted = Path(sys.argv[1]), sys.argv[2:]
         model = Kokoro(str(folder / "kokoro-v1.0.onnx"), str(folder / "voices-v1.0.bin"))
-        voice = 0.65 * model.get_voice_style("bf_emma") + 0.35 * model.get_voice_style("bf_isabella")
+        voice = 0.7 * model.get_voice_style("af_heart") + 0.3 * model.get_voice_style("af_bella")
         for name, _, mood, text, _ in lines():
             if not wanted or any(w in name for w in wanted):
                 x = speak(model, voice, text, mood)

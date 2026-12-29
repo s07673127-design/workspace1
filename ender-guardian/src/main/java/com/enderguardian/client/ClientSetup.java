@@ -56,7 +56,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("subtitles", VoicePlayer::renderSubtitles);
-        event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "rescue_bars", RescueCamera::renderBars);
+        event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "teleport_flash", FirstPersonScene::renderFlash);
     }
 
     @Mod.EventBusSubscriber(modid = EnderGuardian.MOD_ID, value = Dist.CLIENT)

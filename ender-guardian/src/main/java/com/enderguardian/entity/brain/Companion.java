@@ -4,10 +4,12 @@ import com.enderguardian.config.ServerConfig;
 import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.dialogue.DialogueService;
+import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
 import com.enderguardian.trust.TrustLevel;
 import com.enderguardian.voice.Voice;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +19,7 @@ final class Companion implements Behaviour {
     private static final double[] DISTANCE = {30.0, 23.0, 17.0, 13.0, 10.0};
     private static final double WALK_SPEED = 0.17;
 
-    private enum Mood { CIRCLE, SIT, WALK }
+    private enum Mood { CIRCLE, SIT, WALK, SLEEP }
 
     private final GuardianDragon dragon;
     @Nullable
@@ -28,12 +30,36 @@ final class Companion implements Behaviour {
     private int time;
     private int called;
     private double angle;
+    private boolean mumbled;
 
     Companion(GuardianDragon dragon) {
         this.dragon = dragon;
     }
 
+    /** She lies down where she is, or beside the player who asked for it. */
+    void sleep(ServerPlayer player) {
+        friend = player;
+        called = 0;
+        choose(Mood.SLEEP, 1200 + dragon.getRandom().nextInt(1200));
+        mumbled = false;
+        Voice.say(player, "sleep_start");
+    }
+
+    boolean isSleeping() {
+        return mood == Mood.SLEEP;
+    }
+
+    private void wake(@Nullable ServerPlayer player) {
+        if (dragon.action() == DragonAction.SLEEP) {
+            dragon.act(DragonAction.NONE, 0);
+            if (player != null) {
+                Voice.remark(player, "wake", 5);
+            }
+        }
+    }
+
     void comeTo(ServerPlayer player) {
+        wake(null);
         friend = player;
         called = 300;
         choose(Mood.SIT, 300);
@@ -48,7 +74,7 @@ final class Companion implements Behaviour {
             friend = null;
             called = 0;
         }
-        if (called == 0 && dragon.tickCount % 40 == 0 || friend == null) {
+        if (called == 0 && mood != Mood.SLEEP && dragon.tickCount % 40 == 0 || friend == null) {
             ServerPlayer best = favourite();
             if (best != friend) {
                 friend = best;
@@ -82,7 +108,16 @@ final class Companion implements Behaviour {
 
     @Override
     public void start() {
-        choose(Mood.SIT, 200);
+        if (mood != Mood.SLEEP) {
+            choose(Mood.SIT, 200);
+        }
+    }
+
+    /** Something more important woke her. */
+    @Override
+    public void stop() {
+        wake(null);
+        mood = Mood.SIT;
     }
 
     @Override
@@ -93,20 +128,63 @@ final class Companion implements Behaviour {
         }
         PlayerRecord record = GuardianData.of(player);
         TrustLevel level = record.level();
-        boolean escort = record.hasFlag(PlayerRecord.ESCORT);
+        if (mood == Mood.SLEEP) {
+            rest(player);
+            return;
+        }
+        boolean stay = record.hasFlag(PlayerRecord.STAY) && called == 0;
+        boolean escort = !stay && record.hasFlag(PlayerRecord.ESCORT);
         double keep = called > 0 ? 8.5 : DISTANCE[level.ordinal()];
         dragon.lookAt(player);
         double away = dragon.position().subtract(player.position()).horizontalDistance();
-        if (--time <= 0) {
+        if (stay) {
+            if (spot == null) {
+                spot = dragon.isGrounded() ? dragon.position() : Spots.beside(dragon, player, Spots.from(player, dragon), 10.0);
+            }
+            dragon.landAt(spot, 0.8);
+        } else if (--time <= 0 && !escort && level.atLeast(TrustLevel.ACQUAINTANCE) && called == 0 && dragon.isGrounded()
+                && dragon.getRandom().nextInt(5) == 0 && Protect.threats(player, 24.0).isEmpty()) {
+            sleep(player);
+            return;
+        } else if (time <= 0) {
             choose(escort || dragon.getRandom().nextInt(3) == 0 ? Mood.CIRCLE : Mood.SIT, 260 + dragon.getRandom().nextInt(320));
         }
-        if (mood == Mood.CIRCLE) {
+        if (!stay && mood == Mood.CIRCLE) {
             circle(player, escort ? 9.0 : keep + 3.0, escort ? 8.0 : 13.0);
-        } else {
+        } else if (!stay) {
             sit(player, keep, away, level);
         }
         if (dragon.tickCount % 20 == 0) {
             talk(player, record, level);
+        }
+    }
+
+    /** Finds a place, lies down, breathes slowly and sometimes talks in her dreams. */
+    private void rest(ServerPlayer player) {
+        double away = dragon.position().subtract(player.position()).horizontalDistance();
+        if (spot == null) {
+            spot = dragon.isGrounded() && away < 40.0 ? dragon.position() : Spots.beside(dragon, player, Spots.from(player, dragon), 10.0);
+        }
+        if (!dragon.landAt(spot, 0.8) || !dragon.isGrounded()) {
+            return;
+        }
+        if (--time <= 0 || away > 60.0) {
+            wake(player);
+            choose(Mood.SIT, 300);
+            return;
+        }
+        if (dragon.action() != DragonAction.SLEEP && !Voice.isSpeakingTo(player)) {
+            dragon.act(DragonAction.SLEEP, time + 20);
+        }
+        if (dragon.action() == DragonAction.SLEEP) {
+            dragon.lookAt(null);
+            if (dragon.tickCount % 90 == 0) {
+                dragon.playSound(SoundEvents.ENDER_DRAGON_AMBIENT, 0.25F, 0.5F);
+            }
+            if (!mumbled && time < 700 && away < 24.0) {
+                mumbled = true;
+                Voice.remark(player, "sleep_talk", 60);
+            }
         }
     }
 
@@ -134,7 +212,7 @@ final class Companion implements Behaviour {
 
     private void talk(ServerPlayer player, PlayerRecord record, TrustLevel level) {
         int pause = ServerConfig.IDLE_TALK.get();
-        if (pause == 0 || !level.atLeast(TrustLevel.ACQUAINTANCE) || player.distanceTo(dragon) > 36.0F || Voice.isSpeakingTo(player)
+        if (pause == 0 || player.distanceTo(dragon) > 36.0F || Voice.isSpeakingTo(player)
                 || DialogueService.isTalking(player) || !record.isReady("idle", player.level().getGameTime())) {
             return;
         }

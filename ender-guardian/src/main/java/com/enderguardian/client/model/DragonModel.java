@@ -17,6 +17,9 @@ public final class DragonModel {
     private static final int TAIL = 10;
     /** Raised neck in the shape of an S while she stands. */
     private static final float[] PROUD = {-0.78F, -0.42F, -0.10F, 0.28F, 0.48F, 0.40F};
+    /** Neck of the sleeping dragon: down to the ground, then around to her side. */
+    private static final float[] ASLEEP = {0.52F, 0.22F, -0.14F, -0.24F, -0.22F, -0.10F};
+    private static final float SLEEP_DROP = 1.2F;
     private static final float BODY_HEIGHT = 1.9F;
 
     /** The parts that exist once on each side; side is 1 on the right and -1 on the left. */
@@ -77,8 +80,9 @@ public final class DragonModel {
         bodyPitch = air * pose.pitch - hover * 0.42F - pose.hold * 0.18F - pose.roar * air * 0.25F;
         bodyRoll = pose.roll * air;
         float beat = Mth.sin(pose.flap);
-        bodyRise = -beat * air * (0.12F + 0.22F * (1.0F - pose.speed)) + pose.walk * Mth.abs(Mth.sin(pose.stride)) * 0.06F;
-        chest.yScale = 1.0F + breath * 0.008F;
+        bodyRise = -beat * air * (0.12F + 0.22F * (1.0F - pose.speed)) + pose.walk * Mth.abs(Mth.sin(pose.stride)) * 0.06F
+                + pose.sleep * SLEEP_DROP;
+        chest.yScale = 1.0F + breath * (0.008F + pose.sleep * 0.03F);
         chest.zRot = pose.walk * Mth.sin(pose.stride) * 0.04F;
         hips.zRot = -chest.zRot * 1.5F;
         hips.xRot = hover * 0.12F;
@@ -104,18 +108,47 @@ public final class DragonModel {
             neck[i].yRot = mix(straight, yaw * 0.115F, i == 0 ? yaw * 0.7F : yaw * 0.06F) + pose.neckYaw[i];
             neck[i].zRot = Mth.sin(pose.age * 0.05F + i * 0.5F) * 0.012F;
         }
+        for (int i = 0; i < NECK; i++) {
+            neck[i].xRot = mix(pose.sleep, neck[i].xRot, ASLEEP[i]);
+            neck[i].yRot = mix(pose.sleep, neck[i].yRot, 0.24F);
+        }
         float talk = pose.mouth;
         head.xRot = mix(straight, pose.lookPitch + level * 0.4F + (proud - 1.0F) * -0.12F, pose.lookPitch * 0.15F) + Mth.sin(pose.age * 0.23F) * 0.03F * Math.min(1.0F, talk * 3.0F)
                 - pose.roar * 0.55F + pose.sad * 0.22F;
         head.yRot = yaw * mix(straight, 0.31F, 0.05F);
         head.zRot = pose.curious * 0.26F + pose.gaze * 0.12F + Mth.sin(pose.age * 0.11F) * 0.04F * pose.happy;
-        jaw.xRot = 0.03F + talk * 0.42F + pose.roar * 0.85F + pose.bite * 0.75F + pose.angry * 0.10F + pose.heal * 0.30F;
-        // Slow strokes from below: the tongue comes out while the head rises.
-        float stroke = Mth.sin(pose.age * Mth.TWO_PI / 22.0F);
-        float lick = pose.heal * Math.max(0.0F, stroke);
-        tongue.z -= lick * 5.0F;
-        tongue.xRot = -lick * 0.35F;
-        head.xRot += pose.heal * (0.10F - 0.22F * stroke);
+        jaw.xRot = 0.03F + talk * 0.42F + pose.roar * 0.85F + pose.bite * 0.75F + pose.angry * 0.10F + pose.heal * 0.38F;
+        lick(pose);
+        head.xRot = mix(pose.sleep, head.xRot, 0.02F);
+        head.yRot = mix(pose.sleep, head.yRot, 0.15F);
+        head.zRot = mix(pose.sleep, head.zRot, 0.10F);
+        jaw.xRot = mix(pose.sleep, jaw.xRot, 0.02F + talk * 0.2F);
+    }
+
+    /** First from the chin to the forehead, then over the cheek, last over the top of the head. */
+    private void lick(DragonPose pose) {
+        float out = Mth.sin(pose.stroke * Mth.PI) * pose.heal;
+        float sweep = Mth.sin(pose.stroke * Mth.TWO_PI) * pose.heal;
+        // The mouth is at eye level and wide open, so that whoever is licked sees her face and her tongue.
+        neck[0].xRot -= pose.heal * 0.05F;
+        jaw.xRot += out * 0.16F;
+        tongue.z -= out * 4.0F;
+        tongue.zScale = 1.0F + out * 1.35F;
+        tongue.xScale = 1.0F + pose.heal * 0.35F;
+        tongue.xRot = -out * 0.30F + sweep * 0.28F;
+        switch (pose.lick) {
+            case 0 -> head.xRot += sweep * 0.12F;
+            case 1 -> {
+                head.yRot += sweep * 0.14F;
+                head.zRot += out * 0.22F;
+                tongue.yRot = sweep * 0.25F;
+            }
+            default -> {
+                neck[0].xRot -= out * 0.05F;
+                head.xRot -= sweep * 0.08F;
+                tongue.xRot = -out * 0.10F + sweep * 0.20F;
+            }
+        }
     }
 
     private void tail(DragonPose pose, float air) {
@@ -128,6 +161,9 @@ public final class DragonModel {
             float rest = i == 0 ? -0.62F : i == 1 ? -0.25F : i < 5 ? 0.13F : i == 5 ? 0.20F : i == 6 ? 0.12F : 0.03F;
             float fly = Mth.sin(pose.flap - i * 0.5F) * 0.05F - pose.speed * 0.01F - (1.0F - pose.speed) * 0.05F;
             tail[i].xRot = mix(air, rest, fly) + pose.tailPitch[i];
+            float lying = i == 0 ? -0.30F : i == 1 ? -0.05F : i == 2 ? 0.22F : i == 3 ? 0.13F : 0.0F;
+            tail[i].xRot = mix(pose.sleep, tail[i].xRot, lying);
+            tail[i].yRot = mix(pose.sleep, tail[i].yRot, 0.24F + wave * 0.01F);
         }
     }
 
@@ -147,9 +183,15 @@ public final class DragonModel {
         side.shin.xRot = mix(air, backLift * 0.50F, 0.35F + hover * 0.25F);
         side.foot.xRot = mix(air, -backLift * 0.25F, 0.75F);
         side.arm.zRot = s * 0.04F;
+        side.arm.xRot = mix(pose.sleep, side.arm.xRot, 0.75F);
+        side.forearm.xRot = mix(pose.sleep, side.forearm.xRot, -2.25F);
+        side.hand.xRot = mix(pose.sleep, side.hand.xRot, 1.45F);
+        side.thigh.xRot = mix(pose.sleep, side.thigh.xRot, -1.05F);
+        side.shin.xRot = mix(pose.sleep, side.shin.xRot, 1.05F);
+        side.foot.xRot = mix(pose.sleep, side.foot.xRot, 0.0F);
         // Both front limbs reach out, then close around somebody.
-        side.arm.xRot = mix(grab, side.arm.xRot, mix(pose.hold, -1.25F, -0.72F) - bodyPitch);
-        side.forearm.xRot = mix(grab, side.forearm.xRot, mix(pose.hold, -0.25F, -0.62F));
+        side.arm.xRot = mix(grab, side.arm.xRot, mix(pose.hold, -1.25F, -1.12F) - bodyPitch);
+        side.forearm.xRot = mix(grab, side.forearm.xRot, mix(pose.hold, -0.25F, -0.42F));
         side.hand.xRot = mix(grab, side.hand.xRot, mix(pose.hold, -0.7F, 0.25F));
         side.arm.yRot = grab * s * mix(pose.hold, -0.12F, 0.20F);
         side.forearm.zRot = pose.hold * -s * 0.10F;
@@ -193,7 +235,8 @@ public final class DragonModel {
         int s = side.side;
         float cycle = pose.age % 110.0F;
         float blink = cycle < 6.0F ? Mth.sin(cycle / 6.0F * Mth.PI) : 0.0F;
-        float close = Math.max(blink, Math.max(pose.happy * 0.42F, Math.max(pose.gaze * 0.30F, pose.heal * 0.55F)));
+        float close = Math.max(blink, Math.max(pose.happy * 0.42F, Math.max(pose.gaze * 0.30F, pose.heal * 0.40F)));
+        close = mix(pose.sleep, close, 1.0F);
         side.lid.yScale = 1.0F + close * 2.6F + pose.angry * 0.5F + pose.sad * 0.5F;
         side.lid.xRot = pose.angry * 0.38F - pose.sad * 0.32F;
         side.ear.yRot += s * (pose.angry * 0.45F - pose.curious * 0.30F);

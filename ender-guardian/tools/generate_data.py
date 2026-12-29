@@ -71,7 +71,7 @@ node("peace", "peace_accept", ASK_END,
 node("peace_return", "peace_return", ("work", "", "", "quests", "", ""), BYE)
 node("menu", None,
      ("quests", "Is there something I can do for you?", "Могу я чем-нибудь помочь?", "quests", "", ""),
-     ("heal", "I am hurt. Can you help me?", "Я в крови. Поможешь?", None, "level>=4", "heal"),
+     ("heal", "Will you lick me better?", "Полечишь меня?", None, "", "heal"),
      ("lore", "Tell me about the End.", "Расскажи мне о Крае.", "lore", "", ""),
      ("trust", "What do you think of me?", "Что ты обо мне думаешь?", "trust", "", ""),
      ("sky", "You look as if you had a question.", "Кажется, тебе хочется о чём-то спросить.", "ask_sky", "level>=1 !flag:sky", ""),
@@ -79,6 +79,9 @@ node("menu", None,
      ("sky", "", "", "ask_home", "level>=3 flag:sea !flag:home", ""),
      ("escort", "Fly with me for a while.", "Лети со мной.", None, "level>=3 !flag:escort", "escort"),
      ("escort_off", "You do not have to follow me any longer.", "Можешь больше меня не сопровождать.", None, "flag:escort", "escort"),
+     ("stay", "Wait here for me.", "Подожди меня здесь.", None, "level>=2 !flag:stay", "stay"),
+     ("stay_off", "You can move again.", "Можешь больше не ждать.", None, "flag:stay", "stay"),
+     ("sleep", "You look tired. Get some sleep.", "Ты выглядишь устало. Поспи.", None, "level>=1", "sleep"),
      ("fight", "Our peace is over.", "Нашему миру конец.", "war_confirm", "", ""), BYE)
 node("war_confirm", "war_confirm", ("fight_yes", "Draw your claws, dragon.", "Выпускай когти, дракон.", None, "", "war"),
      ("fight_no", "Forgive me. I did not mean it.", "Прости. Это было не всерьёз.", "menu", "", ""))
@@ -229,8 +232,8 @@ for key, en, ru in [
      "Она узнаёт вас, называет своё имя и предупреждает об опасности."),
     ("level.enderguardian.3.info", "She attacks creatures that hunt you and flies with you.",
      "Она нападает на тех, кто охотится на вас, и летает рядом."),
-    ("level.enderguardian.4.info", "She shields you, heals you and catches you when you fall into the void.",
-     "Она закрывает вас крыльями, лечит и ловит при падении в пустоту."),
+    ("level.enderguardian.4.info", "She shields you with her wings and catches you when you fall into the void.",
+     "Она закрывает вас крыльями и ловит при падении в пустоту."),
     ("category.enderguardian.exploration", "Exploration", "Исследование"), ("category.enderguardian.collection", "Collection", "Сбор"),
     ("category.enderguardian.combat", "Combat", "Бой"), ("category.enderguardian.special", "Secret", "Тайна"),
     ("gui.enderguardian.accept", "I will do it.", "Я берусь."), ("gui.enderguardian.not_now", "Not now.", "Не сейчас."),
@@ -263,6 +266,7 @@ for key, en, ru in [
     ("message.enderguardian.stone_known", "You have already woken this stone.", "Этот камень уже пробуждён вами."),
     ("message.enderguardian.wave", "Wave %1$s of %2$s", "Волна %1$s из %2$s"),
     ("command.enderguardian.trust", "Trust of %1$s: %2$s", "Доверие %1$s: %2$s"),
+    ("message.enderguardian.warning", "Warning %1$s of %2$s: do not hit the dragon!", "Предупреждение %1$s из %2$s: не бейте дракона!"),
     ("command.enderguardian.mode", "World state: %s", "Состояние мира: %s"),
 ]:
     text(key, en, ru)

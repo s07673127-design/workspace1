@@ -8,6 +8,7 @@ import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.trust.Trust;
 import com.enderguardian.trust.TrustLevel;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
@@ -34,6 +35,9 @@ public final class GuardianCommand {
                                     GuardianData.of(player).trust()), true);
                             return 1;
                         }))))
+                .then(Commands.literal("fulltrust").executes(context -> fullTrust(context.getSource(), context.getSource().getPlayerOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(context -> fullTrust(context.getSource(), EntityArgument.getPlayer(context, "player")))))
                 .then(Commands.literal("forget").then(Commands.argument("player", EntityArgument.player()).executes(context -> {
                     ServerPlayer player = EntityArgument.getPlayer(context, "player");
                     PlayerRecord record = GuardianData.of(player);
@@ -49,5 +53,16 @@ public final class GuardianCommand {
                     context.getSource().sendSuccess(() -> Component.translatable("command.enderguardian.mode", mode.name()), false);
                     return mode.ordinal();
                 })));
+    }
+
+    /** Friends at once: ends a war as well, so that the command always works. */
+    private static int fullTrust(CommandSourceStack source, ServerPlayer player) {
+        if (!GuardianData.get(source.getServer()).mode().isCalm()) {
+            DragonManager.reset(source.getServer(), WorldMode.UNDECIDED);
+        }
+        DialogueService.makePeace(player);
+        Trust.set(player, TrustLevel.MAX, true);
+        source.sendSuccess(() -> Component.translatable("command.enderguardian.trust", player.getDisplayName(), GuardianData.of(player).trust()), true);
+        return 1;
     }
 }

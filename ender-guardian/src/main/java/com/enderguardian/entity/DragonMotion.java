@@ -24,6 +24,8 @@ public final class DragonMotion {
     private final float[] now = new float[EMOTIONS + Emotion.values().length];
     private final float[] before = new float[now.length];
     private Vec3 last;
+    private DragonAction acting = DragonAction.NONE;
+    private int actingTime;
     private float lastYaw;
 
     void tick(GuardianDragon dragon) {
@@ -45,8 +47,15 @@ public final class DragonMotion {
         now[FLAP] += Mth.lerp(now[SPEED], 0.27F, 0.19F) + Math.max(0.0F, now[CLIMB]) * 0.16F + now[ACTIONS + DragonAction.HOLD.ordinal()] * 0.06F;
         now[STRIDE] += grounded ? Math.max(flat * 1.15F, Math.abs(turned) * 0.02F) : 0.0F;
         look(dragon);
+        actingTime = dragon.action() == acting ? actingTime + 1 : 0;
+        acting = dragon.action();
         for (DragonAction action : DragonAction.values()) {
-            float speed = action == DragonAction.BITE ? 0.45F : action == DragonAction.HEAL || action == DragonAction.GAZE ? 0.09F : 0.16F;
+            float speed = switch (action) {
+                case BITE -> 0.45F;
+                case HEAL, LICK, GAZE -> 0.09F;
+                case SLEEP -> 0.05F;
+                default -> 0.16F;
+            };
             ease(ACTIONS + action.ordinal(), dragon.action() == action ? 1.0F : 0.0F, speed);
         }
         for (Emotion emotion : Emotion.values()) {
@@ -126,6 +135,15 @@ public final class DragonMotion {
 
     public float reachPitch(float partialTick) {
         return get(REACH_PITCH, partialTick);
+    }
+
+    /** Way of the tongue from 0 to 1, see {@link Licks}. */
+    public float stroke(float partialTick) {
+        return Licks.stroke(acting, actingTime + partialTick);
+    }
+
+    public int lick() {
+        return Licks.index(actingTime);
     }
 
     public float action(DragonAction action, float partialTick) {

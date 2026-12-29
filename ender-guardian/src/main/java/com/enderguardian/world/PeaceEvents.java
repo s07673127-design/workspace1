@@ -12,10 +12,12 @@ import com.enderguardian.trust.Trust;
 import com.enderguardian.trust.TrustLevel;
 import com.enderguardian.voice.Emotion;
 import com.enderguardian.voice.Voice;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -47,7 +49,8 @@ import java.util.List;
 /** Her reactions to what players do and to what happens to them. */
 @Mod.EventBusSubscriber(modid = EnderGuardian.MOD_ID)
 public final class PeaceEvents {
-    private static final int FORGIVE_SECONDS = 60;
+    private static final int FORGIVE_SECONDS = 300;
+    private static final int WARNINGS = 3;
     private static final int REACTION_DISTANCE = 64;
     private static final float SHIELDED_DAMAGE = 0.4F;
 
@@ -65,22 +68,28 @@ public final class PeaceEvents {
 
     // ---- what the player does --------------------------------------------------------------------------------------
 
-    /** Two blows within a minute are forgiven, with words. The third one means war. */
+    /** Three blows within five minutes are forgiven, each with a warning. The fourth one means war. */
     public static void onDragonStruck(GuardianDragon dragon, ServerPlayer player) {
         PlayerRecord record = GuardianData.of(player);
         if (!GuardianData.get(player.server).mode().isCalm() || !record.tryCooldown("struck", now(player), 1)) {
             return;
         }
-        boolean first = record.isReady("strike.1", now(player));
-        boolean second = record.isReady("strike.2", now(player));
-        if (!first && !second) {
+        int warning = 1;
+        while (warning <= WARNINGS && !record.isReady("strike." + warning, now(player))) {
+            warning++;
+        }
+        if (warning > WARNINGS) {
             DragonManager.startWar(player, record.level().atLeast(TrustLevel.ACQUAINTANCE) ? "war_betray" : "war_start");
             return;
         }
-        record.startCooldown(first ? "strike.1" : "strike.2", now(player), FORGIVE_SECONDS);
+        // Every new blow keeps the earlier ones in her mind.
+        for (int each = 1; each <= warning; each++) {
+            record.startCooldown("strike." + each, now(player), FORGIVE_SECONDS);
+        }
         record.setFlag(PlayerRecord.GRUDGE);
-        Voice.say(player, first ? "hit_warn" : "hit_last");
-        if (!first) {
+        Voice.say(player, "hit_" + warning);
+        player.displayClientMessage(Component.translatable("message.enderguardian.warning", warning, WARNINGS).withStyle(ChatFormatting.RED), true);
+        if (warning > 1) {
             dragon.feel(Emotion.ANGRY, 120);
         }
         Trust.change(player, -8);
