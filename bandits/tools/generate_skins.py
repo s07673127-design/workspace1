@@ -125,15 +125,15 @@ def paint(name, o):
                     s.px("head", "bottom", x, y, hair, -1.2)
     style = o.get("style", "short")
     if style != "bald":
-        low = {"short": 4, "messy": 5, "long": 8, "shaved": 3}[style]
+        low = {"short": 4, "messy": 5, "long": 8, "shaved": 3, "mohawk": 3, "topknot": 3}[style]
         s.fill("head", hair, 0, 1, cloth="fur", caps="top")
         s.fill("head", hair, 0, low + 2 if style != "long" else 8, ("back",), cloth="fur")
         for side, front in (("right", lambda x: x), ("left", lambda x: 7 - x)):
             for x in range(8):
                 end = low if front(x) < 5 else low - 2 if front(x) < 7 else 2
                 for y in range(end):
-                    s.px("head", side, x, y, hair, s.r.normal(-0.3, 0.8) - (0.8 if style == "shaved" else 0))
-        fringe = {"short": [2, 1, 1, 2, 1, 1, 1, 2], "messy": [3, 2, 1, 2, 3, 2, 2, 4], "long": [4, 2, 1, 1, 1, 1, 2, 4], "shaved": [1] * 8}[style]
+                    s.px("head", side, x, y, hair, s.r.normal(-0.3, 0.8) - (0.8 if style in ("shaved", "mohawk", "topknot") else 0))
+        fringe = {"short": [2, 1, 1, 2, 1, 1, 1, 2], "messy": [3, 2, 1, 2, 3, 2, 2, 4], "long": [4, 2, 1, 1, 1, 1, 2, 4], "shaved": [1] * 8, "mohawk": [0, 0, 0, 2, 2, 0, 0, 0], "topknot": [1] * 8}[style]
         for x, depth in enumerate(fringe):
             for y in range(depth):
                 s.px("head", "front", x, y, hair, s.r.normal(0.1, 0.7))
@@ -143,6 +143,29 @@ def paint(name, o):
                 for x in range(8):
                     for y in range(s.r.integers(2, 5) + (3 if style == "long" and side == "back" else 0)):
                         s.px("head+", side, x, y, hair, s.r.normal(0.2, 0.8))
+        if style == "mohawk":
+            for x in (3, 4):
+                for side, end in (("top", 8), ("back", 6), ("front", 2)):
+                    for y in range(end):
+                        s.px("head+", side, x, y, hair, s.r.normal(0.8, 0.8))
+            for side in ("right", "left"):
+                for x in range(8):
+                    for y in range(3):
+                        s.px("head", side, x, y, (rgb(skin) * 0.7 + rgb(hair) * 0.3), s.r.normal(-0.3, 0.3))
+        if style == "topknot":
+            for x in range(2, 6):
+                for y in range(3, 7):
+                    s.px("head+", "top", x, y, hair, s.r.normal(0.9, 0.6))
+            for x in (3, 4):
+                for y in range(5):
+                    s.px("head+", "back", x, y, 0x7A2A22 if y == 1 else hair, s.r.normal(0.5, 0.5))
+    if "paint" in o:
+        # war paint: a band over the eyes, two stripes under them, or half of the face
+        c, kind = o["paint"]
+        spots = {"band": [(x, y) for x in range(8) for y in (3, 5)] + [(0, 4), (3, 4), (4, 4), (7, 4)], "stripes": [(1, 5), (1, 6), (6, 5), (6, 6), (3, 7), (4, 7)],
+                 "half": [(x, y) for x in range(4, 8) for y in range(2, 8) if (x, y) not in ((5, 4), (6, 4))]}[kind]
+        for x, y in spots:
+            s.px("head", "front", x, y, c, s.r.normal(0, 0.4))
     if o.get("scar"):
         for x, y in ((5, 2), (5, 3), (6, 5), (6, 6)):
             s.px("head", "front", x, y, 0x9C4A3E, 0.5)
@@ -229,6 +252,12 @@ def paint(name, o):
         for x, y in ((3, 0), (4, 0), (3, 1), (4, 1), (3, 2)):
             s.px("body", "front", x, y, skin, -0.6)
     leather = o.get("leather", 0x5A3822)
+    if "stripes" in o:
+        for y in range(1, 12, 3):
+            s.ring("body", y, o["stripes"])
+            for arm in limbs("arm"):
+                if y < cut - 1:
+                    s.ring(arm, y, o["stripes"])
     if "vest" in o:
         c, w = o["vest"], o.get("vest_weave", "leather")
         for layer in ("body", "body+"):
@@ -317,6 +346,24 @@ def paint(name, o):
         s.fill("head", c, 7, 8, cloth="knit", caps="bottom")
         for arm in limbs("arm", "+"):
             s.fill(arm, c, 0, 1, caps="top", cloth="knit")
+    if "sash" in o:
+        s.ring("body", 8, o["sash"], 0.4)
+        for y in (8, 9, 10):
+            s.ring("body+", y, o["sash"], 0.7 - 0.7 * (y - 8))
+        for y in range(6):
+            for x in (0, 1):
+                s.px("lleg+", "front", x, y, o["sash"], s.r.normal(0.3, 0.5) - (y == 5))
+    if "poncho" in o:
+        c, trim = o["poncho"]
+        for side in ("right", "front", "left", "back"):
+            s.fill("body+", c, 0, 9, (side,), caps="top")
+        for arm in limbs("arm", "+"):
+            s.fill(arm, c, 0, 6, caps="top")
+            s.ring(arm, 4, trim)
+        s.ring("body+", 6, trim)
+        s.ring("body+", 8, trim, -0.8)
+        for x, y in ((3, 0), (4, 0), (3, 1), (4, 1)):
+            s.px("body+", "front", x, y, trim, -1.5)
     # ---- hands ------------------------------------------------------------------------------------------------------
     if "bracers" in o:
         for arm in limbs("arm", "+"):
@@ -398,6 +445,29 @@ RAIDERS = {
                      belt=0x2B1E14, pants=0x5A4C38, high=5),
     "gold_tooth": dict(skin="tan", hair=0x191414, style="long", beard="goatee", patch=True, shirt=0x4B2244, vest=0x201A20, neck=True, belt=0xB08A34,
                        buckle=0xF0D060, gloves=0x241C18, pants=0x26222A, high=7),
+    "war_paint": dict(skin="tan", hair=0x1A1210, style="mohawk", scar=True, paint=(0x8E2A22, "band"), shirt=0x5A4632, cut=2, strap=True, pads=0x3E2C1E,
+                      bracers=0x3E2C1E, belt=0x3E2C1E, pants=0x3A342C, high=5, knees=True),
+    "striped_shirt": dict(skin="fair", hair=0x6A3A1C, style="messy", beard="stubble", gear=("bandana", 0x22262E), shirt=0xD6CCB4, stripes=0x7A2420, sash=0x22262E,
+                          pants=0x4A4030, high=4, cut=8),
+    "desperado": dict(skin="tan", hair=0x1C1412, style="long", beard="moustache", shirt=0x6A5A44, poncho=(0x7A4A2A, 0xC8A45A), gloves=0x2E2018, belt=0x2B1E14,
+                      pants=0x3E362C, high=5),
+    "topknot": dict(skin="pale", hair=0x14120F, style="topknot", beard="goatee", scar=True, shirt=0x2E3A46, vest=0x5B2A22, sash=0x8A6A2A, bracers=0x2B2018,
+                    pants=0x2A2A30, high=6),
+    "blue_face": dict(skin="fair", hair=0xA05A24, style="messy", beard="full", eyes=0x3F70B0, paint=(0x2F5C8E, "half"), shirt=0x4A3C2C, cut=3, vest=0x6D5A44,
+                      vest_weave="fur", bracers=0x4C3422, belt=0x4C3422, pants=0x4A5038, high=4),
+    "plague_mask": dict(skin="pale", hair=0x1A1A1E, gear=("hood", 0x2C2A26), mask=0xB09A72, shirt=0x33302A, coat=0x2C2A26, tails=9, gloves=0x1E1A16, belt=0x5A3A20,
+                        pants=0x26241F, high=6),
+    "butcher": dict(skin="pale", hair=0x3A2A20, style="bald", beard="moustache", shirt=0x8C8474, cut=5, plate=0x5E3A28, bracers=0x5E3A28, belt=0x3A2418, pants=0x3C3A38,
+                    high=5, patches=True),
+    "noble_thief": dict(skin="fair", hair=0xC09A54, style="long", eyes=0x3E7A6A, shirt=0xD8D2C4, coat=0x5A1E2C, tails=7, sash=0xB08A34, gloves=0x2A1C16, pants=0x2C262A,
+                        high=7),
+    "green_poncho": dict(skin="brown", hair=0x120D0B, beard="stubble", gear=("bandana", 0xA0702A), shirt=0x8A7A5A, poncho=(0x3E4E32, 0xA08A4A), belt=0x3A281A,
+                         pants=0x5A4C38, high=5),
+    "sailor": dict(skin="tan", hair=0xB0482A, style="short", beard="full", shirt=0xD0D0C8, stripes=0x2A3E5E, sash=0x8A2F27, cut=7, pants=0x2E3440, high=3, patches=True),
+    "shadow": dict(skin="dark", hair=0x0E0B0A, gear=("hood", 0x22302E), mask=0x182220, paint=(0xC8C0B0, "band"), shirt=0x26322F, rig=True, leather=0x2E241C,
+                   gloves=0x141A18, sash=0x4A1E1E, pants=0x1E2624, high=6),
+    "old_soldier": dict(skin="fair", hair=0xB8B4AC, style="short", beard="moustache", patch=True, shirt=0x5A5E64, weave="mail", sleeves=0x3A4258, plate=0x3A4258,
+                        pads=0x7C8086, pads_weave="plain", gloves=0x3E2B1C, belt=0x3E2B1C, pants=0x6A6250, high=6),
 }
 ARCHERS = {
     "forest_hood": dict(skin="fair", hair=0x50341E, eyes=0x3E6A34, gear=("hood", 0x2E3E24), mask=0x3E3426, shirt=0x4B5334, strap=True, bracers=0x4C3422,
@@ -424,6 +494,20 @@ ARCHERS = {
                     gloves=0x211A16, belt=0x4B3322, pants=0x33302C, high=5),
     "night_thief": dict(skin="dark", hair=0x0E0B0A, gear=("hood", 0x3A2A44), mask=0x241A2C, shirt=0x2C2434, rig=True, leather=0x3A2A20, gloves=0x1B1520,
                         belt=0x1F1814, pants=0x25202A, high=6),
+    "painted_scout": dict(skin="tan", hair=0x1A1210, style="mohawk", paint=(0x3A5A2A, "stripes"), shirt=0x5A5234, cut=3, strap=True, bracers=0x3E2C1E, belt=0x3E2C1E,
+                          pants=0x46402E, high=5, knees=True),
+    "poncho_archer": dict(skin="brown", hair=0x1C1412, style="long", beard="stubble", shirt=0x5E5240, poncho=(0x5A3040, 0xB09058), gloves=0x2E2018, belt=0x2B1E14,
+                          pants=0x3A3430, high=5),
+    "knot_archer": dict(skin="pale", hair=0x16130F, style="topknot", mask=0x4A1E22, shirt=0x33363E, strap=True, sash=0x4A1E22, bracers=0x211813, pants=0x26282E, high=6),
+    "striped_archer": dict(skin="fair", hair=0x8A5A2A, style="messy", shirt=0xC8BE9E, stripes=0x3E5A3A, strap=True, sash=0x5B3A22, bracers=0x5B3A22, pants=0x4A4232, high=5),
+    "white_paint": dict(skin="dark", hair=0x0E0B0A, style="shaved", paint=(0xD8D0C0, "half"), shirt=0x4A3A2A, vest=0x2C221A, neck=True, cut=4, strap=True, bracers=0x5B3A22,
+                        belt=0x7A2A22, pants=0x3A322A, high=5),
+    "red_cloak": dict(skin="fair", hair=0x2A1C14, beard="goatee", gear=("hood", 0x7A2822), shirt=0x3A3634, poncho=(0x7A2822, 0x3A1614), gloves=0x211A16, belt=0x2B1E14,
+                      pants=0x302C2A, high=6),
+    "silver_fox": dict(skin="fair", hair=0xB8B4AC, style="topknot", beard="full", eyes=0x5C7C94, shirt=0x4A5058, vest=0x6D6152, vest_weave="fur", strap=True,
+                       bracers=0x33261C, belt=0x33261C, pants=0x3E424A, high=5),
+    "marsh_hunter": dict(skin="tan", hair=0x4A2E18, beard="stubble", gear=("cap", 0x4A5638), mask=0x5A5A3A, shirt=0x6A6844, rig=True, gloves=0x33261C, belt=0x2B1E14,
+                         pants=0x4E4A34, high=6, patches=True),
 }
 # Husks, drowned and strays: the same trade in the desert, on the water and in the snow.
 DESERT = {
@@ -436,6 +520,11 @@ DESERT = {
                         pants=0x6A5A40, high=5),
     "sun_brute": dict(skin="tan", hair=0x191414, style="bald", beard="full", scar=True, shirt=0x9A7A4E, cut=3, plate=0x8A6A34, bracers=0x6A4A2A,
                       belt=0x3A281A, pants=0x8C7A58, high=4),
+    "sand_poncho": dict(skin="tan", hair=0x20160F, gear=("wrap", 0xB08A5A), shirt=0x9A8258, poncho=(0xC8B080, 0x8A3A24), belt=0x5B3A22, pants=0x8A7650, high=4),
+    "gold_paint": dict(skin="brown", hair=0x120D0B, style="mohawk", paint=(0xC89A3A, "stripes"), shirt=0x8E6A3E, cut=2, strap=True, bracers=0x6A4A2A, sash=0x9A3A24,
+                       pants=0x7A6444, high=4),
+    "striped_nomad": dict(skin="dark", hair=0x0E0B0A, beard="goatee", gear=("bandana", 0xD8D0BC), shirt=0xD0BE94, stripes=0x7A4A2A, sash=0x2E5A6A, pants=0x9A8A6A, high=3),
+    "blue_nomad": dict(skin="brown", hair=0x120D0B, gear=("wrap", 0x2E4470), shirt=0x34466A, coat=0x2A3A60, tails=9, belt=0xB08A34, pants=0xA89A78, high=4),
 }
 RIVER = {
     "river_pirate": dict(skin="fair", hair=0x33231A, beard="full", patch=True, gear=("bandana", 0x2E5A5A), shirt=0x9AA08C, vest=0x33413E, neck=True, cut=6,
@@ -449,6 +538,12 @@ RIVER = {
     "fisher": dict(skin="fair", hair=0x8A5A2A, style="messy", beard="stubble", shirt=0xB0A884, scarf=0x2E5A6A, belt=0x4A3A24, pants=0x4A5A5A, high=5, wet=1),
     "deep_diver": dict(skin="brown", hair=0x120D0B, gear=("cap", 0x3E4A3A), mask=0x2E4A44, shirt=0x3A4A44, plate=0x4A5A50, belt=0x8A7A3A, pants=0x2C3A38,
                        high=5, wet=1),
+    "striped_pirate": dict(skin="tan", hair=0x20160F, beard="stubble", gear=("bandana", 0x7A2A2A), shirt=0xB8BCA8, stripes=0x2E4A5A, sash=0x7A2A2A, cut=7, pants=0x34424A,
+                           high=3, wet=1),
+    "kelp_poncho": dict(skin="pale", hair=0x3A4A3A, style="long", shirt=0x3A4A44, poncho=(0x3E5638, 0x8A8A5A), belt=0x3A3426, pants=0x2E3A38, high=5, wet=1),
+    "tide_paint": dict(skin="fair", hair=0x22302E, style="topknot", paint=(0x2E7A80, "band"), shirt=0x4A5A54, cut=3, strap=True, bracers=0x33413E, sash=0x2E5A5A,
+                       pants=0x2C3A40, high=4, wet=1),
+    "captain": dict(skin="tan", hair=0x1A1614, style="long", beard="full", patch=True, shirt=0xC0BCA4, coat=0x4A2428, tails=8, sash=0x9A7A34, pants=0x2A3034, high=7, wet=1),
 }
 SNOW = {
     "snow_hood": dict(skin="pale", hair=0x3A2A20, eyes=0x5A8AB0, gear=("hood", 0xB8C0C6), mask=0x6A747C, shirt=0x8A949C, strap=True, gloves=0x4A3A2E,
@@ -463,6 +558,14 @@ SNOW = {
                   pads_weave="fur", strap=True, belt=0x4B3322, pants=0x3E424A, high=6, frost=1),
     "white_mask": dict(skin="pale", hair=0x20202A, gear=("wrap", 0xD0D6DA), shirt=0xA4AEB6, coat=0xC4CCD2, tails=8, strap=True, belt=0x4A4E54, pants=0x7A848C,
                        high=6, frost=1),
+    "frost_paint": dict(skin="pale", hair=0xA8A49C, style="mohawk", beard="full", paint=(0x3A6A9A, "stripes"), shirt=0x4A4E54, pads=0x9A9A98, pads_weave="fur", strap=True,
+                        bracers=0x3A2E26, belt=0x3A2E26, pants=0x3E424A, high=6, frost=1),
+    "grey_poncho": dict(skin="fair", hair=0x33261C, beard="stubble", gear=("fur", 0x8A8278), shirt=0x5A6068, poncho=(0x7A838C, 0x35608A), gloves=0x33261C, belt=0x33261C,
+                        pants=0x4A5058, high=6, frost=1),
+    "red_mask": dict(skin="pale", hair=0x20202A, gear=("hood", 0x9AA4AC), mask=0x7A2A2A, shirt=0x4A5058, scarf=0x7A2A2A, rig=True, gloves=0x26201C, belt=0x26201C,
+                     pants=0x3A4048, high=6, frost=1),
+    "black_bear": dict(skin="tan", hair=0x1A1412, style="topknot", beard="full", scar=True, shirt=0x4A4038, coat=0x2A2420, coat_weave="fur", tails=7, strap=True,
+                       gloves=0x1E1814, belt=0x4B3322, pants=0x33302E, high=6, frost=1),
 }
 GROUPS = {"zombie": ("zombie/zombie", RAIDERS), "husk": ("zombie/husk", DESERT), "drowned": ("zombie/drowned", RIVER),
           "skeleton": ("skeleton/skeleton", ARCHERS), "stray": ("skeleton/stray", SNOW)}

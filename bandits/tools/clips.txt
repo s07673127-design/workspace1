@@ -1,0 +1,11 @@
+# kind | clips: ESC-50 (github.com/karolpiczak/ESC-50), Battle for Wesnoth (github.com/wesnoth/wesnoth), 0 A.D. voices (github.com/0ad/0ad)
+line|persian/civ_male_I_will_go_1 persian/civ_male_build_1 persian/civ_male_by_your_order_1 persian/civ_male_fish_1 persian/civ_male_garrison_1 persian/civ_male_gather_1 persian/civ_male_hunt_1 persian/civ_male_mine_1 persian/civ_male_my_king_1 persian/civ_male_orders_1 persian/civ_male_repair_1 persian/civ_male_to_war_1 persian/civ_male_what_is_it_1 persian/civ_male_wood_1 persian/civ_male_work_land_1 persian/civ_male_your_soldier_1 napatan/civ_male_attack_01 napatan/civ_male_attack_02 napatan/civ_male_attack_03 napatan/civ_male_attack_04 napatan/civ_male_attack_05 napatan/civ_male_build_01 napatan/civ_male_build_02 napatan/civ_male_build_03 napatan/civ_male_garrison_01 napatan/civ_male_garrison_02 napatan/civ_male_garrison_03 napatan/civ_male_gather_01 napatan/civ_male_gather_02 napatan/civ_male_repair_01 napatan/civ_male_repair_02 napatan/civ_male_repair_03 napatan/civ_male_repair_04 napatan/civ_male_walk_03
+bow|persian/civ_male_attack_1 persian/civ_male_forward_1 persian/civ_male_forward_2 persian/civ_male_hello_1 persian/civ_male_hello_2 persian/civ_male_ready_1 persian/civ_male_yes_1 napatan/civ_male_march_01
+murmur|napatan/civ_male_go_out_against_01 napatan/civ_male_heal_01 napatan/civ_male_heal_02 napatan/civ_male_walk_02
+cough|1-19111-A 2-123896-A 3-146873-A 4-154443-A 4-169726-A 4-171396-A 5-178997-A 5-211197-A 2-87794-A 4-155650-A 5-208761-A 5-184871-A
+laugh|3-119459-A 3-132747-A 4-132803-A 4-132810-A 4-132816-A 2-60794-A 2-60795-A 4-167571-A 5-253534-A 5-244526-A
+breath|4-210000-A 5-260164-A
+step|3-94344-A 5-243025-A 4-218304-A 4-117627-A 4-117630-A
+hurt|human-hit-1 human-hit-2 human-hit-3 human-hit-4 human-hit-5 human-old-hit-1 human-old-hit-2 human-old-hit-3 human-old-hit-4 dwarf-hit-1 dwarf-hit-3 dwarf-hit-4
+death|human-die-1 human-die-2 human-die-3 human-old-die-1 human-old-die-2 human-old-die-3 dwarf-die-1 dwarf-die-2 dwarf-die-3
+coins|gold

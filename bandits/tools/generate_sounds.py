@@ -1,47 +1,75 @@
 #!/usr/bin/env python3
-"""Speaks and synthesises all bandit sounds and writes sounds.json.
+"""Cuts all bandit sounds out of recordings of real people and writes sounds.json.
 
-  pip install kokoro-onnx soundfile scipy      (ffmpeg with libvorbis must be installed)
-  python3 tools/generate_sounds.py <folder with kokoro-v1.0.onnx and voices-v1.0.bin>
+  python3 tools/generate_sounds.py <folder>      (numpy, scipy and ffmpeg with libvorbis must be installed)
+
+The folder holds clones of https://github.com/karolpiczak/ESC-50, https://github.com/wesnoth/wesnoth and https://github.com/0ad/0ad.
+clips.txt names the recordings, pack/CREDITS.txt their authors. The bandits speak Old Persian and Egyptian.
 """
-import json, subprocess, sys
+import json, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 
 MC = Path(__file__).resolve().parent.parent / "pack/assets/minecraft"
 OUT = MC / "sounds/bandits"
 RATE = 44100
-VOICES = [("am_onyx", -1.5), ("am_fenrir", -1.0), ("am_michael", -2.0), ("bm_george", -1.5), ("bm_lewis", -0.5), ("am_puck", -1.5)]
-LINES = ["Your money or your life!", "This road belongs to us.", "Empty your pockets, traveler.", "Look what we have here.", "I smell gold.",
-         "Did you hear that?", "Nobody passes for free.", "The boss wants his share.", "Keep your eyes open, boys.", "Somebody is out there.",
-         "Easy coin tonight.", "I am getting hungry.", "Come out, come out.", "That is a nice pair of boots.", "There is a toll on this road.",
-         "Do not wake the captain.", "I hate night watch.", "Hand it over, all of it."]
-BOW = ["I never miss.", "Stay in the shadows.", "I have a clear shot.", "Count your arrows, lads.", "Hold still.", "The wind is good tonight.",
-       "One shot, one purse.", "I see you.", "Quiet. Listen."]
-# phonemes: grunts are not words, the voice model would spell them
-PAIN = ["ˈɑːɡ!", "ˈʌɡ!", "ˈɑː!", "hˈʌɡ!", "ˈɑːɹ!", "ˈuːf!"]
-DEATH = ["ˈɑːɑːɡ...", "ˈuːɑː...", "nˈoʊoʊ...", "ˈʌɡ... ɑː..."]
-MURMUR = ["hˈʌm...", "hˈɛh.", "m-hˈʌm.", "ˈɑː...", "hˈɑː hɑː hɑː."]
+CLIPS = [l.strip().split("|") for l in (Path(__file__).parent / "clips.txt").read_text().splitlines() if l and l[0] != "#"]
 
 
-def pitch(x, rate, semitones):
-    from scipy.signal import resample_poly
-    ratio = 2 ** (-semitones / 12)
-    return resample_poly(x, int(round(RATE * ratio)) // 10, rate // 10)
-
-
-def shape(x, body=1.0, drive=1.6):
-    """Rougher and closer: chest resonance, a little saturation, no silence at the ends."""
-    from scipy.signal import butter, sosfilt
-    x = x / (np.abs(x).max() + 1e-9)
-    low = sosfilt(butter(2, [110, 320], "band", fs=RATE, output="sos"), x)
-    x = np.tanh((x + low * 0.7 * body) * drive)
-    x = sosfilt(butter(2, [80, 8500], "band", fs=RATE, output="sos"), x)
-    on = np.nonzero(np.abs(x) > 0.02 * np.abs(x).max())[0]
-    x = x[max(0, on[0] - 300): on[-1] + 2500]
+def ends(x, threshold=0.02, tail=2500):
+    on = np.nonzero(np.abs(x) > threshold * np.abs(x).max())[0]
+    x = x[max(0, on[0] - 400): on[-1] + tail].copy()
     x[:200] *= np.linspace(0, 1, 200)
-    x[-2200:] *= np.linspace(1, 0, 2200)
+    n = min(2200, len(x) // 2)
+    x[-n:] *= np.linspace(1, 0, n) ** 2
     return x
+
+
+def recording(folder, clip):
+    path = next(Path(folder).glob(f"ESC-50/audio/{clip}-*"), None) or next(Path(folder).glob(f"wesnoth/data/core/sounds/{clip}.*"), None)
+    if "/" in clip:
+        path = Path(folder) / "0ad/binaries/data/mods/public/audio/voice" / clip.replace("/", "/civ/")
+        path = path.with_name(path.name + ".ogg")
+    # Reads the file, takes the rumble out and lowers constant background noise.
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-af", "highpass=f=70,afftdn=nr=14:nf=-45:tn=1", "-ar", str(RATE), "-ac", "1",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, "<f4").astype(float)
+
+
+def loudness(x, window=882):
+    k = np.ones(window) / window
+    return np.sqrt(np.convolve(x * x, k, "same"))
+
+
+def phrase(x, longest, pause=0.45):
+    """The loudest part of a recording that is not interrupted by a longer pause."""
+    e = loudness(x)
+    on = np.nonzero(e > 0.06 * e.max())[0]
+    cuts = np.nonzero(np.diff(on) > pause * RATE)[0]
+    parts = [(p[0], p[-1]) for p in np.split(on, cuts + 1)]
+    top = e.argmax()
+    a, b = next(p for p in parts if p[0] <= top <= p[1])
+    if b - a > longest * RATE:
+        b = a + int(longest * RATE) if top < a + longest * RATE * 0.8 else b
+        a = max(a, b - int(longest * RATE))
+        # do not stop in the middle of a syllable
+        tail = e[int(b - 0.5 * RATE):b]
+        b = int(b - 0.5 * RATE) + tail.argmin()
+    return ends(x[max(0, a - 900):b + 2500], 0.012, 1200)
+
+
+def steps(x, count):
+    """Single steps of somebody who walks."""
+    e = loudness(x, 1323)
+    out = []
+    e2 = e.copy()
+    while len(out) < count and e2.max() > 0.35 * e.max():
+        i = e2.argmax()
+        a, b = max(0, i - int(0.07 * RATE)), i + int(0.2 * RATE)
+        if b < len(x):
+            out.append(ends(x[a:b], 0.03, 800))
+        e2[max(0, i - int(0.3 * RATE)): i + int(0.3 * RATE)] = 0
+    return out
 
 
 def save(name, x, level=0.17):
@@ -68,35 +96,8 @@ def whistle(notes, seed):
     return (np.sin(2 * np.pi * np.cumsum(f) / RATE) + breath) * loud
 
 
-def coins(seed):
-    r = np.random.default_rng(seed)
-    out = np.zeros(int(RATE * 1.1))
-    for i in range(7):
-        at = int(RATE * (0.04 + 0.09 * i + r.uniform(0, 0.05)))
-        n = min(int(RATE * 0.35), len(out) - at)
-        t = np.arange(n) / RATE
-        base = r.uniform(3300, 5200)
-        out[at:at + n] += sum(np.sin(2 * np.pi * base * m * t + r.uniform(0, 6)) * np.exp(-t * (16 + 9 * m)) / m for m in (1, 1.51, 2.36)) * r.uniform(0.4, 1)
-    return out
-
-
-def step(seed):
-    """A boot on the ground with a jingle of the belt."""
-    from scipy.signal import butter, sosfilt
-    r = np.random.default_rng(seed)
-    n = int(RATE * 0.22)
-    t = np.arange(n) / RATE
-    noise = r.normal(size=n)
-    heel = sosfilt(butter(2, [70, 420], "band", fs=RATE, output="sos"), noise) * np.exp(-t * 38) * 3
-    sole = sosfilt(butter(2, [900, 3800], "band", fs=RATE, output="sos"), noise) * np.exp(-((t - 0.05) / 0.03) ** 2) * 0.5
-    leather = np.sin(2 * np.pi * r.uniform(2600, 3400) * t) * np.exp(-np.abs(t - 0.07) * 45) * 0.06
-    return heel + sole + leather
-
-
-def main(models):
-    from kokoro_onnx import Kokoro
-    speaker = Kokoro(str(Path(models) / "kokoro-v1.0.onnx"), str(Path(models) / "voices-v1.0.bin"))
-    names = {k: [] for k in ("line", "bow", "hurt", "death", "murmur", "whistle", "coins", "step")}
+def main(recordings):
+    names = {k: [] for k in ("line", "bow", "murmur", "cough", "laugh", "breath", "hurt", "death", "whistle", "coins", "step")}
     seconds = 0
 
     def add(kind, x, level=0.17):
@@ -105,34 +106,31 @@ def main(models):
         seconds += save(name, x, level)
         names[kind].append(name)
 
-    def say(kind, texts, each, speed, phonemes, level, deeper=0.0):
-        for i, text in enumerate(texts):
-            for j in range(each):
-                voice, semitones = VOICES[(i + j * (3 if each == 2 else 1)) % len(VOICES)]
-                x, rate = speaker.create(text, voice=voice, speed=speed, lang="en-us", is_phonemes=phonemes)
-                add(kind, shape(pitch(np.asarray(x, float), rate, semitones + deeper), drive=2.4 if phonemes else 1.6), level)
-
-    say("line", LINES, 1, 0.98, False, 0.16)
-    say("bow", BOW, 1, 0.95, False, 0.14)
-    say("hurt", PAIN, 2, 1.15, True, 0.22)
-    say("death", DEATH, 2, 0.8, True, 0.2, -0.7)
-    say("murmur", MURMUR, 2, 0.85, True, 0.11, -0.5)
-    a = 1318.5
-    for i, tune in enumerate((((0, .22), (3, .22), (7, .4), (5, .2), (3, .2), (0, .5)), ((7, .3), (5, .15), (7, .3), (10, .3), (7, .6)),
-                              ((0, .18), (2, .18), (3, .36), (0, .18), (-2, .18), (0, .55)))):
-        add("whistle", whistle([(a * 2 ** (n / 12), d) for n, d in tune], i), 0.045)
-    for i in range(3):
-        add("coins", coins(i), 0.07)
-    for i in range(5):
-        add("step", step(i), 0.12)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    for kind, clips in CLIPS:
+        for clip in clips.split():
+            x = recording(recordings, clip)
+            if kind == "step":
+                for one in steps(x, 2):
+                    add(kind, one, 0.1)
+            else:
+                level, longest = {"line": (0.16, 3), "bow": (0.15, 2), "murmur": (0.07, 3), "cough": (0.17, 2.2), "laugh": (0.16, 2.6), "breath": (0.05, 2.5), "hurt": (0.2, 1), "death": (0.2, 2), "coins": (0.06, 1.2)}[kind]
+                add(kind, phrase(x, longest), level)
+    add("whistle", whistle([(1318.5 * 2 ** (n / 12), d) for n, d in ((7, .3), (5, .15), (7, .3), (10, .3), (7, .6))], 1), 0.035)
 
     def entries(*groups):
         return [{"name": f"bandits/{n}", "volume": v, "pitch": p, "weight": w} for kind, v, p, w in groups for n in names[kind]]
 
     def ambient(p, archer):
-        # Quiet noises most of the time, words now and then: a mob is heard every few seconds.
-        lines = [("bow", 0.9, p, 2)] if archer else []
-        return entries(("murmur", 0.8, p, 5), ("whistle", 0.7, 1.0, 5), ("coins", 0.7, 1.0, 5), ("line", 1.0, p, 1), *lines)
+        # weights: the groups have different sizes; what counts is about 40 % speech, 25 % coughs, 15 % laughs, 20 % the rest
+        def group(kind, volume, share, pitch=p):
+            return kind, volume, pitch, max(1, round(share * 20 / len(names[kind])))
+        # every sentence in a lower and a higher voice
+        shares = (("line", 1.0, 14), ("bow", 0.9, 6)) if archer else (("line", 1.0, 17), ("bow", 1.0, 3))
+        speech = [group(kind, volume, share, round(p * q, 2)) for kind, volume, share in shares for q in (0.92, 1.05)]
+        return entries(*speech, group("cough", 0.9, 25), group("laugh", 0.9, 15), group("murmur", 0.9, 8), group("breath", 0.8, 6),
+                       group("whistle", 0.6, 3, 1.0), group("coins", 0.7, 3, 1.0))
 
     sounds = {}
     for mob, p, archer in (("zombie", 1.0, False), ("husk", 0.94, False), ("drowned", 0.9, False), ("skeleton", 1.04, True), ("stray", 0.97, True)):
