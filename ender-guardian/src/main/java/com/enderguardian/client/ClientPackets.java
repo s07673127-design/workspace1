@@ -1,6 +1,7 @@
 package com.enderguardian.client;
 
 import com.enderguardian.dialogue.DialogueView;
+import com.enderguardian.minigame.GameView;
 import com.enderguardian.network.GuardianNetwork;
 import com.enderguardian.network.Profile;
 import net.minecraft.client.Minecraft;
@@ -22,6 +23,15 @@ public final class ClientPackets {
 
     public static void voice(GuardianNetwork.VoicePacket packet) {
         VoicePlayer.play(packet);
+    }
+
+    public static void game(GameView view) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.screen instanceof GameScreen open) {
+            open.update(view);
+        } else if (view.entity() >= 0) {
+            minecraft.setScreen(new GameScreen(view));
+        }
     }
 
     public static void dialogue(DialogueView view) {

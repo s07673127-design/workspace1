@@ -28,6 +28,23 @@ public final class DragonPose {
     public float eat;
     public float play;
     public float playLick;
+    /** She moves a doll from side to side, from -1 to 1, or up and down, from 0 to 1. */
+    public float dollSwing;
+    public float dollToss;
+    public float hug;
+    /** Asleep, both front limbs around the player. */
+    public float cuddle;
+    public float scold;
+    /** Takes food from a hand, and how wide her mouth is open for it. */
+    public float feed;
+    public float gape;
+    public float chew;
+    public float gulp;
+    /** Way of the bite along her neck, see {@link com.enderguardian.entity.Tasting}. */
+    public float swallow;
+    public float savour;
+    public float spit;
+    public float delight;
     public float ride;
     public float rest;
     public float dance;
@@ -42,6 +59,10 @@ public final class DragonPose {
     public float sad;
     public float angry;
     public float protective;
+    public float bored;
+    public float annoyed;
+    public float tired;
+    public float excited;
 
     /** Bends of the body during a turn, from the neck to the end of the tail. Only used by the boss. */
     public final float[] neckYaw = new float[6];

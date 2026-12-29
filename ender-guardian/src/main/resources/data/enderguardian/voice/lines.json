@@ -1622,5 +1622,445 @@
       "mood": "curious",
       "ticks": 60
     }
+  ],
+  "mood_happy": [
+    {
+      "mood": "happy",
+      "ticks": 64
+    },
+    {
+      "mood": "happy",
+      "ticks": 67
+    },
+    {
+      "mood": "happy",
+      "ticks": 62
+    }
+  ],
+  "mood_bored": [
+    {
+      "mood": "bored",
+      "ticks": 74
+    },
+    {
+      "mood": "bored",
+      "ticks": 60
+    },
+    {
+      "mood": "bored",
+      "ticks": 73
+    }
+  ],
+  "mood_curious": [
+    {
+      "mood": "curious",
+      "ticks": 47
+    },
+    {
+      "mood": "curious",
+      "ticks": 66
+    },
+    {
+      "mood": "curious",
+      "ticks": 49
+    }
+  ],
+  "mood_annoyed": [
+    {
+      "mood": "annoyed",
+      "ticks": 58
+    },
+    {
+      "mood": "annoyed",
+      "ticks": 68
+    },
+    {
+      "mood": "annoyed",
+      "ticks": 57
+    }
+  ],
+  "mood_tired": [
+    {
+      "mood": "tired",
+      "ticks": 43
+    },
+    {
+      "mood": "tired",
+      "ticks": 84
+    },
+    {
+      "mood": "tired",
+      "ticks": 80
+    }
+  ],
+  "mood_excited": [
+    {
+      "mood": "excited",
+      "ticks": 54
+    },
+    {
+      "mood": "excited",
+      "ticks": 51
+    },
+    {
+      "mood": "excited",
+      "ticks": 60
+    }
+  ],
+  "sit_on": [
+    {
+      "mood": "happy",
+      "ticks": 68
+    },
+    {
+      "mood": "neutral",
+      "ticks": 53
+    }
+  ],
+  "sit_off": [
+    {
+      "mood": "happy",
+      "ticks": 53
+    },
+    {
+      "mood": "curious",
+      "ticks": 39
+    }
+  ],
+  "doll_yes": [
+    {
+      "mood": "excited",
+      "ticks": 62
+    },
+    {
+      "mood": "happy",
+      "ticks": 51
+    }
+  ],
+  "doll_want": [
+    {
+      "mood": "bored",
+      "ticks": 81
+    },
+    {
+      "mood": "excited",
+      "ticks": 45
+    }
+  ],
+  "doll_swing": [
+    {
+      "mood": "happy",
+      "ticks": 55
+    },
+    {
+      "mood": "excited",
+      "ticks": 36
+    }
+  ],
+  "doll_toss": [
+    {
+      "mood": "excited",
+      "ticks": 69
+    },
+    {
+      "mood": "excited",
+      "ticks": 32
+    }
+  ],
+  "doll_look": [
+    {
+      "mood": "curious",
+      "ticks": 73
+    },
+    {
+      "mood": "curious",
+      "ticks": 60
+    }
+  ],
+  "hug_yes": [
+    {
+      "mood": "happy",
+      "ticks": 48
+    },
+    {
+      "mood": "happy",
+      "ticks": 33
+    }
+  ],
+  "hug_want": [
+    {
+      "mood": "happy",
+      "ticks": 66
+    },
+    {
+      "mood": "excited",
+      "ticks": 42
+    }
+  ],
+  "hug_hold": [
+    {
+      "mood": "happy",
+      "ticks": 67
+    },
+    {
+      "mood": "happy",
+      "ticks": 76
+    }
+  ],
+  "hug_done": [
+    {
+      "mood": "happy",
+      "ticks": 48
+    },
+    {
+      "mood": "happy",
+      "ticks": 49
+    }
+  ],
+  "scold": [
+    {
+      "mood": "angry",
+      "ticks": 41
+    },
+    {
+      "mood": "angry",
+      "ticks": 56
+    },
+    {
+      "mood": "angry",
+      "ticks": 57
+    }
+  ],
+  "scold_done": [
+    {
+      "mood": "annoyed",
+      "ticks": 38
+    },
+    {
+      "mood": "annoyed",
+      "ticks": 58
+    }
+  ],
+  "game_tic_tac_toe": [
+    {
+      "mood": "happy",
+      "ticks": 68
+    },
+    {
+      "mood": "curious",
+      "ticks": 64
+    }
+  ],
+  "game_four": [
+    {
+      "mood": "curious",
+      "ticks": 82
+    },
+    {
+      "mood": "happy",
+      "ticks": 54
+    }
+  ],
+  "game_chess": [
+    {
+      "mood": "curious",
+      "ticks": 51
+    },
+    {
+      "mood": "happy",
+      "ticks": 66
+    }
+  ],
+  "game_think": [
+    {
+      "mood": "curious",
+      "ticks": 30
+    },
+    {
+      "mood": "curious",
+      "ticks": 31
+    },
+    {
+      "mood": "neutral",
+      "ticks": 47
+    }
+  ],
+  "game_take": [
+    {
+      "mood": "excited",
+      "ticks": 28
+    },
+    {
+      "mood": "happy",
+      "ticks": 34
+    }
+  ],
+  "game_check": [
+    {
+      "mood": "excited",
+      "ticks": 30
+    },
+    {
+      "mood": "curious",
+      "ticks": 38
+    }
+  ],
+  "game_win": [
+    {
+      "mood": "excited",
+      "ticks": 40
+    },
+    {
+      "mood": "happy",
+      "ticks": 51
+    }
+  ],
+  "game_lose": [
+    {
+      "mood": "annoyed",
+      "ticks": 39
+    },
+    {
+      "mood": "annoyed",
+      "ticks": 62
+    }
+  ],
+  "game_draw": [
+    {
+      "mood": "curious",
+      "ticks": 44
+    },
+    {
+      "mood": "neutral",
+      "ticks": 49
+    }
+  ],
+  "ask_food": [
+    {
+      "mood": "curious",
+      "ticks": 90
+    },
+    {
+      "mood": "sad",
+      "ticks": 67
+    },
+    {
+      "mood": "happy",
+      "ticks": 66
+    }
+  ],
+  "feed_empty": [
+    {
+      "mood": "sad",
+      "ticks": 90
+    }
+  ],
+  "food_chorus": [
+    {
+      "mood": "excited",
+      "ticks": 49
+    },
+    {
+      "mood": "excited",
+      "ticks": 52
+    },
+    {
+      "mood": "happy",
+      "ticks": 62
+    }
+  ],
+  "food_meat": [
+    {
+      "mood": "happy",
+      "ticks": 49
+    },
+    {
+      "mood": "excited",
+      "ticks": 35
+    },
+    {
+      "mood": "curious",
+      "ticks": 49
+    }
+  ],
+  "food_fish": [
+    {
+      "mood": "curious",
+      "ticks": 55
+    },
+    {
+      "mood": "curious",
+      "ticks": 64
+    }
+  ],
+  "food_sweet": [
+    {
+      "mood": "happy",
+      "ticks": 55
+    },
+    {
+      "mood": "happy",
+      "ticks": 68
+    }
+  ],
+  "food_golden": [
+    {
+      "mood": "excited",
+      "ticks": 53
+    },
+    {
+      "mood": "excited",
+      "ticks": 61
+    }
+  ],
+  "food_plain": [
+    {
+      "mood": "bored",
+      "ticks": 71
+    },
+    {
+      "mood": "bored",
+      "ticks": 53
+    }
+  ],
+  "food_soup": [
+    {
+      "mood": "happy",
+      "ticks": 62
+    },
+    {
+      "mood": "curious",
+      "ticks": 60
+    }
+  ],
+  "food_bad": [
+    {
+      "mood": "annoyed",
+      "ticks": 53
+    },
+    {
+      "mood": "annoyed",
+      "ticks": 52
+    }
+  ],
+  "cuddle_yes": [
+    {
+      "mood": "happy",
+      "ticks": 65
+    },
+    {
+      "mood": "happy",
+      "ticks": 62
+    }
+  ],
+  "cuddle_down": [
+    {
+      "mood": "happy",
+      "ticks": 61
+    },
+    {
+      "mood": "tired",
+      "ticks": 80
+    }
   ]
 }

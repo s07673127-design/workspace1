@@ -19,6 +19,7 @@ public final class DragonBrain {
     private final Meal meal;
     private final Heal heal;
     private final Converse converse;
+    private final Feeding feeding;
     private final Companion companion;
     private final List<Behaviour> behaviours;
     @Nullable
@@ -33,9 +34,10 @@ public final class DragonBrain {
         play = new Play(dragon);
         meal = new Meal(dragon);
         heal = new Heal(dragon);
+        feeding = new Feeding(dragon);
         converse = new Converse(dragon);
         companion = new Companion(dragon);
-        behaviours = List.of(warCry, rescue, ride, rest, new Protect(dragon), heal, play, converse, new Dance(dragon), meal, companion);
+        behaviours = List.of(warCry, rescue, ride, rest, new Protect(dragon), heal, feeding, play, converse, new Dance(dragon), meal, companion);
     }
 
     public void tick() {
@@ -113,6 +115,10 @@ public final class DragonBrain {
 
     public Rest rest() {
         return rest;
+    }
+
+    public Feeding feeding() {
+        return feeding;
     }
 
     public Play play() {

@@ -132,7 +132,7 @@ final class VoicePlayer {
     static void renderSubtitles(ForgeGui gui, GuiGraphics graphics, float partialTick, int width, int height) {
         Minecraft minecraft = Minecraft.getInstance();
         GuardianNetwork.VoicePacket packet = current;
-        if (packet == null || !ClientConfig.SUBTITLES.get() || minecraft.screen instanceof DialogueScreen || minecraft.options.hideGui) {
+        if (packet == null || !ClientConfig.SUBTITLES.get() || minecraft.screen instanceof DialogueScreen || minecraft.screen instanceof GameScreen || minecraft.options.hideGui) {
             return;
         }
         long left = started + packet.ticks() * 50L + 900L - Util.getMillis();

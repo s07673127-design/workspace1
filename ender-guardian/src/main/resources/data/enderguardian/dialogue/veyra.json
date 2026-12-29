@@ -152,6 +152,31 @@
         ]
       },
       {
+        "text": "option.enderguardian.feed",
+        "do": [
+          "feed"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sit",
+        "if": [
+          "level>=1",
+          "!flag:seated"
+        ],
+        "do": [
+          "sit"
+        ]
+      },
+      {
+        "text": "option.enderguardian.sit_off",
+        "if": [
+          "flag:seated"
+        ],
+        "do": [
+          "sit"
+        ]
+      },
+      {
         "text": "option.enderguardian.fight",
         "next": "war_confirm"
       },
@@ -190,12 +215,19 @@
         ]
       },
       {
-        "text": "option.enderguardian.play",
+        "text": "option.enderguardian.games",
+        "next": "games",
+        "if": [
+          "level>=1"
+        ]
+      },
+      {
+        "text": "option.enderguardian.hug",
         "if": [
           "level>=2"
         ],
         "do": [
-          "play"
+          "hug"
         ]
       },
       {
@@ -205,6 +237,15 @@
         ],
         "do": [
           "rest"
+        ]
+      },
+      {
+        "text": "option.enderguardian.cuddle",
+        "if": [
+          "level>=4"
+        ],
+        "do": [
+          "cuddle"
         ]
       },
       {
@@ -252,6 +293,56 @@
         ],
         "do": [
           "sleep"
+        ]
+      },
+      {
+        "text": "option.enderguardian.back",
+        "next": "menu"
+      }
+    ]
+  },
+  "games": {
+    "options": [
+      {
+        "text": "option.enderguardian.chess",
+        "do": [
+          "game:chess"
+        ]
+      },
+      {
+        "text": "option.enderguardian.four",
+        "do": [
+          "game:four"
+        ]
+      },
+      {
+        "text": "option.enderguardian.three",
+        "do": [
+          "game:tic_tac_toe"
+        ]
+      },
+      {
+        "text": "option.enderguardian.hands",
+        "do": [
+          "hands"
+        ]
+      },
+      {
+        "text": "option.enderguardian.doll",
+        "if": [
+          "level>=2"
+        ],
+        "do": [
+          "doll"
+        ]
+      },
+      {
+        "text": "option.enderguardian.play",
+        "if": [
+          "level>=2"
+        ],
+        "do": [
+          "play"
         ]
       },
       {

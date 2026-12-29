@@ -18,7 +18,7 @@ ENVELOPES = ROOT.parent / "src/main/resources/assets/enderguardian/voice_envelop
 RATE = 44100
 # speaking rate and pitch in semitones
 MOODS = {"neutral": (0.93, -1.2), "curious": (0.95, -0.8), "happy": (0.95, -0.6), "sad": (0.86, -1.5), "angry": (0.97, -2.2),
-         "protective": (1.04, -1.2)}
+         "protective": (1.04, -1.2), "bored": (0.84, -1.5), "annoyed": (0.99, -1.7), "tired": (0.78, -1.8), "excited": (1.08, -0.2)}
 
 
 def lines():

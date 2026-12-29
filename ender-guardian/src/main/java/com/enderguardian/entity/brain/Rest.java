@@ -38,6 +38,8 @@ public final class Rest extends Carrier {
     private Vec3 bed = Vec3.ZERO;
     private boolean leaving;
     private boolean exhausted;
+    /** In her front limbs instead of under her wing. */
+    private boolean cuddles;
 
     Rest(GuardianDragon dragon) {
         super(dragon);
@@ -45,11 +47,17 @@ public final class Rest extends Carrier {
 
     /** With or without consent to a nap; getting up again is always possible. */
     public void begin(ServerPlayer friend, String topic) {
+        begin(friend, topic, false);
+    }
+
+    /** @param close in her front limbs instead of under her wing */
+    public void begin(ServerPlayer friend, String topic, boolean close) {
         if (dragon.isVehicle() || player != null) {
             return;
         }
         player = friend;
         exhausted = false;
+        cuddles = close;
         next(Phase.FETCH);
         Voice.say(friend, topic);
     }
@@ -58,6 +66,7 @@ public final class Rest extends Carrier {
     void carryHome(ServerPlayer friend) {
         player = friend;
         exhausted = true;
+        cuddles = dragon.getRandom().nextBoolean();
         dragon.act(DragonAction.HOLD, CARRY_TIME + LOWER_LIMIT + 20);
         next(Phase.CARRY);
         Voice.say(friend, "ride_tired");
@@ -139,10 +148,10 @@ public final class Rest extends Carrier {
             case LOWER -> {
                 dragon.landAt(bed, 0.4);
                 if (dragon.isGrounded() || time > LOWER_LIMIT) {
-                    dragon.act(DragonAction.REST, NAP + 40);
+                    dragon.act(cuddles ? DragonAction.CUDDLE : DragonAction.REST, NAP + 40);
                     friend.setForcedPose(Pose.SLEEPING);
                     dragon.feel(Emotion.HAPPY, 100);
-                    Voice.queue(friend, "rest_down");
+                    Voice.queue(friend, cuddles ? "cuddle_down" : "rest_down");
                     next(Phase.NAP);
                 }
             }

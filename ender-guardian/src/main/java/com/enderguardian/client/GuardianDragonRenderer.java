@@ -3,9 +3,11 @@ package com.enderguardian.client;
 import com.enderguardian.EnderGuardian;
 import com.enderguardian.client.model.DragonModel;
 import com.enderguardian.client.model.DragonPose;
+import com.enderguardian.entity.DollMoves;
 import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.DragonMotion;
 import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.entity.Tasting;
 import com.enderguardian.voice.Emotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -79,12 +81,26 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         pose.heal = motion.action(DragonAction.HEAL, partialTick) + motion.action(DragonAction.LICK, partialTick);
         pose.stroke = motion.stroke(partialTick);
         pose.lick = motion.lick();
+        pose.cuddle = motion.action(DragonAction.CUDDLE, partialTick);
         pose.rest = motion.action(DragonAction.REST, partialTick);
-        pose.sleep = Math.min(1.0F, motion.action(DragonAction.SLEEP, partialTick) + pose.rest);
+        pose.sleep = Math.min(1.0F, motion.action(DragonAction.SLEEP, partialTick) + pose.rest + pose.cuddle);
         pose.sit = motion.action(DragonAction.SIT, partialTick);
         pose.eat = motion.action(DragonAction.EAT, partialTick);
         pose.playLick = motion.action(DragonAction.PLAY_LICK, partialTick);
-        pose.play = Math.min(1.0F, motion.action(DragonAction.PLAY, partialTick) + pose.playLick);
+        pose.play = Math.min(1.0F, motion.action(DragonAction.PLAY, partialTick) + pose.playLick + motion.action(DragonAction.DOLL_SWING, partialTick)
+                + motion.action(DragonAction.DOLL_TOSS, partialTick) + motion.action(DragonAction.HUG, partialTick) + motion.action(DragonAction.SCOLD, partialTick));
+        pose.dollSwing = motion.action(DragonAction.DOLL_SWING, partialTick) * DollMoves.swing(motion.acting(partialTick));
+        pose.dollToss = motion.action(DragonAction.DOLL_TOSS, partialTick) * DollMoves.toss(motion.acting(partialTick));
+        pose.hug = motion.action(DragonAction.HUG, partialTick);
+        pose.scold = motion.action(DragonAction.SCOLD, partialTick);
+        pose.feed = motion.action(DragonAction.FEED, partialTick);
+        pose.gape = Tasting.gape(motion.acting(partialTick));
+        pose.chew = motion.action(DragonAction.CHEW, partialTick);
+        pose.gulp = motion.action(DragonAction.GULP, partialTick);
+        pose.swallow = Tasting.swallow(motion.acting(partialTick));
+        pose.savour = motion.action(DragonAction.SAVOUR, partialTick);
+        pose.spit = motion.action(DragonAction.SPIT, partialTick);
+        pose.delight = motion.action(DragonAction.DELIGHT, partialTick);
         pose.ride = motion.action(DragonAction.RIDE, partialTick);
         pose.dance = motion.action(DragonAction.DANCE, partialTick);
         pose.dancing = motion.acting(partialTick);
@@ -94,6 +110,10 @@ final class GuardianDragonRenderer extends EntityRenderer<GuardianDragon> {
         pose.sad = motion.emotion(Emotion.SAD, partialTick);
         pose.angry = motion.emotion(Emotion.ANGRY, partialTick);
         pose.protective = motion.emotion(Emotion.PROTECTIVE, partialTick);
+        pose.bored = motion.emotion(Emotion.BORED, partialTick);
+        pose.annoyed = motion.emotion(Emotion.ANNOYED, partialTick);
+        pose.tired = motion.emotion(Emotion.TIRED, partialTick);
+        pose.excited = motion.emotion(Emotion.EXCITED, partialTick);
     }
 
     @Override

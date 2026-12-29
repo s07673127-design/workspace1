@@ -1,6 +1,8 @@
 package com.enderguardian.client;
 
+import com.enderguardian.entity.GuardianDragon;
 import com.enderguardian.trust.TrustLevel;
+import com.enderguardian.voice.Emotion;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -9,6 +11,10 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Locale;
 
 /** Shared look of the windows: night, violet light and a thin golden line. */
 final class GuardianGui {
@@ -54,6 +60,12 @@ final class GuardianGui {
                 graphics.fill(mark, y + 1, mark + 1, y + height - 1, trust >= level.start() ? GOLD : 0xFF6A4F2A);
             }
         }
+    }
+
+    /** Her mood in one word, or nothing. */
+    static Component mood(@Nullable Entity entity) {
+        return entity instanceof GuardianDragon dragon && dragon.mood() != Emotion.NEUTRAL
+                ? Component.translatable("mood.enderguardian." + dragon.mood().name().toLowerCase(Locale.ROOT)) : Component.empty();
     }
 
     static int wrapped(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int color) {

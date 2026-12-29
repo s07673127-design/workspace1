@@ -316,3 +316,95 @@ dance|happy|Oh, I cannot stand still when I hear this!|Ох, не могу ст�
 dance|happy|Watch closely. No dragon has danced for ten thousand years.|Смотри внимательно. Драконы не танцевали десять тысяч лет.
 dance_done|happy|Did you see that? My tail still has rhythm.|Видишь? Мой хвост ещё чувствует ритм.
 dance_done|curious|Do not tell the Endermen. They think I am serious.|Не говори эндерменам. Они считают меня серьёзной.
+# ---- 1.3.0: moods, sitting, doll, hug, scolding, board games ----
+mood_happy|happy|I am in a wonderful mood today. It must be you.|У меня сегодня чудесное настроение. Наверное, из-за тебя.
+mood_happy|happy|Everything is good. The stars, the island, and you.|Всё хорошо. Звёзды, остров и ты.
+mood_happy|happy|Do you hear me humming? I only hum when I am happy.|Слышишь, я напеваю? Я напеваю, только когда счастлива.
+mood_bored|bored|I have counted all the stones on this island. Twice.|Я пересчитала все камни на этом острове. Дважды.
+mood_bored|bored|Nothing ever happens here. Entertain me.|Здесь никогда ничего не происходит. Развлеки меня.
+mood_bored|bored|I am so bored that I could play chess with an Enderman.|Мне так скучно, что я сыграла бы в шахматы с эндерменом.
+mood_curious|curious|What is that in your pocket? Show me.|Что это у тебя в кармане? Покажи.
+mood_curious|curious|I was just wondering. Why do you have only two legs?|Мне просто интересно. Почему у тебя только две ноги?
+mood_curious|curious|Something smells new. Where have you been?|Пахнет чем-то новым. Откуда ты?
+mood_annoyed|annoyed|Not now. I am annoyed, and you are part of it.|Не сейчас. Я раздражена, и отчасти из-за тебя.
+mood_annoyed|annoyed|Hmph. Say something nice, or say nothing.|Хм. Скажи что-нибудь приятное или молчи.
+mood_annoyed|annoyed|My tail twitches. That is not a good sign.|У меня дёргается хвост. Это недобрый знак.
+mood_tired|tired|My wings are heavy today.|Крылья сегодня такие тяжёлые.
+mood_tired|tired|Speak softly, please. I could fall asleep standing.|Говори тише, прошу. Я могу уснуть стоя.
+mood_tired|tired|I have been awake for three hundred years. It shows.|Я не сплю уже триста лет. Это заметно.
+mood_excited|excited|Oh, there you are! Let us do something! Anything!|О, вот и ты! Давай что-нибудь делать! Что угодно!
+mood_excited|excited|I feel as if I could fly around the whole world!|Кажется, я могла бы облететь весь мир!
+mood_excited|excited|Today is a great day! I can feel it in my claws!|Сегодня великий день! Я чувствую это когтями!
+sit_on|happy|Very well. I will sit right here, like a good dragon.|Хорошо. Посижу прямо здесь, как послушный дракон.
+sit_on|neutral|I sit. Do not ask me to give you my paw.|Сижу. Только лапу давать не проси.
+sit_off|happy|Finally. My legs were falling asleep.|Наконец-то. У меня уже лапы затекли.
+sit_off|curious|Up again. Where are we going?|Встаю. Куда идём?
+doll_yes|excited|A doll! I always wanted one. Come here, little doll.|Кукла! Всегда о ней мечтала. Иди сюда, куколка.
+doll_yes|happy|You are exactly the right size for a doll.|Для куклы размер у тебя в самый раз.
+doll_want|bored|I am bored, and you look like a doll. That is your bad luck.|Мне скучно, а ты похож на куклу. Не повезло тебе.
+doll_want|excited|Time to play dolls! You are the doll.|Пора играть в куклы! Кукла — это ты.
+doll_swing|happy|Dance, little doll. Left, right, left.|Танцуй, куколка. Влево, вправо, влево.
+doll_swing|excited|Look how well my doll can dance!|Смотри, как хорошо танцует моя кукла!
+doll_toss|excited|And up! And down! Do not worry, I never drop my toys.|И вверх! И вниз! Не бойся, я не роняю свои игрушки.
+doll_toss|excited|Fly, little doll, fly!|Лети, куколка, лети!
+doll_look|curious|Such tiny hands. And who painted this funny little face?|Какие крошечные ручки. А кто нарисовал это смешное личико?
+doll_look|curious|Your hair is a mess. A doll must look tidy.|Волосы растрёпаны. Кукла должна быть аккуратной.
+hug_yes|happy|A hug? Come into my arms, little one.|Обнять? Иди ко мне на ручки, малявка.
+hug_yes|happy|I thought you would never ask.|Я уж думала, ты никогда не попросишь.
+hug_want|happy|I am so happy that somebody has to be hugged. You.|Я так счастлива, что кого-то нужно обнять. Тебя.
+hug_want|excited|Come here! I need a hug, right now!|Иди сюда! Мне срочно нужно кого-то обнять!
+hug_hold|happy|There. Can you hear my heart? It is slow, but it is big.|Вот так. Слышишь моё сердце? Оно медленное, зато большое.
+hug_hold|happy|Warm and small. I could stay like this for a hundred years.|Тёплый комочек. Я могла бы сидеть так сто лет.
+hug_done|happy|Now it is a good day. Off you go.|Вот теперь день удался. Ну, беги.
+hug_done|happy|Thank you. Even dragons need that.|Спасибо. Это нужно даже драконам.
+scold|angry|Look at me when I am angry with you!|Смотри на меня, когда я на тебя сержусь!
+scold|angry|You hit me? Me? I am as old as the stars!|Бить меня? Меня? Я ровесница звёзд!
+scold|angry|I could throw you to the moon. Think about that!|Я могла бы забросить тебя на луну. Подумай об этом!
+scold_done|annoyed|Now go, and be nice to me.|А теперь иди и веди себя хорошо.
+scold_done|annoyed|I am putting you down. Do not make me regret it.|Я тебя опускаю. Не заставляй меня жалеть об этом.
+game_tic_tac_toe|happy|Three in a row. It is easy, even for humans.|Три в ряд. Это просто даже для людей.
+game_tic_tac_toe|curious|Crosses and circles? I scratch mine with a claw.|Крестики и нолики? Свои я царапаю когтем.
+game_four|curious|Four in a row. Watch the diagonals, everybody forgets them.|Четыре в ряд. Следи за диагоналями, о них все забывают.
+game_four|happy|Drop your stones well. I will be watching.|Бросай камни с умом. Я слежу.
+game_chess|curious|Chess. At last, a game for dragons.|Шахматы. Наконец-то игра для драконов.
+game_chess|happy|I have played this against a king. He was a bad loser.|Я играла в это с одним королём. Он не умел проигрывать.
+game_think|curious|Oh, how interesting.|О, как интересно.
+game_think|curious|Are you sure about that move?|А этот ход точно хорош?
+game_think|neutral|Let me think. I have plenty of time.|Дай подумать. Времени у меня много.
+game_take|excited|That one is mine now!|А это теперь моё!
+game_take|happy|Thank you. Delicious.|Спасибо. Вкусно.
+game_check|excited|Check! Run, little king!|Шах! Беги, маленький король!
+game_check|curious|Check. Your king looks nervous.|Шах. Твой король, кажется, нервничает.
+game_win|excited|Yes! I win! Did you see that?|Да! Я победила! Видишь?
+game_win|happy|Victory. Shall I teach you how it is done?|Победа. Научить тебя, как это делается?
+game_lose|annoyed|What? No! The board was crooked!|Что? Нет! Доска стояла криво!
+game_lose|annoyed|You won. I will remember this for a thousand years.|Победа твоя. Я буду помнить это тысячу лет.
+game_draw|curious|A draw. You are cleverer than you look.|Ничья. Ты умнее, чем кажешься.
+game_draw|neutral|Nobody wins. How very boring.|Никто не победил. Как скучно.
+# ---- 1.3.0: food from the hand ----
+ask_food|curious|My stomach just growled. Or was that thunder? Do you have something to eat?|У меня в животе заурчало. Или это гром? У тебя есть что-нибудь поесть?
+ask_food|sad|I am hungry. Would you feed me? From your hand?|Я голодна. Покормишь меня? С руки?
+ask_food|happy|You know what would be nice now? Chorus fruit. Just saying.|Знаешь, что было бы сейчас чудесно? Плод хоруса. Просто говорю.
+feed_empty|sad|Your hand is empty. That is a cruel joke for a hungry dragon.|Твоя рука пуста. Жестокая шутка для голодного дракона.
+food_chorus|excited|Chorus fruit! My favorite! You remembered!|Плод хоруса! Мой любимый! Ты помнишь!
+food_chorus|excited|Oh, that is the best thing in all three worlds!|О, это лучшее, что есть во всех трёх мирах!
+food_chorus|happy|Mm, chorus. For this you may stay forever.|М-м, хорус. За это можешь остаться навсегда.
+food_meat|happy|Meat! Gone in one bite. Is there more?|Мясо! На один укус. А ещё есть?
+food_meat|excited|Now that is food for a dragon!|Вот это еда для дракона!
+food_meat|curious|What was it? Never mind. It was good.|Что это было? Неважно. Было вкусно.
+food_fish|curious|A fish? It is slippery. And it looks at me.|Рыба? Она скользкая. И смотрит на меня.
+food_fish|curious|We have no sea here. So this is what it tastes like.|У нас здесь нет моря. Так вот оно какое на вкус.
+food_sweet|happy|Sweet! It sticks to my teeth. I love it.|Сладко! Липнет к зубам. Обожаю.
+food_sweet|happy|Mm. Do not tell anybody that dragons like sweets.|М-м. Никому не говори, что драконы любят сладкое.
+food_golden|excited|Gold that you can eat? Humans are geniuses!|Золото, которое можно съесть? Люди — гении!
+food_golden|excited|It tingles! I feel it down to the tip of my tail!|Щекочет! Чувствую до самого кончика хвоста!
+food_plain|bored|Hmm. It tastes like grass. Cows would be happy.|Хм. На вкус как трава. Коровы были бы рады.
+food_plain|bored|I chew and chew, and nothing happens.|Жую, жую, и ничего не происходит.
+food_soup|happy|Warm soup! Careful, I nearly swallowed the bowl.|Тёплый суп! Осторожно, я чуть не проглотила миску.
+food_soup|curious|One drop for a dragon. But a very good drop.|Для дракона — одна капля. Зато очень вкусная.
+food_bad|annoyed|Ugh! What was that? Do you want to poison me?|Фу! Что это было? Ты хочешь меня отравить?
+food_bad|annoyed|Bah! No. Never again. Eat that yourself.|Тьфу! Нет. Больше никогда. Ешь это сам.
+cuddle_yes|happy|You want me to hold you while you sleep? Come here, little one.|Хочешь, чтобы я держала тебя во сне? Иди сюда, малявка.
+cuddle_yes|happy|My arms are free tonight. Come, I will carry you.|Мои лапы сегодня свободны. Иди сюда, я отнесу тебя.
+cuddle_down|happy|There. I have got you. Nothing can reach you here.|Вот так. Я держу тебя. Здесь тебя никто не достанет.
+cuddle_down|tired|Do not move too much. I hold on tight when I sleep.|Не ворочайся. Во сне я держу крепко.

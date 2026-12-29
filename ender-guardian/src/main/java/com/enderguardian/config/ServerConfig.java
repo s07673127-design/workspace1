@@ -18,6 +18,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PLAY_PAUSE;
     public static final ForgeConfigSpec.IntValue REST_MINUTES;
     public static final ForgeConfigSpec.IntValue MEAL_PAUSE;
+    public static final ForgeConfigSpec.IntValue FEED_PAUSE;
     public static final ForgeConfigSpec.BooleanValue PLANT_CHORUS;
     public static final ForgeConfigSpec.IntValue RIDE_MINUTES;
     public static final ForgeConfigSpec.DoubleValue RIDE_SPEED;
@@ -42,6 +43,8 @@ public final class ServerConfig {
                 .defineInRange("restMinutes", 30, 0, 1440);
         MEAL_PAUSE = builder.comment("Average number of seconds between her meals. 0: she never eats and never plants anything.")
                 .defineInRange("mealPause", 240, 0, 86400);
+        FEED_PAUSE = builder.comment("Average number of seconds until she asks a player for food. 0: she never asks, but still eats from the hand.")
+                .defineInRange("feedPause", 600, 0, 86400);
         PLANT_CHORUS = builder.comment("She plants up to six chorus plants on empty end stone of the main island.").define("plantChorus", true);
         RIDE_MINUTES = builder.comment("Minutes in the air on her back until she is exhausted, carries the rider home and sleeps. 0: never.")
                 .defineInRange("rideMinutes", 60, 0, 1440);

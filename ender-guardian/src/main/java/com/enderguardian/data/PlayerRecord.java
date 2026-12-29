@@ -30,6 +30,8 @@ public final class PlayerRecord {
     public static final String ESCORT = "escort";
     /** She was told to wait where she is. */
     public static final String STAY = "stay";
+    /** She was told to sit down; always together with {@link #STAY}. */
+    public static final String SEATED = "seated";
     /** The player died since the last greeting. */
     public static final String DIED = "died";
     public static final String RESCUED = "rescued";

@@ -45,7 +45,7 @@ final class FirstPersonScene {
 
     /** The player lies down as in a bed, and it slowly gets dark. */
     private static void rest(@Nullable LocalPlayer player, @Nullable GuardianDragon dragon) {
-        boolean sleeps = player != null && dragon != null && dragon.action() == DragonAction.REST && player.getVehicle() == dragon;
+        boolean sleeps = player != null && dragon != null && dragon.action().isNap() && player.getVehicle() == dragon;
         darkBefore = dark;
         dark = Mth.clamp(dark + (sleeps && resting > LOOK_AT_HER * 2 ? 0.006F : -0.05F), 0.0F, 0.78F);
         if (sleeps) {
@@ -67,7 +67,7 @@ final class FirstPersonScene {
         }
         for (GuardianDragon dragon : player.level().getEntitiesOfClass(GuardianDragon.class, player.getBoundingBox().inflate(REACH))) {
             DragonAction action = dragon.action();
-            if (dragon.lookTarget() == player && (action.isHealing() || action == DragonAction.GAZE || action == DragonAction.REACH)) {
+            if (dragon.lookTarget() == player && (action.isHealing() || action == DragonAction.FEED || action == DragonAction.GAZE || action == DragonAction.REACH)) {
                 return dragon;
             }
         }
@@ -86,7 +86,9 @@ final class FirstPersonScene {
         GuardianDragon dragon = player == null || !player.isAlive() ? null : dragonOf(player);
         watchTeleport(player, dragon);
         rest(player, dragon);
-        boolean run = dragon != null && ClientConfig.FIRST_PERSON.get();
+        // Whoever feeds her only turns to her and may keep the view from behind.
+        boolean feeds = dragon != null && dragon.action() == DragonAction.FEED;
+        boolean run = dragon != null && !feeds && ClientConfig.FIRST_PERSON.get();
         if (run != running) {
             running = run;
             if (run) {
@@ -98,7 +100,7 @@ final class FirstPersonScene {
             }
         }
         // Under her wing the player may look around.
-        if (run && resting < LOOK_AT_HER) {
+        if (feeds || run && resting < LOOK_AT_HER) {
             turn(player, target(player, dragon), dragon.action().isHealing() ? 0.16F : 0.22F);
         }
     }
@@ -108,8 +110,8 @@ final class FirstPersonScene {
         if (player.getVehicle() == dragon) {
             Vec3 forward = Vec3.directionFromRotation(0.0F, dragon.getYRot());
             return switch (dragon.action()) {
-                case PLAY, PLAY_LICK -> dragon.position().add(forward.scale(2.0)).add(0.0, 6.4, 0.0);
-                case REST -> dragon.position().add(forward.scale(5.0)).add(Vec3.directionFromRotation(0.0F, dragon.getYRot() + 90.0F).scale(3.5)).add(0.0, 1.0, 0.0);
+                case PLAY, PLAY_LICK, DOLL_SWING, DOLL_TOSS, HUG, SCOLD -> dragon.position().add(forward.scale(2.0)).add(0.0, 6.4, 0.0);
+                case REST, CUDDLE -> dragon.position().add(forward.scale(5.0)).add(Vec3.directionFromRotation(0.0F, dragon.getYRot() + 90.0F).scale(3.5)).add(0.0, 1.0, 0.0);
                 default -> dragon.position().add(0.0, 2.7, 0.0);
             };
         }

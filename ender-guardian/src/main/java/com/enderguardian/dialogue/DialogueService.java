@@ -4,8 +4,11 @@ import com.enderguardian.EnderGuardian;
 import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.data.WorldMode;
+import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
 import com.enderguardian.entity.brain.Play;
+import com.enderguardian.minigame.GameKind;
+import com.enderguardian.minigame.MiniGames;
 import com.enderguardian.network.GuardianNetwork;
 import com.enderguardian.quest.Quest;
 import com.enderguardian.quest.QuestService;
@@ -32,6 +35,7 @@ import org.slf4j.Logger;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -67,7 +71,7 @@ public final class DialogueService {
     }
 
     public static boolean isTalking(ServerPlayer player) {
-        return SESSIONS.containsKey(player.getUUID());
+        return SESSIONS.containsKey(player.getUUID()) || MiniGames.isPlaying(player);
     }
 
     public static boolean isTalking(GuardianDragon dragon) {
@@ -82,13 +86,14 @@ public final class DialogueService {
                 return player;
             }
         }
-        return null;
+        return MiniGames.partnerOf(dragon);
     }
 
     // ---- start and end ---------------------------------------------------------------------------------------------
 
     public static void open(ServerPlayer player, GuardianDragon dragon) {
-        if (!GuardianData.get(player.server).mode().isCalm() || !player.isAlive() || dragon.brain().rescue().isSaving(player) || player.getVehicle() == dragon) {
+        if (!GuardianData.get(player.server).mode().isCalm() || !player.isAlive() || dragon.brain().rescue().isSaving(player) || player.getVehicle() == dragon
+                || MiniGames.isPlaying(player)) {
             return;
         }
         SESSIONS.put(player.getUUID(), new Session(dragon));
@@ -97,13 +102,13 @@ public final class DialogueService {
             boolean asked = !record.setFlag(PlayerRecord.ASKED);
             show(player, record.hasFlag(PlayerRecord.FOUGHT) ? "first_return" : asked ? "first_again" : "first_meeting");
         } else {
-            speak(player, dragon.brain().isSleeping() ? "wake" : greeting(player, record));
+            speak(player, dragon.brain().isSleeping() ? "wake" : greeting(player, record, dragon));
             show(player, MENU);
         }
     }
 
     /** What she says first depends on what she remembers and what she sees. */
-    static String greeting(ServerPlayer player, PlayerRecord record) {
+    static String greeting(ServerPlayer player, PlayerRecord record, GuardianDragon dragon) {
         long now = player.level().getGameTime();
         TrustLevel level = record.level();
         if (QuestService.hasFinished(player)) {
@@ -127,7 +132,8 @@ public final class DialogueService {
                 return "recall_" + memory;
             }
         }
-        return "greet_" + level.ordinal();
+        String mood = dragon.feelings().topic();
+        return level.atLeast(TrustLevel.ACQUAINTANCE) && !mood.isEmpty() && player.getRandom().nextInt(2) == 0 ? mood : "greet_" + level.ordinal();
     }
 
     private static void end(ServerPlayer player) {
@@ -267,6 +273,7 @@ public final class DialogueService {
                     if (started) {
                         record.setFlag(PlayerRecord.ESCORT);
                         record.clearFlag(PlayerRecord.STAY);
+                        record.clearFlag(PlayerRecord.SEATED);
                     }
                     end(player);
                     Voice.say(player, started ? "escort_on" : "escort_off");
@@ -285,6 +292,13 @@ public final class DialogueService {
                     }
                     return;
                 }
+                case "cuddle" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().rest().begin(player, "cuddle_yes", true);
+                    }
+                    return;
+                }
                 case "rest" -> {
                     end(player);
                     if (session != null) {
@@ -299,6 +313,42 @@ public final class DialogueService {
                     }
                     return;
                 }
+                case "sit" -> {
+                    end(player);
+                    if (session != null) {
+                        sit(player, session.dragon, record);
+                    }
+                    GuardianData.changed(player);
+                    return;
+                }
+                case "feed" -> {
+                    end(player);
+                    if (session != null && !session.dragon.brain().feeding().offer(player)) {
+                        Voice.say(player, "feed_empty");
+                        player.displayClientMessage(Component.translatable("message.enderguardian.feed"), true);
+                    }
+                    return;
+                }
+                case "doll", "hug" -> {
+                    end(player);
+                    if (session != null) {
+                        session.dragon.brain().play().begin(player, parts[0].equals("hug") ? Play.Kind.HUG : Play.Kind.DOLL, parts[0] + "_yes");
+                    }
+                    return;
+                }
+                case "hands" -> {
+                    if (session != null) {
+                        playHands(player, session.dragon, "rps_start", null);
+                    }
+                    return;
+                }
+                case "game" -> {
+                    end(player);
+                    if (session != null) {
+                        MiniGames.start(player, session.dragon, GameKind.valueOf(parts[1].toUpperCase(Locale.ROOT)));
+                    }
+                    return;
+                }
                 case "song" -> {
                     ItemStack disc = new ItemStack(ModRegistry.ENDER_SONG.get());
                     if (!player.getInventory().add(disc)) {
@@ -308,6 +358,7 @@ public final class DialogueService {
                 }
                 case "stay" -> {
                     boolean waits = !record.clearFlag(PlayerRecord.STAY);
+                    record.clearFlag(PlayerRecord.SEATED);
                     if (waits) {
                         record.setFlag(PlayerRecord.STAY);
                         record.clearFlag(PlayerRecord.ESCORT);
@@ -326,6 +377,25 @@ public final class DialogueService {
         } else {
             show(player, next);
         }
+    }
+
+    /** She sits down at once and stays seated until she is told to get up. */
+    public static void sit(ServerPlayer player, GuardianDragon dragon, PlayerRecord record) {
+        boolean sits = !record.clearFlag(PlayerRecord.SEATED);
+        if (sits) {
+            record.setFlag(PlayerRecord.SEATED);
+            record.setFlag(PlayerRecord.STAY);
+            record.clearFlag(PlayerRecord.ESCORT);
+            if (dragon.isGrounded()) {
+                dragon.act(DragonAction.SIT, 100000);
+            }
+        } else {
+            record.clearFlag(PlayerRecord.STAY);
+            if (dragon.action() == DragonAction.SIT) {
+                dragon.act(DragonAction.NONE, 0);
+            }
+        }
+        Voice.say(player, sits ? "sit_on" : "sit_off");
     }
 
     // ---- her own questions -----------------------------------------------------------------------------------------

@@ -3,7 +3,9 @@ package com.enderguardian.entity.brain;
 import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.dialogue.DialogueService;
+import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.minigame.MiniGames;
 import com.enderguardian.voice.Emotion;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -72,6 +74,9 @@ final class Converse implements Behaviour {
                     : Spots.beside(dragon, player, talking ? Spots.from(player, dragon) : player.getLookAngle(), DISTANCE);
         }
         boolean arrived = dragon.landAt(spot, 1.0);
+        if (dragon.isGrounded() && MiniGames.isPlaying(player) && dragon.action() == DragonAction.NONE) {
+            dragon.act(DragonAction.SIT, 100000);
+        }
         if (!talking) {
             dragon.feel(Emotion.CURIOUS, 40);
             if (arrived && near) {

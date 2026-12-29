@@ -18,6 +18,8 @@ public final class DragonModel {
     /** Raised neck in the shape of an S while she stands. */
     private static final float[] PROUD = {-0.78F, -0.42F, -0.10F, 0.28F, 0.48F, 0.40F};
     /** Neck of the sleeping dragon: down to the ground, then around to her side. */
+    /** To the side of whoever lies between her front limbs, with the head on the ground. */
+    private static final float[] CUDDLING = {0.42F, 0.24F, -0.10F, -0.22F, -0.20F, -0.10F};
     private static final float[] ASLEEP = {0.52F, 0.22F, -0.14F, -0.24F, -0.22F, -0.10F};
     private static final float SLEEP_DROP = 1.2F;
     /** Ticks of a beat of the song she dances to. */
@@ -93,6 +95,7 @@ public final class DragonModel {
         chest.yRot = pose.dance * Mth.sin(beats * 0.5F) * 0.16F;
         hips.zRot = -chest.zRot * 1.5F;
         hips.xRot = hover * 0.12F;
+        mood(pose);
         neckAndHead(pose, air, breath);
         tail(pose, air);
         for (Side side : sides) {
@@ -102,10 +105,25 @@ public final class DragonModel {
         }
     }
 
+    /** Mouth wide open for two seconds, every fifteen. */
+    private static float yawn(DragonPose pose) {
+        float cycle = pose.age % 300.0F;
+        return cycle < 44.0F ? Mth.sin(cycle / 44.0F * Mth.PI) * Math.max(pose.bored * 0.8F, pose.tired) * (1.0F - Math.min(1.0F, pose.mouth * 4.0F)) : 0.0F;
+    }
+
+    /** Excited she cannot keep still. */
+    private void mood(DragonPose pose) {
+        bodyRise -= pose.excited * pose.ground * (1.0F - pose.play) * (1.0F - pose.walk) * Mth.abs(Mth.sin(pose.age * 0.30F)) * 0.07F;
+        chest.yRot += pose.dollSwing * 0.10F;
+        chest.zRot += pose.dollSwing * 0.05F;
+    }
+
     private void neckAndHead(DragonPose pose, float air, float breath) {
         // Straight at somebody's face for healing, gazing and biting; otherwise an S that only turns the head.
-        float straight = Math.min(1.0F, Math.max(Math.max(pose.heal, pose.gaze * 0.8F), pose.bite));
-        float proud = mix(air, 1.0F, 0.45F) * (1.0F - pose.sad * 0.45F) * (1.0F - pose.protective * 0.35F) * (1.0F - pose.angry * 0.25F) + pose.roar * 0.35F;
+        float straight = Math.min(1.0F, Math.max(Math.max(Math.max(pose.heal, pose.feed), pose.gaze * 0.8F),
+                Math.max(pose.bite, (pose.chew + pose.savour + pose.spit + pose.delight) * 0.55F)));
+        float proud = mix(air, 1.0F, 0.45F) * (1.0F - pose.sad * 0.45F) * (1.0F - pose.protective * 0.35F) * (1.0F - pose.angry * 0.25F)
+                * (1.0F - pose.tired * 0.40F) * (1.0F - pose.bored * 0.18F) + pose.roar * 0.35F + pose.excited * 0.06F;
         float yaw = pose.lookYaw;
         float level = -bodyPitch;
         for (int i = 0; i < NECK; i++) {
@@ -116,8 +134,8 @@ public final class DragonModel {
             neck[i].zRot = Mth.sin(pose.age * 0.05F + i * 0.5F) * 0.012F;
         }
         for (int i = 0; i < NECK; i++) {
-            neck[i].xRot = mix(pose.sleep, neck[i].xRot, ASLEEP[i]);
-            neck[i].yRot = mix(pose.sleep, neck[i].yRot, 0.24F);
+            neck[i].xRot = mix(pose.sleep, neck[i].xRot, mix(pose.cuddle, ASLEEP[i], CUDDLING[i]));
+            neck[i].yRot = mix(pose.sleep, neck[i].yRot, 0.24F + pose.cuddle * (i == 0 ? 0.62F : i == 1 ? 0.26F : -0.06F));
         }
         // Sitting or on her hind legs the neck still rises, and the head looks ahead or down at whoever she holds.
         float upright = pose.ground * Math.max(pose.dance, Math.max(pose.play, pose.sit));
@@ -145,17 +163,68 @@ public final class DragonModel {
         float talk = pose.mouth;
         head.xRot = mix(straight, pose.lookPitch + level * 0.4F + (proud - 1.0F) * -0.12F, pose.lookPitch * 0.15F) + Mth.sin(pose.age * 0.23F) * 0.03F * Math.min(1.0F, talk * 3.0F)
                 - pose.roar * 0.55F + pose.sad * 0.22F;
+        float free = 1.0F - Math.min(1.0F, pose.play + straight);
         head.yRot = yaw * mix(straight, 0.31F, 0.05F);
         head.zRot = pose.curious * 0.26F + pose.gaze * 0.12F + Mth.sin(pose.age * 0.11F) * 0.04F * pose.happy;
         jaw.xRot = 0.03F + talk * 0.42F + pose.roar * 0.85F + pose.bite * 0.75F + pose.angry * 0.10F + pose.heal * 0.38F;
         jaw.xRot += pose.eat * (0.22F + 0.20F * Mth.sin(pose.age * 0.75F));
         head.xRot += pose.play * 0.16F + pose.eat * 0.05F * Mth.sin(pose.age * 0.75F);
         head.zRot += pose.dance * Mth.sin(pose.dancing / BEAT * Mth.PI) * 0.16F;
+        // Bored she looks around, annoyed she looks past whoever talks to her, tired her head sinks again and again.
+        head.xRot += pose.tired * (0.16F + 0.07F * Mth.sin(pose.age * 0.05F)) + pose.bored * 0.08F - pose.annoyed * 0.10F - pose.excited * 0.05F;
+        head.yRot += free * (pose.bored * Mth.sin(pose.age * 0.028F) * 0.42F + pose.annoyed * 0.22F);
+        head.zRot += pose.bored * 0.13F + pose.annoyed * -0.08F + pose.excited * Mth.sin(pose.age * 0.30F) * 0.06F + pose.dollSwing * 0.16F;
+        // The chin rests on whoever she hugs, and her nose comes close to whoever she scolds.
+        for (int i = 1; i < 4; i++) {
+            neck[i].xRot += pose.hug * 0.10F + pose.scold * 0.07F;
+        }
+        head.xRot += pose.hug * 0.14F - pose.dollToss * 0.30F;
+        head.zRot += pose.hug * 0.20F;
+        float yawn = yawn(pose);
+        jaw.xRot += yawn * 0.75F + pose.excited * 0.07F + pose.scold * 0.10F;
+        head.xRot -= yawn * 0.25F;
         lick(pose);
+        taste(pose);
         head.xRot = mix(pose.sleep, head.xRot, 0.02F);
         head.yRot = mix(pose.sleep, head.yRot, 0.15F);
         head.zRot = mix(pose.sleep, head.zRot, 0.10F);
         jaw.xRot = mix(pose.sleep, jaw.xRot, 0.02F + talk * 0.2F);
+    }
+
+    /** Food from a hand: she takes it carefully, and then every kind of food has its own way down. */
+    private void taste(DragonPose pose) {
+        float time = pose.age;
+        jaw.xRot += pose.feed * pose.gape * 0.52F;
+        tongue.z -= pose.feed * pose.gape * 2.0F;
+        // Slowly from one side to the other, like a cow.
+        jaw.xRot += pose.chew * (0.12F + 0.12F * Mth.sin(time * 0.45F));
+        jaw.yRot += pose.chew * Mth.cos(time * 0.45F) * 0.16F;
+        head.zRot += pose.chew * Mth.sin(time * 0.10F) * 0.14F;
+        // Head up, and a lump wanders down her neck.
+        float thrown = pose.gulp * Mth.clamp(Math.min(pose.swallow * 2.0F + 1.8F, 2.2F - pose.swallow * 1.4F), 0.0F, 1.0F);
+        for (int i = 0; i < NECK; i++) {
+            neck[i].xRot -= thrown * 0.09F;
+            float lump = pose.gulp * Math.max(0.0F, 1.0F - Math.abs(pose.swallow * NECK - (NECK - 1 - i)) / 1.3F);
+            neck[i].xScale = neck[i].yScale = 1.0F + lump * 0.32F;
+            neck[i].zRot += pose.delight * Mth.sin(time * 0.22F - i * 0.5F) * 0.09F + pose.spit * Mth.sin(time * 1.1F - i * 0.3F) * 0.03F;
+        }
+        head.xRot -= thrown * 0.75F;
+        jaw.xRot += thrown * (0.16F + 0.22F * Mth.sin(time * 0.9F));
+        // Around her lips from side to side.
+        float out = 0.5F - 0.5F * Mth.cos(time * 0.39F);
+        tongue.z -= (pose.savour * out + pose.spit * 0.8F) * 3.6F;
+        tongue.zScale += (pose.savour * out + pose.spit * 0.8F) * 0.9F;
+        tongue.yRot += pose.savour * Mth.sin(time * 0.195F) * 0.75F;
+        tongue.xRot += pose.savour * out * -0.25F + pose.spit * 0.45F;
+        jaw.xRot += pose.savour * 0.20F + pose.spit * (0.50F + 0.06F * Mth.sin(time * 1.4F));
+        head.zRot += pose.savour * Mth.sin(time * 0.195F) * 0.12F;
+        // No, no, no.
+        head.yRot += pose.spit * Mth.sin(time * 1.1F) * 0.42F;
+        head.xRot += pose.spit * 0.24F;
+        // Her favorite: head and neck draw circles.
+        head.zRot += pose.delight * Mth.sin(time * 0.22F) * 0.32F;
+        head.xRot += pose.delight * (Mth.cos(time * 0.22F) * 0.16F - 0.12F);
+        jaw.xRot += pose.delight * (0.14F + 0.12F * Mth.sin(time * 0.6F));
     }
 
     /** First from the chin to the forehead, then over the cheek, last over the top of the head. */
@@ -187,8 +256,8 @@ public final class DragonModel {
     }
 
     private void tail(DragonPose pose, float air) {
-        float lash = pose.angry * 0.16F + pose.happy * 0.10F + pose.walk * 0.05F;
-        float tempo = 0.045F + pose.angry * 0.10F + pose.happy * 0.10F;
+        float lash = pose.angry * 0.16F + pose.happy * 0.10F + pose.walk * 0.05F + pose.excited * 0.17F + pose.annoyed * 0.07F;
+        float tempo = 0.045F + pose.angry * 0.10F + pose.happy * 0.10F + pose.excited * 0.26F + pose.annoyed * 0.16F;
         for (int i = 0; i < TAIL; i++) {
             float wave = Mth.sin(pose.age * tempo - i * 0.45F);
             tail[i].yRot = wave * (0.035F + lash) - pose.roll * air * 0.06F + pose.tailYaw[i];
@@ -237,11 +306,18 @@ public final class DragonModel {
         side.thigh.xRot = mix(pose.sleep, side.thigh.xRot, -1.05F);
         side.shin.xRot = mix(pose.sleep, side.shin.xRot, 1.05F);
         side.foot.xRot = mix(pose.sleep, side.foot.xRot, 0.0F);
+        // Along the ground around whoever sleeps in front of her chest.
+        side.arm.xRot = mix(pose.cuddle, side.arm.xRot, -1.12F);
+        side.arm.yRot = mix(pose.cuddle, side.arm.yRot, s * 0.30F);
+        side.forearm.xRot = mix(pose.cuddle, side.forearm.xRot, -0.42F);
+        side.forearm.zRot = mix(pose.cuddle, side.forearm.zRot, -s * 0.86F);
+        side.hand.xRot = mix(pose.cuddle, side.hand.xRot, 1.20F);
+        side.hand.zRot = mix(pose.cuddle, side.hand.zRot, -s * 0.30F);
         // Both front limbs reach out, then close around somebody.
         side.arm.xRot = mix(grab, side.arm.xRot, mix(pose.hold, -1.25F, -1.12F) - bodyPitch);
         side.forearm.xRot = mix(grab, side.forearm.xRot, mix(pose.hold, -0.25F, -0.42F));
         side.hand.xRot = mix(grab, side.hand.xRot, mix(pose.hold, -0.7F, 0.25F));
-        side.arm.yRot = grab * s * mix(pose.hold, -0.12F, 0.20F);
+        side.arm.yRot += grab * s * mix(pose.hold, -0.12F, 0.20F);
         side.forearm.zRot += pose.hold * -s * 0.10F;
         side.hand.zRot += pose.hold * -s * 0.55F;
         // Held up in front of her face.
@@ -250,6 +326,15 @@ public final class DragonModel {
         side.hand.xRot = mix(pose.play, side.hand.xRot, 0.20F);
         side.arm.yRot += pose.play * s * 0.16F;
         side.hand.zRot += pose.play * -s * 0.50F;
+        side.arm.yRot += pose.dollSwing * -0.24F;
+        side.arm.xRot -= pose.dollToss * 0.42F;
+        // Around the player, one hand over the other.
+        side.arm.xRot = mix(pose.hug, side.arm.xRot, -0.86F - bodyPitch);
+        side.arm.yRot = mix(pose.hug, side.arm.yRot, s * 0.16F);
+        side.forearm.xRot = mix(pose.hug, side.forearm.xRot, -0.62F);
+        side.forearm.zRot = mix(pose.hug, side.forearm.zRot, -s * 0.78F);
+        side.hand.xRot = mix(pose.hug, side.hand.xRot, -0.15F);
+        side.hand.zRot = mix(pose.hug, side.hand.zRot, -s * 0.85F);
     }
 
     /** Upright on her hind legs, both front limbs wide open: they wave in turn, and she steps from one foot to the other. */
@@ -326,11 +411,14 @@ public final class DragonModel {
         float cycle = pose.age % 110.0F;
         float blink = cycle < 6.0F ? Mth.sin(cycle / 6.0F * Mth.PI) : 0.0F;
         float close = Math.max(blink, Math.max(pose.happy * 0.42F, Math.max(pose.gaze * 0.30F, pose.heal * 0.40F)));
+        close = Math.max(close, Math.max(pose.bored * 0.42F, Math.max(pose.tired * 0.62F, Math.max(pose.annoyed * 0.34F, Math.max(pose.hug * 0.85F, Math.max(pose.savour * 0.9F, pose.chew * 0.4F))))));
+        close = Math.max(close * (1.0F - pose.excited), Math.max(blink, yawn(pose) * 0.9F));
         close = mix(pose.sleep, close, 1.0F);
         side.lid.yScale = 1.0F + close * 2.6F + pose.angry * 0.5F + pose.sad * 0.5F;
-        side.lid.xRot = pose.angry * 0.38F - pose.sad * 0.32F;
-        side.ear.yRot += s * (pose.angry * 0.45F - pose.curious * 0.30F);
-        side.ear.zRot += s * (pose.happy * 0.25F - pose.sad * 0.65F + Mth.sin(pose.age * 0.09F) * 0.05F);
+        side.lid.xRot = pose.angry * 0.38F - pose.sad * 0.32F + pose.annoyed * 0.30F - pose.tired * 0.14F;
+        side.ear.yRot += s * (pose.angry * 0.45F - pose.curious * 0.30F + pose.annoyed * 0.50F - pose.excited * 0.25F);
+        side.ear.zRot += s * (pose.happy * 0.25F - pose.sad * 0.65F - pose.tired * 0.60F - pose.bored * 0.25F
+                + pose.excited * (0.30F + 0.12F * Mth.sin(pose.age * 0.6F)) + Mth.sin(pose.age * 0.09F) * 0.05F);
         side.cheek.yRot += s * pose.angry * -0.35F;
     }
 

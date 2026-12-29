@@ -2,6 +2,7 @@ package com.enderguardian.entity;
 
 import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.entity.brain.DragonBrain;
+import com.enderguardian.entity.brain.Feelings;
 import com.enderguardian.voice.Emotion;
 import com.enderguardian.world.PeaceEvents;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -40,12 +41,14 @@ public final class GuardianDragon extends Mob {
 
     private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> EMOTION = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Byte> MOOD = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> GROUNDED = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> LOOK_TARGET = SynchedEntityData.defineId(GuardianDragon.class, EntityDataSerializers.INT);
 
     /** Movement of the body parts, only used by clients. */
     public final DragonMotion motion = new DragonMotion();
     private final DragonBrain brain = new DragonBrain(this);
+    private final Feelings feelings = new Feelings(this);
     private Vec3 velocity = Vec3.ZERO;
     private int actionTicks;
     private int emotionTicks;
@@ -53,7 +56,10 @@ public final class GuardianDragon extends Mob {
     @Nullable
     private Vec3 dismountAt;
     /** Right, up and forward of a carried player, seen from her feet; glides from one hold to the next. */
-    private Vec3 seat = seatFor(DragonAction.NONE);
+    private Vec3 seat = seatFor(DragonAction.NONE, 0);
+    /** What she did in the last tick, and for how long; counted on both sides. */
+    private DragonAction doing = DragonAction.NONE;
+    private int doingTicks;
 
     public GuardianDragon(EntityType<? extends GuardianDragon> type, Level level) {
         super(type, level);
@@ -72,6 +78,7 @@ public final class GuardianDragon extends Mob {
         super.defineSynchedData();
         entityData.define(ACTION, (byte) 0);
         entityData.define(EMOTION, (byte) 0);
+        entityData.define(MOOD, (byte) 0);
         entityData.define(GROUNDED, false);
         entityData.define(LOOK_TARGET, -1);
     }
@@ -98,6 +105,22 @@ public final class GuardianDragon extends Mob {
     public void feel(Emotion emotion, int ticks) {
         entityData.set(EMOTION, (byte) emotion.ordinal());
         emotionTicks = ticks;
+    }
+
+    /** What she feels as long as nothing special happens. */
+    public Emotion mood() {
+        return Emotion.values()[entityData.get(MOOD)];
+    }
+
+    public void setMood(Emotion mood) {
+        entityData.set(MOOD, (byte) mood.ordinal());
+        if (emotionTicks <= 0) {
+            entityData.set(EMOTION, (byte) mood.ordinal());
+        }
+    }
+
+    public Feelings feelings() {
+        return feelings;
     }
 
     public boolean isGrounded() {
@@ -127,7 +150,7 @@ public final class GuardianDragon extends Mob {
         Entity target = lookTarget();
         Vec3 forward = Vec3.directionFromRotation(0.0F, getYRot());
         DragonAction action = action();
-        if (target != null && (action.isHealing() || action == DragonAction.GAZE)) {
+        if (target != null && (action.isHealing() || action.isTasting() || action == DragonAction.GAZE)) {
             Vec3 neck = position().add(forward.scale(1.5)).add(0.0, 3.6, 0.0);
             Vec3 to = target.getEyePosition().subtract(neck);
             return neck.add(to.normalize().scale(Math.min(5.0, Math.max(0.0, to.length() - 0.8))));
@@ -291,8 +314,10 @@ public final class GuardianDragon extends Mob {
     @Override
     public void tick() {
         noPhysics = true;
-        Vec3 wanted = seatFor(action());
-        seat = isVehicle() ? seat.lerp(wanted, 0.14) : wanted;
+        doingTicks = action() == doing ? doingTicks + 1 : 0;
+        doing = action();
+        Vec3 wanted = seatFor(doing, doingTicks);
+        seat = isVehicle() ? seat.lerp(wanted, doing == DragonAction.DOLL_SWING || doing == DragonAction.DOLL_TOSS ? 0.5 * Math.min(1.0, 0.2 + doingTicks / 12.0) : 0.14) : wanted;
         super.tick();
         if (level().isClientSide) {
             motion.tick(this);
@@ -305,11 +330,12 @@ public final class GuardianDragon extends Mob {
             act(DragonAction.NONE, 0);
         }
         if (emotionTicks > 0 && --emotionTicks == 0) {
-            feel(Emotion.NEUTRAL, 0);
+            feel(mood(), 0);
         }
         if (lookTicks > 0) {
             lookTicks--;
         }
+        feelings.tick();
         brain.tick();
         // The wings are heard while she is in the air.
         if (!isGrounded() && tickCount % 24 == 0) {
@@ -331,11 +357,15 @@ public final class GuardianDragon extends Mob {
 
     // ---- carrying a player -----------------------------------------------------------------------------------------
 
-    private static Vec3 seatFor(DragonAction action) {
+    private static Vec3 seatFor(DragonAction action, int ticks) {
         return switch (action) {
             case RIDE -> new Vec3(0.0, 3.55, 0.35);
-            case PLAY, PLAY_LICK -> new Vec3(0.0, 2.5, 4.5);
+            case PLAY, PLAY_LICK, SCOLD -> new Vec3(0.0, 2.5, 4.5);
+            case DOLL_SWING -> new Vec3(DollMoves.swing(ticks) * 1.3, 2.4 + Math.abs(DollMoves.swing(ticks)) * 0.25, 4.0);
+            case DOLL_TOSS -> new Vec3(0.0, 2.3 + DollMoves.toss(ticks) * 1.5, 4.1);
+            case HUG -> new Vec3(0.0, 2.55, 2.75);
             case REST -> new Vec3(2.4, 0.0, 2.2);
+            case CUDDLE -> new Vec3(-1.1, 0.0, 2.5);
             default -> new Vec3(0.0, HOLD_UP, HOLD_FORWARD);
         };
     }
@@ -377,7 +407,10 @@ public final class GuardianDragon extends Mob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer visitor) {
-            DialogueService.open(visitor, this);
+            // Food in the hand is for her; sneaking players talk to her all the same.
+            if (visitor.isShiftKeyDown() || !brain.feeding().offer(visitor)) {
+                DialogueService.open(visitor, this);
+            }
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }

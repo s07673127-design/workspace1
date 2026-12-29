@@ -53,8 +53,8 @@ public final class DragonMotion {
             float speed = switch (action) {
                 case BITE -> 0.45F;
                 case HEAL, LICK, GAZE -> 0.09F;
-                case SLEEP, REST -> 0.05F;
-                case SIT, PLAY, PLAY_LICK, DANCE -> 0.10F;
+                case SLEEP, REST, CUDDLE -> 0.05F;
+                case SIT, PLAY, PLAY_LICK, DANCE, DOLL_SWING, DOLL_TOSS, HUG, SCOLD -> 0.10F;
                 default -> 0.16F;
             };
             ease(ACTIONS + action.ordinal(), dragon.action() == action ? 1.0F : 0.0F, speed);

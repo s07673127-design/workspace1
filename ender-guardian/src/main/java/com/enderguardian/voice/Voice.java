@@ -110,7 +110,7 @@ public final class Voice {
             }
         }
         if (speaker instanceof GuardianDragon dragon) {
-            dragon.feel(line.emotion(), line.ticks() + 30);
+            dragon.feel(line.emotion() == Emotion.NEUTRAL ? dragon.mood() : line.emotion(), line.ticks() + 30);
             dragon.lookAtFor(player, line.ticks() + 30);
         }
         return line;

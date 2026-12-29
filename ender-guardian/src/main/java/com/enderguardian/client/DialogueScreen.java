@@ -100,6 +100,8 @@ final class DialogueScreen extends Screen {
         Component level = TrustLevel.of(view.trust()).title();
         graphics.drawString(font, level, left + WIDTH - 118 - font.width(level), top + 9, GuardianGui.MUTED, false);
         GuardianGui.trustBar(graphics, left + WIDTH - 112, top + 9, 100, 7, view.trust());
+        Component mood = GuardianGui.mood(minecraft.level == null ? null : minecraft.level.getEntity(view.entity()));
+        graphics.drawString(font, mood, left + 20 + font.width(view.speaker()), top + 9, GuardianGui.VIOLET, false);
         int y = top + 25;
         int[] visible = {(int) ((age + partialTick) * LETTERS_PER_TICK)};
         List<FormattedCharSequence> lines = new ArrayList<>(font.split(VoicePlayer.text(view.line()), WIDTH - 24));

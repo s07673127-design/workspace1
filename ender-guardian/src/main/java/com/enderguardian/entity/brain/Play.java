@@ -14,17 +14,50 @@ import com.enderguardian.voice.Voice;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 
-/** When she is bored, she lifts a friend with her front limbs: a lick, a joke, or a round of rock, paper, scissors. */
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.List;
+import java.util.Random;
+
+/** She holds a friend in her front limbs: a lick, a joke, rock, paper, scissors, a doll game, a hug, or a scolding. */
 public final class Play extends Carrier {
     public static final String COOLDOWN = "play";
     private static final int FETCH_LIMIT = 200;
     private static final int LIFT_TIME = 30;
     private static final int HOLD_LIMIT = 6000;
     private static final int FIRST_TIME = 180;
+    private static final int DOLL_TIME = 111;
 
-    private enum Phase { FETCH, LIFT, LICK, JOKE, GAME, DOWN }
+    private enum Phase { FETCH, LIFT, LICK, JOKE, GAME, DOLL, HUG, SCOLD, DOWN }
+
+    public enum Kind {
+        GAMES("play_done"), DOLL("play_done"), HUG("hug_done"), SCOLD("scold_done");
+
+        private final String farewell;
+
+        Kind(String farewell) {
+            this.farewell = farewell;
+        }
+    }
+
+    /** What she does with her doll, every time in another order. */
+    private enum Toy {
+        SWING(DragonAction.DOLL_SWING, "doll_swing"), TOSS(DragonAction.DOLL_TOSS, "doll_toss"), LOOK(DragonAction.PLAY, "doll_look"),
+        LICK(DragonAction.PLAY_LICK, "");
+
+        private final DragonAction action;
+        private final String topic;
+
+        Toy(DragonAction action, String topic) {
+            this.action = action;
+            this.topic = topic;
+        }
+    }
 
     public enum Hand {
         ROCK, PAPER, SCISSORS;
@@ -44,21 +77,31 @@ public final class Play extends Carrier {
     private Vec3 origin = Vec3.ZERO;
     private int games;
     private boolean leaving;
+    private Kind kind = Kind.GAMES;
+    private final Deque<Toy> toys = new ArrayDeque<>();
 
     Play(GuardianDragon dragon) {
         super(dragon);
     }
 
     public void begin(ServerPlayer friend, String topic) {
+        begin(friend, Kind.GAMES, topic);
+    }
+
+    public void begin(ServerPlayer friend, Kind chosen, String topic) {
         if (dragon.isVehicle() || player != null) {
             return;
         }
         player = friend;
         leaving = false;
+        kind = chosen;
+        toys.clear();
         games = 1 + dragon.getRandom().nextInt(2);
         next(Phase.FETCH);
         pause(friend);
-        Voice.say(friend, topic);
+        if (!topic.isEmpty()) {
+            Voice.say(friend, topic);
+        }
     }
 
     private void pause(ServerPlayer friend) {
@@ -78,7 +121,7 @@ public final class Play extends Carrier {
     }
 
     private void lookForFun() {
-        if (ServerConfig.PLAY_PAUSE.get() == 0 || dragon.isVehicle() || dragon.brain().isSleeping()) {
+        if (ServerConfig.PLAY_PAUSE.get() == 0 || dragon.isVehicle() || dragon.brain().isSleeping() || dragon.feelings().isGrumpy()) {
             return;
         }
         for (ServerPlayer candidate : dragon.brain().nearby(32.0)) {
@@ -93,7 +136,15 @@ public final class Play extends Carrier {
             if (candidate.onGround() && !candidate.isPassenger() && record.isReady(COOLDOWN, now) && !record.hasFlag(PlayerRecord.STAY)
                     && candidate.containerMenu == candidate.inventoryMenu && !Voice.isSpeakingTo(candidate) && !DialogueService.isTalking(candidate)
                     && Protect.threats(candidate, 24.0).isEmpty()) {
-                begin(candidate, "bored");
+                boolean cheerful = dragon.feelings().isCheerful();
+                int choice = dragon.getRandom().nextInt(4);
+                if (cheerful && choice < 2) {
+                    begin(candidate, Kind.HUG, "hug_want");
+                } else if (choice == 3) {
+                    begin(candidate, Kind.DOLL, "doll_want");
+                } else {
+                    begin(candidate, "bored");
+                }
                 return;
             }
         }
@@ -132,7 +183,7 @@ public final class Play extends Carrier {
                     friend.displayClientMessage(Component.translatable("message.enderguardian.get_down"), true);
                 }
                 if (time > LIFT_TIME && !Voice.isSpeakingTo(friend)) {
-                    choose(friend);
+                    held(friend);
                 }
             }
             case LICK -> {
@@ -143,12 +194,43 @@ public final class Play extends Carrier {
                 }
                 if (time >= Licks.length(DragonAction.PLAY_LICK) && !Voice.isSpeakingTo(friend)) {
                     dragon.act(DragonAction.PLAY, HOLD_LIMIT);
-                    again(friend);
+                    if (kind == Kind.DOLL) {
+                        doll(friend);
+                    } else {
+                        again(friend);
+                    }
                 }
             }
             case JOKE -> {
                 if (time > 30 && !Voice.isSpeakingTo(friend)) {
                     again(friend);
+                }
+            }
+            case DOLL -> {
+                if (time > DOLL_TIME && !Voice.isSpeakingTo(friend)) {
+                    doll(friend);
+                }
+            }
+            case HUG -> {
+                if (time % 25 == 10) {
+                    friend.serverLevel().sendParticles(ParticleTypes.HEART, friend.getX(), friend.getY() + 2.2, friend.getZ(), 1, 0.5, 0.2, 0.5, 0.0);
+                }
+                if (time == 40) {
+                    Voice.say(friend, "hug_hold");
+                    friend.heal(4.0F);
+                }
+                if (time > 120 && !Voice.isSpeakingTo(friend)) {
+                    down(friend);
+                }
+            }
+            case SCOLD -> {
+                if (time > 45 && !Voice.isSpeakingTo(friend)) {
+                    if (games-- > 0) {
+                        Voice.say(friend, "scold");
+                        next(Phase.SCOLD);
+                    } else {
+                        down(friend);
+                    }
                 }
             }
             case GAME -> {
@@ -174,13 +256,50 @@ public final class Play extends Carrier {
         dragon.landAt(place, 0.8);
         if (dragon.isGrounded() && friend.distanceTo(dragon) < 8.0F && time > 20) {
             origin = friend.position();
-            dragon.act(DragonAction.PLAY, HOLD_LIMIT);
-            dragon.feel(Emotion.HAPPY, 200);
+            dragon.act(kind == Kind.SCOLD ? DragonAction.SCOLD : DragonAction.PLAY, HOLD_LIMIT);
+            dragon.feel(kind == Kind.SCOLD ? Emotion.ANGRY : Emotion.HAPPY, 200);
             if (lift(friend)) {
                 next(Phase.LIFT);
             } else {
                 finish();
             }
+        }
+    }
+
+    /** The player is up there, now it begins. */
+    private void held(ServerPlayer friend) {
+        switch (kind) {
+            case DOLL -> {
+                List<Toy> order = new ArrayList<>(List.of(Toy.values()));
+                Collections.shuffle(order, new Random(dragon.getRandom().nextLong()));
+                toys.addAll(order);
+                doll(friend);
+            }
+            case HUG -> {
+                dragon.act(DragonAction.HUG, HOLD_LIMIT);
+                next(Phase.HUG);
+            }
+            case SCOLD -> {
+                games = 1;
+                dragon.playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.0F, 0.9F);
+                Voice.say(friend, "scold");
+                next(Phase.SCOLD);
+            }
+            default -> choose(friend);
+        }
+    }
+
+    private void doll(ServerPlayer friend) {
+        Toy toy = toys.poll();
+        if (toy == null) {
+            down(friend);
+        } else if (toy == Toy.LICK) {
+            dragon.act(toy.action, Licks.length(toy.action) + 100);
+            next(Phase.LICK);
+        } else {
+            dragon.act(toy.action, HOLD_LIMIT);
+            Voice.say(friend, toy.topic);
+            next(Phase.DOLL);
         }
     }
 
@@ -212,7 +331,12 @@ public final class Play extends Carrier {
 
     private void down(ServerPlayer friend) {
         dragon.act(DragonAction.REACH, 40);
-        Voice.say(friend, "play_done");
+        Voice.say(friend, kind.farewell);
+        if (kind == Kind.SCOLD) {
+            dragon.feelings().set(Emotion.ANNOYED, 2400);
+        } else {
+            dragon.feelings().played();
+        }
         next(Phase.DOWN);
     }
 

@@ -7,6 +7,7 @@ import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.entity.DragonAction;
 import com.enderguardian.entity.GuardianDragon;
 import com.enderguardian.trust.TrustLevel;
+import com.enderguardian.voice.Emotion;
 import com.enderguardian.voice.Voice;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -56,6 +57,7 @@ final class Companion implements Behaviour {
         if (dragon.action() == DragonAction.SLEEP) {
             dragon.act(DragonAction.NONE, 0);
             if (player != null) {
+                dragon.feelings().set(Emotion.HAPPY, 2400);
                 Voice.remark(player, "wake", 5);
             }
         }
@@ -153,9 +155,12 @@ final class Companion implements Behaviour {
                 spot = dragon.isGrounded() ? dragon.position() : Spots.beside(dragon, player, Spots.from(player, dragon), 10.0);
             }
             dragon.landAt(spot, 0.8);
+            if (record.hasFlag(PlayerRecord.SEATED) && dragon.isGrounded() && dragon.action() == DragonAction.NONE) {
+                dragon.act(DragonAction.SIT, 100000);
+            }
             settle(player, true);
         } else if (--time <= 0 && !escort && level.atLeast(TrustLevel.ACQUAINTANCE) && called == 0 && dragon.isGrounded()
-                && dragon.getRandom().nextInt(5) == 0 && Protect.threats(player, 24.0).isEmpty()) {
+                && dragon.getRandom().nextInt(dragon.mood() == Emotion.TIRED ? 2 : 5) == 0 && Protect.threats(player, 24.0).isEmpty()) {
             sleep(player);
             return;
         } else if (time <= 0) {
@@ -241,6 +246,7 @@ final class Companion implements Behaviour {
             return;
         }
         record.startCooldown("idle", player.level().getGameTime(), pause / 2 + dragon.getRandom().nextInt(pause));
-        Voice.remark(player, "idle_" + level.ordinal(), 30);
+        String mood = dragon.feelings().topic();
+        Voice.remark(player, !mood.isEmpty() && dragon.getRandom().nextInt(2) == 0 ? mood : "idle_" + level.ordinal(), 30);
     }
 }

@@ -7,9 +7,14 @@ import com.enderguardian.data.WorldMode;
 import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.trust.Trust;
 import com.enderguardian.trust.TrustLevel;
+import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.voice.Emotion;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,9 +22,15 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.List;
+import java.util.Locale;
+
 /** {@code /enderguardian}: for administrators and for trying things out. */
 @Mod.EventBusSubscriber(modid = EnderGuardian.MOD_ID)
 public final class GuardianCommand {
+    private static final List<Emotion> MOODS = List.of(Emotion.NEUTRAL, Emotion.HAPPY, Emotion.BORED, Emotion.CURIOUS, Emotion.ANNOYED, Emotion.TIRED, Emotion.EXCITED,
+            Emotion.ANGRY);
+
     private GuardianCommand() {
     }
 
@@ -48,11 +59,27 @@ public final class GuardianCommand {
                     context.getSource().sendSuccess(() -> Component.translatable("command.enderguardian.mode", WorldMode.UNDECIDED.name()), true);
                     return 1;
                 })))
+                .then(Commands.literal("mood").then(Commands.argument("mood", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(MOODS.stream().map(mood -> mood.name().toLowerCase(Locale.ROOT)), builder))
+                        .executes(context -> mood(context.getSource(), StringArgumentType.getString(context, "mood")))))
                 .then(Commands.literal("state").executes(context -> {
                     WorldMode mode = GuardianData.get(context.getSource().getServer()).mode();
                     context.getSource().sendSuccess(() -> Component.translatable("command.enderguardian.mode", mode.name()), false);
                     return mode.ordinal();
                 })));
+    }
+
+    private static int mood(CommandSourceStack source, String name) throws CommandSyntaxException {
+        GuardianDragon dragon = DragonManager.dragonFor(source.getPlayerOrException());
+        for (Emotion mood : MOODS) {
+            if (dragon != null && mood.name().equalsIgnoreCase(name)) {
+                dragon.feelings().set(mood, 6000);
+                source.sendSuccess(() -> Component.translatable("command.enderguardian.mood", Component.translatable("mood.enderguardian." + name.toLowerCase(Locale.ROOT))), true);
+                return 1;
+            }
+        }
+        source.sendFailure(Component.translatable("command.enderguardian.no_mood"));
+        return 0;
     }
 
     /** Friends at once: ends a war as well, so that the command always works. */

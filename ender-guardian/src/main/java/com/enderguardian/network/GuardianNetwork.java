@@ -6,6 +6,8 @@ import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.dialogue.DialogueService;
 import com.enderguardian.dialogue.DialogueView;
+import com.enderguardian.minigame.GameView;
+import com.enderguardian.minigame.MiniGames;
 import com.enderguardian.quest.QuestService;
 import com.enderguardian.trust.TrustLevel;
 import com.enderguardian.voice.Voice;
@@ -34,7 +36,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class GuardianNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(EnderGuardian.id("main"), () -> VERSION, VERSION::equals,
             VERSION::equals);
 
@@ -56,6 +58,9 @@ public final class GuardianNetwork {
     private record AnswerPacket(int answer) {
     }
 
+    private record MovePacket(int move) {
+    }
+
     private record TalkKeyPacket() {
     }
 
@@ -75,6 +80,9 @@ public final class GuardianNetwork {
         }, buf -> new TalkKeyPacket(), (packet, player) -> DialogueService.onKey(player));
         toServer(5, JournalRequest.class, (packet, buf) -> {
         }, buf -> new JournalRequest(), (packet, player) -> syncProfile(player));
+        toClient(6, GameView.class, GameView::write, GameView::read, () -> ClientPackets::game);
+        toServer(7, MovePacket.class, (packet, buf) -> buf.writeInt(packet.move), buf -> new MovePacket(buf.readInt()),
+                (packet, player) -> MiniGames.answer(player, packet.move));
     }
 
     /** The handler is only looked up while a packet is handled, so servers never load client classes. */
@@ -117,6 +125,10 @@ public final class GuardianNetwork {
         send(player, view);
     }
 
+    public static void sendGame(ServerPlayer player, GameView view) {
+        send(player, view);
+    }
+
     public static void sendLevelUp(ServerPlayer player, TrustLevel level) {
         player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
         // Not as a subtitle: that one is never wrapped, and long texts leave the screen.
@@ -137,6 +149,11 @@ public final class GuardianNetwork {
     /** @param answer number of the option, or -1 to leave */
     public static void answer(int answer) {
         CHANNEL.sendToServer(new AnswerPacket(answer));
+    }
+
+    /** @param move see {@link com.enderguardian.minigame.Board}, or one of the numbers in {@link MiniGames} */
+    public static void move(int move) {
+        CHANNEL.sendToServer(new MovePacket(move));
     }
 
     public static void talkKey() {

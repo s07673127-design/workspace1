@@ -5,6 +5,7 @@ import com.enderguardian.data.GuardianData;
 import com.enderguardian.data.PlayerRecord;
 import com.enderguardian.data.WorldMode;
 import com.enderguardian.entity.GuardianDragon;
+import com.enderguardian.entity.brain.Play;
 import com.enderguardian.entity.brain.Protect;
 import com.enderguardian.network.GuardianNetwork;
 import com.enderguardian.registry.ModRegistry;
@@ -90,9 +91,16 @@ public final class PeaceEvents {
         Voice.say(player, "hit_" + warning);
         player.displayClientMessage(Component.translatable("message.enderguardian.warning", warning, WARNINGS).withStyle(ChatFormatting.RED), true);
         if (warning > 1) {
+            dragon.feelings().set(Emotion.ANGRY, 1200);
             dragon.feel(Emotion.ANGRY, 120);
         }
         Trust.change(player, -8);
+        // At the second warning she picks up the culprit and says it to the face.
+        if (warning == 2 && player.level() == dragon.level() && !player.isPassenger() && !dragon.isVehicle()) {
+            dragon.brain().play().begin(player, Play.Kind.SCOLD, "");
+        } else if (warning == 1) {
+            dragon.feelings().set(Emotion.ANNOYED, 1200);
+        }
     }
 
     private static void onCrystalStruck(ServerPlayer player, Entity target) {
