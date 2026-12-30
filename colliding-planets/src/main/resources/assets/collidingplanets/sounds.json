@@ -1,0 +1,245 @@
+{
+  "ambient.cosmos": {
+    "subtitle": "subtitles.collidingplanets.ambient.cosmos",
+    "sounds": [
+      {
+        "name": "collidingplanets:ambient/cosmos",
+        "stream": true
+      }
+    ]
+  },
+  "finale.approach": {
+    "subtitle": "subtitles.collidingplanets.finale.approach",
+    "sounds": [
+      {
+        "name": "collidingplanets:finale/approach",
+        "stream": true
+      }
+    ]
+  },
+  "finale.contact": {
+    "subtitle": "subtitles.collidingplanets.finale.contact",
+    "sounds": [
+      {
+        "name": "collidingplanets:finale/contact",
+        "stream": true
+      }
+    ]
+  },
+  "finale.blast": {
+    "subtitle": "subtitles.collidingplanets.finale.blast",
+    "sounds": [
+      {
+        "name": "collidingplanets:finale/blast",
+        "stream": true
+      }
+    ]
+  },
+  "finale.afterglow": {
+    "subtitle": "subtitles.collidingplanets.finale.afterglow",
+    "sounds": [
+      {
+        "name": "collidingplanets:finale/afterglow",
+        "stream": true
+      }
+    ]
+  },
+  "fireball_boom": {
+    "subtitle": "subtitles.collidingplanets.fireball_boom",
+    "sounds": [
+      {
+        "name": "collidingplanets:fireball_boom",
+        "stream": true
+      }
+    ]
+  },
+  "event.passing_comets": {
+    "subtitle": "subtitles.collidingplanets.event.passing_comets",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/passing_comets",
+        "stream": true
+      }
+    ]
+  },
+  "event.shooting_stars": {
+    "subtitle": "subtitles.collidingplanets.event.shooting_stars",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/shooting_stars",
+        "stream": true
+      }
+    ]
+  },
+  "event.meteor_shower": {
+    "subtitle": "subtitles.collidingplanets.event.meteor_shower",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/meteor_shower",
+        "stream": true
+      }
+    ]
+  },
+  "event.solar_wind": {
+    "subtitle": "subtitles.collidingplanets.event.solar_wind",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/solar_wind",
+        "stream": true
+      }
+    ]
+  },
+  "event.aurora_storm": {
+    "subtitle": "subtitles.collidingplanets.event.aurora_storm",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/aurora_storm",
+        "stream": true
+      }
+    ]
+  },
+  "event.planetary_glare": {
+    "subtitle": "subtitles.collidingplanets.event.planetary_glare",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/planetary_glare",
+        "stream": true
+      }
+    ]
+  },
+  "event.cosmic_dust": {
+    "subtitle": "subtitles.collidingplanets.event.cosmic_dust",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/cosmic_dust",
+        "stream": true
+      }
+    ]
+  },
+  "event.lunar_eclipse": {
+    "subtitle": "subtitles.collidingplanets.event.lunar_eclipse",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/lunar_eclipse",
+        "stream": true
+      }
+    ]
+  },
+  "event.solar_eclipse": {
+    "subtitle": "subtitles.collidingplanets.event.solar_eclipse",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/solar_eclipse",
+        "stream": true
+      }
+    ]
+  },
+  "event.planetary_alignment": {
+    "subtitle": "subtitles.collidingplanets.event.planetary_alignment",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/planetary_alignment",
+        "stream": true
+      }
+    ]
+  },
+  "event.massive_comet": {
+    "subtitle": "subtitles.collidingplanets.event.massive_comet",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/massive_comet",
+        "stream": true
+      }
+    ]
+  },
+  "event.meteor_fireball": {
+    "subtitle": "subtitles.collidingplanets.event.meteor_fireball",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/meteor_fireball",
+        "stream": true
+      }
+    ]
+  },
+  "event.radiation_waves": {
+    "subtitle": "subtitles.collidingplanets.event.radiation_waves",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/radiation_waves",
+        "stream": true
+      }
+    ]
+  },
+  "event.atmospheric_distortion": {
+    "subtitle": "subtitles.collidingplanets.event.atmospheric_distortion",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/atmospheric_distortion",
+        "stream": true
+      }
+    ]
+  },
+  "event.double_meteor_shower": {
+    "subtitle": "subtitles.collidingplanets.event.double_meteor_shower",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/double_meteor_shower",
+        "stream": true
+      }
+    ]
+  },
+  "event.blood_sky": {
+    "subtitle": "subtitles.collidingplanets.event.blood_sky",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/blood_sky",
+        "stream": true
+      }
+    ]
+  },
+  "event.gravitational_lens": {
+    "subtitle": "subtitles.collidingplanets.event.gravitational_lens",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/gravitational_lens",
+        "stream": true
+      }
+    ]
+  },
+  "event.giant_solar_flare": {
+    "subtitle": "subtitles.collidingplanets.event.giant_solar_flare",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/giant_solar_flare",
+        "stream": true
+      }
+    ]
+  },
+  "event.planetary_fragmentation": {
+    "subtitle": "subtitles.collidingplanets.event.planetary_fragmentation",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/planetary_fragmentation",
+        "stream": true
+      }
+    ]
+  },
+  "event.cosmic_superstorm": {
+    "subtitle": "subtitles.collidingplanets.event.cosmic_superstorm",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/cosmic_superstorm",
+        "stream": true
+      }
+    ]
+  },
+  "event.close_moon": {
+    "subtitle": "subtitles.collidingplanets.event.close_moon",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/close_moon",
+        "stream": true
+      }
+    ]
+  }
+}
