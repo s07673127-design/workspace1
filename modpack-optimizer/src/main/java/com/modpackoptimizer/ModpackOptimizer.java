@@ -3,6 +3,7 @@ package com.modpackoptimizer;
 import com.modpackoptimizer.fix.StateAnswers;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -19,6 +20,11 @@ public final class ModpackOptimizer {
         ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (version, network) -> true));
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
-        LOG.info("Active fixes: {}", OptimizerPlugin.active());
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
+            // most classes are only loaded, and fixed, once a world runs
+            if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() == 600) {
+                LOG.info("Active fixes: {}", OptimizerPlugin.active());
+            }
+        });
     }
 }
