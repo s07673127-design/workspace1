@@ -1,0 +1,24 @@
+package com.modpackoptimizer;
+
+import com.modpackoptimizer.fix.StateAnswers;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Mod(ModpackOptimizer.ID)
+public final class ModpackOptimizer {
+    public static final String ID = "modpackoptimizer";
+    public static final Logger LOG = LoggerFactory.getLogger("Modpack Optimizer");
+
+    public ModpackOptimizer() {
+        // Nothing is sent over the network: a client with the mod may join a server without it, and the reverse.
+        ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
+                () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (version, network) -> true));
+        MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
+        LOG.info("Active fixes: {}", OptimizerPlugin.active());
+    }
+}

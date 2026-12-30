@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.modpackoptimizer.mixin",
+  "plugin": "com.modpackoptimizer.OptimizerPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AllOfPredicateMixin",
+    "AnyOfPredicateMixin",
+    "CombiningPredicateMixin",
+    "DiskFeatureMixin",
+    "HundredYearsWarMapMixin",
+    "StateTestingPredicateMixin",
+    "TansHugeTreesDownloadMixin",
+    "TansHugeTreesLockMixin",
+    "ThinAirMixin",
+    "StreamReadsMixin",
+    "TerraForgedDropletsMixin",
+    "TerraForgedErosionMixin",
+    "TerraForgedTilesMixin",
+    "ToughAsNailsFillMixin",
+    "ToughAsNailsPlayerMixin",
+    "WorldGenRegionMixin"
+  ],
+  "client": [
+    "AmbientSoundsMixin",
+    "SoftImprintsMixin",
+    "SubtleBiomeMixin",
+    "SubtleFireflyMixin"
+  ],
+  "injectors": { "defaultRequire": 0 }
+}

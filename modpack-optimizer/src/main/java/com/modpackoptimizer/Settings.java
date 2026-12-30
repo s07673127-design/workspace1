@@ -1,0 +1,86 @@
+package com.modpackoptimizer;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
+import net.minecraftforge.fml.loading.FMLPaths;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Switches in config/modpackoptimizer.properties. Read before mixins are applied, which is earlier than Forge
+ * configs exist, hence a plain file.
+ */
+public final class Settings {
+    private static final Properties FILE = new Properties();
+    private static final StringBuilder TEXT = new StringBuilder("# Modpack Optimizer. Restart the game after a change.\n");
+    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("modpackoptimizer.properties");
+
+    static {
+        if (Files.exists(PATH)) {
+            try (Reader in = Files.newBufferedReader(PATH)) {
+                FILE.load(in);
+            } catch (IOException | IllegalArgumentException e) {
+                LoggerFactory.getLogger("Modpack Optimizer").error("Cannot read {}, using defaults", PATH, e);
+            }
+        }
+    }
+
+    private static final String WEAK_PC = word("weakPc.profile", "auto", "Lighter game settings for a weak computer (4 threads or fewer, or 8 GB of memory), written once. auto, always, off, or done once written: change to always to write them again.");
+    public static final boolean DISK_FEATURES = flag("worldgen.diskFeatures", "World generation: test each block of a clay/sand/grass patch once instead of dozens of times.");
+    public static final int UTF_SHARED_CHUNKS = number("ultraTerraForged.sharedChunks", 1024, 0, 8192, "UltraTerraForged: chunks of terrain kept so that neighbouring tiles need not work them out again; 1024 take about 40 MB. 0 = off.");
+    public static final boolean UTF_EROSION = flag("ultraTerraForged.erosionNoise", "UltraTerraForged: work out the gullies of mountains once per place instead of once per column.");
+    public static final boolean UTF_DROPLETS = flag("ultraTerraForged.rain", "UltraTerraForged 1.0.4: a faster way to work out how rain wears down the land. Same land.");
+    public static final boolean UTF_STREAMS = flag("ultraTerraForged.streamReads", "UltraTerraForged with Streams Reflowing: plan streams from a quick look at the land instead of making whole tiles for it. Streams of new land may run slightly differently.");
+    public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");
+    public static final int HYW_MAP_THREADS = number("hundredYearsWar.mapThreadCount", 1, 1, 8, "How many threads it may use (the mod itself takes up to 8).");
+    public static final boolean TREES_LOCK = flag("tansHugeTrees.lock", "Tan's Huge Trees: the world no longer freezes for ever while its tree pack is being installed.");
+    public static final boolean TAN_FILL = flag("toughAsNails.areaFill", "Tough As Nails: look at each block around the player once per check.");
+    public static final int TAN_TICKS = number("toughAsNails.checkTicks", 10, 1, 40, "Ticks between two temperature checks of a player who stands still. 1 = every tick, as without this mod.");
+    public static final int THIN_AIR_TICKS = number("thinAir.checkTicks", 5, 1, 20, "Thin Air: ticks between two air quality checks of a creature that stands still. 1 = every tick.");
+    public static final boolean SOFT_IMPRINTS = flag("softImprints.firstPerson", "Soft Imprints: draw the hidden body for footprints once per tick, not once per frame.");
+    public static final boolean SUBTLE_EFFECTS = flag("subtleEffects.ambient", "Subtle Effects: cheap checks first for pollen, spores and fireflies.");
+    public static final int AMBIENT_MILLIS = number("ambientSounds.scanMillis", 1000, 0, 5000, "Ambient Sounds: least time between two scans of the room around you. 0 = without a pause.");
+
+    static {
+        try {
+            String text = TEXT.toString();
+            if (WEAK_PC.equals("always") || WEAK_PC.equals("auto") && WeakPcProfile.weak()) {
+                WeakPcProfile.apply();
+                text = text.replace("weakPc.profile=" + WEAK_PC, "weakPc.profile=done");
+            }
+            Files.createDirectories(PATH.getParent());
+            if (!Files.exists(PATH) || !Files.readString(PATH).equals(text)) {
+                Files.writeString(PATH, text);
+            }
+        } catch (IOException e) {
+            LoggerFactory.getLogger("Modpack Optimizer").error("Cannot write {}", PATH, e);
+        }
+    }
+
+    private Settings() {}
+
+    private static String word(String key, String normal, String about) {
+        String value = FILE.getProperty(key, normal).trim();
+        TEXT.append("\n# ").append(about).append('\n').append(key).append('=').append(value).append('\n');
+        return value;
+    }
+
+    private static boolean flag(String key, String about) {
+        boolean value = !"false".equalsIgnoreCase(FILE.getProperty(key, "true").trim());
+        TEXT.append("\n# ").append(about).append('\n').append(key).append('=').append(value).append('\n');
+        return value;
+    }
+
+    private static int number(String key, int normal, int least, int most, String about) {
+        int value = normal;
+        try {
+            value = Math.max(least, Math.min(most, Integer.parseInt(FILE.getProperty(key, "" + normal).trim())));
+        } catch (NumberFormatException e) {
+            LoggerFactory.getLogger("Modpack Optimizer").warn("{} is not a number, using {}", key, normal);
+        }
+        TEXT.append("\n# ").append(about).append(" (").append(least).append(" to ").append(most).append(")\n").append(key).append('=').append(value).append('\n');
+        return value;
+    }
+}
