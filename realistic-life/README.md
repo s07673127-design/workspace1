@@ -5,14 +5,14 @@ Addon for Minecraft 1.20.1 (Forge 47.4 or later, Java 17). Adds two bodily needs
 
 | Required mod | Tested version |
 | --- | --- |
-| Minecraft Comes Alive | 7.7.7+1.20.1 |
+| Minecraft Comes Alive | 7.7.3+1.20.1, 7.7.7+1.20.1 |
 | Tough As Nails | 1.20.1-9.0.0.96 |
 
 GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.3.0.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.3.1.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
