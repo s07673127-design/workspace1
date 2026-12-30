@@ -1,0 +1,14 @@
+{
+  "livingvillages.status.none": "Здесь нет известной деревни.",
+  "livingvillages.status.village": "Деревня у %s: кроватей, колоколов и рабочих мест — %s",
+  "livingvillages.status.supplies": "Осталось на сегодня: блоков — %s, факелов — %s, железа — %s",
+  "livingvillages.status.damage": "Повреждённых блоков: %s. Обход стены: %s%%",
+  "livingvillages.status.job": "%s работает: %s",
+  "livingvillages.role.gardener": "ухаживает за садом",
+  "livingvillages.role.road_worker": "чинит дороги",
+  "livingvillages.role.builder": "строит",
+  "livingvillages.role.guard": "патрулирует",
+  "livingvillages.role.fisherman": "рыбачит",
+  "livingvillages.role.healer": "лечит",
+  "livingvillages.role.smith": "чинит голема"
+}

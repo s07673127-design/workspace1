@@ -1,0 +1,14 @@
+{
+  "livingvillages.status.none": "There is no known village here.",
+  "livingvillages.status.village": "Village at %s with %s beds, bells and workstations",
+  "livingvillages.status.supplies": "Left today: %s building blocks, %s torches, %s iron",
+  "livingvillages.status.damage": "Damaged blocks: %s. Wall round: %s%%",
+  "livingvillages.status.job": "%s is working: %s",
+  "livingvillages.role.gardener": "gardening",
+  "livingvillages.role.road_worker": "repairing roads",
+  "livingvillages.role.builder": "building",
+  "livingvillages.role.guard": "patrolling",
+  "livingvillages.role.fisherman": "fishing",
+  "livingvillages.role.healer": "healing",
+  "livingvillages.role.smith": "repairing a golem"
+}
