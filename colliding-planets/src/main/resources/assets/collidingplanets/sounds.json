@@ -44,6 +44,60 @@
       }
     ]
   },
+  "supernova_burst": {
+    "subtitle": "subtitles.collidingplanets.supernova_burst",
+    "sounds": [
+      {
+        "name": "collidingplanets:supernova_burst",
+        "stream": true
+      }
+    ]
+  },
+  "galaxies_pass": {
+    "subtitle": "subtitles.collidingplanets.galaxies_pass",
+    "sounds": [
+      {
+        "name": "collidingplanets:galaxies_pass",
+        "stream": true
+      }
+    ]
+  },
+  "moon_hit": {
+    "subtitle": "subtitles.collidingplanets.moon_hit",
+    "sounds": [
+      {
+        "name": "collidingplanets:moon_hit",
+        "stream": true
+      }
+    ]
+  },
+  "stars_crash": {
+    "subtitle": "subtitles.collidingplanets.stars_crash",
+    "sounds": [
+      {
+        "name": "collidingplanets:stars_crash",
+        "stream": true
+      }
+    ]
+  },
+  "giant_passes": {
+    "subtitle": "subtitles.collidingplanets.giant_passes",
+    "sounds": [
+      {
+        "name": "collidingplanets:giant_passes",
+        "stream": true
+      }
+    ]
+  },
+  "asteroids_crash": {
+    "subtitle": "subtitles.collidingplanets.asteroids_crash",
+    "sounds": [
+      {
+        "name": "collidingplanets:asteroids_crash",
+        "stream": true
+      }
+    ]
+  },
   "fireball_boom": {
     "subtitle": "subtitles.collidingplanets.fireball_boom",
     "sounds": [
@@ -238,6 +292,60 @@
     "sounds": [
       {
         "name": "collidingplanets:event/close_moon",
+        "stream": true
+      }
+    ]
+  },
+  "event.supernova": {
+    "subtitle": "subtitles.collidingplanets.event.supernova",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/supernova",
+        "stream": true
+      }
+    ]
+  },
+  "event.galaxy_collision": {
+    "subtitle": "subtitles.collidingplanets.event.galaxy_collision",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/galaxy_collision",
+        "stream": true
+      }
+    ]
+  },
+  "event.moon_impact": {
+    "subtitle": "subtitles.collidingplanets.event.moon_impact",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/moon_impact",
+        "stream": true
+      }
+    ]
+  },
+  "event.star_collision": {
+    "subtitle": "subtitles.collidingplanets.event.star_collision",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/star_collision",
+        "stream": true
+      }
+    ]
+  },
+  "event.rogue_giant": {
+    "subtitle": "subtitles.collidingplanets.event.rogue_giant",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/rogue_giant",
+        "stream": true
+      }
+    ]
+  },
+  "event.asteroid_storm": {
+    "subtitle": "subtitles.collidingplanets.event.asteroid_storm",
+    "sounds": [
+      {
+        "name": "collidingplanets:event/asteroid_storm",
         "stream": true
       }
     ]

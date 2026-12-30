@@ -1,6 +1,7 @@
 package com.collidingplanets.client.render;
 
 import com.collidingplanets.CollidingPlanets;
+import com.collidingplanets.client.CameraShake;
 import com.collidingplanets.client.SkyFrame;
 import com.collidingplanets.config.ClientConfig;
 import com.collidingplanets.event.ActiveEvent;
@@ -40,6 +41,13 @@ import org.joml.Vector3f;
  */
 @Mod.EventBusSubscriber(modid = CollidingPlanets.ID, value = Dist.CLIENT)
 public final class SkyRenderer {
+    /** In the order of the numbers in grand.fsh, and how far from its middle each one can be seen, in radians. */
+    private static final CosmicEvent[] GRAND = {CosmicEvent.SUPERNOVA, CosmicEvent.GALAXY_COLLISION, CosmicEvent.MOON_IMPACT,
+            CosmicEvent.STAR_COLLISION, CosmicEvent.ROGUE_GIANT, CosmicEvent.ASTEROID_STORM};
+    private static final double[] GRAND_REACH = {4.0, 1.4, 1.6, 4.0, 4.0, 4.0};
+
+    private static final double LARGE = Math.toRadians(14.0);
+
     private static RenderTarget copy;
 
     private SkyRenderer() {
@@ -57,8 +65,13 @@ public final class SkyRenderer {
         }
         // With a shader pack the pose no longer holds the turn of the camera at the end of the picture.
         Matrix4f view = pack
-                ? new Matrix4f().rotateX((float) Math.toRadians(event.getCamera().getXRot())).rotateY((float) Math.toRadians(event.getCamera().getYRot() + 180.0F))
+                ? new Matrix4f().rotateZ((float) Math.toRadians(CameraShake.roll())).rotateX((float) Math.toRadians(event.getCamera().getXRot())).rotateY((float) Math.toRadians(event.getCamera().getYRot() + 180.0F))
                 : new Matrix4f(event.getPoseStack().last().pose());
+        View looking = View.of(view, event.getProjectionMatrix());
+        if (f.horizon && !looking.sees(new Vector3f(0.0F, 1.0F, 0.0F), Math.PI / 2.0 + 0.07)) {
+            // Nothing but ground in the picture.
+            return;
+        }
         Matrix4f viewProjection = new Matrix4f(event.getProjectionMatrix()).mul(view);
         PoseStack modelView = RenderSystem.getModelViewStack();
         modelView.pushPose();
@@ -78,7 +91,7 @@ public final class SkyRenderer {
             RenderSystem.disableDepthTest();
         }
         try {
-            draw(f, event.getPartialTick(), viewProjection, new Matrix4f(viewProjection).invert(), event.getProjectionMatrix(), event.getCamera(), !pack);
+            draw(f, event.getPartialTick(), viewProjection, new Matrix4f(viewProjection).invert(), event.getProjectionMatrix(), event.getCamera(), looking, !pack);
         } finally {
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(true);
@@ -98,14 +111,14 @@ public final class SkyRenderer {
                 && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS));
     }
 
-    private static void draw(SkyFrame f, float partialTick, Matrix4f viewProjection, Matrix4f inverse, Matrix4f projection, Camera camera, boolean canBend) {
+    private static void draw(SkyFrame f, float partialTick, Matrix4f viewProjection, Matrix4f inverse, Matrix4f projection, Camera camera, View view, boolean canBend) {
         Minecraft minecraft = Minecraft.getInstance();
         float pixel = (float) (2.0 / Math.abs(projection.m11()) / minecraft.getMainRenderTarget().height);
         float[] fog = RenderSystem.getShaderFogColor().clone();
         float fogEnd = RenderSystem.getShaderFogEnd();
         Vec3 color = minecraft.level.getSkyColor(camera.getPosition(), partialTick);
         Vector3f sky = f.horizon ? new Vector3f((float) color.x, (float) color.y, (float) color.z) : new Vector3f(fog[0], fog[1], fog[2]).mul(0.4F);
-        Shared shared = new Shared(f, inverse, viewProjection, sky, new Vector3f(fog[0], fog[1], fog[2]), fogEnd, pixel);
+        Shared shared = new Shared(f, inverse, viewProjection, sky, new Vector3f(fog[0], fog[1], fog[2]), fogEnd, pixel, view);
         canBend &= ClientConfig.DISTORTION.get();
 
         float lens = f.strength(CosmicEvent.GRAVITATIONAL_LENS) * f.night();
@@ -116,6 +129,7 @@ public final class SkyRenderer {
         OrbRenderer.drawSolarEclipse(f, partialTick, sky);
         OrbRenderer.drawMoon(f, partialTick, pixel, sky);
         OrbRenderer.drawAlignment(f, partialTick, pixel, sky);
+        grand(shared, partialTick);
         flying(f, partialTick, false);
         planets(shared, partialTick);
         flying(f, partialTick, true);
@@ -129,8 +143,22 @@ public final class SkyRenderer {
         }
     }
 
+    /** The middle of the picture and the angle from there to its corners. */
+    private record View(Vector3f forward, double corner) {
+        static View of(Matrix4f view, Matrix4f projection) {
+            double x = 1.0 / projection.m00();
+            double y = 1.0 / projection.m11();
+            // Some room for a view that bobs or is bent by an effect.
+            return new View(new Vector3f(-view.m02(), -view.m12(), -view.m22()).normalize(), Math.atan(Math.sqrt(x * x + y * y)) + 0.12);
+        }
+
+        boolean sees(Vector3f direction, double reach) {
+            return Math.acos(Math.max(-1.0, Math.min(1.0, forward.dot(direction)))) < corner + reach;
+        }
+    }
+
     /** What several shaders need. */
-    private record Shared(SkyFrame f, Matrix4f inverse, Matrix4f viewProjection, Vector3f sky, Vector3f fog, float fogEnd, float pixel) {
+    private record Shared(SkyFrame f, Matrix4f inverse, Matrix4f viewProjection, Vector3f sky, Vector3f fog, float fogEnd, float pixel, View view) {
         void apply(ShaderInstance s) {
             s.safeGetUniform("InvViewProj").set(inverse);
             s.safeGetUniform("ViewProj").set(viewProjection);
@@ -156,7 +184,7 @@ public final class SkyRenderer {
         shared.apply(s);
         s.safeGetUniform("Aurora").set(aurora, wind, 0.5F - 0.5F * (float) Math.cos(f.seconds * 0.03), (float) ClientConfig.QUALITY.get().steps());
         s.safeGetUniform("Extra").set(glare, waves, dust, f.daylight);
-        fullscreen(s);
+        SoftLayer.paint(ClientConfig.QUALITY.get().light(), s);
     }
 
     private static void planets(Shared shared, float partialTick) {
@@ -166,6 +194,13 @@ public final class SkyRenderer {
         if (s == null || dissolved >= 1.0) {
             return;
         }
+        // The halo of a planet ends six times its width away from the rim.
+        if (!shared.view.sees(Sprites.f(f.planets.a()), f.planets.radiusA() * 3.6 + 0.05) && !shared.view.sees(Sprites.f(f.planets.b()), f.planets.radiusB() * 3.6 + 0.05)) {
+            return;
+        }
+        boolean low = ClientConfig.QUALITY.get() == ClientConfig.Quality.LOW;
+        // Small planets are cheap and need every pixel; huge ones fill the screen and lose nothing.
+        double size = f.planets.radiusA() < LARGE || ClientConfig.QUALITY.get() == ClientConfig.Quality.HIGH ? 1.0 : low ? 0.55 : 0.8;
         shared.apply(s);
         RenderSystem.setShaderTexture(0, SurfaceMap.id(SurfaceMap.BLUE_WORLD));
         RenderSystem.setShaderTexture(1, SurfaceMap.id(SurfaceMap.BURNING_WORLD));
@@ -177,10 +212,10 @@ public final class SkyRenderer {
         s.safeGetUniform("SkyColor").set(shared.sky);
         s.safeGetUniform("FogTint").set(shared.fog);
         s.safeGetUniform("FogEnd").set(shared.fogEnd);
-        s.safeGetUniform("PixelSize").set(shared.pixel);
+        s.safeGetUniform("PixelSize").set(shared.pixel / (float) size);
         float blood = f.strength(CosmicEvent.BLOOD_SKY);
         float glare = f.withStorm(CosmicEvent.PLANETARY_GLARE, 0.6F);
-        float detail = (float) Smooth.step(20.0, 75.0, f.day);
+        float detail = (float) Smooth.step(20.0, 75.0, f.day) * (low ? 0.45F : 1.0F);
         s.safeGetUniform("Look").set(f.daylight, (float) Smooth.step(9.0, 34.0, f.day), f.clear, detail);
         float air = (float) (0.30 + 0.70 * Smooth.step(28.0, 50.0, f.day));
         float dot = (float) (1.0 - Smooth.step(8.0, 24.0, f.day));
@@ -205,7 +240,46 @@ public final class SkyRenderer {
             s.safeGetUniform("Flare").set(place.x, place.y, place.z, f.strength(CosmicEvent.GIANT_SOLAR_FLARE));
             s.safeGetUniform("FlareAge").set((float) SkyFrame.progress(flare, partialTick));
         }
-        fullscreen(s);
+        SoftLayer.paint(size, s);
+    }
+
+    /** The great events. They stand in the southern sky, opposite the planets; the moon stays where it is. */
+    private static void grand(Shared shared, float partialTick) {
+        SkyFrame f = shared.f;
+        ShaderInstance s = SkyShaders.grand;
+        ActiveEvent a = null;
+        int kind = 0;
+        for (; a == null && kind < GRAND.length; kind++) {
+            a = f.active(GRAND[kind]);
+        }
+        kind--;
+        if (s == null || a == null) {
+            return;
+        }
+        boolean moon = a.event() == CosmicEvent.MOON_IMPACT;
+        if (moon && !f.horizon) {
+            return;
+        }
+        Sprites.Frame frame = moon ? OrbRenderer.moonFrame(f) : grandFrame(a);
+        if (!shared.view.sees(frame.forward(), GRAND_REACH[kind])) {
+            return;
+        }
+        shared.apply(s);
+        s.safeGetUniform("Middle").set(frame.forward());
+        s.safeGetUniform("SideX").set(frame.right());
+        s.safeGetUniform("SideY").set(frame.up());
+        s.safeGetUniform("Scene").set((float) kind, (float) SkyFrame.progress(a, partialTick), (float) (place(a) * 40.0), (float) OrbRenderer.moonRadius(f));
+        s.safeGetUniform("Look").set(f.daylight, f.strength(a.event()) * f.clear, 0.0F, 0.0F);
+        SoftLayer.paint(ClientConfig.QUALITY.get().scene(), s);
+    }
+
+    /** The middle of a great event in the southern sky. */
+    static Sprites.Frame grandFrame(ActiveEvent a) {
+        return Sprites.Frame.of(Sprites.f(PlanetPath.direction(165.0 + 30.0 * place(a), 46.0)));
+    }
+
+    private static double place(ActiveEvent a) {
+        return (a.seed() >>> 5 & 1023L) / 1023.0;
     }
 
     private static void finale(Shared shared) {
@@ -226,7 +300,7 @@ public final class SkyRenderer {
         s.safeGetUniform("Stage").set((float) FinaleTimeline.glow(t), f.flash, (float) FinaleTimeline.wave(t), (float) FinaleTimeline.remnant(t));
         s.safeGetUniform("Mood").set((float) FinaleTimeline.turmoil(t) * (t >= 1.0 ? 0.0F : 1.0F) * (float) (1.0 - Smooth.step(0.88, 1.0, t)),
                 (float) FinaleTimeline.debris(t), f.daylight, Math.max(f.clear, t < 1.0 ? 0.5F : 0.0F));
-        fullscreen(s);
+        SoftLayer.paint(ClientConfig.QUALITY.get().light(), s);
     }
 
     private static void flying(SkyFrame f, float partialTick, boolean front) {
@@ -274,7 +348,7 @@ public final class SkyRenderer {
         fullscreen(s);
     }
 
-    private static void fullscreen(ShaderInstance shader) {
+    static void fullscreen(ShaderInstance shader) {
         RenderSystem.setShader(() -> shader);
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);

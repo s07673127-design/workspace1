@@ -19,6 +19,8 @@ final class SkyShaders {
     static ShaderInstance cosmos;
     static ShaderInstance warp;
     static ShaderInstance finale;
+    static ShaderInstance grand;
+    static ShaderInstance layer;
     static ShaderInstance orb;
     static ShaderInstance eclipse;
     static ShaderInstance streak;
@@ -32,6 +34,8 @@ final class SkyShaders {
         load(event, "cosmos", DefaultVertexFormat.POSITION, s -> cosmos = s);
         load(event, "warp", DefaultVertexFormat.POSITION, s -> warp = s);
         load(event, "finale", DefaultVertexFormat.POSITION, s -> finale = s);
+        load(event, "grand", DefaultVertexFormat.POSITION, s -> grand = s);
+        load(event, "layer", DefaultVertexFormat.POSITION, s -> layer = s);
         load(event, "orb", DefaultVertexFormat.POSITION_TEX_COLOR, s -> orb = s);
         load(event, "eclipse", DefaultVertexFormat.POSITION_TEX_COLOR, s -> eclipse = s);
         load(event, "streak", DefaultVertexFormat.POSITION_TEX_COLOR, s -> streak = s);

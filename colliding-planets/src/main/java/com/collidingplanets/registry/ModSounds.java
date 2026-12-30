@@ -20,6 +20,12 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> BLAST = register("finale.blast");
     public static final RegistryObject<SoundEvent> AFTERGLOW = register("finale.afterglow");
     public static final RegistryObject<SoundEvent> FIREBALL_BOOM = register("fireball_boom");
+    public static final RegistryObject<SoundEvent> SUPERNOVA_BURST = register("supernova_burst");
+    public static final RegistryObject<SoundEvent> GALAXIES_PASS = register("galaxies_pass");
+    public static final RegistryObject<SoundEvent> MOON_HIT = register("moon_hit");
+    public static final RegistryObject<SoundEvent> STARS_CRASH = register("stars_crash");
+    public static final RegistryObject<SoundEvent> GIANT_PASSES = register("giant_passes");
+    public static final RegistryObject<SoundEvent> ASTEROIDS_CRASH = register("asteroids_crash");
     private static final Map<CosmicEvent, RegistryObject<SoundEvent>> EVENTS = new EnumMap<>(CosmicEvent.class);
 
     static {

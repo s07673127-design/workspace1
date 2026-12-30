@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.collidingplanets.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": ["ClientLevelMixin", "LightTextureMixin"],
+  "client": ["ClientLevelMixin", "LightTextureMixin", "StarlitMixin"],
   "injectors": { "defaultRequire": 1 }
 }

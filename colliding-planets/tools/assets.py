@@ -8,9 +8,13 @@ EV = dict(passing_comets=('Passing Comets', 'Пролетающие кометы
  lunar_eclipse=('Lunar Eclipse', 'Лунное затмение'), solar_eclipse=('Solar Eclipse', 'Солнечное затмение'), planetary_alignment=('Planetary Alignment', 'Парад планет'), massive_comet=('Massive Comet', 'Гигантская комета'),
  meteor_fireball=('Meteor Fireball', 'Болид'), radiation_waves=('Cosmic Radiation Waves', 'Волны космической радиации'), atmospheric_distortion=('Atmospheric Distortion', 'Искажение атмосферы'),
  double_meteor_shower=('Double Meteor Shower', 'Двойной метеорный дождь'), blood_sky=('Blood Sky', 'Кровавое небо'), gravitational_lens=('Gravitational Lens', 'Гравитационная линза'), giant_solar_flare=('Giant Solar Flare', 'Гигантская вспышка'),
- planetary_fragmentation=('Planetary Fragmentation', 'Распад планеты'), cosmic_superstorm=('Cosmic Superstorm', 'Космическая супербуря'), close_moon=('Close Moon', 'Близкая луна'))
+ planetary_fragmentation=('Planetary Fragmentation', 'Распад планеты'), cosmic_superstorm=('Cosmic Superstorm', 'Космическая супербуря'), close_moon=('Close Moon', 'Близкая луна'),
+ supernova=('Supernova', 'Сверхновая'), galaxy_collision=('Galaxy Collision', 'Столкновение галактик'), moon_impact=('Moon Impact', 'Удар по луне'),
+ star_collision=('Star Collision', 'Столкновение звёзд'), rogue_giant=('Rogue Giant', 'Блуждающий гигант'), asteroid_storm=('Asteroid Storm', 'Астероидная буря'))
 OTHER = {'ambient.cosmos': ('ambient/cosmos', 'The cosmos hums', 'Гудит космос'), 'finale.approach': ('finale/approach', 'The planets rumble', 'Гул планет'), 'finale.contact': ('finale/contact', 'Two worlds touch', 'Два мира соприкасаются'),
- 'finale.blast': ('finale/blast', 'Two worlds collide', 'Два мира сталкиваются'), 'finale.afterglow': ('finale/afterglow', 'The remnant sings', 'Поёт остаток планет'), 'fireball_boom': ('fireball_boom', 'Distant boom', 'Далёкий грохот')}
+ 'finale.blast': ('finale/blast', 'Two worlds collide', 'Два мира сталкиваются'), 'finale.afterglow': ('finale/afterglow', 'The remnant sings', 'Поёт остаток планет'), 'supernova_burst': ('supernova_burst', 'A star explodes', 'Взрывается звезда'), 'galaxies_pass': ('galaxies_pass', 'Two galaxies meet', 'Встречаются две галактики'), 'moon_hit': ('moon_hit', 'An asteroid hits the moon', 'Астероид врезается в луну'),
+ 'stars_crash': ('stars_crash', 'Two stars collide', 'Две звезды сталкиваются'), 'giant_passes': ('giant_passes', 'A giant passes by', 'Гигант пролетает мимо'), 'asteroids_crash': ('asteroids_crash', 'Asteroids collide', 'Астероиды сталкиваются'),
+ 'fireball_boom': ('fireball_boom', 'Distant boom', 'Далёкий грохот')}
 snd, en, ru = {}, {}, {}
 def add(key, file, e, r):
     snd[key] = {'subtitle': 'subtitles.collidingplanets.' + key, 'sounds': [{'name': 'collidingplanets:' + file, 'stream': True}]}

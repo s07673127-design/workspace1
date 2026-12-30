@@ -8,6 +8,7 @@ import com.collidingplanets.event.ActiveEvent;
 import com.collidingplanets.event.CosmicEvent;
 import com.collidingplanets.registry.ModSounds;
 import com.collidingplanets.sky.FinaleTimeline;
+import com.collidingplanets.sky.GrandMoments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -72,6 +73,15 @@ public final class SkySounds {
             once(ModSounds.FIREBALL_BOOM.get(), 0.9F);
         }
         lastFireball = now;
+        moment(CosmicEvent.SUPERNOVA, GrandMoments.SUPERNOVA, ModSounds.SUPERNOVA_BURST.get());
+        moment(CosmicEvent.GALAXY_COLLISION, GrandMoments.GALAXIES_MEET, ModSounds.GALAXIES_PASS.get());
+        moment(CosmicEvent.GALAXY_COLLISION, GrandMoments.GALAXIES_MERGE, ModSounds.GALAXIES_PASS.get());
+        moment(CosmicEvent.MOON_IMPACT, GrandMoments.MOON_HIT, ModSounds.MOON_HIT.get());
+        moment(CosmicEvent.STAR_COLLISION, GrandMoments.STARS_CRASH, ModSounds.STARS_CRASH.get());
+        moment(CosmicEvent.ROGUE_GIANT, 0.42, ModSounds.GIANT_PASSES.get());
+        for (int i = 0; i < GrandMoments.ASTEROID_HITS; i++) {
+            moment(CosmicEvent.ASTEROID_STORM, GrandMoments.asteroidHit(i), ModSounds.ASTEROIDS_CRASH.get());
+        }
     }
 
     public static void reset() {
@@ -79,6 +89,14 @@ public final class SkySounds {
         LOOPS.clear();
         lastFinale = -1.0;
         lastFireball = 0.0;
+    }
+
+    /** Plays a sound in the tick in which the event passes the moment. */
+    private static void moment(CosmicEvent event, double at, SoundEvent sound) {
+        ActiveEvent a = ClientSky.find(event);
+        if (a != null && crossed((a.age() - 1.0) / a.duration(), (double) a.age() / a.duration(), at)) {
+            once(sound, 1.0F);
+        }
     }
 
     private static boolean crossed(double before, double now, double moment) {

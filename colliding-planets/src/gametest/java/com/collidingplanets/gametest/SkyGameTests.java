@@ -244,13 +244,13 @@ public final class SkyGameTests {
         CosmicEvent[] all = CosmicEvent.values();
         for (int i = 0; i < all.length; i++) {
             CosmicEvent e = all[i];
-            helper.runAtTickTime(1300 + i * 40L, () -> {
+            helper.runAtTickTime(1300 + i * 36L, () -> {
                 command(helper, "planets event start " + e.id() + " 30");
                 check(SkyData.get(level.getServer()).active().stream().anyMatch(a -> a.event() == e), e + " did not start");
             });
         }
         helper.runAtTickTime(50, () -> check(SkyData.get(level.getServer()).isFinaleRunning(), "The collision did not start"));
-        helper.runAtTickTime(2300, () -> {
+        helper.runAtTickTime(2350, () -> {
             check(SkyData.get(level.getServer()).isOver(), "The collision did not end");
             int[] i = {0};
             BlockPos.betweenClosed(o.offset(-12, -4, -12), o.offset(16, 12, 16)).forEach(p ->

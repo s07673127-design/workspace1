@@ -68,7 +68,7 @@ vec3 blueWorld(vec3 n, vec3 v, float lod) {
     if (close > 0.0) {
         vec3 w = l * 21.0 + 2.2 * (vec3(valueNoise(l * 13.0), valueNoise(l * 13.0 + 40.0), valueNoise(l * 13.0 + 80.0)) - 0.5);
         hills = fbm3(w);
-        float ridge = 1.0 - abs(2.0 * fbm3(w * 2.3 + 9.0) - 1.0);
+        float ridge = 1.0 - abs(2.0 * fbmLight(w * 2.3 + 9.0) - 1.0);
         float slope = (hills - fbm3(w + LightA * 0.35)) * 3.0;
         base *= 1.0 + close * (1.0 - ground.a) * (clamp(slope, -0.45, 0.6) + (hills - 0.5) * 1.1);
         base = mix(base, base * vec3(1.45, 1.22, 0.92), close * (1.0 - ground.a) * smoothstep(0.72, 0.95, ridge) * 0.7);
@@ -88,7 +88,7 @@ vec3 blueWorld(vec3 n, vec3 v, float lod) {
     // Close up, the soft edges break into single clouds.
     cloud = mix(cloud, smoothstep(0.0, 0.55, cloud + (puffs - 0.52) * 1.7 - 0.10) * (0.25 + 0.75 * cloud), Look.w * 0.85);
     if (close > 0.0) {
-        float billow = fbm3(lc * 26.0 + 3.0 * vec3(high, veil, hills));
+        float billow = fbmLight(lc * 26.0 + 3.0 * vec3(high, veil, hills));
         cloud = mix(cloud, smoothstep(0.22, 0.80, cloud * 0.95 + (billow - 0.5) * 1.25 * (1.0 - abs(2.0 * cloud - 1.0) * 0.55)) * (0.72 + 0.42 * billow), close);
     }
     float shadow = textureLod(Sampler2, atlas(normalize(lc - spin(bodyFrame(LightA, DirA, 0.42, 0.22), Time * 0.016) * 0.02)), lod).r;
@@ -128,7 +128,7 @@ vec3 burningWorld(vec3 n, vec3 v, float lod) {
     float lava = ground.a * pulse * (1.0 - smoke * 0.35);
     if (close > 0.0) {
         // Plates of dark crust swim on the lava, and thin rifts glow between the mountains.
-        float plates = fbm3(l * 44.0 + 5.0);
+        float plates = fbmLight(l * 44.0 + 5.0);
         lava *= mix(1.0, 0.35 + 1.25 * smoothstep(0.40, 0.56, plates), close);
         lava += close * smoothstep(0.055, 0.0, abs(crust - 0.47)) * smoothstep(0.50, 0.80, valueNoise(l * 5.0 + 3.0)) * 0.42;
     }
@@ -164,6 +164,9 @@ void planet(vec3 d, vec3 dir, float R, vec3 other, float otherR, vec3 light, vec
         return;
     }
     float shown = max(R, 0.8 * PixelSize);
+    if (off - shown > R * 2.6 + PixelSize * 20.0 && !(Flare.w > 0.0 && !blue)) {
+        return;
+    }
     vec3 rim = off > 0.0 ? perp / off : vec3(0.0);
     float rimLit = smoothstep(-0.75, 0.65, dot(rim, light));
     float outside = off - shown;

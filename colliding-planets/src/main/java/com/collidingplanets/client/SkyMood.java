@@ -36,6 +36,15 @@ public final class SkyMood {
         return f == null ? brightness : Math.max(brightness * (1.0F - 0.7F * f.flash), smooth(0.75F, 1.0F, f.sunCovered) * 0.45F);
     }
 
+    /** The darkness in which Starlit shows its stars, 0 to 1. */
+    public static float deepSky(float darkness) {
+        SkyFrame f = SkyFrame.current();
+        if (f == null || !f.horizon) {
+            return darkness;
+        }
+        return Math.max(darkness * (1.0F - 0.95F * f.flash) * (1.0F - 0.45F * f.afterglow), smooth(0.75F, 1.0F, f.sunCovered) * 0.75F * f.clear);
+    }
+
     @SubscribeEvent
     public static void fog(ViewportEvent.ComputeFogColor event) {
         SkyFrame f = SkyFrame.current();
@@ -61,6 +70,7 @@ public final class SkyMood {
         mix(c, 0.46F, 0.34F, 0.58F, 0.42F * f.presence * day * amount);
         c.add(0.075F * f.presence * f.night() * clear, 0.052F * f.presence * f.night() * clear, 0.115F * f.presence * f.night() * clear);
         c.add(0.055F * f.remnant * f.night() * clear, 0.025F * f.remnant * f.night() * clear, 0.070F * f.remnant * f.night() * clear);
+        c.add(0.16F * f.afterglow * amount, 0.24F * f.afterglow * amount, 0.36F * f.afterglow * amount);
         float wind = f.withStorm(CosmicEvent.SOLAR_WIND, 0.7F) * clear;
         if (wind > 0.0F) {
             float t = (float) f.seconds * 0.11F;
@@ -103,6 +113,7 @@ public final class SkyMood {
             blue += 0.16F * (float) FinaleTimeline.glow(f.finale) + 0.05F * f.remnant;
         }
         c.add(open * night * (red + blue * 0.35F), open * night * (blue * 0.65F + red * 0.45F), open * night * (blue + red * 0.30F));
+        c.add(open * 0.28F * f.afterglow, open * 0.36F * f.afterglow, open * 0.46F * f.afterglow);
         float shade = open * smooth(0.25F, 1.0F, f.sunCovered);
         c.mul(1.0F - 0.70F * shade, 1.0F - 0.68F * shade, 1.0F - 0.55F * shade);
         float blood = open * f.strength(CosmicEvent.BLOOD_SKY);

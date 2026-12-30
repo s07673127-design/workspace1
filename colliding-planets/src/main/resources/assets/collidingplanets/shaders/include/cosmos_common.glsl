@@ -26,6 +26,18 @@ float fbm3(vec3 p) {
     return s;
 }
 
+/** The same without the two finest layers. */
+float fbmLight(vec3 p) {
+    float s = 0.047;
+    float a = 0.5;
+    for (int i = 0; i < 3; i++) {
+        s += a * valueNoise(p);
+        p = p * 2.03 + 11.7;
+        a *= 0.5;
+    }
+    return s;
+}
+
 vec3 screenBlend(vec3 a, vec3 b) { return 1.0 - (1.0 - clamp(a, 0.0, 1.0)) * (1.0 - clamp(b, 0.0, 1.0)); }
 
 /** The colour of the vanilla sky in this direction: a flat sheet 16 blocks above that disappears in the fog. */

@@ -66,6 +66,12 @@ E = {
 'planetary_fragmentation': lambda n: (lambda s: [s.put(s.r.uniform(0, 12), np.exp(-np.arange(SR) / SR * 9) * np.convolve(s.r.normal(size=SR), np.ones(60) / 60, 'same') * 3.2, s.r.uniform(-.7, .7)) for _ in range(13)] and s.noise(35, 160, .30).pad([77.8, 116.5, 155.6], .20))(L(n)).out(),
 'cosmic_superstorm': lambda n: (lambda s: s.noise(40, 260, .34, s.lfo(3, .4)).noise(900, 6000, .13, s.lfo(5, .1)).whoosh(16, 2400, 260, .30, 1.2).pad([110, 164.8, 207.7, 329.6, 493.9], .34))(L(n)).out(),
 'close_moon': lambda n: L(n).pad([174.6, 261.6, 349.2, 523.3], .28, .6).tone(43.7, .22, .8, 2).bells(5, 700, 1400, .06, 4).out(.45),
+'supernova': lambda n: (lambda s: s.pad([82.4, 123.5, 164.8, 207.7, 311.1], .46, .8).noise(45, 260, .22, s.lfo(6, .3)).noise(2500, 8000, .05, s.lfo(4, 0)).bells(7, 1200, 2800, .06, 3))(L(n)).out(),
+'star_collision': lambda n: (lambda s: s.pad([110, 130.8, 220, 261.6, 392], .42, .9).noise(300, 2600, .15, s.lfo(12, .1) ** 2).noise(40, 200, .20, s.lfo(6, .3)))(L(n)).out(),
+'rogue_giant': lambda n: (lambda s: s.pad([49, 73.4, 98, 116.5, 146.8], .55, .7).noise(25, 130, .42, s.lfo(3, .5)).noise(1200, 5000, .035, s.lfo(5, 0)).bells(4, 220, 520, .12, 5))(L(n, 16)).out(),
+'asteroid_storm': lambda n: (lambda s: s.noise(50, 320, .34, s.lfo(4, .5)).whoosh(13, 420, 110, .26, 2.6).pad([87.3, 130.8, 174.6], .16))(L(n)).out(),
+'galaxy_collision': lambda n: L(n, 16).pad([98, 146.8, 196, 293.7, 370, 440], .50, .9).noise(120, 700, .07).bells(22, 880, 3500, .07, 3.5, 2).out(),
+'moon_impact': lambda n: (lambda s: s.noise(30, 190, .38, s.lfo(4, .4)).pad([69.3, 103.8, 138.6, 164.8], .34, .7).bells(8, 260, 700, .13, 2.5, 1.7).whoosh(4, 900, 160, .16, 2))(L(n)).out(),
 }
 A = {
 'ambient/cosmos': lambda n: L(n, 16).pad([55, 82.4, 110, 164.8], .34, .8).noise(60, 320, .12).tone(659.3, .010, 1, 3).out(.5),
@@ -73,6 +79,12 @@ A = {
 'finale/afterglow': lambda n: L(n, 16).pad([130.8, 164.8, 196, 246.9, 293.7, 392], .50, .8).bells(12, 800, 3000, .07, 4).noise(2000, 6000, .02).out(.5),
 'finale/contact': lambda n: shot(n, 9, lambda t, low, r: low(70) * (np.minimum(1, t / 1.8) * np.exp(-np.maximum(t - 3.5, 0) / 2.4)) * .9 + low(500) * np.exp(-((t - 2.6) / 1.2) ** 2) * .5 + np.sin(6.283 * (52 * t - 2.2 * t * t)) * np.exp(-t / 5) * .5),
 'finale/blast': lambda n: shot(n, 16, lambda t, low, r: low(90) * np.exp(-t / 4.6) * 1.5 * np.minimum(1, t * 14) + low(2600) * np.exp(-t / .8) * .8 * np.minimum(1, t * 40) + np.sin(6.283 * (30 * t + 34 * (1 - np.exp(-t * 1.6)))) * np.exp(-t / 4) * 1.1 + low(300) * np.exp(-((t - 5) / 2.4) ** 2) * .35 + low(200) * np.exp(-((t - 9) / 2.4) ** 2) * .22),
+'supernova_burst': lambda n: shot(n, 18, lambda t, low, r: low(75) * np.exp(-t / 5.5) * 1.5 * np.minimum(1, t * 9) + low(5000) * np.exp(-t / 1.6) * .5 * np.minimum(1, t * 30) + np.sin(6.283 * (26 * t + 60 * (1 - np.exp(-t * .9)))) * np.exp(-t / 5) + sum(np.sin(6.283 * f * t) for f in (220, 330, 495, 660)) * .13 * np.minimum(1, t / 3) * np.exp(-np.maximum(t - 3, 0) / 5)),
+'stars_crash': lambda n: shot(n, 17, lambda t, low, r: low(95) * np.exp(-t / 5) * 1.5 * np.minimum(1, t * 25) + low(7000) * np.exp(-t / 1.1) * .55 * np.minimum(1, t * 50) + np.sin(6.283 * (40 * t + 90 * (1 - np.exp(-t * 1.3)))) * np.exp(-t / 3.5) + low(260) * np.exp(-((t - 6) / 2) ** 2) * .4),
+'giant_passes': lambda n: shot(n, 20, lambda t, low, r: low(55) * np.exp(-((t - 9) / 5) ** 2) * 1.3 + low(330) * np.exp(-((t - 9.5) / 3) ** 2) * .35 + np.sin(6.283 * (31 * t + 1.5 * np.sin(t * .7))) * np.exp(-((t - 9) / 5) ** 2) * .8),
+'asteroids_crash': lambda n: shot(n, 6, lambda t, low, r: low(130) * np.exp(-t / 1.1) * 1.4 * np.minimum(1, t * 50) + low(1100) * np.exp(-t / .3) * .7 + low(700) * np.exp(-t / 1.5) * (r.random(len(t)) > .9985) * 9),
+'galaxies_pass': lambda n: shot(n, 14, lambda t, low, r: low(240) * np.exp(-((t - 5) / 3) ** 2) * .8 + low(1800) * np.exp(-((t - 5.6) / 2) ** 2) * .25 + sum(np.sin(6.283 * f * (t - .01 * np.cos(t))) for f in (110, 165, 247.5, 371)) * .3 * np.exp(-((t - 6) / 4) ** 2)),
+'moon_hit': lambda n: shot(n, 11, lambda t, low, r: low(120) * np.exp(-t / 2.2) * 1.6 * np.minimum(1, t * 40) + low(1500) * np.exp(-t / .4) * np.minimum(1, t * 60) + np.sin(6.283 * (34 * t + 12 * (1 - np.exp(-t * 3)))) * np.exp(-t / 3) + low(400) * np.exp(-((t - 3.4) / 1.5) ** 2) * .35),
 'fireball_boom': lambda n: shot(n, 6, lambda t, low, r: low(85) * np.exp(-t / 1.4) * np.minimum(1, t * 25) * 1.2 + low(60) * np.exp(-((t - 1.3) / .7) ** 2) * .6 + low(900) * np.exp(-t / .25) * .4),
 }
 A.update({'event/' + k: v for k, v in E.items()})

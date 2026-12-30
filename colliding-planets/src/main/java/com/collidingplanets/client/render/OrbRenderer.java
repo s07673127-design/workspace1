@@ -79,12 +79,22 @@ final class OrbRenderer {
         }
     }
 
+    static Sprites.Frame moonFrame(SkyFrame f) {
+        return Sprites.Frame.of(new Vector3f(f.sun).negate(), NORTH_SOUTH);
+    }
+
+    /** The moon also draws near before the asteroid hits it. */
+    static double moonRadius(SkyFrame f) {
+        return MOON * (1.0 + 2.6 * f.strength(CosmicEvent.CLOSE_MOON) + 1.5 * f.strength(CosmicEvent.MOON_IMPACT));
+    }
+
     /** Our own moon covers the flat vanilla one while it is close or eclipsed. */
     static void drawMoon(SkyFrame f, float partialTick, float pixelSize, Vector3f behind) {
         float close = f.strength(CosmicEvent.CLOSE_MOON);
+        float struck = f.strength(CosmicEvent.MOON_IMPACT);
         ActiveEvent eclipse = f.active(CosmicEvent.LUNAR_ECLIPSE);
         float dark = f.strength(CosmicEvent.LUNAR_ECLIPSE);
-        if (close <= 0.0F && dark <= 0.0F || !f.horizon || SkyShaders.orb == null) {
+        if (close + dark + struck <= 0.0F || !f.horizon || SkyShaders.orb == null) {
             return;
         }
         Vector3f direction = new Vector3f(f.sun).negate();
@@ -92,16 +102,16 @@ final class OrbRenderer {
         double phase = Minecraft.getInstance().level.getMoonPhase() * Math.PI / 4.0;
         // An eclipse needs a full moon, so the shadow of the phase draws back first.
         double turned = phase > Math.PI ? phase - Math.PI * 2.0 : phase;
-        turned *= 1.0 - dark;
+        turned *= 1.0 - Math.max(dark, struck);
         Vector3f light = new Vector3f((float) Math.sin(turned), 0.12F, (float) Math.cos(turned)).normalize();
         float[] shade = null;
         if (eclipse != null) {
             float x = (float) ((0.5 - SkyFrame.progress(eclipse, partialTick)) * 2.0 * 3.1);
             shade = new float[]{x, x * 0.22F, 1.65F, dark};
         }
-        double radius = MOON * (1.0 + 2.6 * close);
+        double radius = moonRadius(f);
         draw(f, frame, radius, 17, light, new float[]{0.80F, 0.86F, 1.0F, 0.12F + 0.20F * close}, false, shade,
-                Math.max(close, dark) * f.clear, (float) Math.PI * 1.5F, pixelSize, behind);
+                Math.max(Math.max(close, dark), Math.min(1.0F, struck * 3.0F)) * f.clear, (float) Math.PI * 1.5F, pixelSize, behind);
     }
 
     /** Sunlight on a body in this direction. Bodies high in the night sky are always seen at least half lit. */

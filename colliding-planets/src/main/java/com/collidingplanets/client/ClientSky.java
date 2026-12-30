@@ -95,6 +95,11 @@ public final class ClientSky {
         return finaleAge < 0 ? -1.0 : Math.min(1.0, (finaleAge + (finaleAge < finaleLength ? partialTick : 0.0)) / finaleLength);
     }
 
+    /** Length of the collision. */
+    static double finaleSeconds() {
+        return finaleLength / 20.0;
+    }
+
     public static ActiveEvent find(CosmicEvent event) {
         for (ActiveEvent e : EVENTS) {
             if (e.event() == event) {

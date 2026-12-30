@@ -5,6 +5,7 @@ import com.collidingplanets.config.ClientConfig;
 import com.collidingplanets.event.ActiveEvent;
 import com.collidingplanets.event.CosmicEvent;
 import com.collidingplanets.sky.FinaleTimeline;
+import com.collidingplanets.sky.GrandMoments;
 import com.collidingplanets.sky.PlanetPath;
 import com.collidingplanets.sky.Smooth;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -39,6 +40,126 @@ final class MeteorField {
         }
     }
 
+    /** A giant asteroid falls onto the moon, and its pieces form a ring that slowly fades. */
+    private static void moonImpact(BufferBuilder buffer, SkyFrame f, ActiveEvent a, double t) {
+        Sprites.Frame frame = OrbRenderer.moonFrame(f);
+        double moon = OrbRenderer.moonRadius(f);
+        float alpha = f.strength(CosmicEvent.MOON_IMPACT) * f.clear * (1.0F - 0.5F * f.daylight);
+        double hitX = -0.34 * moon;
+        double hitY = 0.26 * moon;
+        double fall = Smooth.clamp((t - 0.08) / (GrandMoments.MOON_HIT - 0.08));
+        if (t > 0.08 && t < GrandMoments.MOON_HIT) {
+            double left = 1.0 - Math.pow(fall, 1.4);
+            Vector3f at = frame.at(hitX - 1.15 * left, hitY + 0.62 * left);
+            Vector3f behind = frame.at(hitX - 1.15 * left - 0.10 - 0.42 * fall, hitY + 0.62 * left + 0.05 + 0.23 * fall);
+            float show = alpha * (float) Smooth.step(0.0, 0.15, fall);
+            double size = moon * (0.24 + 0.10 * fall);
+            Sprites.streak(buffer, Sprites.COMET, behind, at, 0.055 + 0.05 * fall, 14, 1.0F, 0.62F, 0.34F, show);
+            Sprites.spot(buffer, Sprites.GLOW, at, size * 2.6, 1.0F, 0.50F, 0.20F, show * 0.8F);
+            Sprites.spot(buffer, Sprites.ROCK, at, size, 0.37F, (float) (0.35 + 0.65 * fall), 0.72F, show);
+        }
+        double k = (t - GrandMoments.MOON_HIT) / (1.0 - GrandMoments.MOON_HIT);
+        if (k <= 0.0) {
+            return;
+        }
+        SplittableRandom r = new SplittableRandom(a.seed());
+        float heal = alpha * (float) (1.0 - Smooth.step(0.70, 0.93, k));
+        double gathered = Smooth.step(0.06, 0.42, k);
+        double burst = 1.0 - Math.exp(-k * 9.0);
+        for (int i = 0; i < 170; i++) {
+            // First every piece flies away from the crater, then it bends into its orbit.
+            double turn = 2.51 + (r.nextDouble() - 0.5) * 2.6;
+            double speed = 0.5 + 3.4 * r.nextDouble();
+            double x = -0.34 + Math.cos(turn) * speed * burst;
+            double y = 0.26 + Math.sin(turn) * speed * burst;
+            double orbit = 1.5 + 1.25 * r.nextDouble();
+            double angle = r.nextDouble(Math.PI * 2.0) + f.seconds * 0.16 / Math.pow(orbit, 1.5);
+            double ex = Math.cos(angle) * orbit;
+            double ey = Math.sin(angle) * orbit * 0.24 + (r.nextDouble() - 0.5) * 0.06;
+            double ox = ex * Math.cos(0.32) - ey * Math.sin(0.32);
+            double oy = ex * Math.sin(0.32) + ey * Math.cos(0.32);
+            x += (ox - x) * gathered;
+            y += (oy - y) * gathered;
+            double size = moon * (0.012 + 0.10 * Math.pow(r.nextDouble(), 5.0)) + 0.0012;
+            float heat = (float) Smooth.clamp(1.1 - k * r.nextDouble(1.2, 3.2));
+            float shape = r.nextFloat();
+            float spin = r.nextFloat();
+            if (gathered > 0.5 && Math.sin(angle) > 0.0 && x * x + y * y < 1.0) {
+                continue;
+            }
+            Sprites.spot(buffer, Sprites.ROCK, frame.at(x * moon, y * moon), size, shape, Math.max(heat, 0.06F), spin, heal);
+        }
+    }
+
+    /** Hundreds of rocks drift along the river; giants among them collide and burst. */
+    private static void asteroidStorm(BufferBuilder buffer, SkyFrame f, ActiveEvent a, double t, double many) {
+        Sprites.Frame middle = SkyRenderer.grandFrame(a);
+        Vector3f flow = new Vector3f(middle.right()).mul(0.94F).add(new Vector3f(middle.up()).mul(0.34F)).normalize();
+        Sprites.Frame frame = new Sprites.Frame(middle.forward(), flow, new Vector3f(flow).cross(middle.forward()).normalize());
+        float alpha = f.strength(CosmicEvent.ASTEROID_STORM) * f.clear * (1.0F - 0.5F * f.daylight);
+        double seconds = t * a.duration() / 20.0;
+        SplittableRandom r = new SplittableRandom(a.seed());
+        int count = (int) (170 * many);
+        for (int i = 0; i < count; i++) {
+            // The nearer a rock is, the larger and faster it looks.
+            double near = Math.pow((i + 0.5) / count, 5.0);
+            double size = 0.006 + 0.105 * near + 0.006 * r.nextDouble();
+            double speed = 0.016 + 0.055 * near + 0.010 * r.nextDouble();
+            double x = Mth.positiveModulo(r.nextDouble(3.6) + seconds * speed, 3.6) - 1.8;
+            double y = (r.nextDouble() + r.nextDouble() + r.nextDouble() - 1.5) * 0.34;
+            float shape = r.nextFloat();
+            float spin = 0.5F + (r.nextFloat() - 0.5F) * (float) (1.0 - 0.7 * near);
+            float edge = (float) Smooth.step(1.8, 1.5, Math.abs(x));
+            // They come one after the other and leave the same way.
+            double order = r.nextDouble();
+            float there = (float) (Smooth.step(order * 0.15, order * 0.15 + 0.05, t) * (1.0 - Smooth.step(0.84 + order * 0.1, 0.89 + order * 0.1, t)));
+            if (edge * there > 0.01F) {
+                Sprites.spot(buffer, Sprites.ROCK, across(frame, x, y), size, shape, 0.07F, spin, alpha * edge * there);
+            }
+        }
+        for (int i = 0; i < GrandMoments.ASTEROID_HITS; i++) {
+            SplittableRandom s = new SplittableRandom(a.seed() + 91L * i);
+            double x = s.nextDouble(-0.75, 0.75);
+            double y = s.nextDouble(-0.20, 0.20);
+            double turn = s.nextDouble(-0.5, 0.5);
+            double after = (t - GrandMoments.asteroidHit(i)) * a.duration() / 20.0;
+            float shape = s.nextFloat();
+            if (after > -13.0 && after < 0.0) {
+                float show = alpha * (float) Smooth.step(-13.0, -10.0, after);
+                float heat = (float) Smooth.step(-3.0, 0.0, after) * 0.5F + 0.07F;
+                double way = 0.062 * after;
+                Sprites.spot(buffer, Sprites.ROCK, across(frame, x + Math.cos(turn) * (way - 0.075), y + Math.sin(turn) * (way - 0.075)), 0.105, shape, heat, 0.60F, show);
+                Sprites.spot(buffer, Sprites.ROCK, across(frame, x - Math.cos(turn) * (way * 0.8 - 0.060), y - Math.sin(turn) * (way * 0.8 - 0.060)), 0.085, 1.0F - shape, heat, 0.34F, show);
+            } else if (after >= 0.0 && after < 16.0) {
+                double burst = 1.0 - Math.exp(-after * 0.35);
+                float left = (float) (1.0 - Smooth.step(9.0, 16.0, after));
+                float hot = (float) Math.exp(-after * 0.55);
+                Vector3f centre = across(frame, x, y);
+                Sprites.spot(buffer, Sprites.GLOW, centre, 0.16 + 0.30 * burst, 1.0F, 0.66F, 0.34F, alpha * hot);
+                for (int j = 0; j < 46; j++) {
+                    double angle = s.nextDouble(Math.PI * 2.0);
+                    double speed = 0.06 + 0.46 * Math.pow(s.nextDouble(), 1.4);
+                    double px = x + Math.cos(angle) * speed * burst + after * 0.012;
+                    double py = y + Math.sin(angle) * speed * burst;
+                    double size = 0.005 + 0.045 * Math.pow(s.nextDouble(), 3.0);
+                    float heat = (float) Smooth.clamp(1.2 - after * s.nextDouble(0.08, 0.30));
+                    if (j % 3 == 0 && hot > 0.03F) {
+                        Sprites.streak(buffer, Sprites.METEOR, across(frame, x + Math.cos(angle) * speed * burst * 0.6, y + Math.sin(angle) * speed * burst * 0.6),
+                                across(frame, px, py), 0.010, 3, 1.0F, 0.62F, 0.28F, alpha * hot);
+                    }
+                    Sprites.spot(buffer, Sprites.ROCK, across(frame, px, py), size, s.nextFloat(), Math.max(0.07F, heat), s.nextFloat(), alpha * left);
+                }
+            }
+        }
+    }
+
+    /** x runs along the river around the whole sky, y is the height above it. */
+    private static Vector3f across(Sprites.Frame frame, double x, double y) {
+        double c = Math.cos(y);
+        return new Vector3f(frame.forward()).mul((float) (Math.cos(x) * c)).add(new Vector3f(frame.right()).mul((float) (Math.sin(x) * c)))
+                .add(new Vector3f(frame.up()).mul((float) Math.sin(y)));
+    }
+
     static void drawInFront(BufferBuilder buffer, SkyFrame f, float partialTick) {
         double many = switch (ClientConfig.QUALITY.get()) {
             case LOW -> 0.6;
@@ -57,6 +178,14 @@ final class MeteorField {
         ActiveEvent pieces = f.active(CosmicEvent.PLANETARY_FRAGMENTATION);
         if (pieces != null && f.finale < 0.0) {
             fragments(buffer, f, pieces, SkyFrame.progress(pieces, partialTick));
+        }
+        ActiveEvent impact = f.active(CosmicEvent.MOON_IMPACT);
+        if (impact != null && f.horizon) {
+            moonImpact(buffer, f, impact, SkyFrame.progress(impact, partialTick));
+        }
+        ActiveEvent storm = f.active(CosmicEvent.ASTEROID_STORM);
+        if (storm != null) {
+            asteroidStorm(buffer, f, storm, SkyFrame.progress(storm, partialTick), many);
         }
         if (f.finale >= 0.0 && f.finale < 1.0) {
             debris(buffer, f);

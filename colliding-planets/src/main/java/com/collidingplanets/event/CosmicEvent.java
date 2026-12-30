@@ -31,16 +31,28 @@ public enum CosmicEvent {
     PLANETARY_FRAGMENTATION(EXTREMELY_RARE, Family.PLANETS, When.ANY, 150, 300, 55, 3.0),
     COSMIC_SUPERSTORM(EXTREMELY_RARE, Family.STORM, When.NIGHT, 180, 300, 45, 3.0),
     /** The moon stays close for five Minecraft days: 6000 seconds. */
-    CLOSE_MOON(EXTREMELY_RARE, Family.CLOSE_MOON, When.ANY, 6000, 6000, 8, 1.0);
+    CLOSE_MOON(EXTREMELY_RARE, Family.CLOSE_MOON, When.ANY, 6000, 6000, 8, 1.0),
+    /** A giant star swells, explodes and leaves a nebula with a pulsar. */
+    SUPERNOVA(EXTREMELY_RARE, Family.GRAND, When.EARLY_NIGHT, 200, 260, 20, 1.0),
+    /** Two spiral galaxies pass through each other and become one. */
+    GALAXY_COLLISION(EXTREMELY_RARE, Family.GRAND, When.EARLY_NIGHT, 220, 280, 12, 1.0),
+    /** A giant asteroid hits the moon. Its pieces form a ring, and in the end the moon is whole again. */
+    MOON_IMPACT(EXTREMELY_RARE, Family.GRAND, When.MIDNIGHT, 180, 220, 30, 1.0),
+    /** Two suns circle around each other, faster and faster, until they burst into an hourglass of gas. */
+    STAR_COLLISION(EXTREMELY_RARE, Family.GRAND, When.EARLY_NIGHT, 200, 260, 25, 1.0),
+    /** A ringed giant without a sun passes so close that it covers a third of the sky. */
+    ROGUE_GIANT(EXTREMELY_RARE, Family.GRAND, When.EARLY_NIGHT, 200, 260, 35, 1.0),
+    /** A river of asteroids crosses the sky, and the largest of them break each other. */
+    ASTEROID_STORM(EXTREMELY_RARE, Family.GRAND, When.EARLY_NIGHT, 180, 240, 18, 1.0);
 
     /** Events of the same family would cover each other and are never in the sky together. */
     public enum Family {
-        COMET, METEOR, SKY, DUST, MOON, SUN, PLANETS, WARP, STORM, CLOSE_MOON
+        COMET, METEOR, SKY, DUST, MOON, SUN, PLANETS, WARP, STORM, GRAND, CLOSE_MOON
     }
 
     /** The hours in which an event may begin, in ticks of the day. */
     public enum When {
-        ANY(0, 24000), NIGHT(13000, 21500), MIDNIGHT(14500, 18500), NOON(2500, 7500), EVENING(13500, 19000);
+        ANY(0, 24000), NIGHT(13000, 21500), MIDNIGHT(14500, 18500), NOON(2500, 7500), EVENING(13500, 19000), EARLY_NIGHT(13300, 17500);
 
         private final int from;
         private final int to;
@@ -78,15 +90,23 @@ public enum CosmicEvent {
         if (this == other || family == other.family) {
             return false;
         }
+        if (this == MOON_IMPACT || other == MOON_IMPACT) {
+            return false;
+        }
         if (family == Family.CLOSE_MOON || other.family == Family.CLOSE_MOON) {
             return true;
         }
-        if (family == Family.STORM || other.family == Family.STORM) {
+        if (family == Family.STORM || other.family == Family.STORM || isGrand() || other.isGrand()) {
             return false;
         }
         // Eclipses need a quiet sky.
         boolean eclipse = isEclipse() || other.isEclipse();
         return !eclipse || family == Family.DUST || other.family == Family.DUST;
+    }
+
+    /** A great event with several acts, which has the sky for itself. */
+    public boolean isGrand() {
+        return family == Family.GRAND;
     }
 
     public boolean isEclipse() {
@@ -120,7 +140,8 @@ public enum CosmicEvent {
     }
 
     public double weight() {
-        return rarity.weight();
+        // Often enough to be seen about once in a hundred days.
+        return isGrand() ? 7.0 : rarity.weight();
     }
 
     public double cooldownDays() {

@@ -7,6 +7,7 @@ import com.collidingplanets.event.ActiveEvent;
 import com.collidingplanets.event.CosmicEvent;
 import com.collidingplanets.sky.Countdown;
 import com.collidingplanets.sky.FinaleTimeline;
+import com.collidingplanets.sky.GrandMoments;
 import com.collidingplanets.sky.PlanetPath;
 import com.collidingplanets.sky.Smooth;
 import net.minecraft.client.Minecraft;
@@ -43,6 +44,8 @@ public final class SkyFrame {
     /** How much the planets rule the sky: 0 until day 40, 1 on day 95. */
     public final float presence;
     public final float remnant;
+    /** Light of an exploded star. */
+    public final float afterglow;
     private final float[] strength = new float[CosmicEvent.values().length];
     private final ActiveEvent[] active = new ActiveEvent[CosmicEvent.values().length];
 
@@ -67,7 +70,28 @@ public final class SkyFrame {
         ActiveEvent fireball = active(CosmicEvent.METEOR_FIREBALL);
         float ball = fireball == null ? 0.0F : Fireball.flash(progress(fireball, partialTick)) * 0.45F;
         float blast = finale < 0.0 ? 0.0F : (float) FinaleTimeline.flash(finale);
-        flash = Math.max(ball * clear, blast) * (flashes ? 1.0F : 0.25F);
+        ActiveEvent nova = active(CosmicEvent.SUPERNOVA);
+        ActiveEvent hit = active(CosmicEvent.MOON_IMPACT);
+        ActiveEvent suns = active(CosmicEvent.STAR_COLLISION);
+        ActiveEvent rocks = active(CosmicEvent.ASTEROID_STORM);
+        double burst = Math.max(nova == null ? 0.0 : 0.95 * GrandMoments.flash(GrandMoments.SUPERNOVA, 0.045, progress(nova, partialTick)),
+                hit == null ? 0.0 : 0.60 * GrandMoments.flash(GrandMoments.MOON_HIT, 0.030, progress(hit, partialTick)));
+        double glow = 0.0;
+        if (nova != null) {
+            glow = GrandMoments.afterglow(GrandMoments.SUPERNOVA, progress(nova, partialTick)) * strength(CosmicEvent.SUPERNOVA);
+        }
+        if (suns != null) {
+            double t = progress(suns, partialTick);
+            burst = Math.max(burst, 0.95 * GrandMoments.flash(GrandMoments.STARS_CRASH, 0.045, t));
+            glow = Math.max(glow, 0.8 * GrandMoments.afterglow(GrandMoments.STARS_CRASH, t) * strength(CosmicEvent.STAR_COLLISION));
+        }
+        if (rocks != null) {
+            for (int i = 0; i < GrandMoments.ASTEROID_HITS; i++) {
+                burst = Math.max(burst, 0.16 * GrandMoments.flash(GrandMoments.asteroidHit(i), 0.016, progress(rocks, partialTick)));
+            }
+        }
+        afterglow = (float) glow * clear;
+        flash = Math.max(Math.max(ball, (float) burst) * clear, blast) * (flashes ? 1.0F : 0.25F);
         double growing = Smooth.step(40.0, 95.0, day);
         presence = (float) (finale < 0.0 ? growing : Math.max(growing * (1.0 - FinaleTimeline.dissolve(finale)), 0.0));
         remnant = finale < 0.0 ? 0.0F : (float) FinaleTimeline.remnant(finale);
