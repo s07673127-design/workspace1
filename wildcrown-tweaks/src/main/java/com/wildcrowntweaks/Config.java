@@ -13,6 +13,7 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue CREEPER_BABIES;
     public static final ForgeConfigSpec.IntValue CREEPER_FAMILY_PAUSE;
     public static final ForgeConfigSpec.IntValue CREEPERS_NEARBY;
+    public static final ForgeConfigSpec.IntValue BABY_LIVES;
     public static final ForgeConfigSpec.IntValue BABY_GROWS_UP;
     public static final ForgeConfigSpec.BooleanValue ANIMALIUM_AGAINST_BANDITS;
     public static final ForgeConfigSpec.BooleanValue FEMALE_VOICE;
@@ -25,9 +26,10 @@ public final class Config {
         CREEPERS_KEEP_BLOCKS = builder.comment("Explosions of creepers hurt, but break no blocks.").define("creepers.keepBlocks", true);
         CREEPERS_PEACEFUL_BY_DAY = builder.comment("Creepers do not attack players by day.").define("creepers.peacefulByDay", true);
         CREEPER_FAMILIES = builder.comment("By day two creepers can hop around each other with hearts.").define("creepers.families", true);
-        CREEPER_BABIES = builder.comment("They get a baby afterwards.").define("creepers.babies", false);
+        CREEPER_BABIES = builder.comment("They get a baby afterwards.").define("creepers.getBaby", true);
         CREEPER_FAMILY_PAUSE = builder.comment("Pause of a creeper afterwards, in seconds.").defineInRange("creepers.familyPauseSeconds", 600, 10, 86400);
         CREEPERS_NEARBY = builder.comment("Not with this many creepers within 32 blocks.").defineInRange("creepers.mostNearby", 6, 2, 100);
+        BABY_LIVES = builder.comment("A baby creeper dies after this many seconds. 0: it lives and grows up.").defineInRange("creepers.babyLivesSeconds", 2, 0, 86400);
         BABY_GROWS_UP = builder.comment("Time until a baby creeper has grown up, in seconds.").defineInRange("creepers.babyGrowsUpSeconds", 1200, 10, 86400);
         ANIMALIUM_AGAINST_BANDITS = builder.comment("Animals of Animalium attack everything in the entity tag wildcrowntweaks:bandits.").define("animalium.attackBandits", true);
         FEMALE_VOICE = builder.comment("Women of Minecraft Comes Alive cough with a female voice in KeepItHealthy.").define("voice.female", true);

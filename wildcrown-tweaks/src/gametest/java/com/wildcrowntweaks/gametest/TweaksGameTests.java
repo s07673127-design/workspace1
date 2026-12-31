@@ -91,13 +91,13 @@ public final class TweaksGameTests {
     }
 
     @GameTest(template = "empty", batch = "c_family", timeoutTicks = 1200)
-    public static void twoCreepersCourtWithoutBaby(GameTestHelper helper) {
+    public static void babiesCanBeSwitchedOff(GameTestHelper helper) {
+        Config.CREEPER_BABIES.set(false);
         courtship(helper, 0);
     }
 
     @GameTest(template = "empty", batch = "c_family2", timeoutTicks = 1200)
-    public static void babiesCanBeSwitchedOn(GameTestHelper helper) {
-        Config.CREEPER_BABIES.set(true);
+    public static void twoCreepersGetOneBaby(GameTestHelper helper) {
         courtship(helper, 1);
     }
 
@@ -111,7 +111,7 @@ public final class TweaksGameTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(one.getPersistentData().contains("wildcrowntweaks.nextBaby")
                     && two.getPersistentData().contains("wildcrowntweaks.nextBaby"), "not finished");
-            Config.CREEPER_BABIES.set(false);
+            Config.CREEPER_BABIES.set(true);
             int found = helper.getLevel().getEntitiesOfClass(BabyCreeper.class, new AABB(helper.absolutePos(SPOT)).inflate(6)).size();
             helper.assertTrue(found == babies, "babies: " + found);
         });
@@ -129,10 +129,24 @@ public final class TweaksGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "e_dies", timeoutTicks = 100)
+    public static void babyDiesAfterTwoSeconds(GameTestHelper helper) {
+        room(helper);
+        BabyCreeper baby = helper.spawn(WildcrownTweaks.BABY_CREEPER.get(), SPOT);
+        helper.runAfterDelay(35, () -> helper.assertTrue(baby.isAlive(), "died too early"));
+        helper.runAfterDelay(45, () -> helper.assertTrue(!baby.isAlive(), "still alive"));
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(baby.isRemoved(), "still there");
+            helper.assertBlockPresent(Blocks.DIRT, new BlockPos(2, 1, 2));
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", batch = "e_grow", timeoutTicks = 300)
     public static void babyIsHarmlessAndGrowsUp(GameTestHelper helper) {
         room(helper);
         helper.setDayTime(1000);
+        Config.BABY_LIVES.set(0);
         BabyCreeper baby = helper.spawn(WildcrownTweaks.BABY_CREEPER.get(), SPOT);
         baby.ignite();
         var tag = new net.minecraft.nbt.CompoundTag();
@@ -143,6 +157,7 @@ public final class TweaksGameTests {
         helper.runAfterDelay(120, () -> helper.succeedWhen(() -> {
             helper.assertEntityPresent(EntityType.CREEPER);
             helper.assertEntityNotPresent(WildcrownTweaks.BABY_CREEPER.get());
+            Config.BABY_LIVES.set(2);
         }));
     }
 

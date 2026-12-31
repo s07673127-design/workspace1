@@ -16,7 +16,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Attacks nobody, never explodes and becomes an ordinary creeper after a while. */
+/** Attacks nobody, never explodes and dies after two seconds, or grows up if the settings say so. */
 public final class BabyCreeper extends Creeper {
     private int age;
 
@@ -62,7 +62,16 @@ public final class BabyCreeper extends Creeper {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level() instanceof ServerLevel && isAlive() && ++age >= Config.BABY_GROWS_UP.get() * 20) {
+        if (!(level() instanceof ServerLevel) || !isAlive()) {
+            return;
+        }
+        age++;
+        int lives = Config.BABY_LIVES.get() * 20;
+        if (lives > 0) {
+            if (age >= lives) {
+                kill();
+            }
+        } else if (age >= Config.BABY_GROWS_UP.get() * 20) {
             Creeper grown = convertTo(EntityType.CREEPER, false);
             if (grown != null) {
                 CreeperEvents.pause(grown);
