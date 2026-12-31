@@ -1,10 +1,12 @@
 package com.modpackoptimizer;
 
+import com.modpackoptimizer.fix.InstantDeath;
 import com.modpackoptimizer.fix.StateAnswers;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
@@ -19,6 +21,9 @@ public final class ModpackOptimizer {
         // Nothing is sent over the network: a client with the mod may join a server without it, and the reverse.
         ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (version, network) -> true));
+        if (Settings.INSTANT_DEATH && ModList.get().isLoaded("kih")) {
+            MinecraftForge.EVENT_BUS.register(new InstantDeath());
+        }
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             // most classes are only loaded, and fixed, once a world runs
