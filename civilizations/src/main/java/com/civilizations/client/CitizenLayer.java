@@ -5,8 +5,10 @@ import com.civilizations.citizen.Citizen;
 import com.civilizations.citizen.Gender;
 import com.civilizations.config.ClientConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -17,16 +19,22 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture with the unchanged vanilla model. */
+/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture and model. Women of the Endermen get a figure and hair in 3D. */
 final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
 
-    CitizenLayer(RenderLayerParent<T, M> parent) {
+    @Nullable
+    private final EnderWomanModel woman;
+
+    CitizenLayer(RenderLayerParent<T, M> parent, @Nullable EnderWomanModel woman) {
         super(parent);
+        this.woman = woman;
     }
 
     static void clearCache() {
@@ -41,29 +49,46 @@ final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             return;
         }
         String folder = citizen.civilization().id().getPath() + "/";
+        boolean female = woman != null && citizen.storedGender() == Gender.FEMALE && getParentModel() instanceof HumanoidModel<?>;
+        if (female) {
+            woman.renderFigure((HumanoidModel<?>) getParentModel(), pose, buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))),
+                    light, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
+        }
         if (citizen.storedGender() != Gender.NONE) {
-            draw(pose, buffers, light, entity, folder + citizen.storedGender().id());
+            draw(pose, buffers, light, entity, folder + citizen.storedGender().id(), female);
         }
         if (!entity.isBaby()) {
             String profession = citizen.profession().id().getPath();
             String gendered = folder + profession + "_" + citizen.storedGender().id();
-            draw(pose, buffers, light, entity, texture(gendered) != null ? gendered : folder + profession);
+            draw(pose, buffers, light, entity, texture(gendered) != null ? gendered : folder + profession, female);
             ResourceLocation glow = texture(folder + profession + "_glow");
             if (glow != null) {
                 getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(glow)), LightTexture.FULL_BRIGHT,
                         OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
             }
         }
+        if (female) {
+            boolean elder = citizen.profession().id().getPath().equals("ender_elder");
+            ResourceLocation hair = texture(folder + (elder ? "hair_silver" : "hair"));
+            if (hair != null) {
+                woman.renderHair((HumanoidModel<?>) getParentModel(), EnderWomanModel.styleOf(entity.getUUID()), elder ? null : EnderWomanModel.fringeOf(entity.getUUID()),
+                        pose, buffers.getBuffer(RenderType.entityCutoutNoCull(hair)), light, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
+            }
+        }
         if (citizen.isCaptive()) {
-            draw(pose, buffers, light, entity, folder + "ropes");
+            draw(pose, buffers, light, entity, folder + "ropes", female);
         }
     }
 
-    private void draw(PoseStack pose, MultiBufferSource buffers, int light, T entity, String name) {
+    private void draw(PoseStack pose, MultiBufferSource buffers, int light, T entity, String name, boolean figure) {
         ResourceLocation texture = texture(name);
         if (texture != null) {
-            getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), light,
-                    LivingEntityRenderer.getOverlayCoords(entity, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+            int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+            VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+            getParentModel().renderToBuffer(pose, buffer, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+            if (figure) {
+                woman.renderFigure((HumanoidModel<?>) getParentModel(), pose, buffer, light, overlay);
+            }
         }
     }
 

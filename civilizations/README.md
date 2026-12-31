@@ -5,7 +5,7 @@ independent reputations, professions, genders, names, memory, trading, duels and
 
 ## Install
 
-Put `civilizations-1.20.1-1.0.0.jar` into the `mods` folder of a Forge 1.20.1 installation (server and all clients).
+Put `civilizations-1.20.1-1.1.0.jar` into the `mods` folder of a Forge 1.20.1 installation (server and all clients).
 
 ## How to play
 
@@ -20,6 +20,9 @@ Put `civilizations-1.20.1-1.0.0.jar` into the `mods` folder of a Forge 1.20.1 in
 * **Enderman Elders** are rare and live in the highlands and midlands of the outer End.
 * Opening untouched chests or breaking gold blocks in a bastion in front of Piglins, and opening untouched chests in End
   Cities, is theft.
+
+* **Women of the Endermen** have a figure and light purple hair in 3D: bun, long, ponytail, twin tails, braid, bob, twin buns, side braid,
+  waves or wild, each with one of four fringes. Everyone keeps her style. Elders have silver hair and a diadem instead of a fringe.
 
 ## Configuration
 

@@ -275,8 +275,15 @@ def enderman(seed):
 
 
 def endermen():
-    hair, hair_l = (52, 26, 78), (86, 48, 122)
-    a, head, body, limb = enderman(1)  # female: long violet hair, a necklace, a sash
+    hair, hair_l = (204, 172, 244), (226, 202, 255)
+    for name, base in (("hair", hair), ("hair_silver", (206, 202, 222))):  # strands for the 3D hair, any part of it fits any box
+        a = Art(64, 64, 9)
+        for x in range(64):
+            for y in range(0, 64, 4):
+                a.rect(x, y, 1, 4, shade(base, (0.86, 1.0, 0.94, 1.08, 0.9)[(x * 7 + y // 4 * (x % 3)) % 5]), 5)
+        a.save(f"entity/enderman/{name}")
+
+    a, head, body, limb = enderman(1)  # female: light purple hair, a wrapped top, a necklace, a sash
     head.face("top", hair, noise=8)
     head.face("back", hair, noise=8)
     head.face("right", hair, 3, 0, 5, 8, 8)
@@ -285,8 +292,12 @@ def endermen():
     head.px("front", [(0, 1), (1, 1), (6, 1), (7, 1), (0, 2), (7, 2)], hair)
     head.px("back", [(x, y) for x in (1, 4, 6) for y in range(8)], hair_l)
     head.px("top", [(4, y) for y in range(8)], hair_l)
-    body.face("back", hair, 1, 0, 6, 6, 8)
-    body.px("back", [(x, y) for x in (2, 5) for y in range(6)], hair_l)
+    top, top_l = (66, 40, 94), (120, 78, 160)
+    body.around(top, 1, 5, 5)
+    body.face("top", top, 0, 0, 8, 4, 5)
+    body.face("bottom", top, 0, 0, 8, 4, 5)
+    body.around(top_l, 5, 1, 4)
+    body.px("front", [(3, 4), (4, 4)], top_l)
     body.px("front", [(1, 0), (2, 1), (5, 1), (6, 0), (3, 1), (4, 1)], (196, 178, 220))
     body.px("front", [(3, 2), (4, 2)], (120, 240, 220))
     body.around((108, 60, 150), 8, 2)

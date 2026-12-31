@@ -10,7 +10,7 @@ final class ElderRenderer extends EndermanRenderer {
     ElderRenderer(EntityRendererProvider.Context context) {
         super(context);
         shadowRadius *= EndermanElder.SCALE;
-        addLayer(new CitizenLayer<>(this));
+        addLayer(new CitizenLayer<>(this, new EnderWomanModel(context.bakeLayer(EnderWomanModel.FIGURE), context.bakeLayer(EnderWomanModel.HAIR))));
     }
 
     @Override

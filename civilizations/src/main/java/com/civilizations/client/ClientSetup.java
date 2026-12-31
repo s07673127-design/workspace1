@@ -45,15 +45,22 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void onLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(EnderWomanModel.FIGURE, EnderWomanModel::figure);
+        event.registerLayerDefinition(EnderWomanModel.HAIR, EnderWomanModel::hair);
+    }
+
+    @SubscribeEvent
     public static void onLayers(EntityRenderersEvent.AddLayers event) {
         // Other mods may have replaced a renderer; then their look is left alone.
         Object piglin = event.getRenderer(EntityType.PIGLIN);
         if (piglin instanceof PiglinRenderer renderer) {
-            renderer.addLayer(new CitizenLayer<>(renderer));
+            renderer.addLayer(new CitizenLayer<>(renderer, null));
         }
         Object enderman = event.getRenderer(EntityType.ENDERMAN);
         if (enderman instanceof EndermanRenderer renderer) {
-            renderer.addLayer(new CitizenLayer<>(renderer));
+            renderer.addLayer(new CitizenLayer<>(renderer, new EnderWomanModel(event.getEntityModels().bakeLayer(EnderWomanModel.FIGURE),
+                    event.getEntityModels().bakeLayer(EnderWomanModel.HAIR))));
         }
     }
 
