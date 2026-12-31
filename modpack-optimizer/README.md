@@ -7,6 +7,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Mod | What was slow | What this does |
 |---|---|---|
 | UltraTerraForged | neighbouring terrain tiles worked out their overlap 2 to 4 times | keeps the overlap until its last tile has it |
+| UltraTerraForged | kept up to 256 finished terrain tiles of 4.7 MB and 100 empty ones, over 1 GB | keeps the ones used last, 64 with 4 GB for Java (`ultraTerraForged.keptTiles`), and 6 empty ones |
 | UltraTerraForged | gullies of mountains worked out for every column | once per place |
 | UltraTerraForged 1.0.4 | rain erosion over scattered objects | the same sums over flat arrays |
 | UltraTerraForged + Streams Reflowing, Hundred Years War | planning streams and drawing the campaign map made whole terrain tiles of far land | uses UltraTerraForged's own quick look for these reads, and leaves out the empty air above the ground |
@@ -22,6 +23,10 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
 | Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still |
 | Thin Air | checked the air of every creature each tick | every 5 ticks while standing still |
+| Thin Air | looked at up to 98304 blocks of a new chunk in one tick | leaves out the parts without a block that changes the air |
+| Blood N' Particles, Incendium, True Ending | their commands saved each creature completely, many times a tick, to see whether it is hurt | looks up that number first |
+| Subtle Effects | asked about 30 questions for each of 1300 blocks a tick | asks once a second per kind of block |
+| all background work | took the processor away from the picture on computers with few cores | gets a lower priority (Windows; Java ignores it on Linux) |
 | Soft Imprints | drew the hidden body for footprints each frame | once per tick |
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
@@ -35,6 +40,8 @@ new land.
 With 4 processor threads or fewer, or 8 GB of memory, the mod writes lighter settings **once** (render distance 6,
 simulation distance 5, fast graphics, 60 FPS cap, shaders off, lighter weather and streams). Numbers are only lowered.
 The old files are kept in `config/modpackoptimizer-backup`; you can change everything afterwards in the game.
+Version 1.4.0 does the same once for effects (`weakPc.effects`): plants move near the player only, less rain, simpler
+echo and hand-held light.
 `weakPc.profile=off` before the first start prevents it, `always` writes the settings again.
 
 ## Not touched

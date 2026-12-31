@@ -24,7 +24,10 @@ public final class WeakPcProfile {
     /** One line of a settings file: its key and the value to put there. */
     record Edit(String file, String key, String value) {}
 
-    private static final List<Edit> EDITS = List.of(
+    /** Hand-held light is only made simpler, never switched on again by this. */
+    private static final String FULL_LIGHT = "mode = \"REALTIME\"";
+
+    static final List<Edit> EDITS = List.of(
             new Edit("options.txt", "renderDistance", "6"),
             new Edit("options.txt", "simulationDistance", "5"),
             new Edit("options.txt", "entityDistanceScaling", "0.75"),
@@ -44,6 +47,16 @@ public final class WeakPcProfile {
             new Edit("config/netherweather-client.toml", "preset", "\"LOW\""),
             new Edit("config/collidingplanets-client.toml", "quality", "\"LOW\""));
 
+    /** Second round, for effects that cost much each frame. Nothing is switched off. */
+    static final List<Edit> EFFECTS = List.of(
+            new Edit("config/mc2_interactivefoliage.json", "gpuDistance", "\"performance\""),
+            new Edit("config/mc2_interactivefoliage.json", "weatherWindDistance", "\"performance\""),
+            new Edit("config/sodiumdynamiclights-client.toml", "mode", "\"FAST\""),
+            new Edit("config/particlerain/config.json", "particleAmount", "700"),
+            new Edit("config/particlerain/config.json", "particleStormDensity", "1.0"),
+            new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_count", "16"),
+            new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_bounces", "3"));
+
     private WeakPcProfile() {}
 
     static boolean weak() {
@@ -54,13 +67,13 @@ public final class WeakPcProfile {
         return Runtime.getRuntime().availableProcessors() <= 4 || memory < EIGHT_GB_AND_A_BIT;
     }
 
-    static void apply() {
-        apply(FMLPaths.GAMEDIR.get());
+    static void apply(List<Edit> edits) {
+        apply(FMLPaths.GAMEDIR.get(), edits);
     }
 
-    static int apply(Path game) {
+    static int apply(Path game, List<Edit> edits) {
         int changed = 0;
-        for (String name : EDITS.stream().map(Edit::file).distinct().toList()) {
+        for (String name : edits.stream().map(Edit::file).distinct().toList()) {
             Path file = game.resolve(name);
             if (!Files.isRegularFile(file)) {
                 continue;
@@ -68,8 +81,8 @@ public final class WeakPcProfile {
             try {
                 String before = Files.readString(file);
                 String after = before;
-                for (Edit edit : EDITS) {
-                    if (edit.file.equals(name)) {
+                for (Edit edit : edits) {
+                    if (edit.file.equals(name) && (!edit.key.equals("mode") || before.contains(FULL_LIGHT))) {
                         after = set(after, edit.key, edit.value);
                     }
                 }

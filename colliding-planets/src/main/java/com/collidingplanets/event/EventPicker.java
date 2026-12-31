@@ -47,7 +47,8 @@ public final class EventPicker {
             return false;
         }
         Long seen = lastSeen.get(e);
-        if (seen != null && elapsed - seen < settings.cooldownDays().get() * Countdown.DAY_TICKS) {
+        double pause = settings.cooldownDays().get() * (e.isGrand() ? 1.0 : CommonConfig.SMALL_EVENTS_RARER.get());
+        if (seen != null && elapsed - seen < pause * Countdown.DAY_TICKS) {
             return false;
         }
         if (e.rarity().ordinal() >= Rarity.RARE.ordinal()) {
@@ -66,7 +67,9 @@ public final class EventPicker {
     /** The configured probability, growing towards day 100 for the events that the planets cause. */
     public static double weight(CosmicEvent e, long elapsed) {
         double progress = Math.min(1.0, (Countdown.exactDay(elapsed) - 1.0) / (Countdown.DAYS - 1.0));
-        return CommonConfig.of(e).weight().get()
+        // Small events used to block each other often, which left more of the choices to the great ones. This gives it back.
+        double fair = e.isGrand() ? 1.0 + 0.17 * Math.min(4.0, CommonConfig.SMALL_EVENTS_RARER.get() - 1.0) : 1.0;
+        return fair * CommonConfig.of(e).weight().get()
                 * (1.0 + e.growth() * CommonConfig.APPROACH_FACTOR.get() * progress * progress);
     }
 

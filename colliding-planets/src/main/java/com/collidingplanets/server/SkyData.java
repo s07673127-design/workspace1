@@ -82,8 +82,17 @@ public final class SkyData extends SavedData {
         }
         var choice = EventPicker.pick(elapsed, Math.floorMod(dayTime, (long) Countdown.DAY_TICKS), active, lastSeen,
                 lastEvent, finaleAge >= 0, random);
-        choice.ifPresent(e -> start(EventPicker.create(e, random)));
-        return choice.isPresent();
+        // A chosen small event mostly stays away. Choosing it first keeps the great events as frequent as they were.
+        if (choice.isEmpty()) {
+            return false;
+        }
+        if (!choice.get().isGrand() && random.nextDouble() * CommonConfig.SMALL_EVENTS_RARER.get() >= 1.0) {
+            // The pause runs as if it had come; otherwise the next attempt would soon make up for it.
+            sinceLastEvent = 0;
+            return false;
+        }
+        start(EventPicker.create(choice.get(), random));
+        return true;
     }
 
     /** Begins an event and lets those fade out that do not go with it. */

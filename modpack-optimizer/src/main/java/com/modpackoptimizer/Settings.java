@@ -28,9 +28,12 @@ public final class Settings {
     }
 
     private static final String WEAK_PC = word("weakPc.profile", "auto", "Lighter game settings for a weak computer (4 threads or fewer, or 8 GB of memory), written once. auto, always, off, or done once written: change to always to write them again.");
+    private static final String WEAK_PC_MORE = word("weakPc.effects", "auto", "The same for effects (moving grass near the player only, less rain, simpler echo and hand-held light), written once by version 1.4.0. auto, always, off, or done.");
+    public static final boolean THREAD_ORDER = flag("threads.pictureFirst", "Processor: the picture goes before work in the background (new land, streams, maps).");
     public static final int SPARE_MEMORY = number("memory.sparePercent", 30, 10, 70, "Memory: how much of Java's memory may stay empty before the rest goes back to the system. 70 = as without this mod.");
     public static final boolean DISK_FEATURES = flag("worldgen.diskFeatures", "World generation: test each block of a clay/sand/grass patch once instead of dozens of times.");
     public static final int UTF_SHARED_CHUNKS = number("ultraTerraForged.sharedChunks", 1024, 0, 8192, "UltraTerraForged: chunks of terrain kept so that neighbouring tiles need not work them out again; 1024 take about 40 MB. 0 = off.");
+    public static final int UTF_TILES = number("ultraTerraForged.keptTiles", 0, 0, 256, "UltraTerraForged: finished terrain tiles kept in memory, 4.7 MB each; the mod itself keeps up to 256. 0 = one for every 64 MB of Java's memory, 256 = as without this mod. Same land.");
     public static final boolean UTF_EROSION = flag("ultraTerraForged.erosionNoise", "UltraTerraForged: work out the gullies of mountains once per place instead of once per column.");
     public static final boolean UTF_CLIMATE = flag("ultraTerraForged.climate", "UltraTerraForged: work out the climate of an area once instead of once per column. Same land.");
     public static final boolean UTF_PUPFISH = flag("ultraTerraForged.pupfishSearch", "UltraTerraForged with Alex's Mobs: search the home of the pupfish in a new world without making whole tiles of far land.");
@@ -46,6 +49,9 @@ public final class Settings {
     public static final boolean TAN_FILL = flag("toughAsNails.areaFill", "Tough As Nails: look at each block around the player once per check.");
     public static final int TAN_TICKS = number("toughAsNails.checkTicks", 10, 1, 40, "Ticks between two temperature checks of a player who stands still. 1 = every tick, as without this mod.");
     public static final int THIN_AIR_TICKS = number("thinAir.checkTicks", 5, 1, 20, "Thin Air: ticks between two air quality checks of a creature that stands still. 1 = every tick.");
+    public static final boolean THIN_AIR_SCAN = flag("thinAir.chunkScan", "Thin Air: leave out the parts of a new chunk without a block that changes the air, instead of looking at up to 98304 blocks in one tick.");
+    public static final boolean SELECTORS = flag("commands.nbtSelectors", "Commands of datapacks (Blood N' Particles and others): look up whether a creature is hurt instead of saving the whole creature for it.");
+    public static final boolean SUBTLE_BLOCKS = flag("subtleEffects.blocks", "Subtle Effects: ask which effects a kind of block has once a second instead of for every single block.");
     public static final boolean SOFT_IMPRINTS = flag("softImprints.firstPerson", "Soft Imprints: draw the hidden body for footprints once per tick, not once per frame.");
     public static final boolean SUBTLE_EFFECTS = flag("subtleEffects.ambient", "Subtle Effects: cheap checks first for pollen, spores and fireflies.");
     public static final int AMBIENT_MILLIS = number("ambientSounds.scanMillis", 1000, 0, 5000, "Ambient Sounds: least time between two scans of the room around you. 0 = without a pause.");
@@ -54,8 +60,12 @@ public final class Settings {
         try {
             String text = TEXT.toString();
             if (WEAK_PC.equals("always") || WEAK_PC.equals("auto") && WeakPcProfile.weak()) {
-                WeakPcProfile.apply();
+                WeakPcProfile.apply(WeakPcProfile.EDITS);
                 text = text.replace("weakPc.profile=" + WEAK_PC, "weakPc.profile=done");
+            }
+            if (WEAK_PC_MORE.equals("always") || WEAK_PC_MORE.equals("auto") && !WEAK_PC.equals("off") && WeakPcProfile.weak()) {
+                WeakPcProfile.apply(WeakPcProfile.EFFECTS);
+                text = text.replace("weakPc.effects=" + WEAK_PC_MORE, "weakPc.effects=done");
             }
             Files.createDirectories(PATH.getParent());
             if (!Files.exists(PATH) || !Files.readString(PATH).equals(text)) {

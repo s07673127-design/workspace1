@@ -24,7 +24,11 @@
     "TerraForgedTilesMixin",
     "ToughAsNailsFillMixin",
     "ToughAsNailsPlayerMixin",
-    "WorldGenRegionMixin"
+    "WorldGenRegionMixin",
+    "EntitySelectorMixin",
+    "ThinAirScanMixin",
+    "TerraForgedTileCacheMixin",
+    "TerraForgedSparesMixin"
   ],
   "client": [
     "AmbientSoundsMixin",
@@ -34,7 +38,11 @@
     "RagdollSnapshotMixin",
     "SoftImprintsMixin",
     "SubtleBiomeMixin",
-    "SubtleFireflyMixin"
+    "SubtleFireflyMixin",
+    "SubtleBlocksMixin",
+    "SubtleGeyserMixin"
   ],
-  "injectors": { "defaultRequire": 0 }
+  "injectors": {
+    "defaultRequire": 0
+  }
 }

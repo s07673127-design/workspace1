@@ -128,13 +128,13 @@ public final class SkyGameTests {
         helper.succeed();
     }
 
-    /** Runs the whole countdown five times and looks at what happened. */
+    /** Runs the whole countdown fifteen times and looks at what happened. */
     @GameTest(template = EMPTY, batch = "events")
     public static void eventsAreVariedRareOnesAreRareAndRulesHold(GameTestHelper helper) {
         Map<Rarity, Integer> count = new EnumMap<>(Rarity.class);
         Map<CosmicEvent, Integer> each = new EnumMap<>(CosmicEvent.class);
         int total = 0;
-        for (int run = 0; run < 5; run++) {
+        for (int run = 0; run < 15; run++) {
             Clock clock = new Clock();
             RandomSource random = RandomSource.create(100L + run);
             List<ActiveEvent> before = List.of();
@@ -161,12 +161,14 @@ public final class SkyGameTests {
                 before = now;
             }
         }
-        CollidingPlanets.LOGGER.info("EVENTS in 5 countdowns: {} {} {}", total, count, each);
-        check(total > 5 * 150 && total < 5 * 600, "Number of events: " + total);
+        CollidingPlanets.LOGGER.info("EVENTS in 15 countdowns: {} {} {}", total, count, each);
+        check(total > 15 * 60 && total < 15 * 200, "Number of events: " + total);
         check(each.size() == CosmicEvent.values().length, "Never seen: " + (CosmicEvent.values().length - each.size()) + " events, " + each);
         check(count.get(Rarity.COMMON) > 2 * count.get(Rarity.UNCOMMON), "Common events must be the most frequent");
         check(count.get(Rarity.UNCOMMON) > 2 * count.get(Rarity.RARE), "Rare events must be rarer than uncommon ones");
-        check(count.get(Rarity.RARE) > count.get(Rarity.EXTREMELY_RARE), "The rarest events must be the rarest");
+        // The great events stayed as frequent when all others became rarer, so they are not compared here.
+        int great = each.entrySet().stream().filter(e -> e.getKey().isGrand()).mapToInt(Map.Entry::getValue).sum();
+        check(count.get(Rarity.RARE) > count.get(Rarity.EXTREMELY_RARE) - great, "The rarest events must be the rarest");
         check(EventPicker.weight(CosmicEvent.COSMIC_SUPERSTORM, 98L * 24000L) > 2 * EventPicker.weight(CosmicEvent.COSMIC_SUPERSTORM, 45L * 24000L),
                 "Some events must become more likely");
         helper.succeed();
@@ -262,5 +264,42 @@ public final class SkyGameTests {
             check(Countdown.day(SkyData.get(level.getServer()).elapsed()) == 1 && !SkyData.get(level.getServer()).isOver(), "The countdown did not restart");
             helper.succeed();
         });
+    }
+
+    /** Small and great events in whole countdowns. */
+    private static int[] count(double rarer, int runs) {
+        double before = CommonConfig.SMALL_EVENTS_RARER.get();
+        CommonConfig.SMALL_EVENTS_RARER.set(rarer);
+        int[] count = new int[2];
+        for (int run = 0; run < runs; run++) {
+            Clock clock = new Clock();
+            RandomSource random = RandomSource.create(100L + run);
+            List<CosmicEvent> last = List.of();
+            for (long time = 0; time < 24000L * 99; time++) {
+                clock.tick(time, random);
+                List<CosmicEvent> now = clock.data.active().stream().map(ActiveEvent::event).toList();
+                for (CosmicEvent e : now) {
+                    if (!last.contains(e)) {
+                        count[e.isGrand() ? 1 : 0]++;
+                    }
+                }
+                last = now;
+            }
+        }
+        CommonConfig.SMALL_EVENTS_RARER.set(before);
+        return count;
+    }
+
+    @GameTest(template = EMPTY, batch = "rarer")
+    public static void smallEventsAreThreeTimesRarer(GameTestHelper helper) {
+        check(CommonConfig.SMALL_EVENTS_RARER.get() == 3.0, "The default is 3");
+        int[] before = count(1.0, 40);
+        int[] now = count(3.0, 40);
+        String text = "small " + before[0] + " -> " + now[0] + ", great " + before[1] + " -> " + now[1];
+        CollidingPlanets.LOGGER.info("Events in 40 countdowns: {}", text);
+        double ratio = before[0] / (double) now[0];
+        check(ratio > 2.7 && ratio < 3.3, text);
+        check(now[1] > before[1] * 0.75 && now[1] < before[1] * 1.35, text);
+        helper.succeed();
     }
 }

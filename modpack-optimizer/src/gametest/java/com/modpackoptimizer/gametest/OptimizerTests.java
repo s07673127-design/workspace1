@@ -1,6 +1,7 @@
 package com.modpackoptimizer.gametest;
 
 import com.modpackoptimizer.ModpackOptimizer;
+import com.modpackoptimizer.fix.AirScan;
 import com.modpackoptimizer.fix.BiomeCentres;
 import com.modpackoptimizer.fix.PlayerChecks;
 import com.modpackoptimizer.WeakPcProfile;
@@ -8,15 +9,32 @@ import com.modpackoptimizer.fix.SharedTerrain;
 import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
 import com.modpackoptimizer.fix.StateCache;
+import com.modpackoptimizer.fix.ThreadOrder;
+import com.modpackoptimizer.fix.UsedLast;
 import com.modpackoptimizer.fix.TreesLock;
+import com.mojang.brigadier.StringReader;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.commands.arguments.selector.EntitySelectorParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -156,6 +174,85 @@ public final class OptimizerTests {
         check(helper, WeakPcProfile.set("{\n  \"leaves_quality\": \"FANCY\",\n  \"x\": 1\n}", "leaves_quality", "\"FAST\"").equals("{\n  \"leaves_quality\": \"FAST\",\n  \"x\": 1\n}"), "json");
         check(helper, WeakPcProfile.set("\t#preset\n\tpreset = \"HIGH\"\n", "preset", "\"LOW\"").equals("\t#preset\n\tpreset = \"LOW\"\n"), "toml");
         check(helper, WeakPcProfile.set("a=1\r\n", "b", "2").equals("a=1\r\n"), "unknown key");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void selectorsAnswerAsBefore(GameTestHelper helper) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        check(helper, java.util.Arrays.stream(net.minecraft.commands.arguments.selector.options.EntitySelectorOptions.class.getDeclaredMethods())
+                .anyMatch(m -> m.getName().contains("lookFirst")), "the fix is in the game");
+        Villager villager = helper.spawn(EntityType.VILLAGER, new BlockPos(1, 2, 1));
+        villager.hurtTime = 1;
+        ItemStack marked = new ItemStack(Items.SNOWBALL);
+        marked.getOrCreateTag().putBoolean("drop_blood", true);
+        marked.getOrCreateTag().putInt("CustomModelData", 7);
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        ItemEntity item = new ItemEntity(helper.getLevel(), at.getX(), at.getY(), at.getZ(), marked);
+        ItemEntity plain = new ItemEntity(helper.getLevel(), at.getX(), at.getY(), at.getZ(), new ItemStack(Items.STICK));
+        String[] questions = {"{HurtTime:1s}", "{HurtTime:0s}", "{HurtTime:1}", "{HurtTime:1s,VillagerData:{profession:\"minecraft:none\"}}",
+                "{HurtTime:1s,VillagerData:{profession:\"minecraft:mason\"}}", "{HurtTime:0s,Health:20.0f}", "{Health:20.0f}", "{}",
+                "{Item:{tag:{drop_blood:true}}}", "{Item:{tag:{drop_blood:false}}}", "{Item:{tag:{}}}", "{Item:{id:\"minecraft:stick\"}}",
+                "{Item:{id:\"minecraft:stick\",tag:{drop_blood:true}}}", "{Item:{tag:{drop_blood:true,CustomModelData:7}},PickupDelay:0s}"};
+        int yes = 0;
+        for (Entity entity : new Entity[]{villager, item, plain}) {
+            for (String question : questions) {
+                boolean fits = NbtUtils.compareNbt(TagParser.parseTag(question), entity.saveWithoutId(new CompoundTag()), true);
+                yes += fits ? 1 : 0;
+                for (String not : new String[]{"", "!"}) {
+                    var selector = new EntitySelectorParser(new StringReader("@s[nbt=" + not + question + "]"), true).parse();
+                    boolean found = !selector.findEntities(entity.createCommandSourceStack().withPermission(4)).isEmpty();
+                    check(helper, found == (fits == not.isEmpty()), entity.getType() + " " + not + question);
+                }
+            }
+        }
+        check(helper, yes == 4 + 4 + 2, "fitting questions: " + yes);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void scanFindsEveryBlock(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        helper.getLevel().setBlockAndUpdate(at, Blocks.SOUL_SAND.defaultBlockState());
+        helper.getLevel().setBlockAndUpdate(at.offset(0, 40, 0), Blocks.SOUL_SAND.defaultBlockState());
+        LevelChunk chunk = helper.getLevel().getChunkAt(at);
+        for (Block wanted : new Block[]{Blocks.SOUL_SAND, Blocks.BEDROCK, Blocks.GRASS_BLOCK, Blocks.AIR, Blocks.CAKE}) {
+            Map<BlockPos, String> expected = new HashMap<>();
+            for (BlockPos pos : BlockPos.betweenClosed(chunk.getPos().getMinBlockX(), chunk.getMinBuildHeight(), chunk.getPos().getMinBlockZ(),
+                    chunk.getPos().getMaxBlockX(), chunk.getMaxBuildHeight() - 1, chunk.getPos().getMaxBlockZ())) {
+                if (chunk.getBlockState(pos).is(wanted) && pos.getY() < chunk.getLevel().getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ())
+                        && !(wanted == Blocks.AIR && chunk.getSection(chunk.getSectionIndex(pos.getY())).hasOnlyAir())) {
+                    expected.put(pos.immutable(), "x");
+                }
+            }
+            Map<BlockPos, String> found = new HashMap<>();
+            AirScan.collect(chunk, found, state -> state.is(wanted) ? "x" : null);
+            check(helper, found.equals(expected), wanted + ": " + found.size() + " of " + expected.size());
+            check(helper, wanted != Blocks.SOUL_SAND || found.size() >= 2, "soul sand is there");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void pictureGoesFirst(GameTestHelper helper) {
+        check(helper, ThreadOrder.wanted("Render thread", 5) == 7 && ThreadOrder.wanted("Render thread", 10) == 10, "picture");
+        check(helper, ThreadOrder.wanted("streamsreflowing-sampler", 5) == 2 && ThreadOrder.wanted("HYW-map-io", 1) == 1, "maps");
+        check(helper, ThreadOrder.wanted("Worker-Main-3", 5) == 4 && ThreadOrder.wanted("Server thread", 8) == 8, "others");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void tileOfLongAgoGoesFirst(GameTestHelper helper) {
+        UsedLast<String> tiles = new UsedLast<>(3);
+        for (long key = 1; key <= 3; key++) {
+            tiles.computeIfAbsent(key, k -> "tile " + k);
+        }
+        check(helper, "tile 1".equals(tiles.get(1)), "kept");
+        tiles.computeIfAbsent(4, k -> "tile " + k);
+        check(helper, tiles.get(2) == null && tiles.get(1) != null && tiles.get(3) != null && tiles.size() == 3, "the one used longest ago goes");
+        check(helper, "tile 4".equals(tiles.computeIfAbsent(4, k -> "again")), "not made twice");
+        check(helper, tiles.removeIf("tile 1"::equals) == 1 && tiles.size() == 2, "expired");
+        check(helper, UsedLast.limit(0, 4L << 30) == 64 && UsedLast.limit(0, 2L << 30) == 48
+                && UsedLast.limit(0, 32L << 30) == 256 && UsedLast.limit(90, 1) == 90, "limit");
         helper.succeed();
     }
 }

@@ -3,6 +3,7 @@ package com.modpackoptimizer;
 import com.modpackoptimizer.fix.InstantDeath;
 import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
+import com.modpackoptimizer.fix.ThreadOrder;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.TickEvent;
@@ -25,6 +26,13 @@ public final class ModpackOptimizer {
         SpareMemory.giveBack(Settings.SPARE_MEMORY);
         if (Settings.INSTANT_DEATH && ModList.get().isLoaded("kih")) {
             MinecraftForge.EVENT_BUS.register(new InstantDeath());
+        }
+        if (Settings.THREAD_ORDER) {
+            MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
+                if (event.phase == TickEvent.Phase.END) {
+                    ThreadOrder.tick();
+                }
+            });
         }
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {

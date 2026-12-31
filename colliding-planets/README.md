@@ -1,4 +1,4 @@
-# Colliding Planets: The Final 100 Days 1.1.0
+# Colliding Planets: The Final 100 Days 1.2.0
 
 Minecraft 1.20.1, Forge 47.4 or newer. Two planets appear as dots in the sky, come closer for a hundred days and collide.
 **Everything happens in the sky.** The server only keeps a clock and a list of events; no code changes blocks, entities, weather or real light.
@@ -37,7 +37,7 @@ The great events happen at night and last three to five minutes. Look south for 
 
 ## Settings
 
-- `config/collidingplanets-common.toml`: events per day, how many together, pauses, length of the collision; for every event on/off, weight,
+- `config/collidingplanets-common.toml`: events per day, `smallEventsRarer` (3 = all but the great events come three times less often), how many together, pauses, length of the collision; for every event on/off, weight,
   duration, first day and cooldown.
 - `config/collidingplanets-client.toml`: quality, dimensions, light on the landscape, distortion, flashes, dust, volume,
   `cameraShake` (0 turns it off, 1 is normal, 3 is the most). The shaking only moves the picture, not the aim.

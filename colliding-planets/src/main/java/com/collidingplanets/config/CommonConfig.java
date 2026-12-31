@@ -17,6 +17,7 @@ public final class CommonConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue EVENTS;
     public static final ForgeConfigSpec.DoubleValue EVENTS_PER_DAY;
+    public static final ForgeConfigSpec.DoubleValue SMALL_EVENTS_RARER;
     public static final ForgeConfigSpec.IntValue MAX_TOGETHER;
     public static final ForgeConfigSpec.IntValue MIN_GAP_SECONDS;
     public static final ForgeConfigSpec.DoubleValue APPROACH_FACTOR;
@@ -29,6 +30,9 @@ public final class CommonConfig {
         EVENTS = b.comment("Random cosmic events").define("enabled", true);
         EVENTS_PER_DAY = b.comment("How many events begin in one Minecraft day on average")
                 .defineInRange("eventsPerDay", 5.0, 0.0, 48.0);
+        SMALL_EVENTS_RARER = b.comment("How many times rarer than that all events are, except the six great ones (supernova, galaxy_collision,",
+                "star_collision, rogue_giant, asteroid_storm, moon_impact). Their pauses become longer too. 1 = as before version 1.2.0")
+                .defineInRange("smallEventsRarer", 3.0, 1.0, 100.0);
         MAX_TOGETHER = b.comment("How many events may be in the sky at the same time. The close moon does not count.")
                 .defineInRange("maxTogether", 2, 1, 6);
         MIN_GAP_SECONDS = b.comment("The shortest pause between the beginnings of two events, in seconds")
