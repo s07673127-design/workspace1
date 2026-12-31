@@ -13,21 +13,35 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 
-/** Reads of the height of the land by Streams Reflowing in a world of UltraTerraForged. */
+/** Reads of far land by Streams Reflowing and by the campaign map of Hundred Years War in a world of UltraTerraForged. */
 public final class StreamReads {
     private static final StackWalker WALKER = StackWalker.getInstance();
+    private static final String CAMPAIGN_MAP = "ydmsama.hundred_years_war.main.army.map.MacroMapSampler";
     private static final int ABOVE = 24;
+    private static final ThreadLocal<Boolean> LOOKING = ThreadLocal.withInitial(() -> {
+        String name = Thread.currentThread().getName();
+        return name.startsWith("streamsreflowing-") || name.startsWith("HYW-macro-map-gen");
+    });
     private static final ThreadLocal<Cells> CELLS = ThreadLocal.withInitial(Cells::new);
 
     private StreamReads() {}
 
+    private static boolean onlyLooks(String caller) {
+        return caller.startsWith("dev.streamsreflowing.") || caller.startsWith(CAMPAIGN_MAP);
+    }
+
+    /** Threads that plan streams or draw the campaign map: they never make a chunk, so all they read of the land is a look. */
+    public static boolean lookingThread() {
+        return LOOKING.get();
+    }
+
     /** The caller stands directly above the game's method; mixins may put a frame or two in between. */
     public static boolean asking() {
         return WALKER.walk((Stream<StackWalker.StackFrame> frames) ->
-                frames.skip(2).limit(4).anyMatch(frame -> frame.getClassName().startsWith("dev.streamsreflowing.")));
+                frames.skip(2).limit(4).anyMatch(frame -> onlyLooks(frame.getClassName())));
     }
 
-    /** Whether Streams Reflowing is asking the world's biome source for a biome, some twenty frames up. */
+    /** Whether one of them asks the world's biome source for a biome, some twenty frames up. */
     public static boolean askingForBiome() {
         return WALKER.walk((Stream<StackWalker.StackFrame> frames) -> {
             boolean source = false;
@@ -36,7 +50,7 @@ public final class StreamReads {
                 if (name.equals("net.minecraft.world.level.biome.MultiNoiseBiomeSource")) {
                     source = true;
                 } else if (source) {
-                    return name.startsWith("dev.streamsreflowing.");
+                    return onlyLooks(name);
                 }
             }
             return false;

@@ -19,6 +19,7 @@
     "TerraForgedClimateMixin",
     "TerraForgedDropletsMixin",
     "TerraForgedErosionMixin",
+    "TerraForgedLookingMixin",
     "TerraForgedLookupMixin",
     "TerraForgedTilesMixin",
     "ToughAsNailsFillMixin",

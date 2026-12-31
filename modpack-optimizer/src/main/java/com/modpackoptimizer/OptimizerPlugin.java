@@ -33,6 +33,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("PupfishSearchMixin", new Fix("ultraterraforged", Settings.UTF_PUPFISH && !version("alexsmobs").isEmpty())),
             Map.entry("StreamReadsMixin", new Fix("ultraterraforged", Settings.UTF_STREAMS && !version("streamsreflowing").isEmpty())),
             Map.entry("TerraForgedLookupMixin", new Fix("ultraterraforged", Settings.UTF_STREAMS && !version("streamsreflowing").isEmpty())),
+            Map.entry("TerraForgedLookingMixin", new Fix("ultraterraforged", Settings.UTF_STREAMS && !version("streamsreflowing").isEmpty())),
             Map.entry("ToughAsNailsFillMixin", new Fix("toughasnails", Settings.TAN_FILL)),
             Map.entry("ToughAsNailsPlayerMixin", new Fix("toughasnails", Settings.TAN_TICKS > 1)),
             Map.entry("ThinAirMixin", new Fix("thinair", Settings.THIN_AIR_TICKS > 1)),

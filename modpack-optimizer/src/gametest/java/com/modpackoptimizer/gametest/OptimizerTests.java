@@ -1,9 +1,11 @@
 package com.modpackoptimizer.gametest;
 
 import com.modpackoptimizer.ModpackOptimizer;
+import com.modpackoptimizer.fix.BiomeCentres;
 import com.modpackoptimizer.fix.PlayerChecks;
 import com.modpackoptimizer.WeakPcProfile;
 import com.modpackoptimizer.fix.SharedTerrain;
+import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
 import com.modpackoptimizer.fix.StateCache;
 import com.modpackoptimizer.fix.TreesLock;
@@ -111,6 +113,30 @@ public final class OptimizerTests {
         if (!ok) {
             helper.fail(what);
         }
+    }
+
+    @GameTest(template = "empty")
+    public static void climateOfPlacesIsRemembered(GameTestHelper helper) {
+        BiomeCentres centres = new BiomeCentres();
+        check(helper, !centres.find(0.0F, 0.0F), "nothing is known at first");
+        centres.keep(3.0F);
+        check(helper, centres.find(0.0F, 0.0F) && centres.found() == 3.0F, "a kept value is found");
+        for (int i = 1; i <= 1000; i++) { // far more places than there is room for
+            float x = i * 0.37F;
+            check(helper, !centres.find(x, -x), "another place is not known: " + i);
+            centres.keep(i);
+            check(helper, centres.find(x, -x) && centres.found() == i, "the last place is known: " + i);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void javaGivesSpareMemoryBack(GameTestHelper helper) {
+        check(helper, SpareMemory.giveBack(30), "Java takes the setting");
+        var options = java.lang.management.ManagementFactory.getPlatformMXBean(com.sun.management.HotSpotDiagnosticMXBean.class);
+        check(helper, options.getVMOption("MaxHeapFreeRatio").getValue().equals("30"), "at most 30 % stay empty");
+        check(helper, Integer.parseInt(options.getVMOption("MinHeapFreeRatio").getValue()) <= 15, "at least at most half of it");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

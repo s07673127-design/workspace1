@@ -1,6 +1,7 @@
 package com.modpackoptimizer;
 
 import com.modpackoptimizer.fix.InstantDeath;
+import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TagsUpdatedEvent;
@@ -21,6 +22,7 @@ public final class ModpackOptimizer {
         // Nothing is sent over the network: a client with the mod may join a server without it, and the reverse.
         ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (version, network) -> true));
+        SpareMemory.giveBack(Settings.SPARE_MEMORY);
         if (Settings.INSTANT_DEATH && ModList.get().isLoaded("kih")) {
             MinecraftForge.EVENT_BUS.register(new InstantDeath());
         }

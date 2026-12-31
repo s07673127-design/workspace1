@@ -9,7 +9,10 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | UltraTerraForged | neighbouring terrain tiles worked out their overlap 2 to 4 times | keeps the overlap until its last tile has it |
 | UltraTerraForged | gullies of mountains worked out for every column | once per place |
 | UltraTerraForged 1.0.4 | rain erosion over scattered objects | the same sums over flat arrays |
-| UltraTerraForged + Streams Reflowing | planning streams made whole terrain tiles far around | uses UltraTerraForged's own quick look for these reads |
+| UltraTerraForged + Streams Reflowing, Hundred Years War | planning streams and drawing the campaign map made whole terrain tiles of far land | uses UltraTerraForged's own quick look for these reads, and leaves out the empty air above the ground |
+| UltraTerraForged + Alex's Mobs | in a new world, a whole terrain tile twice a second for up to 5 minutes to find a home for the pupfish | the same quick look |
+| UltraTerraForged | the climate of an area worked out for every column | once per area |
+| Java | kept up to 70 % of its memory empty after loading | gives back what is above 30 % (`memory.sparePercent`; not below `-Xms`) |
 | Minecraft / WWOO / other datapacks | each clay, sand or grass patch asked for the same blocks dozens of times | asks once |
 | Tan's Huge Trees | the world could freeze for ever while its tree pack was installed; on Linux and macOS the pack was deleted right after the download | opens the lock; keeps the download |
 | Cinematic Interactions | sitting down at a campfire in leggings or boots from a mod (Epic Knights, Hybrid Aquatic, ...) crashed the game | gives the armour texture its right name; leaves out armour that has no such texture |
@@ -23,8 +26,9 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
 
-The land of UltraTerraForged is the same with the first three; `streamReads` can move Streams Reflowing's streams a
-little in new land.
+The land of UltraTerraForged is the same with the first three and with the climate; `streamReads` can move Streams
+Reflowing's streams and the borders on the campaign map a little, `pupfishSearch` can choose another place, both only in
+new land.
 
 ## Weak computers
 
