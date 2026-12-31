@@ -31,6 +31,8 @@ public final class Settings {
     public static final boolean DISK_FEATURES = flag("worldgen.diskFeatures", "World generation: test each block of a clay/sand/grass patch once instead of dozens of times.");
     public static final int UTF_SHARED_CHUNKS = number("ultraTerraForged.sharedChunks", 1024, 0, 8192, "UltraTerraForged: chunks of terrain kept so that neighbouring tiles need not work them out again; 1024 take about 40 MB. 0 = off.");
     public static final boolean UTF_EROSION = flag("ultraTerraForged.erosionNoise", "UltraTerraForged: work out the gullies of mountains once per place instead of once per column.");
+    public static final boolean UTF_CLIMATE = flag("ultraTerraForged.climate", "UltraTerraForged: work out the climate of an area once instead of once per column. Same land.");
+    public static final boolean UTF_PUPFISH = flag("ultraTerraForged.pupfishSearch", "UltraTerraForged with Alex's Mobs: search the home of the pupfish in a new world without making whole tiles of far land.");
     public static final boolean UTF_DROPLETS = flag("ultraTerraForged.rain", "UltraTerraForged 1.0.4: a faster way to work out how rain wears down the land. Same land.");
     public static final boolean UTF_STREAMS = flag("ultraTerraForged.streamReads", "UltraTerraForged with Streams Reflowing: plan streams from a quick look at the land instead of making whole tiles for it. Streams of new land may run slightly differently.");
     public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");

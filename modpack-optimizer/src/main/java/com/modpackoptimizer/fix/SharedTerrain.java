@@ -74,7 +74,7 @@ public final class SharedTerrain {
         }
     }
 
-    private static void copy(Cell from, Cell to) {
+    static void copy(Cell from, Cell to) {
         to.copyFrom(from);
         to.mountainChainAlpha = from.mountainChainAlpha; // the one field copyFrom leaves out
     }

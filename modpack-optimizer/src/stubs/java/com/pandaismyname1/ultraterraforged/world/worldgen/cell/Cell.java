@@ -14,5 +14,6 @@ public class Cell {
     public boolean erosionMask;
     public Terrain terrain;
 
+    public Cell reset() { throw new AssertionError(); }
     public void copyFrom(Cell other) { throw new AssertionError(); }
 }

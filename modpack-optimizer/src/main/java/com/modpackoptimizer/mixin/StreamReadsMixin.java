@@ -30,7 +30,8 @@ abstract class StreamReadsMixin {
         }
         WorldGenFlags.enterApproximate();
         try {
-            return self.iterateNoiseColumn(level, random, x, z, column, stop);
+            return column == null ? StreamReads.height(self, level, random, x, z, stop)
+                    : self.iterateNoiseColumn(level, random, x, z, column, stop);
         } finally {
             WorldGenFlags.leaveApproximate();
         }
