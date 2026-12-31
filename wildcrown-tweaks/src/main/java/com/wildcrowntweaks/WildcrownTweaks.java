@@ -3,6 +3,7 @@ package com.wildcrowntweaks;
 import com.wildcrowntweaks.creeper.BabyCreeper;
 import com.wildcrowntweaks.creeper.CreeperEvents;
 import com.wildcrowntweaks.mobs.AnimaliumEvents;
+import com.wildcrowntweaks.mobs.EndEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Creeper;
@@ -32,5 +33,6 @@ public final class WildcrownTweaks {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         MinecraftForge.EVENT_BUS.register(CreeperEvents.class);
         MinecraftForge.EVENT_BUS.register(AnimaliumEvents.class);
+        MinecraftForge.EVENT_BUS.register(EndEvents.class);
     }
 }

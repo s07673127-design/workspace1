@@ -7,17 +7,34 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.random.WeightedRandomList;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Shulker;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.portal.PortalInfo;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.ITeleporter;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.List;
+import java.util.function.Function;
 
 @GameTestHolder(WildcrownTweaks.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -74,15 +91,29 @@ public final class TweaksGameTests {
     }
 
     @GameTest(template = "empty", batch = "c_family", timeoutTicks = 1200)
-    public static void twoCreepersGetOneBaby(GameTestHelper helper) {
+    public static void twoCreepersCourtWithoutBaby(GameTestHelper helper) {
+        courtship(helper, 0);
+    }
+
+    @GameTest(template = "empty", batch = "c_family2", timeoutTicks = 1200)
+    public static void babiesCanBeSwitchedOn(GameTestHelper helper) {
+        Config.CREEPER_BABIES.set(true);
+        courtship(helper, 1);
+    }
+
+    private static void courtship(GameTestHelper helper, int babies) {
         room(helper);
         helper.setDayTime(1000);
-        helper.spawn(EntityType.CREEPER, new BlockPos(1, 2, 1));
-        helper.spawn(EntityType.CREEPER, new BlockPos(3, 2, 3));
+        // Those of the other tests would count as neighbours.
+        helper.getLevel().getEntitiesOfClass(Creeper.class, new AABB(helper.absolutePos(SPOT)).inflate(64)).forEach(Creeper::discard);
+        Creeper one = helper.spawn(EntityType.CREEPER, new BlockPos(1, 2, 1));
+        Creeper two = helper.spawn(EntityType.CREEPER, new BlockPos(3, 2, 3));
         helper.succeedWhen(() -> {
-            helper.assertEntityPresent(WildcrownTweaks.BABY_CREEPER.get());
-            helper.assertTrue(helper.getLevel().getEntitiesOfClass(BabyCreeper.class,
-                    new net.minecraft.world.phys.AABB(helper.absolutePos(SPOT)).inflate(6)).size() == 1, "more than one baby");
+            helper.assertTrue(one.getPersistentData().contains("wildcrowntweaks.nextBaby")
+                    && two.getPersistentData().contains("wildcrowntweaks.nextBaby"), "not finished");
+            Config.CREEPER_BABIES.set(false);
+            int found = helper.getLevel().getEntitiesOfClass(BabyCreeper.class, new AABB(helper.absolutePos(SPOT)).inflate(6)).size();
+            helper.assertTrue(found == babies, "babies: " + found);
         });
     }
 
@@ -113,6 +144,55 @@ public final class TweaksGameTests {
             helper.assertEntityPresent(EntityType.CREEPER);
             helper.assertEntityNotPresent(WildcrownTweaks.BABY_CREEPER.get());
         }));
+    }
+
+    @GameTest(template = "empty", batch = "k_end", timeoutTicks = 400)
+    public static void onlyEndermenAppearInTheEnd(GameTestHelper helper) {
+        ServerLevel end = helper.getLevel().getServer().getLevel(Level.END);
+        ServerLevel nether = helper.getLevel().getServer().getLevel(Level.NETHER);
+        BlockPos pos = new BlockPos(640, 100, 640);
+        end.setChunkForced(40, 40, true);
+        nether.setChunkForced(40, 40, true);
+        helper.runAfterDelay(40, () -> check(helper, end, nether, pos));
+    }
+
+    private static void check(GameTestHelper helper, ServerLevel end, ServerLevel nether, BlockPos pos) {
+        for (var type : List.of(EntityType.ENDERMAN, EntityType.ENDER_DRAGON)) {
+            helper.assertTrue(end.addFreshEntity(at(type.create(end))), type + " turned away");
+        }
+        for (var type : List.of(EntityType.SHULKER, EntityType.ZOMBIE, EntityType.COW, EntityType.PHANTOM)) {
+            helper.assertTrue(!end.addFreshEntity(at(type.create(end))), type + " let in");
+            helper.assertTrue(helper.getLevel().addFreshEntity(at(type.create(helper.getLevel()))), type + " turned away from the Overworld");
+        }
+        Zombie called = EntityType.ZOMBIE.spawn(end, pos, MobSpawnType.SPAWN_EGG);
+        helper.assertTrue(called != null && end.getEntity(called.getUUID()) == called, "spawn egg");
+        // A shulker of a new End city: added when its chunk is finished.
+        Shulker shulker = EntityType.SHULKER.create(end);
+        end.addWorldGenChunkEntities(java.util.stream.Stream.of(at(shulker)));
+        helper.assertTrue(end.getEntity(shulker.getUUID()) == null, "shulker of a city");
+        Shulker old = EntityType.SHULKER.create(end);
+        end.addLegacyChunkEntities(java.util.stream.Stream.of(at(old)));
+        helper.assertTrue(end.getEntity(old.getUUID()) == old, "old shulker gone");
+        // Travels as through a portal, without one.
+        Cow cow = EntityType.COW.create(nether);
+        nether.addFreshEntity(at(cow));
+        var arrived = cow.changeDimension(end, new ITeleporter() {
+            @Override
+            public PortalInfo getPortalInfo(Entity entity, ServerLevel to, Function<ServerLevel, PortalInfo> usual) {
+                return new PortalInfo(entity.position(), entity.getDeltaMovement(), 0.0F, 0.0F);
+            }
+        });
+        helper.assertTrue(arrived != null && end.getEntity(arrived.getUUID()) == arrived, "cow from the Nether");
+        var spawns = new LevelEvent.PotentialSpawns(end, MobCategory.MONSTER, pos, WeightedRandomList.create(
+                new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 1, 1, 1), new MobSpawnSettings.SpawnerData(EntityType.HUSK, 1, 1, 1)));
+        MinecraftForge.EVENT_BUS.post(spawns);
+        helper.assertTrue(spawns.getSpawnerDataList().size() == 1 && spawns.getSpawnerDataList().get(0).type == EntityType.ENDERMAN, "list");
+        helper.succeed();
+    }
+
+    private static <T extends Entity> T at(T entity) {
+        entity.moveTo(640.5, 100.0, 640.5);
+        return entity;
     }
 
     @GameTest(template = "empty", batch = "f_bear", timeoutTicks = 300)

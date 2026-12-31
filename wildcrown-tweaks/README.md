@@ -4,8 +4,11 @@ Small changes for the Wildcrown pack, Minecraft 1.20.1, Forge 47.4. Needed on th
 
 - Explosions of creepers hurt but break no blocks.
 - Creepers do not attack players by day (Overworld clock, also in caves and thunderstorms).
-- By day two creepers can hop around each other with hearts and get a baby. It is harmless and grows up after 20 minutes.
+- By day two creepers can hop around each other with hearts. A harmless baby that grows up can be
+  switched on in the settings.
 - Animals of Animalium attack the mobs that the Bandits resource pack turns into bandits (entity tag `wildcrowntweaks:bandits`).
+- In the End no mobs appear but Endermen and the dragon, End cities and other mods included. Mobs that players bring along, call or
+  build are let in; mobs that already live there stay. The list is in the settings.
 - Women of Minecraft Comes Alive cough with the female voice of that mod in KeepItHealthy.
 
 Minecraft Comes Alive, KeepItHealthy and Animalium are optional. Everything can be switched off in `config/wildcrowntweaks-common.toml`.

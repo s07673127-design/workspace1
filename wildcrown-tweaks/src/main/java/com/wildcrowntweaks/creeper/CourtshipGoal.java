@@ -11,7 +11,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import java.util.Comparator;
 import java.util.EnumSet;
 
-/** By day two creepers walk to each other, hop face to face in turns with hearts above them, and get a baby. */
+/** By day two creepers walk to each other, hop face to face in turns with hearts above them. Babies are optional. */
 final class CourtshipGoal extends Goal {
     private static final double SIGHT = 10.0D;
     private static final double CLOSE = 2.0D;
@@ -47,7 +47,13 @@ final class CourtshipGoal extends Goal {
     private void find() {
         creeper.level().getEntitiesOfClass(Creeper.class, creeper.getBoundingBox().inflate(SIGHT, 4.0D, SIGHT),
                         other -> other != creeper && !(other instanceof BabyCreeper) && CreeperEvents.isReady(other) && creeper.hasLineOfSight(other))
-                .stream().sorted(Comparator.comparingDouble(creeper::distanceToSqr)).filter(this::ask).findFirst();
+                .stream().sorted(Comparator.comparingDouble(creeper::distanceToSqr)).filter(this::canReach).filter(this::ask).findFirst();
+    }
+
+    /** Not one behind a window or a fence. */
+    private boolean canReach(Creeper other) {
+        var path = creeper.getNavigation().createPath(other, 1);
+        return path != null && path.canReach();
     }
 
     private boolean ask(Creeper other) {
@@ -112,6 +118,16 @@ final class CourtshipGoal extends Goal {
             hearts(creeper, 1);
         }
         if (leads && together >= HOPS * HOP_TICKS) {
+            finish();
+        }
+    }
+
+    private void finish() {
+        CreeperEvents.pause(creeper);
+        CreeperEvents.pause(partner);
+        hearts(creeper, 4);
+        hearts(partner, 4);
+        if (Config.CREEPER_BABIES.get()) {
             baby();
         }
     }
@@ -119,8 +135,6 @@ final class CourtshipGoal extends Goal {
     private void baby() {
         ServerLevel level = (ServerLevel) creeper.level();
         BabyCreeper baby = WildcrownTweaks.BABY_CREEPER.get().create(level);
-        CreeperEvents.pause(creeper);
-        CreeperEvents.pause(partner);
         if (baby != null) {
             baby.moveTo((creeper.getX() + partner.getX()) / 2.0D, creeper.getY(), (creeper.getZ() + partner.getZ()) / 2.0D, creeper.getYRot(), 0.0F);
             level.addFreshEntity(baby);
