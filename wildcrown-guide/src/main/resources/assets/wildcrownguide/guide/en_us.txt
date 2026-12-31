@@ -1,0 +1,513 @@
+=== wildcrown | minecraft:golden_helmet | Wildcrown
+== welcome | wildcrownguide:guide | Welcome
+# Welcome to Wildcrown
+This is a world of wild forests and old kingdoms. You cannot punch down a tree, water can be dirty, and a foreign army may stand behind the next hill.
+
+This book replaces all starter books of the modpack. The chapters are on the left: click a section to open it.
+
+# What is inside
+- Wildcrown: first day, survival, people and dangers.
+- War: soldiers, armies, ships, sieges and workers.
+- Journey through time: the temple, portals and ancient beasts.
+- Fishing: rods, bait, treasure and tournaments.
+- Animals: a page about every creature of Alex's Mobs.
+
+# Good to know
+- The RU / EN button at the top changes the language of the book.
+- The mouse wheel scrolls the text, the up and down arrows change the chapter.
+- Use the book on a creature of Alex's Mobs to open its page.
+- Lost the book? Craft a new one: a normal book + a gold nugget.
+- Key names in the text come from your own settings.
+== firstday | minecraft:flint | The first day
+# First tools
+You cannot get wood or stone by hand. You need flint first.
+- Pick up loose rocks and dig gravel: it drops flint.
+- Break leaves to get sticks.
+- Use flint on stone to break it into shards. Sometimes the flint is wasted.
+- Shard + stick: flint knife.
+- Cut tall grass with the knife to get plant fiber. Three fibers make a string.
+- Shard + string + stick: flint axe. Now you can cut trees.
+- Four shards + string + two sticks: flint pickaxe. JEI shows the layout: open your inventory and find the item on the right.
+
+# Planks and fire
+- Planks are made from a log together with an axe or a saw.
+- A tree falls as a whole after enough hits on the trunk.
+- A Fire Starter (sticks, string, shard) lights a fire. It does not work on every try.
+
+# Before dark
+- Find water and food.
+- Build a shelter and bring light.
+- Keep torches away from coal blocks: they explode.
+== water | minecraft:water_bucket | Water and temperature
+# Thirst
+- The water bar is next to the food bar. Without water you cannot sprint and do not heal.
+- You cannot drink from a river by hand in this modpack: you need a bottle or a canteen.
+- The first canteen is made from four pieces of leather.
+- Normal water is dirty and can make you thirstier.
+- A rain collector (planks and string) and a water purifier (planks, glass, copper) give clean water.
+- Juices are better against thirst than plain water.
+
+# Heat and cold
+- Deserts are hot, snowy lands are cold. It gets colder high in the mountains and warmer deep underground.
+- Being wet makes you colder.
+- Wool clothes keep you warm, leaf clothes keep you cool.
+- Campfires and other fire warm you.
+- A thermoregulator controls the temperature at home.
+== health | firstaid:bandage | Wounds and stamina
+# Wounds on body parts
+- Head, body, arms and legs have their own health. Wounds of the head and body are the most dangerous.
+- Hurt legs slow you down, hurt arms make fighting and digging harder.
+- Plasters and bandages are made from string and wool. Use one and choose the body part.
+- Morphine removes the penalties of wounds for a while, but does not heal.
+
+# Stamina
+- Running, jumping and hitting cost stamina. Without it you are slow and weak.
+- Rest: stand, sit or sleep.
+- Good rest needs a cosy place: space, light, proper walls, furniture, food in a chest.
+- The more stamina you use, the higher its level grows. The level stays after death.
+
+# Death
+- Your items stay in your corpse. Go back and take them.
+== air | minecraft:torch | Light and air
+# Torches burn out
+- A torch burns for about an hour, then you have to light it again.
+- Light torches with matches (paper and wooden slabs) or flint and steel.
+- Rain puts out campfires under the open sky.
+
+# Bad air
+- Below height 0 and in the Nether the air is bad. In the End there is none at all.
+- A respirator (paper, string, charcoal) helps against bad air.
+- An air bladder made of leather refills your air.
+- You can breathe near soul fire.
+- The colour of a safety lantern (copper and a redstone torch) shows what the air is like.
+== food | farmersdelight:cooking_pot | Food and cooking
+# Kitchen
+- Farmer's Delight: cutting board, skillet and cooking pot. Filling meals give useful effects.
+- Kaleidoscope Cookery: stove, wok, stockpot and teapot. Keep the order: fire, oil, ingredients, serve. Wrong or too slow, and the dish is spoiled.
+- The Nether and the End have their own dishes.
+
+# At the campfire
+- Look at a campfire and press {key.cinematic.sit} to sit down next to it.
+- Put food on a free place of the fire, click it to take it off. Esc: stand up.
+- The crafting table, furnace and other blocks show a first person scene too.
+== people | minecraft:emerald | People and villages
+# Villagers
+- Real people live in the villages: they have names, a character and a family.
+- Click a villager to talk, joke, give a gift or trade.
+- Friendship grows through talking and gifts. You can marry and have children.
+- Do not open other people's chests: villagers will see it and get angry.
+
+# Clothes and needs
+- {key.realisticlife.toilet}: the needs of the body.
+- {key.realisticlife.clothing}: medieval clothes. Dirty clothes are washed in water.
+
+# Piglins and Endermen
+- {key.civilizations.reputation}: your reputation with both peoples.
+- Click a Piglin to talk, trade, get a quest or challenge a warrior to a duel. Wear gold until they trust you.
+- Endermen trade through eye contact: you need reputation 40, come closer than six blocks and calmly look into their eyes.
+- Do not steal in bastions and End cities: they notice.
+== dangers | minecraft:iron_sword | Dangers
+# Whom to fear
+- Bandits instead of zombies and skeletons: in forests, deserts, snow and at rivers.
+- Hostile humans: their camps and groups attack first.
+- Illagers and their outposts.
+- Spiders that walk on walls and ceilings.
+
+# Fighting
+- Every weapon has its own swing. Keep your distance and watch your stamina.
+- Knight armour is strong, but you have to find or forge it.
+- Falling off a cliff? Hit the wall with a pickaxe to hold on.
+- You can lift and carry a chest or an animal: sneak with empty hands and right-click.
+== endgame | minecraft:ender_eye | Far goals
+# The way to the End
+- A normal Eye of Ender does not open the portal. You need different special eyes, hidden in structures and held by strong enemies.
+- Find the list in JEI: type "eye".
+
+# The dragon
+- The dragon can speak in this modpack. {key.enderguardian.talk}: talk, {key.enderguardian.journal}: journal.
+- You can become friends, do quests and become a guardian, or choose war.
+- Trust grows through talking, food and quests. Her favourite food is chorus fruit.
+
+# Sky and weather
+- Two planets come closer for a hundred days. On the last evening they collide in the sky. The ground is not harmed.
+- The command /planets status shows the current day.
+- The Nether and the End have their own weather and storms.
+=== war | hundred_years_war:conquerors_manual | War
+== war_start | minecraft:white_banner | Where to begin
+@needs hundred_years_war
+@open hundred_years_war:conquerors_manual
+# The way of a commander
+- 1. Collect food and turn it into supply.
+- 2. Hire a few soldiers.
+- 3. Learn to command them.
+- 4. Create an army: a general, residents and reserves.
+- 5. March, build ships and siege engines.
+
+# The main key
+Hold {key.hyw.commandWheel} to open the command wheel. It holds recruiting, supply, relations and orders. The Army and Map buttons are on its right.
+- Point at an action and release the key to run it.
+- Release over a section to open it.
+- The mouse wheel turns the pages. Right-click closes the wheel.
+
+Prices and permissions depend on the server. The game shows the exact numbers before you recruit.
+== war_recruit | minecraft:emerald | Recruiting soldiers
+@needs hundred_years_war
+# How to recruit
+- Open the wheel ({key.hyw.commandWheel}) and choose recruiting.
+- Decide where they go: to you or straight into an army.
+- Choose a people, a type and a tier. The right side shows price, time, experience and abilities.
+- Set the number and confirm. A flag appears and the soldiers arrive one by one. Leave space around it.
+
+# Locked soldiers
+- The conditions are in the description: reputation, relations with a faction or a special tag.
+- Reputation and relation points are not spent on recruiting, experience is.
+- Special items give tags: the Black Market Pass, Desert Raider Token, Assassin Token and Necromancer's Book. Each unlocks something else.
+- The Overview next to the wheel shows what you have unlocked.
+
+# Soldier scrolls
+They are found in chests and on enemies. Right-click to release the soldier. Ship scrolls need open water.
+
+# Formations
+- An army can recruit a whole formation. Its card stays even when everybody died, and you can replace the losses.
+- A member cannot leave a formation alone. The whole formation moves between armies.
+- Recruiting continues only while the game is running.
+== war_supply | minecraft:bread | Supply
+@needs hundred_years_war
+# Soldiers eat
+Soldiers and workers use up supply. Without it they are hungry, get weak and later take damage. Siege engines need none, but their crew does.
+
+# Two sources
+- You: open the wheel ({key.hyw.commandWheel}), choose player supply, insert food and convert it. It feeds those near you.
+- A supply point: a block that feeds your people around it. Put food in and it is converted slowly. You can deposit and withdraw supply.
+
+# Remember
+- Food in your inventory does not count until you convert it.
+- An army far away does not eat from your supply.
+- Check the stock before a march and place a supply point at a long stop.
+== war_command | hundred_years_war:command_staff | Orders
+@needs hundred_years_war
+# One soldier
+- Right-click your soldier: window and actions.
+- Sneak + right-click: put the soldier into a scroll, if allowed.
+
+# Command Staff
+- Right-click a soldier to add them to the group. Hold to select an area.
+- Sneak + right-click removes a soldier. Hold to clear the group.
+- Right-click the ground: go there. Look down and click: follow you.
+- Left-click: attack a target or advance and fight.
+- Hold the middle button: formations.
+
+# Groups and armies
+A group on a number key only remembers a selection. An army keeps its members, general and reserves.
+== war_rts | minecraft:spyglass | View from above
+@needs hundred_years_war
+# Strategy mode
+{key.hyw.freecamToggle}: turn the view from above on and off.
+
+# Camera
+- Hold {key.hyw.cameraControl} and the movement keys to fly.
+- The mouse at the edge of the screen moves the camera too.
+- Mouse wheel: speed.
+
+# Selecting
+- Hold the left button: select with a box.
+- Double click: all soldiers of the same type on the screen.
+- {key.hyw.ctrlModeCommand} + number: create a group. Number: select it.
+
+# Orders
+- Right-click: go. Drag over the ground: line up in that width.
+- The actions and their keys are shown at the bottom left.
+- Hold {key.hyw.queueModeCommand} to give orders one after another.
+- Patrol: press {key.hyw.patrolToggle}, then hold {key.hyw.queueModeCommand} and left-click the points.
+- {key.hyw.teamColorToggle}: team colours.
+== war_formation | minecraft:shield | Formations
+@needs hundred_years_war
+# Formation
+- Select soldiers and hold {key.hyw.formationToggle} from above, or the middle button with the staff.
+- You can form a square or a line, change the distances or dissolve it.
+- A formed group holds its place and does not run to help. Give a new order to move it forward.
+
+# Marching
+- On a long way the group follows the ground, gets narrow at tight places and waits for the last ones.
+- Big engines need a wider road than infantry.
+
+# A soldier is stuck
+- Check the order, gates, drops and free space.
+- Send the soldier to open ground nearby.
+- Members of an army can be recalled in the army window.
+- Normal soldiers following you sometimes teleport closer if there is space.
+== war_gear | minecraft:iron_chestplate | Soldiers' equipment
+@needs hundred_years_war
+# Giving an item
+- Hold a suitable item, sneak and left-click the soldier.
+- Armour goes into its slot. A weapon usually has to be of the same type.
+- The soldier's own item does not drop, an item you gave usually falls to the ground.
+
+# Taking an item
+- Sneak and left-click with an empty hand to take off one given item.
+- If there is none, the soldier's own armour is hidden or shown. Hidden armour still protects.
+
+# Wear
+- The soldier's own equipment does not break.
+- You cannot give an item with less than 10% durability.
+- A soldier puts a worn item away and, if the server allows it, slowly repairs it up to half.
+
+# Scrolls
+Sneak + right-click puts a soldier into a scroll. Generals, members of formations and soldiers of a campaign cannot be stored like this.
+== war_army | minecraft:golden_sword | The army
+@needs hundred_years_war
+# Creating an army
+- Open the wheel ({key.hyw.commandWheel}) and click Army on the right.
+- Appoint a general, then fill the residents, then the reserves. Workers cannot join.
+- Apply your changes or they are lost.
+
+# Size
+- Residents: 8 to 64 places, 50 at first.
+- Every place gives five places in the reserve, so 250 at first.
+
+# It lives without you
+- The general and the residents walk in the world, the reserves wait in storage.
+- The army does not disappear when you go far away.
+- An empty army can be archived and restored later. Deleting is final.
+== war_battle | minecraft:tnt | Battle and reinforcements
+@needs hundred_years_war
+# Deploying
+- Click Deploy in the army window or place a flag on the map near the general.
+- The reserves come to the flag in waves while the army is deployed.
+- It can deploy automatically when an enemy army is near.
+
+# Waves
+- The reserves page sets the size of a wave, the order and the limit of soldiers on the field (1 to 120, without the general).
+- Your own waves come first, in order, then the automatic ones.
+- A wave starts only when there is room for all of it.
+- The settings can be changed while the army is not deployed.
+
+# Withdrawal
+- Reinforcements stop at once, and the reserves return after a countdown.
+- If the general dies or leaves the field, the withdrawal starts by itself.
+- Soldiers can still die while they are being recalled.
+== war_march | minecraft:filled_map | Marching and possession
+@needs hundred_years_war
+# Marching on the map
+- Open the map in the wheel ({key.hyw.commandWheel}), choose an army and a place and click Go.
+- The army follows its general over the real ground, even when you are far away. It does not teleport.
+- If the general dies on the way, a resident can take over.
+- You can stop a march at any time, the army stays where it is.
+
+# Becoming the general
+- Possess in the army window: you control the general yourself. Return to Body brings you back.
+- Your body and the general have separate inventories, experience and Ender Chests.
+- Before you return, put the main weapon into the first slot and the second weapon into the second. Armour and offhand use their own places.
+- Extra slots from other mods are not separated.
+== war_navy | minecraft:oak_boat | Ships
+@needs hundred_years_war
+# Launching
+- Right-click open water with a ship scroll. It needs a lot of space.
+- There are English, French, Chinese and Japanese transports and warships.
+- A ship belongs to those whose people are aboard. An empty one belongs to nobody.
+
+# Steering
+- Select a ship and order it to move or attack, like soldiers.
+- Or take the helm in the window of the ship. Movement keys: speed and turning.
+- A ship speeds up and slows down gradually.
+- {key.hyw.navySailToggle}: raise or furl the sails.
+- Unload your people at the shore. Without space they stay aboard.
+
+# Boarding
+- Press {key.hyw.navyConnect}, then left-click a ship or the shore. Your ship comes closer and lowers a bridge.
+- While the bridge is down the ships stand still and the soldiers cross.
+- {key.hyw.navyDisconnect}: remove the bridge.
+- The ship is yours when your people are left aboard and no enemies.
+
+# Appearance
+- Dye: colour of the hull. Banner: pattern on the sails, the banner is not used up.
+- To store a ship in a scroll it has to be empty and without bridges.
+== war_siege | minecraft:crossbow | Siege engines
+@needs hundred_years_war
+# What there is
+Assault towers and rams, ballistae, catapults and cannons. Some need an engineer.
+
+# By yourself
+- Right-click an engine. Operate: you fire. Ride: you just sit.
+- The movement keys drive the engine. Aim and press the left button.
+- A ram strikes, a tower unloads its soldiers at the point you aim at.
+- Wait for aiming and reloading.
+
+# By order
+- Put a soldier in and give an order.
+- Some engines set up before firing and pack up before moving.
+- Attack-move stops at an enemy. A plain move goes on.
+== war_work | minecraft:iron_pickaxe | Workers
+@needs hundred_years_war
+# How it works
+Hire a worker, place their station nearby and put in materials and tools. Several workers can share one station.
+- Lumberjack: plants and cuts trees.
+- Farmer: tills, plants and harvests.
+- Breeder: breeds animals and slaughters those above your limit.
+- Miner: digs blocks around the station.
+- Fisher: catches fish in nearby water.
+- Craftsman: makes items from your recipe.
+- Porter: carries items.
+
+# Transport
+- Craft a Transport Order and press {key.hundred_years_war.transport_action} while looking at the station, then at a chest or warehouse.
+- Right-click with the order to set the route. Withdraw brings items to the station, Deposit takes them away.
+- The filter chooses the cargo, an empty one takes everything. The number is how much to keep there, 0 means no limit.
+
+# Warehouse
+The control block gives access to the items, storage blocks nearby add space. Lead the route to the control block.
+
+# The work has stopped
+Check supply, the order (are they holding position?), materials, free space and distance.
+== war_relations | minecraft:writable_book | Friends and enemies
+@needs hundred_years_war
+# Colours
+Red: enemy. White: neutral. Yellow: friend. Green: ally. Gray: an engine without an owner.
+
+# Players
+- Relations open from the wheel. Choose one and click Apply.
+- Careful: an ally can command your soldiers. A friend cannot.
+- A relation is one-sided, but war makes both enemies.
+
+# Teams
+- Create a team or apply to another one. You can only be in one.
+- Members are friends, but do not control each other's soldiers.
+
+# Factions
+- Points go from -1000 to 1000: below -50 enemy, above 50 friend, above 800 ally.
+- See them in the diplomacy window. The people of a soldier do not make them part of a faction.
+== war_campaign | minecraft:goat_horn | Campaigns
+@needs hundred_years_war
+# Quests on the map
+- An exclamation mark on the map is a quest. Read the sides, goal and reward before you accept.
+- The goals are shown on the map and in the wheel.
+- Camps and buildings are really built when you come near.
+- Friendship for a quest ends together with it.
+
+# The Red Palace
+- Choose French or English service, find your contact and confirm that you take part.
+- France defends the palace, England attacks.
+- Both sides have armies with waves of reserves and siege engines. You command your own army.
+- The death of the enemy general is not yet victory: their people fight on.
+- The battle bar shows the number of people, not health. Numbers about the enemy are estimates.
+=== time | unearthed_journey:journey_guide | Journey through time
+== time_temple | unearthed_journey:eye_of_methuselah | Temple to Methuselah
+@needs unearthed_journey
+@open unearthed_journey:journey_guide
+# Find the temple
+- The temple is deep in a jungle, usually far from the start of the world.
+- Its rooms hold traps, enemies and decent loot.
+- At the very bottom waits Methuselah, the keeper of time.
+
+# The fight
+- Come in diamond armour with a strong weapon.
+- Be sure to bring a good ranged weapon.
+- Methuselah drops the Eye of Methuselah. Without it no portal opens.
+== time_portals | minecraft:clock | Forgotten portals
+@needs unearthed_journey
+# Completing a portal
+- Forgotten portals with hidden loot are scattered over the Overworld.
+- The four corners decide where it leads. All four must be of the same age.
+- There are corners of three ages: Paleogene, Neogene and Pleistocene.
+- Look for them in the portals and in the chests of the temples.
+- When the frame is complete, open it with the Eye of Methuselah.
+
+# Three ages
+- Paleogene: Messel Pit and Cerrejon, coconuts, peat, giant turtles.
+- Neogene: Pebas Formation, small caimans, platypodium trees.
+- Pleistocene: cold and manganese. You need warm armour.
+== time_resources | minecraft:coal | Ancient resources
+@needs unearthed_journey
+# Fuel and stone
+- Peat (Paleogene and Neogene) is dug like clay. Make a peat pie, put it on the ground and let it dry: it is an excellent fuel.
+- Bituminous rock (Messel Pit): blocks, TNT and gas bombs. Do not step on it: weakness and slowness. The bomb does the same.
+
+# Metals
+- Lead is found in all three ages. Its blocks withstand explosions.
+- Manganese is only in the Pleistocene. Smelt a blend of iron, manganese and silicate (from chert) into manganese steel.
+
+# Plants
+- Coconuts grow high up: shoot them down with anything. Split a ripe one with an axe and eat the slices.
+- Platypodium seed pods drop from its leaves in the Neogene and grow into small trees.
+== time_tools | unearthed_journey:rock_pick | Things from the past
+@needs unearthed_journey
+# Armour and tools
+- Padded armour of manganese steel protects from the cold.
+- The Rock Pick quickly mines obsidian and other hard blocks.
+- A satchel of hide and manganese steel is an extra inventory.
+- A shield of turtle scutes lasts twice as long as a normal one.
+
+# Weapons
+- The fang dagger is fast but weak. Purussaurus sometimes drops a fang.
+- The bamboo and mangaris blowguns shoot darts.
+- Poisoned darts are made with the rare mushroom Psilocybe azurescens. It grows in all three ages.
+== time_animals | unearthed_journey:pouch_of_seeds | Ancient beasts
+@needs unearthed_journey
+# Taming
+- Pouches are made from the pelt of small mammals and grass or seeds. They tame and breed plant eaters.
+
+# Useful friends
+- Leptictidium (Paleogene, Messel) loves a pouch of seeds. Right-click: sit. Sneak + right-click: dig up finds.
+- Gnatusuchus (Neogene, Pebas) is a small caiman that digs too. It only eats raw fillet of the local fish.
+- Carbonemys (Paleogene, Cerrejon) is a huge turtle, tamed with clams. With a satchel it carries a lot: sneak + right-click.
+- Carbonemys drops thick scutes for the shield, but it is more useful alive.
+=== fishing | starcatcher:starcatcher_guide | Fishing
+== fish_start | starcatcher:starcatcher_guide | The first fish
+@needs starcatcher
+@open starcatcher:starcatcher_guide
+# The rod
+- Fish with a normal rod: the first catch also brings you a Starcatcher rod.
+- Watch the bobber and pull at the right moment.
+- Then a small game starts: hit the marks until the fish is out. Misses let it go.
+
+# Marks
+- Normal: just hit it.
+- Frozen: better leave it alone.
+- Deepslate: gone for good once it vanishes.
+- Stone: gives almost no progress.
+- Gold: brings the treasure closer.
+
+Every fish has its own character, place, weather and time. The button below opens the angler's journal with your catch and the conditions for every fish.
+== fish_gear | starcatcher:starcatcher_rod | Tackle
+@needs starcatcher
+# Hooks, bobbers, bait
+- Change them in a tackle box. It is also a good place for your fish.
+- Bait makes fish bite sooner, and some fish only take their own bait.
+- With a bucket as bait you catch the fish in a bucket, for an aquarium.
+
+# Lava
+- An amethyst hook lets you fish in lava.
+- The best rod is upgraded with netherite. It is stronger and fishes in lava too.
+
+# Treasure
+- Sometimes there is something heavy on the hook. Hit the golden marks and do not lose the fish.
+- The stronger the fish, the better the loot: hats, looks for the rod and templates for tackle.
+== fish_more | minecraft:gold_ingot | Tournaments and selling
+@needs starcatcher
+# What to do with the catch
+- The Selling Bin turns fish into rewards. Rare, big and golden ones are worth more.
+- An aquarium decorates your home.
+- A display can show a fish or the journal. Sign the journal on its first page before, or everybody sees their own catch.
+
+# Tournaments
+Place a tournament stand, set the rules and invite friends. There can be rewards for the winner.
+
+# More
+- Letters in bottles drift in the water. You can write one and throw it in too.
+- Trophies bite at once when all conditions are met.
+=== animals | alexsmobs:animal_dictionary | Animals
+== animals_start | alexsmobs:animal_dictionary | How to use
+@needs alexsmobs
+@open alexsmobs:animal_dictionary
+# Animal dictionary
+- Below is a page about every creature of Alex's Mobs: where it lives, why it is dangerous and how to tame it.
+- Use this book on a creature to see its page at once.
+- The button below opens the dictionary with pictures and recipes.
+
+# General advice
+- Do not go near bears, crocodiles and tigers without a weapon.
+- Many animals are tamed with their favourite food. The page says which.
+- Animals drop parts for potions, equipment and trophies.
+
+Creatures of other mods live here too: deer, lions, sharks, horses with a character. Wild animals do not stay in one place for ever.
+@animals
