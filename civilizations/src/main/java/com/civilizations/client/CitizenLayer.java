@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture and model. Women of the Endermen get a skin of their own, a figure and hair in 3D. */
+/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture and model. Women of the Endermen get a skin of their own, a figure and flat straight hair. */
 final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
 
@@ -54,10 +54,12 @@ final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             woman.renderFigure((HumanoidModel<?>) getParentModel(), pose, buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))),
                     light, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
         }
-        if (citizen.storedGender() != Gender.NONE) {
-            draw(pose, buffers, light, entity, folder + citizen.storedGender().id(), female);
-        }
         boolean elder = citizen.profession().id().getPath().equals("ender_elder");
+        boolean beanie = female && !elder && EnderWomanModel.hasBeanie(entity.getUUID());
+        String skin = folder + citizen.storedGender().id() + (beanie ? "_hat" : "");
+        if (citizen.storedGender() != Gender.NONE) {
+            draw(pose, buffers, light, entity, skin, female);
+        }
         // Women of the Endermen wear no clothes of their profession over their own skin and top, only an Elder has her robe.
         if (!entity.isBaby() && (!female || elder)) {
             String profession = citizen.profession().id().getPath();
@@ -70,15 +72,20 @@ final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             }
         }
         if (female) {
-            ResourceLocation skin = texture(folder + "female");
-            if (skin != null) {
-                woman.renderEyes((HumanoidModel<?>) getParentModel(), pose, buffers.getBuffer(RenderType.entityCutout(skin)),
-                        LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
+            HumanoidModel<?> parent = (HumanoidModel<?>) getParentModel();
+            int overlay = LivingEntityRenderer.getOverlayCoords(entity, 0.0F);
+            ResourceLocation face = texture(skin);
+            if (face != null) {
+                woman.renderEyes(parent, pose, buffers.getBuffer(RenderType.entityCutout(face)), overlay);
             }
             ResourceLocation hair = texture(folder + "hair");
             if (hair != null) {
-                woman.renderHair((HumanoidModel<?>) getParentModel(), EnderWomanModel.styleOf(entity.getUUID()), elder ? null : EnderWomanModel.fringeOf(entity.getUUID()),
-                        pose, buffers.getBuffer(RenderType.entityCutoutNoCull(hair)), light, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
+                // Culled, because a sheet without thickness has its front and its back at the same place.
+                woman.renderHair(parent, EnderWomanModel.lengthOf(entity.getUUID()), elder ? null : beanie ? 0 : EnderWomanModel.fringeOf(entity.getUUID()), beanie,
+                        pose, buffers.getBuffer(RenderType.entityCutout(hair)), light, overlay);
+                if (!elder && !beanie) {
+                    woman.renderSkirt(parent, pose, buffers.getBuffer(RenderType.entityCutoutNoCull(hair)), light, overlay);
+                }
             }
         }
         if (citizen.isCaptive()) {

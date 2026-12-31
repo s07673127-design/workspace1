@@ -62,7 +62,7 @@ class ResourcesTest {
                 check(english, missing, "dialogue.civilizations." + civilization + ".greeting." + level + ".1");
             }
         }
-        for (String hair : List.of("hair", "female")) {
+        for (String hair : List.of("hair", "female", "female_hat")) {
             if (Files.notExists(ASSETS.resolve("textures/entity/enderman/" + hair + ".png"))) {
                 missing.add(hair);
             }

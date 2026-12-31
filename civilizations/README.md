@@ -21,8 +21,9 @@ Put `civilizations-1.20.1-1.2.0.jar` into the `mods` folder of a Forge 1.20.1 in
 * Opening untouched chests or breaking gold blocks in a bastion in front of Piglins, and opening untouched chests in End
   Cities, is theft.
 
-* **Women of the Endermen** have a figure and light purple hair in 3D, a dark grey skin with purple eyes and a plain wrapped top: high tail, long, ponytail, twin tails, braid, bob, twin buns, side braid,
-  waves or wild, each with one of four fringes. Everyone keeps her style. Elders have a robe and a diadem instead of a fringe.
+* **Women of the Endermen** have a figure and flat, straight purple hair that ends at the waist, the hips or the knees. Half of them have tan skin, a choker with an ender eye,
+  a dark dress with a pleated skirt, and striped sleeves and stockings, each with one of four fringes; the others have pale skin, a beanie with glowing enderman eyes, a turtleneck and
+  a belt. Everyone keeps her look. Elders have a robe and a diadem.
 
 ## Configuration
 
