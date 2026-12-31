@@ -7,6 +7,10 @@ import com.realisticlife.compat.CuriosCompat;
 import com.realisticlife.life.PlayerLife;
 import com.realisticlife.registry.ModItems;
 import com.realisticlife.toilet.ToiletNeed;
+import forge.net.conczin.mca.entity.ai.Genetics;
+import forge.net.conczin.mca.entity.ai.relationship.AgeState;
+import forge.net.conczin.mca.entity.ai.relationship.Gender;
+import forge.net.conczin.mca.server.world.data.PlayerSaveData;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -125,6 +130,37 @@ public final class CuriosGameTests {
         helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(player.blockPosition()).inflate(6)).forEach(ItemEntity::discard);
         player.server.getPlayerList().remove(player);
         helper.succeed();
+    }
+
+    /** To the End, to the Nether and home through the portal of the End, which makes a new player. */
+    @GameTest(template = "empty")
+    public static void womenKeepTheirClothesInOtherDimensions(GameTestHelper helper) {
+        ServerPlayer player = RealisticLifeGameTests.player(helper);
+        PlayerSaveData data = PlayerSaveData.get(player);
+        CompoundTag character = data.getEntityData();
+        Genetics.writeGender(character, Gender.FEMALE);
+        character.putInt("AgeState", AgeState.ADULT.ordinal());
+        data.setEntityData(character);
+        data.setEntityDataSet(true);
+        tick(player);
+        PlayerLife.get(player).clothing().setStackInSlot(ClothingType.BRA.ordinal(), new ItemStack(ModItems.BRA.get()));
+        for (var dimension : List.of(Level.END, Level.NETHER, Level.OVERWORLD, Level.END)) {
+            player.teleportTo(player.server.getLevel(dimension), 0.5, 100.0, 0.5, 0.0F, 0.0F);
+            helper.assertTrue(player.level().dimension() == dimension, "not in " + dimension.location());
+            tick(player);
+            wearsBra(helper, player, dimension.location().toString());
+        }
+        player = player.server.getPlayerList().respawn(player, true);
+        wearsBra(helper, player, "back from the End");
+        tick(player);
+        wearsBra(helper, player, "home");
+        player.server.getPlayerList().remove(player);
+        helper.succeed();
+    }
+
+    private static void wearsBra(GameTestHelper helper, ServerPlayer player, String where) {
+        helper.assertTrue(PlayerLife.get(player).clothing().getStackInSlot(ClothingType.BRA.ordinal()).is(ModItems.BRA.get()), "no bra: " + where);
+        helper.assertTrue(!CuriosCompat.LOADED || Slots.slot(player, ClothingType.BRA).getSlots() == 1, "no slot: " + where);
     }
 
     private record ItemStackHandlerView(CompoundTag saved) {
