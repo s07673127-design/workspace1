@@ -1,0 +1,302 @@
+=== peoples_start | minecraft:filled_map | Before you go
+== peoples_welcome | wildcrownguide:peoples | About this book
+# Peoples of Wildcrown
+You are not alone in this land. Some peoples trade, some hire out their swords, some attack at first sight. This book tells who lives where, who is dangerous and how to make friends.
+
+# How to use it
+- The sections are on the left: click one to open it.
+- A chapter about a mod only appears when that mod is installed.
+- RU / EN at the top changes the language.
+- Lost the book? Craft a new one: a normal book + an emerald.
+== peoples_who | minecraft:iron_sword | Friend or foe
+# Always attack
+- Pillagers and all other illagers, the soldiers of the Pillager Legion.
+- Night bandits.
+- Hostile humans.
+
+# It depends on you
+- Valarian Conquest: the soldiers of your own faction are your allies, the soldiers of the others are your enemies.
+- Piglins: wear gold until they trust you.
+- Endermen: a look into the eyes is an insult, unless they trust you.
+
+# Friends
+- Villagers in the villages.
+- Human companions, as soon as you have fed them.
+
+# Who fights whom
+- Pillagers hunt villagers.
+- The wild animals of Animalium attack bandits and pillagers. Lead your enemies to a bear, but do not stand next to it.
+- Groups of hostile humans sometimes fight each other or pillagers. Wait until it is over and collect what is left.
+=== peoples_enemies | minecraft:crossbow | Pillagers
+== peoples_illagers | minecraft:crossbow | Illagers
+# Who they are
+Outlaws who were driven out of the villages. They live in outposts and woodland mansions and walk in patrols.
+- Pillager: crossbow. Hide behind a shield or a tree.
+- Vindicator: a strong axe. Do not let him come close.
+- Evoker: calls vexes and fangs out of the ground. Kill him first.
+- Ravager: a huge beast that breaks through crops and leaves.
+
+# Raids
+- Killing the captain with the banner gives you Bad Omen.
+- With Bad Omen do not enter a village, or a raid starts. Milk removes it.
+- Whoever wins a raid gets better prices from the villagers.
+
+# Advice
+- An outpost is a good place to find crossbows, arrows and food, but clear it from far away.
+- Caged allays and iron golems at outposts can be freed.
+== peoples_pillage | minecraft:shield | Camps and bastilles
+@needs takesapillage
+# It Takes a Pillage
+More kinds of illagers and new places for them.
+- Archer: shoots a bow from far away.
+- Skirmisher: fights at close range and breaks doors.
+- Legioner: hides behind a big shield. Come from the side or from behind.
+
+# Where
+- Pillager camps and bastilles stand in open land: plains, snowy plains, meadows and savannas.
+- A bastille is a fortress. Do not go there in leather armour.
+- Clay golems are relatives of the iron golem.
+== peoples_legion | minecraft:golden_helmet | The Pillager Legion
+@needs the_pillager_legion_
+# An army in the desert
+The legion is a state of its own with soldiers, craftsmen and coins.
+- Infantryman, veteran and heavy infantryman: the line of battle.
+- Giant infantryman: slow to beat, strong to hit.
+- Guards protect the buildings.
+- Gladiators: well-armed fighters. Their brothers live in the Nether.
+
+# Where
+- Desert: fortress, towers, houses, library and outposts.
+- Badlands: mines, towers and houses.
+- Forest: outposts and trading outposts.
+- Nether: fortress and outposts.
+- Tunnels and rooms of the legion lie underground too.
+
+# Trade and hired guards
+- At the trading outpost live peaceful people: banker, buyer, seller, armourer, weaponsmith, tavern keeper and others.
+- The legion counts in coins: 1 silver = 10 copper, 1 gold = 100 copper.
+- A hired guard likes copper coins. Give him one by one: about every third coin makes him yours. A copper coin also heals him.
+== peoples_mischief | minecraft:firework_rocket | Mischief illagers
+@needs mischief_illagers
+# Artists and pranksters
+These illagers fight with tricks instead of axes: with music, paint, bubbles, magnets, sparks, books and dynamite.
+- Bass Blaster, Doodler, Photographer, Partyger.
+- Bubbleologer, Magnetizer, Sparkologer, Mischiever.
+- Imprecator, Libravoker, Withermancer, Fangclaw.
+
+# Where they live
+- Imprecator's hut: dark forest.
+- Withermancer's shack: dark forest and savanna.
+- Partyger's cabin: meadow and flower forest.
+- Illager fortress house: old growth taiga.
+
+# Advice
+- Look at what he does first, then attack.
+=== peoples_outlaws | minecraft:bow | Outlaws
+== peoples_bandits | minecraft:bow | Night bandits
+# Who comes in the dark
+In this land no dead walk at night, but bandits. Every one has a face, clothes and a voice of his own.
+- Bandit: forests and fields.
+- Bandit archer: shoots from far away.
+- Desert bandit: in the sand. Sunlight does not stop him, and his hits make you hungry.
+- River pirate: in rivers and seas, sometimes with a trident.
+- Snow bandit: in the snow. His arrows slow you down.
+
+# When
+- They come at night and in dark caves. Light keeps them away.
+- Bandits and archers cannot stand the day.
+- They want your villagers too. Close the doors and light the streets.
+
+# Advice
+- They come in groups: stand in a doorway, so that only one can reach you.
+- You do not have to fight: a bed ends the night.
+- The animals of Animalium attack them.
+== peoples_hostile | minecraft:iron_chestplate | Hostile humans
+@needs hostile_humans
+# Other survivors
+They look and fight like players, and they do not want to share.
+- Tier I: simple weapons.
+- Tier II: better gear, potions and sometimes an enchanted golden apple.
+- Roamers: walk through the land.
+
+# Where
+- In houses, towers, forts, warehouses and igloos.
+- In groups on the way. They also appear by day.
+
+# How they fight
+- They use swords, bows, crossbows, shields and potions.
+- At most three attack you at the same time.
+- They eat and heal in the middle of a fight. Do not give them a break.
+- With little health some of them run away.
+- They open doors and climb ladders: a closed door does not save you.
+
+# Reward
+- Their houses have chests, and they carry good gear. Come back when you are ready.
+=== peoples_humans | minecraft:emerald | Humans
+== peoples_villagers | minecraft:emerald | Villagers
+@needs mca
+# People with a name
+- Every villager has a name, a character and a family.
+- Click one to talk, joke, give a gift or trade.
+- Everybody likes other gifts and other jokes. Watch how they answer.
+- Friendship grows through talking and gifts. You can marry and have children.
+
+# Rules of the village
+- Do not hit anybody: guards and golems protect the people.
+- Do not open other people's chests. They see it and get angry.
+- Protect the village at night and during raids. It is worth it.
+== peoples_companions | minecraft:golden_apple | Human companions
+@needs humancompanions
+# Whom you can meet
+Companions live alone in small houses. You can find one almost anywhere: in plains, forests, savannas, jungles, deserts, badlands and snow.
+- Knight: sword.
+- Axeguard: axe.
+- Archer: bow.
+- Arbalist: crossbow.
+
+# How to win one
+- Right-click without food: he tells you what he wants to eat.
+- Each wants two kinds of food, up to five of each. Give it with right-click.
+- When both are complete, he is yours.
+
+# Orders
+- Right-click opens his inventory and the buttons.
+- Sneak + right-click: stand here or move around.
+- Follow: goes with you. Patrol: walks around within four blocks. Guard: stays at its place.
+- Hunting: he kills animals for food. Alert: he attacks hostile mobs nearby.
+- Clear target helps when he is stuck in a fight. Release lets him go; he can be won again.
+
+# Care
+- Give him a weapon of his kind and armour.
+- Keep food in his inventory. Below half health he asks for it.
+- He gets levels from fights and more health with them.
+=== peoples_valarian | minecraft:white_banner | Valarian Conquest
+== peoples_factions | minecraft:white_banner | The factions
+@needs valarian_conquest
+# Twelve realms
+Valarians, Bohemians, Caladrians, Numerians, Visgothians, Burgundians, Galicians, Lancastians, Orleanians, Barathians, Templars and Hospitallers. Each has its own colours, armour, banners and merchant.
+
+# Without a realm
+- Neutral: you begin as one of them. Their camps and outposts do not attack you.
+- Bandits: camps and ruins. They attack everybody, and the animals of Animalium attack them.
+
+# Where
+- Castles and outposts stand in open land. A castle is far from the next one, so mark it on your map.
+- Castles: Valarians, Orleanians, Burgundians, Hospitallers, Barathians, Visgothians and Templars.
+- Patrols of the factions walk through the land. The game rule allowPatrols turns them off.
+
+# Be careful
+- Soldiers attack everybody who is not of their faction. Look at the banner before you come close.
+== peoples_citizen | minecraft:paper | Citizenship
+@needs valarian_conquest
+# Become a citizen
+- The scribe sells citizenship scrolls: 25 gold ingots for one of the twelve factions.
+- Take the scroll into the main hand, hold right-click for a moment and let go. "Obtained ... Citizenship" appears.
+- From now on the soldiers of this faction are your allies, and its enemies are yours.
+- You can only belong to one faction. A new scroll replaces the old one.
+- The nomad scroll (5 emeralds) makes you neutral again.
+
+# Professions
+Villagers take these jobs when their table stands nearby. The builder sells the tables for 3 emeralds each.
+- Scribe: scrolls and citizens (10 emeralds).
+- Weaponsmith: weapons, shields, command wand and patrol wand.
+- Armorsmith: helmets and armour.
+- Siege master: siege engines and their ammunition.
+- Builder: tables and parts of castles.
+- Barber surgeon: heals wounded people of his faction.
+- Merchant of a faction: its weapons, armour and soldiers.
+== peoples_army | minecraft:iron_sword | Your own soldiers
+@needs valarian_conquest
+# Hiring
+- The merchant of a faction sells its soldiers.
+- Swordsman or spearman: 10 emeralds. Archer: 15. Knight: 25.
+- A citizen without a faction can become yours: sneak + right-click, then Claim Citizen. You can make him a soldier or an archer.
+
+# Orders
+- Sneak + right-click your soldier: inventory, name and orders.
+- Follow: goes with you.
+- Guard: stands still until he sees an enemy.
+- Hold Ground: does not move, even when an enemy comes.
+- Patrol: moves freely. Long Patrol: goes on a long march.
+- Mount: gets on a horse nearby.
+
+# Many at once
+- Put soldiers into formation 1 to 4.
+- Hold the command wand and look at a far place. Right-click: the group walks there. Left-click: it attacks the enemy you look at.
+- Sneak + left-click with the wand opens the group commands: choose the formation, stance, rotate, regroup, release.
+- Patrol wand: right-click two places on the ground, then the soldier. He walks between them.
+== peoples_lords | valarian_conquest:lord_coronet_helmet | Lords and sieges
+@needs valarian_conquest
+# Lords
+- A lord is a soldier with a coronet on his head. He lives in a castle.
+- A defeated lord drops his coronet.
+- Bring the coronet to a lord of your own side and choose "I have defeated a Lord". He takes it and gives you an enchanted reward, with luck a noble sword.
+
+# Siege engines
+- Ballista, catapult, cannon and battering ram cost 12 gold ingots each, a carriage costs 3.
+- Six shots for a ballista, catapult or cannon: 2 emeralds.
+- The ram breaks gates and walls.
+
+# Your own castle
+- The builder sells parts of a castle. A part puts up a finished wall, tower, gatehouse or keep.
+- Put soldiers on Hold Ground at the gate and archers on the walls.
+=== peoples_others | minecraft:gold_ingot | Nether and End
+== peoples_piglins | minecraft:gold_ingot | Piglins
+@needs civilizations
+# The people of the Nether
+Proud and loud. They respect strength, gold and a kept word.
+- {key.civilizations.reputation}: your reputation, what they remember about you, and your quests.
+- You begin with 20 points of 100.
+- Stranger, Acquaintance, Friend, Ally, Legendary Hero: the higher, the more they trust you.
+
+# How to behave
+- Wear a piece of gold armour until you have 40 points.
+- Right-click to talk, trade, get repairs or ask for ore. With a gold ingot in the hand you barter as usual.
+- Do not open untouched chests and do not break gold blocks in a bastion: they call it theft.
+
+# Professions
+- Merchant, blacksmith, miner, hunter, guard, warrior and elder. Each has other offers.
+- A warrior accepts a duel. If you win, you decide: release or kill.
+- Some Piglins are tied up. Free them, they do not forget it.
+== peoples_piglin_quests | minecraft:golden_sword | Piglin quests
+@needs civilizations
+# The elder
+Elders are rare. They give quests to everybody, even to enemies. You can have three at the same time.
+- At once: bring gold, quartz or leather, hunt hoglins, free a captive, win a duel.
+- From 40 points: explore bastions and a Nether fortress, find ancient debris.
+- From 60 points: win three duels. The reward is a gilded war blade.
+- From 80 points: bring a netherite ingot for the bastion crest.
+== peoples_piglin_kin | minecraft:brewing_stand | Alchemist and traveler
+@needs piglinproliferation
+# Rare Piglins
+- Piglin Alchemist: fights with potions. Barter with him for alchemy.
+- Piglin Traveler: knows the Nether. Give him a gold ingot: he may give you a traveler's compass that points to a place.
+- Both like gold, like all Piglins.
+== peoples_endermen | minecraft:ender_pearl | Endermen
+@needs civilizations
+# The silent people
+They live in the End and visit all worlds. They love silence and hate to be stared at.
+- You begin with 20 points here too: {key.civilizations.reputation}.
+- Hostile, Unknown, Recognized, Trusted, Respected, Honored.
+
+# Trade without words
+- You need 40 points.
+- Stand within six blocks and look exactly into the eyes for a second.
+- Below 40 points the same look means a fight.
+
+# Professions
+- Wanderer, sentinel, builder, collector and scholar.
+- Do not open untouched chests in End cities: that is theft.
+== peoples_elders | minecraft:end_crystal | Elders of the End
+@needs civilizations
+# Where
+Enderman Elders are rare. They live on the outer islands of the End, far away from each other. They wear a robe.
+
+# Quests
+- At once: bring ender pearls or chorus fruit, find an End city, kill endermites, visit two elders.
+- From 40 points: explore three End cities, kill shulkers.
+- From 60 points: bring dragon's breath, find the old library in a stronghold.
+- From 80 points: the last trial. It needs a nether star.
+
+# Two peoples
+- Piglins and Endermen judge you separately. A friend of one can be a stranger to the other.

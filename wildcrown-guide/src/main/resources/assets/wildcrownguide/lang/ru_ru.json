@@ -1,1 +1,6 @@
-{"item.wildcrownguide.guide":"Гайд Wildcrown","item.wildcrownguide.guide.tip":"Всё о сборке в одной книге"}
+{
+  "item.wildcrownguide.guide": "Гайд Wildcrown",
+  "item.wildcrownguide.guide.tip": "Всё о сборке в одной книге",
+  "item.wildcrownguide.peoples": "Народы Wildcrown",
+  "item.wildcrownguide.peoples.tip": "Разбойники, бандиты, фракции, спутники, пиглины и эндермены"
+}

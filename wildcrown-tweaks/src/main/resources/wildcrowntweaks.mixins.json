@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.wildcrowntweaks.mixin",
+  "plugin": "com.wildcrowntweaks.TweaksPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ThinAirEndMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

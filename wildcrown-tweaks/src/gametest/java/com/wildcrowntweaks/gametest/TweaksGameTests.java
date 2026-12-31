@@ -235,7 +235,32 @@ public final class TweaksGameTests {
         hunts(helper, "piranha", EntityType.DROWNED);
     }
 
+    @GameTest(template = "empty", batch = "k_bear_pillager", timeoutTicks = 300)
+    public static void bearHuntsPillager(GameTestHelper helper) {
+        hunts(helper, "bear", EntityType.PILLAGER);
+    }
+
+    @GameTest(template = "empty", batch = "l_dog_vindicator", timeoutTicks = 300)
+    public static void wildDogHuntsVindicator(GameTestHelper helper) {
+        hunts(helper, "wild_dog", EntityType.VINDICATOR);
+    }
+
+    @GameTest(template = "empty", batch = "m_rat_evoker", timeoutTicks = 300)
+    public static void ratHuntsEvoker(GameTestHelper helper) {
+        hunts(helper, "rat", EntityType.EVOKER);
+    }
+
+    /** Stands in for a bandit of Valarian Conquest: an entity nobody hunts, in the team of the bandits. */
+    @GameTest(template = "empty", batch = "n_team", timeoutTicks = 300)
+    public static void wildDogHuntsTheBanditTeam(GameTestHelper helper) {
+        hunts(helper, "wild_dog", EntityType.IRON_GOLEM, "Bandits");
+    }
+
     private static void hunts(GameTestHelper helper, String animal, EntityType<? extends Mob> bandit) {
+        hunts(helper, animal, bandit, null);
+    }
+
+    private static void hunts(GameTestHelper helper, String animal, EntityType<? extends Mob> bandit, String team) {
         if (!ModList.get().isLoaded("animalium")) {
             helper.succeed();
             return;
@@ -251,6 +276,11 @@ public final class TweaksGameTests {
         helper.assertTrue(ForgeRegistries.ENTITY_TYPES.containsKey(id), id + " does not exist");
         // Does not fight back, so that only the animal can have started it.
         Mob victim = helper.spawnWithNoFreeWill(bandit, new BlockPos(1, 2, 1));
+        if (team != null) {
+            var scoreboard = helper.getLevel().getScoreboard();
+            var existing = scoreboard.getPlayerTeam(team);
+            scoreboard.addPlayerToTeam(victim.getStringUUID(), existing == null ? scoreboard.addPlayerTeam(team) : existing);
+        }
         Mob hunter = (Mob) helper.spawn(ForgeRegistries.ENTITY_TYPES.getValue(id), animal.startsWith("bear") ? SPOT : new BlockPos(3, 2, 3));
         helper.succeedWhen(() -> {
             helper.assertTrue(victim.getLastHurtByMob() == hunter || victim.isDeadOrDying(), animal + " has not bitten, target " + hunter.getTarget());

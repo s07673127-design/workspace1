@@ -16,6 +16,8 @@ java {
 }
 
 sourceSets {
+    // Tiny signatures of optional foreign classes, compile time only; never part of the released JAR.
+    stubs {}
     // In-game tests; never part of the released JAR.
     gametest {
         compileClasspath += main.output + main.compileClasspath
@@ -31,6 +33,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'info'
+            args '-mixin.config=wildcrowntweaks.mixins.json'
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -77,6 +80,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
+    compileOnly sourceSets.stubs.output
     compileOnly fg.deobf("net.conczin.mca:minecraft-comes-alive:${mca_version}")
     if (project.hasProperty('animaliumDir')) {
         runtimeOnly fg.deobf('local:animalium:1.0.0')
@@ -105,6 +109,7 @@ tasks.named('jar', Jar).configure {
     from('LICENSE')
     manifest {
         attributes([
+                'MixinConfigs'          : 'wildcrowntweaks.mixins.json',
                 'Specification-Title'   : mod_id,
                 'Specification-Vendor'  : mod_authors,
                 'Specification-Version' : '1',

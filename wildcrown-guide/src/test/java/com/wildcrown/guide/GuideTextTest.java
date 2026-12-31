@@ -16,9 +16,14 @@ class GuideTextTest {
 
     @Test
     void bothLanguagesHaveTheSameChapters() throws IOException {
-        List<GuideText.Section> russian = read("ru_ru");
-        List<GuideText.Section> english = read("en_us");
-        assertEquals(5, russian.size());
+        compare("", 5);
+        compare("peoples_", 6);
+    }
+
+    private static void compare(String book, int sections) throws IOException {
+        List<GuideText.Section> russian = read(book + "ru_ru");
+        List<GuideText.Section> english = read(book + "en_us");
+        assertEquals(sections, russian.size());
         assertEquals(russian.size(), english.size());
         for (int i = 0; i < russian.size(); i++) {
             assertEquals(russian.get(i).id(), english.get(i).id());

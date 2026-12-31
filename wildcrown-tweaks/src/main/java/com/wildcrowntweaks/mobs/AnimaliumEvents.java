@@ -6,8 +6,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,17 +19,31 @@ public final class AnimaliumEvents {
     private static final TagKey<EntityType<?>> BANDITS = TagKey.create(Registries.ENTITY_TYPE,
             new ResourceLocation(WildcrownTweaks.MOD_ID, "bandits"));
 
+    /** Pillagers of other mods that are no illagers in the code, such as the soldiers of The Pillager Legion. */
+    private static final TagKey<EntityType<?>> PILLAGERS = TagKey.create(Registries.ENTITY_TYPE,
+            new ResourceLocation(WildcrownTweaks.MOD_ID, "pillagers"));
+
     private AnimaliumEvents() {
     }
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
-        if (!event.getLevel().isClientSide && event.getEntity() instanceof Mob mob && Config.ANIMALIUM_AGAINST_BANDITS.get()) {
+        if (!event.getLevel().isClientSide && event.getEntity() instanceof Mob mob) {
             var id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
             if (id != null && id.getNamespace().equals("animalium")) {
                 mob.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(mob, Mob.class, 10, true, false,
-                        other -> other.getType().is(BANDITS)));
+                        AnimaliumEvents::isPrey));
             }
         }
+    }
+
+    /** All soldiers of Valarian Conquest have the same entity type; its bandits are those in the team "Bandits". */
+    private static boolean isValarianBandit(LivingEntity other) {
+        return other.getTeam() != null && other.getTeam().getName().equals("Bandits");
+    }
+
+    private static boolean isPrey(LivingEntity other) {
+        return Config.ANIMALIUM_AGAINST_BANDITS.get() && (other.getType().is(BANDITS) || isValarianBandit(other))
+                || Config.ANIMALIUM_AGAINST_PILLAGERS.get() && (other instanceof AbstractIllager || other.getType().is(PILLAGERS));
     }
 }

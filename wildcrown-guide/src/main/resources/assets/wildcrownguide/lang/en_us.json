@@ -1,1 +1,6 @@
-{"item.wildcrownguide.guide":"Wildcrown Guide","item.wildcrownguide.guide.tip":"Everything about the modpack in one book"}
+{
+  "item.wildcrownguide.guide": "Wildcrown Guide",
+  "item.wildcrownguide.guide.tip": "Everything about the modpack in one book",
+  "item.wildcrownguide.peoples": "Peoples of Wildcrown",
+  "item.wildcrownguide.peoples.tip": "Pillagers, bandits, factions, companions, Piglins and Endermen"
+}

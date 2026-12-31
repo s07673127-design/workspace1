@@ -38,13 +38,15 @@ public final class GuideScreen extends Screen {
 
     // Where the reader was; kept until the game is closed.
     @Nullable private static String language;
-    private static String current = "welcome";
-    private static final Set<String> OPEN = new HashSet<>(Set.of("wildcrown"));
+    private static final Map<String, String> CURRENT = new HashMap<>(Map.of("", "welcome", "peoples_", "peoples_welcome"));
+    private static final Set<String> OPEN = new HashSet<>(Set.of("wildcrown", "peoples_start"));
 
     private record Row(@Nullable GuideBook.Section section, @Nullable GuideBook.Page page) {}
 
     private record Line(FormattedCharSequence text, int indent, int color, boolean point) {}
 
+    /** What the names of its text files start with. */
+    private final String name;
     private final InteractionHand hand;
     private GuideBook book = new GuideBook();
     private final List<Row> rows = new ArrayList<>();
@@ -59,18 +61,19 @@ public final class GuideScreen extends Screen {
     private double textScroll;
     private boolean dragging;
 
-    private GuideScreen(InteractionHand hand) {
-        super(Component.translatable("item.wildcrownguide.guide"));
+    private GuideScreen(String name, InteractionHand hand) {
+        super(Component.translatable(name.isEmpty() ? "item.wildcrownguide.guide" : "item.wildcrownguide.peoples"));
+        this.name = name;
         this.hand = hand;
     }
 
-    public static void open(InteractionHand hand, @Nullable String animal) {
-        GuideScreen screen = new GuideScreen(hand);
+    public static void open(String name, InteractionHand hand, @Nullable String animal) {
+        GuideScreen screen = new GuideScreen(name, hand);
         Minecraft minecraft = Minecraft.getInstance();
         if (language == null) {
             language = minecraft.getLanguageManager().getSelected().equals("ru_ru") ? "ru_ru" : "en_us";
         }
-        screen.book = GuideBook.load(language);
+        screen.book = GuideBook.load(name, language);
         if (animal != null) {
             screen.find(animal);
         }
@@ -93,7 +96,7 @@ public final class GuideScreen extends Screen {
             }
         }
         if (best != null) {
-            current = best.id();
+            CURRENT.put(name, best.id());
         }
     }
 
@@ -104,7 +107,7 @@ public final class GuideScreen extends Screen {
         left = (width - bookWidth) / 2;
         top = (height - bookHeight) / 2;
         listWidth = Mth.clamp(bookWidth * 36 / 100, 96, 150);
-        show(current);
+        show(CURRENT.get(name));
         for (int i = 0; i < rows.size(); i++) {
             if (rows.get(i).page == page && page != null) {
                 listScroll = Mth.clamp(i * ROW - listHeight() / 2.0, 0, maxListScroll());
@@ -126,7 +129,7 @@ public final class GuideScreen extends Screen {
             page = book.sections.get(0).pages().get(0);
         }
         if (page != null) {
-            current = page.id();
+            CURRENT.put(name, page.id());
         }
         textScroll = 0;
         layoutText();
@@ -253,7 +256,7 @@ public final class GuideScreen extends Screen {
     }
 
     private void renderList(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, Component.literal("WILDCROWN").withStyle(ChatFormatting.BOLD), left + 10, top + 11, GOLD);
+        graphics.drawString(font, Component.literal(name.isEmpty() ? "WILDCROWN" : russian() ? "НАРОДЫ" : "PEOPLES").withStyle(ChatFormatting.BOLD), left + 10, top + 11, GOLD);
         int x = left + 8;
         graphics.fill(x, listTop() - 3, x + listWidth, listTop() - 2, 0xFFB8862F);
         graphics.enableScissor(x, listTop(), x + listWidth, listTop() + listHeight());
@@ -374,8 +377,8 @@ public final class GuideScreen extends Screen {
         }
         if (overLanguage(x, y)) {
             language = russian() ? "en_us" : "ru_ru";
-            book = GuideBook.load(language);
-            show(current);
+            book = GuideBook.load(name, language);
+            show(CURRENT.get(name));
             click();
             return true;
         }

@@ -31,10 +31,10 @@ final class GuideBook {
 
     final List<Section> sections = new ArrayList<>();
 
-    static GuideBook load(String language) {
+    static GuideBook load(String name, String language) {
         GuideBook book = new GuideBook();
         ResourceManager resources = Minecraft.getInstance().getResourceManager();
-        try (BufferedReader reader = resources.openAsReader(new ResourceLocation(WildcrownGuide.ID, "guide/" + language + ".txt"))) {
+        try (BufferedReader reader = resources.openAsReader(new ResourceLocation(WildcrownGuide.ID, "guide/" + name + language + ".txt"))) {
             for (GuideText.Section section : GuideText.parse(reader.lines().toList())) {
                 List<Page> pages = new ArrayList<>();
                 for (GuideText.Chapter chapter : section.chapters()) {

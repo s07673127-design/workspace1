@@ -31,7 +31,9 @@ public final class WildcrownGuide {
             new ResourceLocation("unearthed_journey", "journey_guide"));
 
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
-    public static final RegistryObject<Item> GUIDE = ITEMS.register("guide", () -> new GuideItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> GUIDE = ITEMS.register("guide", () -> new GuideItem(new Item.Properties().stacksTo(1), ""));
+    /** The second book: pillagers, bandits, factions, companions, Piglins and Endermen. */
+    public static final RegistryObject<Item> PEOPLES = ITEMS.register("peoples", () -> new GuideItem(new Item.Properties().stacksTo(1), "peoples_"));
 
     private static final String PROTOCOL = "1";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -43,6 +45,7 @@ public final class WildcrownGuide {
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 event.accept(GUIDE);
+                event.accept(PEOPLES);
             }
         });
         CHANNEL.registerMessage(0, OpenOriginal.class, OpenOriginal::write, OpenOriginal::read, OpenOriginal::handle,

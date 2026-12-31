@@ -16,9 +16,11 @@ public final class Config {
     public static final ForgeConfigSpec.IntValue BABY_LIVES;
     public static final ForgeConfigSpec.IntValue BABY_GROWS_UP;
     public static final ForgeConfigSpec.BooleanValue ANIMALIUM_AGAINST_BANDITS;
+    public static final ForgeConfigSpec.BooleanValue ANIMALIUM_AGAINST_PILLAGERS;
     public static final ForgeConfigSpec.BooleanValue FEMALE_VOICE;
 
     public static final ForgeConfigSpec.BooleanValue END_ONLY_ENDERMEN;
+    public static final ForgeConfigSpec.BooleanValue END_SAFE_AIR;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> END_ALLOWED;
 
     static {
@@ -32,8 +34,10 @@ public final class Config {
         BABY_LIVES = builder.comment("A baby creeper dies after this many seconds. 0: it lives and grows up.").defineInRange("creepers.babyLivesSeconds", 2, 0, 86400);
         BABY_GROWS_UP = builder.comment("Time until a baby creeper has grown up, in seconds.").defineInRange("creepers.babyGrowsUpSeconds", 1200, 10, 86400);
         ANIMALIUM_AGAINST_BANDITS = builder.comment("Animals of Animalium attack everything in the entity tag wildcrowntweaks:bandits.").define("animalium.attackBandits", true);
+        ANIMALIUM_AGAINST_PILLAGERS = builder.comment("Animals of Animalium attack all illagers and everything in the entity tag wildcrowntweaks:pillagers.").define("animalium.attackPillagers", true);
         FEMALE_VOICE = builder.comment("Women of Minecraft Comes Alive cough with a female voice in KeepItHealthy.").define("voice.female", true);
         END_ONLY_ENDERMEN = builder.comment("In the End no mobs appear but those in the list below.").define("end.onlyEndermenAndDragon", true);
+        END_SAFE_AIR = builder.comment("Thin Air: the air of the End can be breathed.").define("end.safeAir", true);
         END_ALLOWED = builder.comment("Mobs that may appear in the End. Golems and the wither are here because players build them.")
                 .defineListAllowEmpty(List.of("end.allowed"), () -> List.of("minecraft:enderman", "minecraft:ender_dragon",
                         "civilizations:enderman_elder", "enderguardian:guardian_dragon", "minecraft:iron_golem", "minecraft:snow_golem",

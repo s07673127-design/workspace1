@@ -11,6 +11,8 @@ It is needed on the server and on every client.
   Alex's Mobs, all other chapters are written for this guide.
 - Using the book on a creature of Alex's Mobs opens its page.
 - Recipe: book + gold nugget.
+- A second book, **Peoples of Wildcrown** (book + emerald): illagers, It Takes a Pillage, The Pillager Legion, Mischief Illagers, night bandits,
+  Hostile Humans, villagers, Human Companions, Valarian Conquest, Piglins and Endermen. Every player gets it once, also in old worlds.
 
-The text is in `src/main/resources/assets/wildcrownguide/guide/<language>.txt`; `GuideText` describes the format. A resource pack can
+The text is in `src/main/resources/assets/wildcrownguide/guide/<language>.txt` and `guide/peoples_<language>.txt`; `GuideText` describes the format. A resource pack can
 replace it. `./gradlew test` checks that both languages have the same chapters, headings, points and keys.

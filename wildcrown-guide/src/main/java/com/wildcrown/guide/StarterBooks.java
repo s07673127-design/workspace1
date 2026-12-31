@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -24,14 +25,18 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class StarterBooks {
     static final int WATCH_TICKS = 200;
     private static final String DONE = "wildcrownguide:given";
+    private static final String PEOPLES_DONE = "wildcrownguide:peoples_given";
     private static final Map<UUID, Integer> WATCHED = new ConcurrentHashMap<>();
 
     private StarterBooks() {}
 
     @SubscribeEvent
     public static void onJoin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && !persisted(player).getBoolean(DONE)) {
-            WATCHED.put(player.getUUID(), WATCH_TICKS);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            if (!persisted(player).getBoolean(DONE)) {
+                WATCHED.put(player.getUUID(), WATCH_TICKS);
+            }
+            giveOnce(player, PEOPLES_DONE, WildcrownGuide.PEOPLES.get());
         }
     }
 
@@ -52,7 +57,7 @@ public final class StarterBooks {
         removeBooks(player);
         // One tick after joining every listener for the join has run.
         if (left == WATCH_TICKS - 1) {
-            giveGuide(player);
+            giveOnce(player, DONE, WildcrownGuide.GUIDE.get());
         }
         if (left <= 0) {
             WATCHED.remove(player.getUUID());
@@ -61,12 +66,15 @@ public final class StarterBooks {
         }
     }
 
-    static void giveGuide(ServerPlayer player) {
+    static void giveOnce(ServerPlayer player, String done, Item book) {
         CompoundTag data = persisted(player);
-        data.putBoolean(DONE, true);
+        if (data.getBoolean(done)) {
+            return;
+        }
+        data.putBoolean(done, true);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
-        if (!player.getInventory().contains(new ItemStack(WildcrownGuide.GUIDE.get()))) {
-            ItemStack guide = new ItemStack(WildcrownGuide.GUIDE.get());
+        if (!player.getInventory().contains(new ItemStack(book))) {
+            ItemStack guide = new ItemStack(book);
             if (!player.getInventory().add(guide)) {
                 player.drop(guide, false);
             }

@@ -18,14 +18,18 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 public final class GuideItem extends Item {
-    public GuideItem(Properties properties) {
+    private final String book;
+
+    /** @param book what the names of its text files start with, "" for the main guide */
+    public GuideItem(Properties properties, String book) {
         super(properties);
+        this.book = book;
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide) {
-            Client.open(hand, null);
+            Client.open(book, hand, null);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
     }
@@ -33,24 +37,24 @@ public final class GuideItem extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
-        if (type == null || !type.getNamespace().equals("alexsmobs")) {
+        if (!book.isEmpty() || type == null || !type.getNamespace().equals("alexsmobs")) {
             return InteractionResult.PASS;
         }
         if (player.level().isClientSide) {
-            Client.open(hand, type.getPath());
+            Client.open(book, hand, type.getPath());
         }
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("item.wildcrownguide.guide.tip").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(getDescriptionId() + ".tip").withStyle(ChatFormatting.GRAY));
     }
 
     /** Its own class, so that a dedicated server never loads a screen. */
     private static final class Client {
-        static void open(InteractionHand hand, @Nullable String animal) {
-            GuideScreen.open(hand, animal);
+        static void open(String book, InteractionHand hand, @Nullable String animal) {
+            GuideScreen.open(book, hand, animal);
         }
     }
 }

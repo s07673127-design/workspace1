@@ -11,6 +11,7 @@ This book replaces all starter books of the modpack. The chapters are on the lef
 - Journey through time: the temple, portals and ancient beasts.
 - Fishing: rods, bait, treasure and tournaments.
 - Animals: a page about every creature of Alex's Mobs.
+- The second book, Peoples of Wildcrown, is about pillagers, bandits, factions, companions, Piglins and Endermen.
 
 # Good to know
 - The RU / EN button at the top changes the language of the book.
@@ -75,7 +76,7 @@ You cannot get wood or stone by hand. You need flint first.
 - Rain puts out campfires under the open sky.
 
 # Bad air
-- Below height 0 and in the Nether the air is bad. In the End there is none at all.
+- Below height 0 and in the Nether the air is bad. The air of the End is safe to breathe.
 - A respirator (paper, string, charcoal) helps against bad air.
 - An air bladder made of leather refills your air.
 - You can breathe near soul fire.

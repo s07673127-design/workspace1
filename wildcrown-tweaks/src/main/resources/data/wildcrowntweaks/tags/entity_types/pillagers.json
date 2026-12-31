@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "the_pillager_legion_:infantryman_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:veteran_infantryman_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:heavy_infantryman_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:giant_infantryman_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:guard_legion_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:gladuisman_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:gladiators_nether_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:heavy_gladiators_nether_tpl",
+      "required": false
+    },
+    {
+      "id": "the_pillager_legion_:archer_nether_tpl",
+      "required": false
+    }
+  ]
+}
