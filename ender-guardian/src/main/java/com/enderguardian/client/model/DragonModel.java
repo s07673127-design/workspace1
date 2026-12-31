@@ -7,6 +7,8 @@ import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -25,6 +27,8 @@ public final class DragonModel {
     /** Ticks of a beat of the song she dances to. */
     private static final float BEAT = 10.0F;
     private static final float BODY_HEIGHT = 1.9F;
+    /** Height of the chest above the ground, in blocks before scaling. */
+    public static final float CHEST_HEIGHT = 2.0F;
 
     /** The parts that exist once on each side; side is 1 on the right and -1 on the left. */
     private record Side(int side, ModelPart arm, ModelPart forearm, ModelPart hand, ModelPart thigh, ModelPart shin, ModelPart foot, ModelPart wing,
@@ -102,6 +106,42 @@ public final class DragonModel {
             legs(side, pose, air, hover);
             wing(side, pose, air, beat);
             face(side, pose);
+        }
+    }
+
+    /** Limp. Turns are relative to the torso: 0 torso, 1 head, 2 and 3 arms, 4 and 5 wings, 6 and 7 hind legs (left first), 8 neck, 9 tail. */
+    public void corpse(Quaternionf[] turns) {
+        parts.forEach(ModelPart::resetPose);
+        bodyPitch = 0.0F;
+        bodyRoll = 0.0F;
+        bodyRise = 0.0F;
+        bend(turns[8], 0.0F, neck[0], neck[1], neck[2]);
+        Quaternionf nod = new Quaternionf(turns[8]).conjugate().mul(turns[1]);
+        bend(nod, 0.0F, neck[3], neck[4], neck[5], head);
+        bend(turns[9], 0.0F, tail[0], tail[1], tail[2]);
+        jaw.xRot = 0.30F;
+        for (Side side : sides) {
+            int left = side.side < 0 ? 0 : 1;
+            bend(turns[2 + left], 0.75F, side.arm);
+            side.forearm.xRot = -2.25F;
+            side.hand.xRot = 1.45F;
+            bend(turns[6 + left], -1.05F, side.thigh);
+            side.shin.xRot = 1.05F;
+            bend(turns[4 + left], 0.0F, side.wing);
+            // Where the shoulder hangs down, the outer wing lies flat on the ground.
+            side.wingMid.zRot = -side.wing.zRot * 0.95F;
+            side.wingTip.zRot = side.side * 0.03F;
+            side.lid.yScale = 3.6F;
+        }
+    }
+
+    /** Spreads a turn over a chain of parts. */
+    private static void bend(Quaternionf turn, float rest, ModelPart... chain) {
+        Vector3f angles = new Quaternionf().slerp(turn, 1.0F / chain.length).rotateX(rest).getEulerAnglesZYX(new Vector3f());
+        for (ModelPart part : chain) {
+            part.xRot = angles.x;
+            part.yRot = angles.y;
+            part.zRot = angles.z;
         }
     }
 

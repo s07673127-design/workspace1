@@ -1,4 +1,4 @@
-# Ender Guardian 1.3.1
+# Ender Guardian 1.3.2
 
 Minecraft 1.20.1, Forge 47.4 or newer. The Ender Dragon becomes a character with a voice, trust, quests, protection, a rescue
 from the void and healing.
@@ -56,3 +56,5 @@ Times can be changed in `serverconfig/enderguardian-server.toml` (`playPause`, `
 ## Tests
 
 `./gradlew test` checks texts, recordings, quests and dialogue. `./gradlew runGameTestServer` checks the rules on a server.
+
+With the mod Ragdollified the dead boss falls to the ground and lies there with her own body.

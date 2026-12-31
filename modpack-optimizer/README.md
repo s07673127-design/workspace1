@@ -14,6 +14,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Tan's Huge Trees | the world could freeze for ever while its tree pack was installed; on Linux and macOS the pack was deleted right after the download | opens the lock; keeps the download |
 | Cinematic Interactions | sitting down at a campfire in leggings or boots from a mod (Epic Knights, Hybrid Aquatic, ...) crashed the game | gives the armour texture its right name; leaves out armour that has no such texture |
 | Cinematic Interactions + Blur | the whole scene was blurred | keeps scenes sharp |
+| Ragdollified | dead zombies, skeletons, illagers and witches lost the model and skin of their resource pack; mobs of GeckoLib and of other mods became somebody else | the body keeps the model and skin it had in life |
 | Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
 | Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still |
 | Thin Air | checked the air of every creature each tick | every 5 ticks while standing still |

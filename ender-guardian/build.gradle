@@ -16,6 +16,8 @@ java {
 }
 
 sourceSets {
+    // Tiny signatures of the ragdoll mod, compile time only; never part of the released JAR.
+    stubs {}
     // In-game tests; never part of the released JAR.
     gametest {
         compileClasspath += main.output + main.compileClasspath
@@ -61,8 +63,14 @@ repositories {
     mavenCentral()
 }
 
+configurations {
+    stubsCompileOnly.extendsFrom minecraft
+}
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    compileOnly sourceSets.stubs.output
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

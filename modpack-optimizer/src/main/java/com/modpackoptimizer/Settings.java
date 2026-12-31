@@ -38,6 +38,7 @@ public final class Settings {
     public static final boolean TREES_LOCK = flag("tansHugeTrees.lock", "Tan's Huge Trees: the world no longer freezes for ever while its tree pack is being installed.");
     public static final boolean CINEMATIC_ARMOR = flag("cinematicInteractions.armor", "Cinematic Interactions: sitting down at a campfire no longer crashes the game in armour from a mod.");
     public static final boolean CINEMATIC_BLUR = flag("cinematicInteractions.sharp", "Cinematic Interactions with Blur: the scene at a campfire or another station stays sharp.");
+    public static final boolean RAGDOLL_MODELS = flag("ragdollified.models", "Ragdollified: dead zombies, skeletons, illagers and witches keep the model and the skin they had in life, also from a resource pack or GeckoLib.");
     public static final boolean TAN_FILL = flag("toughAsNails.areaFill", "Tough As Nails: look at each block around the player once per check.");
     public static final int TAN_TICKS = number("toughAsNails.checkTicks", 10, 1, 40, "Ticks between two temperature checks of a player who stands still. 1 = every tick, as without this mod.");
     public static final int THIN_AIR_TICKS = number("thinAir.checkTicks", 5, 1, 20, "Thin Air: ticks between two air quality checks of a creature that stands still. 1 = every tick.");

@@ -15,6 +15,8 @@ Zombie villagers and wither skeletons keep their look, because players have to r
 - [Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures) shows the random skins. Without it every mob has one skin.
 - [Entity Model Features](https://modrinth.com/mod/entity-model-features) shows full arms and legs for archers, coats and scarves with depth, and
   bandits that do not hold their arms forward.
+- [Blood N' Particles](https://www.curseforge.com/minecraft/mc-mods/blood-n-particles): dead archers and snow bandits leave blood, not the bones of a skeleton.
+- Ragdollified: use it with Modpack Optimizer 1.2.0 or newer, otherwise dead archers are thin and wear another skin.
 - Better Mob Combat 1.3.0 needs Better Combat **1.8.6** (or another 1.8 version). With 1.9.0 no mob shows its attack animation, with or without this pack.
 
 `tools/` contains the generators: `generate_skins.py`, `generate_texts.py`, `generate_sounds.py`, `build.py`.

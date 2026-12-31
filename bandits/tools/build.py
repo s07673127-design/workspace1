@@ -3,7 +3,7 @@
 import zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-target = root.parent / "dist/bandits-1.20.1-1.1.0.zip"
+target = root.parent / "dist/bandits-1.20.1-1.2.0.zip"
 with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for f in sorted((root / "pack").rglob("*")):
         if f.is_file():

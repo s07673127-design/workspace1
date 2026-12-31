@@ -15,6 +15,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
 
     private static final Fix DISK = new Fix(null, Settings.DISK_FEATURES);
     private static final Fix SUBTLE = new Fix("subtle_effects", Settings.SUBTLE_EFFECTS);
+    private static final Fix RAGDOLL = new Fix("ragdollified", Settings.RAGDOLL_MODELS);
     private static final Map<String, Fix> FIXES = Map.ofEntries(
             Map.entry("AllOfPredicateMixin", DISK),
             Map.entry("AnyOfPredicateMixin", DISK),
@@ -36,6 +37,8 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("SubtleBiomeMixin", SUBTLE),
             Map.entry("SubtleFireflyMixin", SUBTLE),
             Map.entry("CinematicArmorMixin", new Fix("cinematic", Settings.CINEMATIC_ARMOR)),
+            Map.entry("RagdollMixin", RAGDOLL),
+            Map.entry("RagdollSnapshotMixin", RAGDOLL),
             Map.entry("BlurSceneMixin", new Fix("blur", Settings.CINEMATIC_BLUR && !version("cinematic").isEmpty())),
             Map.entry("AmbientSoundsMixin", new Fix("ambientsounds", Settings.AMBIENT_MILLIS > 0)));
     private static final Set<String> ACTIVE = new TreeSet<>();

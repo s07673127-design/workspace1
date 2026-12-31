@@ -26,6 +26,8 @@
     "AmbientSoundsMixin",
     "BlurSceneMixin",
     "CinematicArmorMixin",
+    "RagdollMixin",
+    "RagdollSnapshotMixin",
     "SoftImprintsMixin",
     "SubtleBiomeMixin",
     "SubtleFireflyMixin"

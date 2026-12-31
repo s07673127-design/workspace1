@@ -4,6 +4,6 @@
   "package": "com.enderguardian.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": ["EndDragonFightMixin"],
-  "client": ["PlayerModelMixin"],
+  "client": ["PlayerModelMixin", "RagdollRendererMixin", "RagdollTypeMixin", "RagdollBodyMixin"],
   "injectors": { "defaultRequire": 1 }
 }
