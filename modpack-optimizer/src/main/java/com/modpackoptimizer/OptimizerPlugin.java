@@ -42,6 +42,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("ThinAirScanMixin", new Fix("thinair", Settings.THIN_AIR_SCAN)),
             Map.entry("EntitySelectorMixin", new Fix(null, Settings.SELECTORS)),
             Map.entry("SubtleBlocksMixin", new Fix("subtle_effects", Settings.SUBTLE_BLOCKS)),
+            Map.entry("WindowObserverMixin", new Fix("dynamic_fps", Settings.PICTURE)),
             Map.entry("SubtleGeyserMixin", new Fix("subtle_effects", Settings.SUBTLE_BLOCKS)),
             Map.entry("SoftImprintsMixin", new Fix("softimprints", Settings.SOFT_IMPRINTS)),
             Map.entry("SubtleBiomeMixin", SUBTLE),

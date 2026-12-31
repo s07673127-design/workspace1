@@ -3,6 +3,7 @@ package com.realisticlife.life;
 import com.realisticlife.RealisticLife;
 import com.realisticlife.clothing.ClothingItem;
 import com.realisticlife.clothing.ClothingType;
+import com.realisticlife.compat.CuriosCompat;
 import com.realisticlife.compat.McaCompat;
 import com.realisticlife.compat.TanCompat;
 import com.realisticlife.config.CommonConfig;
@@ -42,8 +43,8 @@ public final class LifeEvents {
 
     @SubscribeEvent
     public static void onAttach(AttachCapabilitiesEvent<Entity> event) {
-        if (event.getObject() instanceof Player) {
-            event.addCapability(RealisticLife.id("life"), new PlayerLifeProvider());
+        if (event.getObject() instanceof Player player) {
+            event.addCapability(RealisticLife.id("life"), new PlayerLifeProvider(player));
         }
     }
 
@@ -60,6 +61,8 @@ public final class LifeEvents {
         if (player.tickCount % 20 == 0) {
             life.setCharacter(McaCompat.isFemale(player), McaCompat.isAdult(player));
             returnUnavailableClothing(player, life);
+            CuriosCompat.updateSlots(player, life);
+            life.moveIntoCurios().forEach(stack -> give(player, stack));
             for (ToiletNeed need : ToiletNeed.values()) {
                 warn(player, life, need);
             }
@@ -146,24 +149,27 @@ public final class LifeEvents {
             ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
             if (stack.getItem() instanceof ClothingItem item && !item.fits(life)) {
                 life.clothing().setStackInSlot(type.ordinal(), ItemStack.EMPTY);
-                if (!player.getInventory().add(stack)) {
-                    player.drop(stack, false);
-                }
+                give(player, stack);
             }
+        }
+    }
+
+    private static void give(ServerPlayer player, ItemStack stack) {
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
         }
     }
 
     // ---- death, dimensions and synchronisation ---------------------------------------------------------------------
 
+    /** What is in the slots of Curios is dropped or kept by Curios. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onDrops(LivingDropsEvent event) {
         if (event.getEntity() instanceof ServerPlayer player
                 && !player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
             PlayerLife life = PlayerLife.get(player);
-            for (int slot = 0; life != null && slot < life.clothing().getSlots(); slot++) {
-                ItemStack stack = life.clothing().getStackInSlot(slot);
-                if (!stack.isEmpty()) {
-                    life.clothing().setStackInSlot(slot, ItemStack.EMPTY);
+            if (life != null) {
+                for (ItemStack stack : life.takeOwnClothing()) {
                     ItemEntity item = new ItemEntity(player.level(), player.getX(), player.getY() + 0.5, player.getZ(), stack);
                     item.setDefaultPickUpDelay();
                     event.getDrops().add(item);

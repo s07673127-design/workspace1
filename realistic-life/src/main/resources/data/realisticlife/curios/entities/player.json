@@ -1,0 +1,11 @@
+{
+  "entities": [
+    "player"
+  ],
+  "slots": [
+    "realisticlife_shirt",
+    "realisticlife_trousers",
+    "realisticlife_bra",
+    "realisticlife_underwear"
+  ]
+}

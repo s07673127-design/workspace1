@@ -73,6 +73,11 @@ repositories {
         metadataSources { artifact() }
         content { includeGroup 'net.conczin.mca' }
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
@@ -80,6 +85,11 @@ dependencies {
 
     implementation fg.deobf("net.conczin.mca:minecraft-comes-alive:${mca_version}")
     implementation fg.deobf("com.github.glitchfiend:ToughAsNails:${tan_version}")
+    // Optional in the game. -PwithoutCurios tests the mod alone.
+    compileOnly fg.deobf("maven.modrinth:curios:${curios_version}")
+    if (!project.hasProperty('withoutCurios')) {
+        runtimeOnly fg.deobf("maven.modrinth:curios:${curios_version}")
+    }
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

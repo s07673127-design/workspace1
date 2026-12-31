@@ -29,6 +29,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | all background work | took the processor away from the picture on computers with few cores | gets a lower priority (Windows; Java ignores it on Linux) |
 | Soft Imprints | drew the hidden body for footprints each frame | once per tick |
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
+| Dynamic FPS, Windows | after a long freeze the picture could stand still while the game went on | asks the window itself twice a second whether it is in use; Windows shows no snapshot in place of the frozen game and refreshes the window afterwards |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
 
 The land of UltraTerraForged is the same with the first three and with the climate; `streamReads` can move Streams

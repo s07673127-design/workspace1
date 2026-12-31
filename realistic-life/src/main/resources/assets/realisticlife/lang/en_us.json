@@ -43,5 +43,9 @@
   "tooltip.realisticlife.stage.5": "Completely dirty",
   "tooltip.realisticlife.urination": "Urination: %s / %s",
   "tooltip.realisticlife.defecation": "Defecation: %s / %s",
-  "tooltip.realisticlife.wash": "Wash in water, a cauldron or a washing tub"
+  "tooltip.realisticlife.wash": "Wash in water, a cauldron or a washing tub",
+  "curios.identifier.realisticlife_shirt": "Shirt",
+  "curios.identifier.realisticlife_trousers": "Trousers",
+  "curios.identifier.realisticlife_bra": "Bra",
+  "curios.identifier.realisticlife_underwear": "Underwear"
 }

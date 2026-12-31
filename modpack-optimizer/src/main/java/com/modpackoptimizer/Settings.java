@@ -30,6 +30,7 @@ public final class Settings {
     private static final String WEAK_PC = word("weakPc.profile", "auto", "Lighter game settings for a weak computer (4 threads or fewer, or 8 GB of memory), written once. auto, always, off, or done once written: change to always to write them again.");
     private static final String WEAK_PC_MORE = word("weakPc.effects", "auto", "The same for effects (moving grass near the player only, less rain, simpler echo and hand-held light), written once by version 1.4.0. auto, always, off, or done.");
     public static final boolean THREAD_ORDER = flag("threads.pictureFirst", "Processor: the picture goes before work in the background (new land, streams, maps).");
+    public static final boolean PICTURE = flag("window.pictureAfterFreeze", "Window: the picture no longer stands still after a freeze while the game goes on (Dynamic FPS, Windows).");
     public static final int SPARE_MEMORY = number("memory.sparePercent", 30, 10, 70, "Memory: how much of Java's memory may stay empty before the rest goes back to the system. 70 = as without this mod.");
     public static final boolean DISK_FEATURES = flag("worldgen.diskFeatures", "World generation: test each block of a clay/sand/grass patch once instead of dozens of times.");
     public static final int UTF_SHARED_CHUNKS = number("ultraTerraForged.sharedChunks", 1024, 0, 8192, "UltraTerraForged: chunks of terrain kept so that neighbouring tiles need not work them out again; 1024 take about 40 MB. 0 = off.");

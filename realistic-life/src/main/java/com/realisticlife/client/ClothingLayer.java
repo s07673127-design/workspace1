@@ -118,7 +118,7 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     }
 
     private static boolean isWorn(PlayerLife life, ClothingType type, String texture) {
-        return life.clothing().getStackInSlot(type.ordinal()).getItem() instanceof ClothingItem item
+        return life.visibleClothing(type).getItem() instanceof ClothingItem item
                 && item.texture().equals(texture);
     }
 
@@ -133,7 +133,7 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     }
 
     private void draw(AbstractClientPlayer player, PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
+        ItemStack stack = life.visibleClothing(type);
         if (stack.getItem() instanceof ClothingItem item) {
             String name = item.texture();
             if (hasFemaleCut(life) && (name.equals("shirt") || name.equals("underwear"))) {

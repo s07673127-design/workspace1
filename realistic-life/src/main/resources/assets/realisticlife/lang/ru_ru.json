@@ -43,5 +43,9 @@
   "tooltip.realisticlife.stage.5": "Полностью грязное",
   "tooltip.realisticlife.urination": "Малая нужда: %s / %s",
   "tooltip.realisticlife.defecation": "Большая нужда: %s / %s",
-  "tooltip.realisticlife.wash": "Постирайте в воде, котле или корыте"
+  "tooltip.realisticlife.wash": "Постирайте в воде, котле или корыте",
+  "curios.identifier.realisticlife_shirt": "Рубашка",
+  "curios.identifier.realisticlife_trousers": "Штаны",
+  "curios.identifier.realisticlife_bra": "Бра",
+  "curios.identifier.realisticlife_underwear": "Бельё"
 }

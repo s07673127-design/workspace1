@@ -425,7 +425,7 @@ public final class RealisticLifeGameTests {
 
     // ---- helpers ---------------------------------------------------------------------------------------------------
 
-    private static ServerPlayer player(GameTestHelper helper) {
+    static ServerPlayer player(GameTestHelper helper) {
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
                 new GameProfile(UUID.randomUUID(), "test-player"));
         Connection connection = new Connection(PacketFlow.SERVERBOUND);

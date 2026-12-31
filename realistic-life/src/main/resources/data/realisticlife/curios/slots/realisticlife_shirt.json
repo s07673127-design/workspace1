@@ -1,0 +1,7 @@
+{
+  "order": 300,
+  "icon": "realisticlife:slot/empty_shirt_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

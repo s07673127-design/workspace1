@@ -1,0 +1,7 @@
+{
+  "order": 330,
+  "icon": "realisticlife:slot/empty_underwear_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "order": 320,
+  "icon": "realisticlife:slot/empty_bra_slot",
+  "validators": [
+    "curios:tag"
+  ],
+  "size": 0
+}

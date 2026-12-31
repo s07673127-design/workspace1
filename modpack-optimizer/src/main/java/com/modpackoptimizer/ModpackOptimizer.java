@@ -1,6 +1,7 @@
 package com.modpackoptimizer;
 
 import com.modpackoptimizer.fix.InstantDeath;
+import com.modpackoptimizer.fix.PictureAfterFreeze;
 import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
 import com.modpackoptimizer.fix.ThreadOrder;
@@ -11,6 +12,7 @@ import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,6 +36,9 @@ public final class ModpackOptimizer {
                 }
             });
         }
+        if (Settings.PICTURE && FMLEnvironment.dist.isClient()) {
+            Client.keepPicture();
+        }
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             // most classes are only loaded, and fixed, once a world runs
@@ -41,5 +46,12 @@ public final class ModpackOptimizer {
                 LOG.info("Active fixes: {}", OptimizerPlugin.active());
             }
         });
+    }
+
+    /** Apart, so that a server never loads it. */
+    private static final class Client {
+        private static void keepPicture() {
+            MinecraftForge.EVENT_BUS.addListener(new PictureAfterFreeze()::onTick);
+        }
     }
 }

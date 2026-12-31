@@ -40,7 +40,8 @@
     "SubtleBiomeMixin",
     "SubtleFireflyMixin",
     "SubtleBlocksMixin",
-    "SubtleGeyserMixin"
+    "SubtleGeyserMixin",
+    "WindowObserverMixin"
   ],
   "injectors": {
     "defaultRequire": 0

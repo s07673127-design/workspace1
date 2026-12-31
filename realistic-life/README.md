@@ -12,7 +12,7 @@ GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.4.0.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.5.0.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
@@ -20,6 +20,8 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
 * **G** opens the menu with both needs and three positions; G, jump or sneak cancels a running interaction. So do damage,
   death, being moved and changing dimension.
 * **O**, or the button above the inventory, opens the four clothing slots. Right click puts clothing on as well.
+* With Curios installed the same slots are also in its list beside the inventory: shirt, trousers, underwear and, for adult
+  female characters, bra. The little button beside a slot hides the piece; the linen base layer stays. Curios is optional.
 * While urinating, male characters aim the stream with the mouse: look up for further (at most two blocks, `streamRange` in
   the config), down for closer. The left and right movement keys turn the body. For everybody else the result is directly
   in front of the feet. Everybody sees the same stream, and it wets the place where it ends.
