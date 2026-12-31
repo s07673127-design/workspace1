@@ -30,6 +30,7 @@ kn=bricks(200,20,(140,140,142),(14,14,16)); kh=bricks(200,20,(190,160,100),(250,
 for y,im in ((0,off),(20,off),(40,kn),(60,kh)): sl.paste(im,(0,y*2))
 sl.save(G+'slider.png')
 bg=bricks(16,16,(84,84,88),(40,40,42),2); bg=bg.resize((32,32)); bg.convert('RGB').save(G+'options_background.png')
-os.makedirs(out+'/assets/minecraft/texts',exist_ok=True)
-json.dump({"pack":{"pack_format":15,"description":"\u00a76Medieval World Menu\u00a7r\n\u00a77Views from the modpack"}},open(out+'/pack.mcmeta','w'))
+json.dump({"pack":{"pack_format":15,"description":"\u00a76Wildcrown Menu\u00a7r\n\u00a77Views from the modpack"}},open(out+'/pack.mcmeta','w'))
 Image.open(f'{src}/pano_0.png').convert('RGB').resize((256,256),Image.LANCZOS).save(out+'/pack.png')
+
+# the pack's name: python3 logo.py <Almendra-Bold.ttf> <out dir>

@@ -24,6 +24,8 @@
   ],
   "client": [
     "AmbientSoundsMixin",
+    "BlurSceneMixin",
+    "CinematicArmorMixin",
     "SoftImprintsMixin",
     "SubtleBiomeMixin",
     "SubtleFireflyMixin"

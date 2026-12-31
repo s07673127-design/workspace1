@@ -35,6 +35,8 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("SoftImprintsMixin", new Fix("softimprints", Settings.SOFT_IMPRINTS)),
             Map.entry("SubtleBiomeMixin", SUBTLE),
             Map.entry("SubtleFireflyMixin", SUBTLE),
+            Map.entry("CinematicArmorMixin", new Fix("cinematic", Settings.CINEMATIC_ARMOR)),
+            Map.entry("BlurSceneMixin", new Fix("blur", Settings.CINEMATIC_BLUR && !version("cinematic").isEmpty())),
             Map.entry("AmbientSoundsMixin", new Fix("ambientsounds", Settings.AMBIENT_MILLIS > 0)));
     private static final Set<String> ACTIVE = new TreeSet<>();
 

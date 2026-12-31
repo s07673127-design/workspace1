@@ -12,6 +12,8 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | UltraTerraForged + Streams Reflowing | planning streams made whole terrain tiles far around | uses UltraTerraForged's own quick look for these reads |
 | Minecraft / WWOO / other datapacks | each clay, sand or grass patch asked for the same blocks dozens of times | asks once |
 | Tan's Huge Trees | the world could freeze for ever while its tree pack was installed; on Linux and macOS the pack was deleted right after the download | opens the lock; keeps the download |
+| Cinematic Interactions | sitting down at a campfire in leggings or boots from a mod (Epic Knights, Hybrid Aquatic, ...) crashed the game | gives the armour texture its right name; leaves out armour that has no such texture |
+| Cinematic Interactions + Blur | the whole scene was blurred | keeps scenes sharp |
 | Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
 | Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still |
 | Thin Air | checked the air of every creature each tick | every 5 ticks while standing still |
