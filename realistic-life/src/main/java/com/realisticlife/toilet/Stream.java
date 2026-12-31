@@ -37,9 +37,9 @@ public record Stream(List<Vec3> points, @Nullable BlockHitResult hit) {
                                double range, float scale) {
         Vec3 forward = Vec3.directionFromRotation(0.0F, yaw);
         double distance = distance(aims, pitch, range);
-        double height = Math.max(0.22, 0.74 - pose.drop(ToiletNeed.URINATION)) * scale;
+        double height = Math.max(0.22, 0.74 - pose.drop()) * scale;
         double start = Math.min(distance * 0.6, (pose == ToiletPose.SQUATTING ? 0.02 : 0.16) * scale);
-        double rise = 0.3 * distance + (pose == ToiletPose.SITTING ? 0.45 : 0.1);
+        double rise = 0.3 * distance + 0.1;
 
         List<Vec3> points = new ArrayList<>(STEPS + 2);
         Vec3 last = feet.add(0.0, height, 0.0);

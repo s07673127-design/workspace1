@@ -8,12 +8,12 @@ public enum ToiletPose {
     SQUATTING;
 
     /** How far the whole figure sinks, in blocks. */
-    public float drop(ToiletNeed need) {
+    public float drop() {
         return switch (this) {
             case STANDING -> 0.0F;
-            // On the ground, or on the heels with some space below.
-            case SITTING -> need == ToiletNeed.URINATION ? 0.58F : 0.36F;
-            case SQUATTING -> 0.34F;
+            // On a low stool, or on the heels with some space below.
+            case SITTING -> 0.38F;
+            case SQUATTING -> 0.42F;
         };
     }
 

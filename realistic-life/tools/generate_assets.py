@@ -218,30 +218,57 @@ def trousers():
 
 
 def underpants():
-    """Knee-long braies with a drawstring."""
+    """Black knee-long braies with a drawstring."""
     s = canvas(64)
-    cloth(s, BODY, 9, 12, FLAX, 11, tone=2.9)
-    ring(s, BODY, 9, 10, HIDE[3], 12)
-    front(s, BODY, [(3, 10), (4, 10), (3, 11)], HIDE[1])
+    cloth(s, BODY, 9, 12, COAL, 11, tone=1.6, folds=0.15)
+    ring(s, BODY, 9, 10, COAL[0], 12)
+    front(s, BODY, [(3, 10), (4, 10), (3, 11)], COAL[4])
     for box in LEGS:
-        lid(s, box, FLAX)
-        cloth(s, box, 0, 7, FLAX, 13, tone=2.9)
-        ring(s, box, 6, 7, HIDE[3], 14)
+        lid(s, box, COAL, tone=1.4)
+        cloth(s, box, 0, 7, COAL, 13, tone=1.6, folds=0.15)
+        ring(s, box, 6, 7, COAL[0], 14)
+    return s
+
+
+def underpants_female():
+    """Black, with a jagged upper edge and short legs. Closed all around the hips."""
+    s = canvas(64)
+    cloth(s, BODY, 9, 12, COAL, 11, tone=1.6, folds=0.15)
+    u, v, w, h, d = BODY
+    for x in range(2 * (w + d)):                                   # points of the upper edge
+        if x % 4 in (1, 2):
+            s[v + d + 9, u + x] = 0
+        else:
+            s[v + d + 9, u + x] = (*COAL[0], 255)
+    lid(s, BODY, COAL, 1, True, 1.4)
+    for box in LEGS:
+        lid(s, box, COAL, tone=1.4)
+        cloth(s, box, 0, 3, COAL, 13, tone=1.6, folds=0.15)
+        ring(s, box, 2, 3, COAL[0], 14)
     return s
 
 
 def bra():
-    """A closed dark bodice with broad straps and lacing below."""
+    """A closed black top that ends above the belly in points, held by a collar with a golden pendant."""
     s = canvas(64)
-    cloth(s, BODY, 1, 8, COAL, 21, tone=2.3, folds=0.15)
-    ring(s, BODY, 7, 8, COAL[0], 23)
-    front(s, BODY, [(x, 1) for x in range(8)], COAL[3])
-    front(s, BODY, [(3, 6), (4, 7)], FLAX[2])
+    cloth(s, BODY, 1, 8, COAL, 21, tone=1.7, folds=0.12)
     u, v, w, h, d = BODY
-    for x in (1, 2, 5, 6):
-        s[v:v + d, u + d + x] = (*COAL[2], 255)
-        s[v + d, u + d + x] = s[v + d, u + 2 * d + w + x] = (*COAL[2], 255)
-    return contour(s, BODY)
+    front(s, BODY, [(x, 1) for x in range(8)], COAL[2])
+    for x in range(2 * (w + d)):                                   # points of the lower edge
+        if x % 4 in (1, 2):
+            s[v + d + 7, u + x] = 0
+            s[v + d + 6, u + x, :3] = COAL[0]
+        else:
+            s[v + d + 7, u + x, :3] = COAL[0]
+    s[v + 1:v + d, u + d + 2] = s[v + 1:v + d, u + d + 5] = (*COAL[1], 255)  # collar on the shoulders
+    front(s, BODY, [(2, 0), (5, 0)], COAL[1])
+    front(s, BODY, [(3, 0), (4, 0)], COAL[0])
+    s = contour(s, BODY)
+    front(s, BODY, [(3, 1)], BRASS[4])
+    front(s, BODY, [(4, 1)], BRASS[3])
+    for x in (2, 5):
+        s[v + d, u + 2 * d + w + x] = (*COAL[1], 255)
+    return s
 
 
 def bikini_top():
@@ -325,16 +352,16 @@ ICONS = {
         "................",
         "................",
         "................",
-        "..000000000000..",
-        "..0DDDCCCCCBB0..",
-        "..04433A333220..",
-        "..044333A33220..",
-        "..044332233220..",
-        "..044330033220..",
-        "..04330..03220..",
-        "..04330..03220..",
-        "..0DDC0..0CBB0..",
-        "..00000..00000..",
+        "..55..5555..55..",
+        "..555555555555..",
+        "..587777766665..",
+        "..588777766665..",
+        "..587776666655..",
+        "..587765566655..",
+        "..57765..56655..",
+        "..57765..56655..",
+        "..56665..55555..",
+        "..55555..55555..",
         "................",
         "................",
         "................",
@@ -342,18 +369,18 @@ ICONS = {
     "medieval_bra": [
         "................",
         "................",
-        "...555....555...",
-        "...585....575...",
-        "...5875..5765...",
-        "..558877776655..",
-        "..598877776665..",
-        "..598876776665..",
-        "..578776766655..",
-        "..566666655555..",
-        "..587774766655..",
-        "..587647666655..",
-        "..566666665555..",
+        ".....555555.....",
+        ".....5.yy.5.....",
+        "....55.YY.55....",
         "..555555555555..",
+        "..587776667765..",
+        "..588777667765..",
+        "..587776666665..",
+        "..577766666655..",
+        "..566666666555..",
+        "..555555555555..",
+        "..55..5555..55..",
+        "................",
         "................",
         "................",
     ],
@@ -417,10 +444,20 @@ def bucket():
 
 def textures():
     worn = {"shirt": shirt(), "trousers": trousers(), "underwear": underpants(), "bra": bra(), "shirt_female": shirt_female(),
-            "bikini_top": bikini_top(), "bikini_bottom": bikini_bottom()}
+            "bikini_top": bikini_top(), "bikini_bottom": bikini_bottom(), "underwear_female": underpants_female()}
     items = {"shirt": "medieval_shirt", "trousers": "medieval_trousers", "underwear": "medieval_underpants", "bra": "medieval_bra"}
     save("clothing/undergarment", undergarment())
-    save("clothing/undergarment_female", contour(undergarment(), BODY))
+    linen = contour(undergarment(), BODY)
+    save("clothing/undergarment_female", linen)
+    top, bottom = linen.copy(), linen.copy()
+    top[20 + 10:32, 16:40] = 0                                      # belt and below
+    top[16:20, 28:36] = 0
+    for u, v, w, h, d in LEGS:
+        top[v:v + d + h, u:u + 2 * (w + d)] = 0
+    bottom[20:20 + 9, 16:40] = 0                                   # above the belt
+    bottom[16:20, 20:28] = 0
+    save("clothing/undergarment_female_top", top)
+    save("clothing/undergarment_female_bottom", bottom)
     for i, (kind, img) in enumerate(worn.items()):
         for stage in range(1, 6):
             save(f"clothing/{kind}_{stage}", dirt(img, stage, 10 + i))

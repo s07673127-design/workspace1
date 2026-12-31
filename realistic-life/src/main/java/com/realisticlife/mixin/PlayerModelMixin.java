@@ -1,7 +1,10 @@
 package com.realisticlife.mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.realisticlife.client.Joints;
 import com.realisticlife.client.ToiletAnimation;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,5 +23,12 @@ public abstract class PlayerModelMixin {
     private void realisticlife$toiletPose(LivingEntity entity, float limbSwing, float limbSwingAmount, float age,
                                           float headYaw, float headPitch, CallbackInfo info) {
         ToiletAnimation.apply((PlayerModel<?>) (Object) this, entity, age);
+    }
+
+    @Inject(method = {"translateToHand(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+            "m_6002_(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V"}, at = @At("TAIL"), remap = false)
+    private void realisticlife$bentHand(HumanoidArm side, PoseStack pose, CallbackInfo info) {
+        PlayerModel<?> model = (PlayerModel<?>) (Object) this;
+        Joints.followLower(side == HumanoidArm.RIGHT ? model.rightArm : model.leftArm, pose);
     }
 }

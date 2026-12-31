@@ -12,7 +12,7 @@ GeckoLib is not needed.
 
 ## Installation
 
-Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.3.1.jar`) into the `mods` folder
+Put the three JAR files (Minecraft Comes Alive, Tough As Nails, `realisticlife-1.20.1-1.4.0.jar`) into the `mods` folder
 of a Forge 1.20.1 profile, on the server as well as on every client.
 
 ## Playing
@@ -28,6 +28,9 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
   water. Sources placed with such a bucket stay forever.
 * Solid ground: a puddle that dries up, or a pile of up to five layers. A full pile, water, lava and unsuitable places
   give an item instead. Existing blocks are never replaced.
+* The medieval bra and underpants are black. Adult female characters wear them as a fitted top and shorts; whatever one of
+  the two does not cover keeps the linen base layer. Everybody else gets the knee-long cut over the linen.
+* The toilet poses bend knees and elbows; armour and clothing bend with them.
 * Bikini top and bottom are a second set of underwear for adult female characters, worn over the linen base layer.
 * The collected waste item can be placed again; on an existing pile it adds a layer, up to five.
 * Adult female characters wear a closed, fitted cut of the shirt that follows the body shape set in MCA.

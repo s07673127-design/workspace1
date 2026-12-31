@@ -37,6 +37,10 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     private static final ResourceLocation UNDERGARMENT = RealisticLife.id("textures/clothing/undergarment.png");
     private static final ResourceLocation UNDERGARMENT_FEMALE =
             RealisticLife.id("textures/clothing/undergarment_female.png");
+    /** The upper or lower half alone, below the fitted underwear of adult female characters that replaces the other. */
+    private static final ResourceLocation UNDERGARMENT_TOP = RealisticLife.id("textures/clothing/undergarment_female_top.png");
+    private static final ResourceLocation UNDERGARMENT_BOTTOM =
+            RealisticLife.id("textures/clothing/undergarment_female_bottom.png");
     /** Worn textures by name, one for each stage of dirt. */
     private static final Map<String, ResourceLocation[]> TEXTURES = new HashMap<>();
 
@@ -81,7 +85,10 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         }
         villager = MCAClient.useVillagerRenderer(player.getUUID());
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
-        draw(undergarment, hasFemaleCut(life) ? UNDERGARMENT_FEMALE : UNDERGARMENT, pose, buffers, light, overlay, false, false);
+        ResourceLocation linen = undergarment(life);
+        if (linen != null) {
+            draw(undergarment, linen, pose, buffers, light, overlay, false, false);
+        }
         draw(player, life, ClothingType.UNDERWEAR, pose, buffers, light, overlay);
         if (life.isFemale()) {
             draw(player, life, ClothingType.BRA, pose, buffers, light, overlay);
@@ -100,6 +107,21 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         })[stage];
     }
 
+    /** The linen stays wherever nothing else covers the body; null if the bra and the underwear cover it all. */
+    private static ResourceLocation undergarment(PlayerLife life) {
+        if (!hasFemaleCut(life)) {
+            return UNDERGARMENT;
+        }
+        boolean top = isWorn(life, ClothingType.BRA, "bra");
+        boolean bottom = isWorn(life, ClothingType.UNDERWEAR, "underwear");
+        return top ? bottom ? null : UNDERGARMENT_BOTTOM : bottom ? UNDERGARMENT_TOP : UNDERGARMENT_FEMALE;
+    }
+
+    private static boolean isWorn(PlayerLife life, ClothingType type, String texture) {
+        return life.clothing().getStackInSlot(type.ordinal()).getItem() instanceof ClothingItem item
+                && item.texture().equals(texture);
+    }
+
     /** Adult female characters wear the fitted cut. */
     private static boolean hasFemaleCut(PlayerLife life) {
         return life.isFemale() && life.isAdult();
@@ -113,7 +135,10 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     private void draw(AbstractClientPlayer player, PlayerLife life, ClothingType type, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         ItemStack stack = life.clothing().getStackInSlot(type.ordinal());
         if (stack.getItem() instanceof ClothingItem item) {
-            String name = type == ClothingType.SHIRT && hasFemaleCut(life) ? "shirt_female" : item.texture();
+            String name = item.texture();
+            if (hasFemaleCut(life) && (name.equals("shirt") || name.equals("underwear"))) {
+                name += "_female";
+            }
             draw(shapes.get(type), texture(name, Contamination.stage(stack)), pose, buffers, light, overlay,
                     type == ClothingType.SHIRT && isFree(player, EquipmentSlot.CHEST),
                     type == ClothingType.TROUSERS && isFree(player, EquipmentSlot.LEGS) && isFree(player, EquipmentSlot.FEET));

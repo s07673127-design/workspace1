@@ -145,7 +145,7 @@ public final class ToiletEffects {
             default -> pos.getY() + 0.8;
         };
         Vec3 back = Vec3.directionFromRotation(0.0F, player.yBodyRot).scale(life.pose() == ToiletPose.STANDING ? 0.0 : -0.2);
-        Vec3 from = feet.add(back).add(0.0, Math.max(0.2, 0.62 - life.pose().drop(ToiletNeed.DEFECATION)), 0.0);
+        Vec3 from = feet.add(back).add(0.0, Math.max(0.2, 0.62 - life.pose().drop()), 0.0);
         BlockState lump = ModBlocks.WASTE.get().defaultBlockState();
         for (int i = 0; i < ToiletInteraction.LUMPS; i++) {
             float time = ticks - ToiletInteraction.lumpTick(i, life.actionDuration());
