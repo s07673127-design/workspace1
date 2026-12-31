@@ -11,38 +11,53 @@ $wantMax = 24576
 
 function Say($text, $color) { if (-not $color) { $color = 'White' }; Write-Host $text -ForegroundColor $color }
 
-# Returns the new PagingFiles list, or nothing when the system drive already has a page file this big.
-function Get-NewPaging($old, $drive, $min, $max) {
+# Returns the new PagingFiles list, or nothing when a page file this big is already set.
+# On another drive than the system one, the system drive keeps a small page file: Windows needs one there.
+function Get-NewPaging($old, $drive, $system, $min, $max) {
     $keep = @()
     foreach ($line in @($old)) {
         if (-not $line) { continue }
-        if ($line -like '?:\*' -and $line[0] -eq '?') { continue }
-        if ($line.Substring(0, 2) -ieq $drive) {
-            if ($line -match '\s(\d+)\s+(\d+)\s*$' -and [int]$Matches[1] -ge $min -and [int]$Matches[2] -ge $max) { return }
-            continue
-        }
+        if ($line[0] -eq '?') { continue }
+        if ($line -match '\s(\d+)\s+(\d+)\s*$' -and [int]$Matches[1] -ge $min -and [int]$Matches[2] -ge $max) { return }
+        $letter = $line.Substring(0, 2)
+        if ($letter -ieq $drive -or $letter -ieq $system) { continue }
         $keep += $line
     }
-    return @("$drive\pagefile.sys $min $max") + $keep
+    $new = @()
+    if ($drive -ine $system) { $new += "$system\pagefile.sys 2048 4096" }
+    $new += "$drive\pagefile.sys $min $max"
+    return $new + $keep
+}
+
+# A page file does not work on a USB drive.
+function Test-Internal($drive) {
+    try { return (@('USB', 'SD', 'MMC', '1394') -notcontains [string](Get-Partition -DriveLetter $drive[0] | Get-Disk).BusType) } catch { return $false }
 }
 
 function Set-PageFile {
     $key = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'
-    $drive = $env:SystemDrive
+    $system = $env:SystemDrive
     $old = @((Get-ItemProperty -LiteralPath $key).PagingFiles)
-    $new = Get-NewPaging $old $drive $wantMin $wantMax
-    if (-not $new) { Say 'Файл подкачки уже достаточно большой.' Green; return $false }
-    $now = 0
-    foreach ($p in @(Get-CimInstance Win32_PageFileUsage)) { if ($p.Name -like "$drive*") { $now += $p.AllocatedBaseSize } }
-    $free = [math]::Floor((Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='$drive'").FreeSpace / 1MB)
-    $need = $wantMax - $now + 3072
-    if ($free -lt $need) {
-        Say ("Файл подкачки НЕ изменён: на диске {0} свободно {1} ГБ, нужно {2} ГБ. Освободите место и запустите ещё раз." -f $drive, [math]::Floor($free / 1024), [math]::Ceiling($need / 1024)) Red
-        return $false
+    if (-not (Get-NewPaging $old $system $system $wantMin $wantMax)) { Say 'Файл подкачки уже достаточно большой. Если ещё не перезагружали ноутбук, перезагрузите.' Green; return $false }
+    $usage = @(Get-CimInstance Win32_PageFileUsage)
+    $disks = @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | Sort-Object @{ Expression = { $_.DeviceID -ine $system } }, @{ Expression = { $_.FreeSpace }; Descending = $true })
+    $target = $null
+    foreach ($disk in $disks) {
+        $drive = $disk.DeviceID
+        $now = 0
+        foreach ($p in $usage) { if ($p.Name -like "$drive*") { $now += $p.AllocatedBaseSize } }
+        $free = [math]::Floor($disk.FreeSpace / 1MB)
+        $need = $wantMax - $now + 3072
+        $note = ''
+        if ($drive -ine $system -and -not (Test-Internal $drive)) { $note = ' (внешний диск, не подходит)' }
+        Say ("Диск {0} свободно {1} ГБ, нужно {2} ГБ{3}" -f $drive, [math]::Floor($free / 1024), [math]::Ceiling($need / 1024), $note)
+        if (-not $target -and -not $note -and $free -ge $need) { $target = $drive }
     }
+    if (-not $target) { Say 'Файл подкачки НЕ изменён: нет диска, где хватает места. Освободите место и запустите ещё раз.' Red; return $false }
+    $new = @(Get-NewPaging $old $target $system $wantMin $wantMax)
     Say ("Раньше было: " + ($old -join '; '))
     Set-ItemProperty -LiteralPath $key -Name PagingFiles -Value ([string[]]$new) -Type MultiString
-    Say "Файл подкачки увеличен: $wantMin-$wantMax МБ на диске $drive" Green
+    Say ("Файл подкачки увеличен: " + ($new -join '; ')) Green
     return $true
 }
 
@@ -61,7 +76,7 @@ function Find-Packs($roots) {
             foreach ($pack in @(Get-Dirs ([IO.Path]::Combine($folder, 'Instances')))) {
                 $dir = [IO.Path]::Combine($pack, 'mods')
                 if (-not [IO.Directory]::Exists($dir)) { continue }
-                if ([IO.Directory]::GetFiles($dir, 'civilizations-*.jar').Count -or [IO.Directory]::GetFiles($dir, 'enderguardian-*.jar').Count) { $found += $dir }
+                if ([IO.Directory]::GetFiles($dir, 'wildcrownguide-*.jar').Count) { $found += $dir }
             }
             if ($depth -lt 2) { $next += @(Get-Dirs $folder) }
         }
