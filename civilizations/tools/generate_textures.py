@@ -274,35 +274,46 @@ def enderman(seed):
     return a, Box(a, 0, 0, 8, 8, 8), Box(a, 32, 16, 8, 12, 4), Box(a, 56, 0, 2, 30, 2)
 
 
-def endermen():
-    hair, hair_l = (204, 172, 244), (226, 202, 255)
-    for name, base in (("hair", hair), ("hair_silver", (206, 202, 222))):  # strands for the 3D hair, any part of it fits any box
-        a = Art(64, 64, 9)
-        for x in range(64):
-            for y in range(0, 64, 4):
-                a.rect(x, y, 1, 4, shade(base, (0.86, 1.0, 0.94, 1.08, 0.9)[(x * 7 + y // 4 * (x % 3)) % 5]), 5)
-        a.save(f"entity/enderman/{name}")
+def mottle(a, x, y, w, h, color, tones):
+    """Single pixels in a few shades."""
+    for j in range(h):
+        for i in range(w):
+            a.rect(x + i, y + j, 1, 1, shade(color, tones[a.r.integers(len(tones))]))
 
-    a, head, body, limb = enderman(1)  # female: light purple hair, a wrapped top, a necklace, a sash
-    head.face("top", hair, noise=8)
-    head.face("back", hair, noise=8)
-    head.face("right", hair, 3, 0, 5, 8, 8)
-    head.face("left", hair, 0, 0, 5, 8, 8)
-    head.around(hair, 0)
-    head.px("front", [(0, 1), (1, 1), (6, 1), (7, 1), (0, 2), (7, 2)], hair)
-    head.px("back", [(x, y) for x in (1, 4, 6) for y in range(8)], hair_l)
-    head.px("top", [(4, y) for y in range(8)], hair_l)
-    top, top_l = (66, 40, 94), (120, 78, 160)
-    body.around(top, 1, 5, 5)
-    body.face("top", top, 0, 0, 8, 4, 5)
-    body.face("bottom", top, 0, 0, 8, 4, 5)
-    body.around(top_l, 5, 1, 4)
-    body.px("front", [(3, 4), (4, 4)], top_l)
-    body.px("front", [(1, 0), (2, 1), (5, 1), (6, 0), (3, 1), (4, 1)], (196, 178, 220))
-    body.px("front", [(3, 2), (4, 2)], (120, 240, 220))
-    body.around((108, 60, 150), 8, 2)
-    body.px("front", [(5, 10), (5, 11), (6, 10)], (108, 60, 150))
-    limb.around((150, 110, 190), 25, 1, 4)
+
+def endermen():
+    hair = (204, 172, 244)
+    a = Art(64, 64, 9)  # the 3D hair: mottled like the skin, any part of it fits any box
+    mottle(a, 0, 0, 64, 64, hair, (0.80, 0.90, 0.90, 1.0, 1.0, 1.0, 1.12))
+    a.save("entity/enderman/hair")
+
+    # woman: a complete skin, dark grey instead of black, with purple eyes and a plain wrapped top of the same grey
+    a, head, body, limb = enderman(1)
+    skin, tones = (41, 40, 44), (0.70, 0.86, 1.0, 1.0, 1.0, 1.14, 1.34)
+    for box in (head, body, limb):
+        for name, (u, v, w, h) in box.f.items():
+            f = {"front": 1.0, "back": 0.9, "top": 1.0, "bottom": 0.4}.get(name, 0.66)
+            mottle(a, u, v, w, h, shade(skin, f), tones)
+    head.px("front", [(x, 3) for x in range(8)] + [(3, 2), (4, 2), (3, 4), (4, 4)], (22, 21, 24))
+    head.px("front", [(0, 5), (1, 5), (6, 5), (7, 5)], (44, 43, 47))
+    head.px("front", [(x, 7) for x in range(1, 7)], (18, 17, 20))
+    for y, c in ((6, (46, 44, 49)), (7, (46, 44, 49)), (9, (38, 37, 41))):  # the lighter patches of the belly
+        body.px("front", [(2, y), (5, y)], c)
+    body.px("front", [(3, y) for y in range(6, 11)] + [(4, y) for y in range(6, 11)], (25, 24, 27))
+    body.px("front", [(3, 11), (4, 11)], (12, 12, 13))
+    for name, f in (("front", 1.0), ("back", 0.9), ("right", 0.7), ("left", 0.7)):  # the top
+        u, v, w, _ = body.f[name]
+        mottle(a, u, v, w, 5, shade((54, 52, 57), f), (0.92, 1.0, 1.0, 1.08))
+        a.rect(u, v + 5, w, 1, shade((74, 70, 82), f), 2)
+    mottle(a, 44, 18, 8, 2, (20, 19, 22), (0.9, 1.0, 1.1))  # its shadow below
+    eyes = {(0, 4): (154, 99, 176), (1, 4): (106, 63, 160), (2, 4): (106, 63, 160)}
+    eyes.update({(7 - x, y): c for (x, y), c in list(eyes.items())})
+    for (x, y), c in eyes.items():
+        head.px("front", [(x, y)], c)
+    strands = (0.84, 0.92, 1.0, 1.0, 1.08)
+    for name, x, w, h in (("top", 0, 8, 8), ("back", 0, 8, 8), ("right", 0, 8, 4), ("left", 0, 8, 4), ("right", 0, 4, 7), ("left", 4, 4, 7)):
+        u, v, _, _ = head.f[name]  # below the 3D hair
+        mottle(a, u + x, v, w, h, hair, strands)
     a.save("entity/enderman/female")
 
     a, head, body, limb = enderman(2)  # male: shoulder plates and a belt of end stone
@@ -384,8 +395,8 @@ def endermen():
     limb.around(GOLD, 24)
     a.save("entity/enderman/ender_elder")
 
-    a, head, body, limb = enderman(8)  # elder woman: long silver hair instead of a beard
-    robe, silver = (62, 26, 92), (206, 202, 222)
+    a, head, body, limb = enderman(8)  # elder woman: long hair instead of a beard
+    robe = (62, 26, 92)
     head.around(GOLD, 1)
     head.face("top", (30, 20, 44))
     head.px("front", [(3, 0), (4, 0), (3, 1), (4, 1)], (214, 130, 255))
@@ -393,14 +404,14 @@ def endermen():
         body.face(face, robe, noise=7)
     body.px("front", [(0, y) for y in range(12)] + [(7, y) for y in range(12)], GOLD_D)
     body.around(GOLD, 8)
-    head.face("top", silver, noise=12)
-    head.face("back", silver, noise=12)
-    head.face("right", silver, 3, 0, 5, 8, 12)
-    head.face("left", silver, 0, 0, 5, 8, 12)
+    head.face("top", hair, noise=12)
+    head.face("back", hair, noise=12)
+    head.face("right", hair, 3, 0, 5, 8, 12)
+    head.face("left", hair, 0, 0, 5, 8, 12)
     head.around(GOLD, 1)
-    body.face("back", silver, 1, 0, 6, 5, 12)
-    body.face("front", silver, 1, 0, 1, 7, 12)
-    body.face("front", silver, 6, 0, 1, 7, 12)
+    body.face("back", hair, 1, 0, 6, 5, 12)
+    body.face("front", hair, 1, 0, 1, 7, 12)
+    body.face("front", hair, 6, 0, 1, 7, 12)
     body.px("front", [(3, 2), (4, 2), (3, 3), (4, 3)], (120, 240, 220))
     limb.around(robe, 0, 24, 7)
     limb.around(GOLD, 24)

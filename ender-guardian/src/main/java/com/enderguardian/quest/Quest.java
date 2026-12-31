@@ -16,7 +16,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Read from {@code data/<namespace>/quests/<name>.json}. Her sentences are the voice topics q_name_give and q_name_done. */
+/** Read from {@code data/<namespace>/enderguardian_quests/<name>.json}. Her sentences are the voice topics q_name_give and q_name_done. */
 public record Quest(ResourceLocation id, int level, int trust, String category, boolean repeatable, List<ResourceLocation> requires,
                     Objective objective, List<ItemStack> items, int experience) {
     static Quest read(ResourceLocation id, JsonObject json) {

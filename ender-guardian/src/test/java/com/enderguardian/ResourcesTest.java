@@ -65,7 +65,7 @@ class ResourcesTest {
     void trustOfTheQuestsReachesTheTop() throws IOException {
         int[] starts = {0, 15, 35, 60, 90};
         int[] sums = new int[5];
-        try (Stream<Path> files = Files.list(DATA.resolve("quests"))) {
+        try (Stream<Path> files = Files.list(DATA.resolve("enderguardian_quests"))) {
             for (Path file : files.toList()) {
                 JsonObject quest = read(file);
                 sums[quest.get("level").getAsInt()] += quest.get("trust").getAsInt();

@@ -25,7 +25,7 @@ public final class QuestManager extends SimpleJsonResourceReloadListener {
     private static Map<ResourceLocation, Quest> quests = Map.of();
 
     private QuestManager() {
-        super(new Gson(), "quests");
+        super(new Gson(), "enderguardian_quests");
     }
 
     @SubscribeEvent

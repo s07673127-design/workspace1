@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture and model. Women of the Endermen get a figure and hair in 3D. */
+/** Clothes and hair of a citizen, drawn over the unchanged vanilla texture and model. Women of the Endermen get a skin of their own, a figure and hair in 3D. */
 final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
     private static final Map<String, Optional<ResourceLocation>> TEXTURES = new HashMap<>();
 
@@ -57,7 +57,9 @@ final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> exten
         if (citizen.storedGender() != Gender.NONE) {
             draw(pose, buffers, light, entity, folder + citizen.storedGender().id(), female);
         }
-        if (!entity.isBaby()) {
+        boolean elder = citizen.profession().id().getPath().equals("ender_elder");
+        // Women of the Endermen wear no clothes of their profession over their own skin and top, only an Elder has her robe.
+        if (!entity.isBaby() && (!female || elder)) {
             String profession = citizen.profession().id().getPath();
             String gendered = folder + profession + "_" + citizen.storedGender().id();
             draw(pose, buffers, light, entity, texture(gendered) != null ? gendered : folder + profession, female);
@@ -68,8 +70,12 @@ final class CitizenLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             }
         }
         if (female) {
-            boolean elder = citizen.profession().id().getPath().equals("ender_elder");
-            ResourceLocation hair = texture(folder + (elder ? "hair_silver" : "hair"));
+            ResourceLocation skin = texture(folder + "female");
+            if (skin != null) {
+                woman.renderEyes((HumanoidModel<?>) getParentModel(), pose, buffers.getBuffer(RenderType.entityCutout(skin)),
+                        LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
+            }
+            ResourceLocation hair = texture(folder + "hair");
             if (hair != null) {
                 woman.renderHair((HumanoidModel<?>) getParentModel(), EnderWomanModel.styleOf(entity.getUUID()), elder ? null : EnderWomanModel.fringeOf(entity.getUUID()),
                         pose, buffers.getBuffer(RenderType.entityCutoutNoCull(hair)), light, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));

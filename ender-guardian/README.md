@@ -1,4 +1,4 @@
-# Ender Guardian 1.3.0
+# Ender Guardian 1.3.1
 
 Minecraft 1.20.1, Forge 47.4 or newer. The Ender Dragon becomes a character with a voice, trust, quests, protection, a rescue
 from the void and healing.

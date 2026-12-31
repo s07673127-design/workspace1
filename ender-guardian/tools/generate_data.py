@@ -132,7 +132,7 @@ write(DATA / "dialogue/veyra.json", nodes)
 def quest(name, level, trust, kind, objective, rewards, title, goal, xp=0, **extra):
     text(f"quest.enderguardian.{name}", *title)
     text(f"quest.enderguardian.{name}.goal", *goal)
-    write(DATA / f"quests/{name}.json", {"level": level, "trust": trust, "category": kind, "objective": objective,
+    write(DATA / f"enderguardian_quests/{name}.json", {"level": level, "trust": trust, "category": kind, "objective": objective,
                                          "rewards": {"experience": xp, "items": rewards}, **extra})
 
 
@@ -360,6 +360,6 @@ for name, entry in nodes.items():
     assert not voice or voice in topics, name
     for option in entry["options"]:
         assert option.get("next", "quests") in {*nodes, "quests"}, option
-for path in (DATA / "quests").glob("*.json"):
+for path in (DATA / "enderguardian_quests").glob("*.json"):
     assert {f"q_{path.stem}_give", f"q_{path.stem}_done"} <= topics, path.stem
-print(len(EN), "texts,", len(nodes), "dialogue nodes,", len(list((DATA / "quests").glob("*.json"))), "quests")
+print(len(EN), "texts,", len(nodes), "dialogue nodes,", len(list((DATA / "enderguardian_quests").glob("*.json"))), "quests")

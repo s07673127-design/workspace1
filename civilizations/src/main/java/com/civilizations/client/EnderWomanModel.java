@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.LightTexture;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -21,13 +22,15 @@ import java.util.UUID;
 final class EnderWomanModel {
     static final ModelLayerLocation FIGURE = new ModelLayerLocation(Civilizations.id("ender_woman"), "figure");
     static final ModelLayerLocation HAIR = new ModelLayerLocation(Civilizations.id("ender_woman"), "hair");
-    static final List<String> STYLES = List.of("bun", "long", "ponytail", "twin_tails", "braid", "bob", "twin_buns", "side_braid", "waves", "wild");
+    static final List<String> STYLES = List.of("high_tail", "long", "ponytail", "twin_tails", "braid", "bob", "twin_buns", "side_braid", "waves", "wild");
 
     private final ModelPart chest;
+    private final ModelPart eyes;
     private final ModelPart hair;
 
     EnderWomanModel(ModelPart figure, ModelPart hair) {
         this.chest = figure.getChild("chest");
+        this.eyes = figure.getChild("eyes");
         this.hair = hair;
     }
 
@@ -35,7 +38,11 @@ final class EnderWomanModel {
     static LayerDefinition figure() {
         MeshDefinition mesh = new MeshDefinition();
         mesh.getRoot().addOrReplaceChild("chest", CubeListBuilder.create().texOffs(33, 18)
-                .addBox(-4, 0, 0, 8, 5, 3, new CubeDeformation(-0.02F)), PartPose.offsetAndRotation(0, 1, -2, -0.46F, 0, 0));
+                .addBox(-4, 0, 0, 8, 5, 3, new CubeDeformation(-0.02F)), PartPose.offsetAndRotation(0, 1, -2, -0.56F, 0, 0));
+        // In front of the bright vanilla eyes; it has the place of the eyes in the texture.
+        mesh.getRoot().addOrReplaceChild("eyes", CubeListBuilder.create()
+                .texOffs(8, 12).addBox(-4, -4, -4.03F, 3, 1, 0, new CubeDeformation(0.06F, 0.06F, 0))
+                .texOffs(13, 12).addBox(1, -4, -4.03F, 3, 1, 0, new CubeDeformation(0.06F, 0.06F, 0)), PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 32);
     }
 
@@ -71,16 +78,12 @@ final class EnderWomanModel {
         for (int i = 0; i < parts.length; i++) {
             parts[i] = CubeListBuilder.create();
         }
-        // bun: a loose knot high at the back with single strands around it
-        parts[0].texOffs(0, 0).addBox(-2.8F, -12.6F, -0.2F, 5.6F, 4.6F, 5)
-                .texOffs(20, 8).addBox(-1.8F, -13.4F, 0.8F, 3.6F, 1, 3)
-                .texOffs(8, 24).addBox(2.8F, -11.6F, 1, 1, 2, 2)
-                .texOffs(8, 24).addBox(-3.8F, -10.6F, 2, 1, 2, 2)
-                .texOffs(30, 20).addBox(3.6F, -13, 2, 0.8F, 0.8F, 0.8F)
-                .texOffs(30, 20).addBox(-4.4F, -12.4F, 3.4F, 0.8F, 0.8F, 0.8F)
-                .texOffs(30, 20).addBox(1.4F, -10, 5.2F, 0.8F, 1.6F, 0.8F)
-                .texOffs(40, 0).addBox(-3.6F, -2.6F, 3.4F, 1, 3, 1)
-                .texOffs(40, 0).addBox(2.8F, -2.6F, 3.4F, 1, 2, 1);
+        // high tail: tied on top of the head, falling over the back
+        parts[0].texOffs(20, 8).addBox(-1.4F, -10.2F, 0.6F, 2.8F, 1.8F, 2.8F)
+                .texOffs(0, 0).addBox(-2, -12, 0.8F, 4, 2.2F, 4.6F)
+                .texOffs(8, 20).addBox(-2.2F, -11, 4.8F, 4.4F, 9, 2.2F)
+                .texOffs(8, 28).addBox(-1.6F, -2, 5, 3.2F, 5, 1.8F)
+                .texOffs(8, 24).addBox(-0.8F, 3, 5.2F, 1.6F, 2, 1.4F);
         // long: straight down to the waist
         parts[1].texOffs(4, 20).addBox(-4.3F, -2.5F, 3.4F, 8.6F, 11, 1)
                 .texOffs(24, 30).addBox(3.5F, -3.5F, 0.4F, 1, 10, 4)
@@ -153,6 +156,13 @@ final class EnderWomanModel {
         pose.pushPose();
         parent.body.translateAndRotate(pose);
         chest.render(pose, buffer, light, overlay);
+        pose.popPose();
+    }
+
+    void renderEyes(HumanoidModel<?> parent, PoseStack pose, VertexConsumer buffer, int overlay) {
+        pose.pushPose();
+        parent.head.translateAndRotate(pose);
+        eyes.render(pose, buffer, LightTexture.FULL_BRIGHT, overlay);
         pose.popPose();
     }
 
