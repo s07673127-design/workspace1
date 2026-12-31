@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/six_eyed_sand_spider",
+ "spawners": {
+  "type": "deadlywildlife:six_eyed_sand_spider",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

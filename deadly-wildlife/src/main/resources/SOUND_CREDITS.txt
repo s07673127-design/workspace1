@@ -1,0 +1,84 @@
+DEADLY WILDLIFE - SOUND CREDITS
+
+The recordings were cut, filtered, played faster or slower and mixed. Everything not listed here is synthesised.
+
+Animals of 0 A.D. by Wildfire Games, https://play0ad.com
+  Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/ - the sound files made from them are under the same licence
+  cattle_01.ogg
+  cattle_03.ogg
+  cattle_04.ogg
+  cattle_06.ogg
+  lion1.ogg
+  lion2.ogg
+  lion3.ogg
+  lion_attack1.ogg
+  lion_attack2.ogg
+  lion_select1.ogg
+
+Freesound recordings, collected in ESC-50 by K. J. Piczak, https://github.com/karolpiczak/ESC-50
+  CC0: https://creativecommons.org/publicdomain/zero/1.0/   CC-BY: https://creativecommons.org/licenses/by/3.0/
+  [1-15689-A.ogg]: clip derived from tree frog.wav (http://www.freesound.org/people/reinsamba/sounds/15689/) by reinsamba [CC-BY]
+  [1-17970-A.ogg]: clip derived from Water frogs.wav (http://www.freesound.org/people/reinsamba/sounds/17970/) by reinsamba [CC-BY]
+  [1-208757-A.ogg]: clip derived from Pigs in an intensive pigs farming, in Texas, USA. (http://www.freesound.org/people/felix.blume/sounds/208757/) by felix.blume [CC0]
+  [1-208757-B.ogg]: clip derived from Pigs in an intensive pigs farming, in Texas, USA. (http://www.freesound.org/people/felix.blume/sounds/208757/) by felix.blume [CC0]
+  [1-208757-C.ogg]: clip derived from Pigs in an intensive pigs farming, in Texas, USA. (http://www.freesound.org/people/felix.blume/sounds/208757/) by felix.blume [CC0]
+  [1-260640-A.ogg]: clip derived from Pig Squealing.mp3 (http://www.freesound.org/people/TheAcidRomance/sounds/260640/) by TheAcidRomance [CC0]
+  [1-31836-A.ogg]: clip derived from 20070303.frogs.flac (http://www.freesound.org/people/dobroide/sounds/31836/) by dobroide [CC-BY]
+  [1-32318-A.ogg]: clip derived from MABEL 1.aif (http://www.freesound.org/people/Bobby%20Beck/sounds/32318/) by Bobby Beck [CC0]
+  [1-39835-B.ogg]: clip derived from crows.flac (http://www.freesound.org/people/aesqe/sounds/39835/) by aesqe [CC-BY]
+  [1-57316-A.ogg]: clip derived from Grillons1.WAV (http://www.freesound.org/people/J%20-%20Luc/sounds/57316/) by J - Luc [CC-BY]
+  [1-59102-A.ogg]: clip derived from emmentaler crickets.wav (http://www.freesound.org/people/Zozzy/sounds/59102/) by Zozzy [CC0]
+  [1-73585-A.ogg]: clip derived from Bees in treetop.wav (http://www.freesound.org/people/J.Zazvurek/sounds/73585/) by J.Zazvurek [CC-BY]
+  [1-7456-A.ogg]: clip derived from crickets.wav (http://www.freesound.org/people/mystiscool/sounds/7456/) by mystiscool [CC-BY]
+  [1-75190-A.ogg]: clip derived from Sheeheep.wav (http://www.freesound.org/people/HerbertBoland/sounds/75190/) by HerbertBoland [CC-BY]
+  [1-79113-A.ogg]: clip derived from cat meow 01.wav (http://www.freesound.org/people/Kyster/sounds/79113/) by Kyster [CC-BY]
+  [1-7973-A.ogg]: clip derived from fly.00.wav (http://www.freesound.org/people/dobroide/sounds/7973/) by dobroide [CC-BY]
+  [1-80840-A.ogg]: clip derived from Night Crickets & Bullfrogs.wav (http://www.freesound.org/people/sunsinger/sounds/80840/) by sunsinger [CC-BY]
+  [1-81269-A.ogg]: clip derived from ambience-Blaafarveverket 02-090721.wav (http://www.freesound.org/people/ra_gun/sounds/81269/) by ra_gun [CC0]
+  [1-85362-A.ogg]: clip derived from 20091211.barking.stairs.wav (http://www.freesound.org/people/dobroide/sounds/85362/) by dobroide [CC-BY]
+  [2-108766-A.ogg]: clip derived from crows.wav (http://www.freesound.org/people/soundbytez/sounds/108766/) by soundbytez [CC-BY]
+  [2-114280-A.ogg]: clip derived from dogbarks.wav (http://www.freesound.org/people/plingativator/sounds/114280/) by plingativator [CC-BY]
+  [2-117271-A.ogg]: clip derived from angry_dogs.wav (http://www.freesound.org/people/polipa/sounds/117271/) by polipa [CC0]
+  [2-119161-A.ogg]: clip derived from 110419-000_sheep_bleating.wav (http://www.freesound.org/people/reinsamba/sounds/119161/) by reinsamba [CC-BY]
+  [2-32515-C.ogg]: clip derived from 200703101950PacificChorusFrogsChorusAndTrainNR.flac (http://www.freesound.org/people/daveincamas/sounds/32515/) by daveincamas [CC-BY]
+  [2-52085-A.ogg]: clip derived from sherman_frogs_spring_2007.mp3 (http://www.freesound.org/people/aguasonic/sounds/52085/) by aguasonic [CC-BY]
+  [2-81970-B.ogg]: clip derived from Fly.wav (http://www.freesound.org/people/Benboncan/sounds/81970/) by Benboncan [CC-BY]
+  [2-81970-C.ogg]: clip derived from Fly.wav (http://www.freesound.org/people/Benboncan/sounds/81970/) by Benboncan [CC-BY]
+  [2-85139-A.ogg]: clip derived from crickets.wav.mp3 (http://www.freesound.org/people/becks77/sounds/85139/) by becks77 [CC-BY]
+  [2-99955-B.ogg]: clip derived from Bumble bee long.wav (http://www.freesound.org/people/CGEffex/sounds/99955/) by CGEffex [CC-BY]
+  [3-102908-A.ogg]: clip derived from frog in the tropical garden.wav (http://www.freesound.org/people/E330/sounds/102908/) by E330 [CC-BY]
+  [3-110913-C.ogg]: clip derived from 20101206.02.flies.wav (http://www.freesound.org/people/dobroide/sounds/110913/) by dobroide [CC-BY]
+  [3-129338-A.ogg]: clip derived from Cricket 5.aif (http://www.freesound.org/people/le_abbaye_Noirlac/sounds/129338/) by le_abbaye_Noirlac [CC-BY]
+  [3-130998-A.ogg]: clip derived from Snoring Symphony part 2 (http://www.freesound.org/people/frederic.font/sounds/130998/) by frederic.font [CC-BY]
+  [3-146033-A.ogg]: clip derived from Crickets (http://www.freesound.org/people/thedogryan420/sounds/146033/) by thedogryan420 [CC0]
+  [3-146964-A.ogg]: clip derived from catHowling1.wav (http://www.freesound.org/people/Zabuhailo/sounds/146964/) by Zabuhailo [CC0]
+  [3-157695-A.ogg]: clip derived from Dog on a chain (http://www.freesound.org/people/urupin/sounds/157695/) by urupin [CC-BY]
+  [3-162786-A.ogg]: clip derived from CricketFX.wav (http://www.freesound.org/people/Mark_Ian/sounds/162786/) by Mark_Ian [CC0]
+  [3-163607-A.ogg]: clip derived from Wind, Soft. Crickets.wav (http://www.freesound.org/people/Leandros.Ntounis/sounds/163607/) by Leandros.Ntounis [CC-BY]
+  [3-180256-A.ogg]: clip derived from Dog Barking - Shih Tzu Pug (http://www.freesound.org/people/bspiller5/sounds/180256/) by bspiller5 [CC-BY]
+  [3-253081-A.ogg]: clip derived from Sikala, siat sy\xf6v\xe4t ja r\xf6hkiv\xe4t / A piggery, pigs eating and grunting (http://www.freesound.org/people/YleArkisto/sounds/253081/) by YleArkisto [CC-BY]
+  [3-253084-C.ogg]: clip derived from Porsas r\xf6hkii ja kiljuu / A piglet oinking and squealling in the pen (http://www.freesound.org/people/YleArkisto/sounds/253084/) by YleArkisto [CC-BY]
+  [3-71964-C.ogg]: clip derived from FrogsFLP.wav (http://www.freesound.org/people/daveincamas/sounds/71964/) by daveincamas [CC-BY]
+  [4-120160-A.ogg]: clip derived from Cat Wants Food (http://www.freesound.org/people/Oneirophile/sounds/120160/) by Oneirophile [CC0]
+  [4-130584-A.ogg]: clip derived from Frogs Under Pier.wav (http://www.freesound.org/people/casemundy/sounds/130584/) by casemundy [CC-BY]
+  [4-138344-A.ogg]: clip derived from crow.wav (http://www.freesound.org/people/UncleSigmund/sounds/138344/) by UncleSigmund [CC0]
+  [4-147240-B.ogg]: clip derived from Two pigs by the river, grunting and squealing. Iruya, Northwest Argentina.  (http://www.freesound.org/people/MatiasEzcurra/sounds/147240/) by MatiasEzcurra [CC0]
+  [4-154793-A.ogg]: clip derived from Heavy Frogs (http://www.freesound.org/people/unfa/sounds/154793/) by unfa [CC-BY]
+  [4-163697-A.ogg]: clip derived from Crickets Orchestra.flac (http://www.freesound.org/people/Znalac/sounds/163697/) by Znalac [CC0]
+  [4-194246-A.ogg]: clip derived from meadow, fly, horse, crickets.wav (http://www.freesound.org/people/cosmician/sounds/194246/) by cosmician [CC0]
+  [4-195707-A.ogg]: clip derived from Evening_crickets.wav (http://www.freesound.org/people/adneonlux/sounds/195707/) by adneonlux [CC0]
+  [4-195805-A.ogg]: clip derived from crickets-and-bg.wav (http://www.freesound.org/people/arseniiv/sounds/195805/) by arseniiv [CC0]
+  [4-196672-A.ogg]: clip derived from sheep shearing up close.mp3 (http://www.freesound.org/people/soundmary/sounds/196672/) by soundmary [CC-BY]
+  [4-199261-A.ogg]: clip derived from A dog barking (close recording) (http://www.freesound.org/people/felix.blume/sounds/199261/) by felix.blume [CC0]
+  [4-250869-C.ogg]: clip derived from Porsas kiljuu sikalassa / A piglet squealling loudly in the piggery (http://www.freesound.org/people/YleArkisto/sounds/250869/) by YleArkisto [CC-BY]
+  [4-99193-A.ogg]: clip derived from swamp frogs.wav (http://www.freesound.org/people/Tomlija/sounds/99193/) by Tomlija [CC-BY]
+  [4-99193-B.ogg]: clip derived from swamp frogs.wav (http://www.freesound.org/people/Tomlija/sounds/99193/) by Tomlija [CC-BY]
+  [4-99644-D.ogg]: clip derived from Frogs.wav (http://www.freesound.org/people/juskiddink/sounds/99644/) by juskiddink [CC-BY]
+  [5-103415-A.ogg]: clip derived from Pig 1 (C).wav (http://www.freesound.org/people/confusion_music/sounds/103415/) by confusion_music [CC-BY]
+  [5-195517-A.ogg]: clip derived from Foley Small Fly.WAV (http://www.freesound.org/people/jamesrodavidson/sounds/195517/) by jamesrodavidson [CC0]
+  [5-198278-A.ogg]: clip derived from Flies (http://www.freesound.org/people/miklovan/sounds/198278/) by miklovan [CC0]
+  [5-215179-A.ogg]: clip derived from high park crickets.3.wav (http://www.freesound.org/people/john9/sounds/215179/) by john9 [CC-BY]
+  [5-216213-A.ogg]: clip derived from Crickets_04.wav (http://www.freesound.org/people/RSilveira_88/sounds/216213/) by RSilveira_88 [CC-BY]
+  [5-216214-A.ogg]: clip derived from Crickets_03.wav (http://www.freesound.org/people/RSilveira_88/sounds/216214/) by RSilveira_88 [CC-BY]
+  [5-217158-A.ogg]: clip derived from barkingdog_in_dream.mp3 (http://www.freesound.org/people/Taira%20Komori/sounds/217158/) by Taira Komori [CC-BY]
+  [5-231762-A.ogg]: clip derived from FX_Dog Barking.wav (http://www.freesound.org/people/davidmenke/sounds/231762/) by davidmenke [CC0]

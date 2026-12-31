@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/tiger_shark",
+ "spawners": {
+  "type": "deadlywildlife:tiger_shark",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

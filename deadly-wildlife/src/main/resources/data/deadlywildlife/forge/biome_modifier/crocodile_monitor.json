@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/crocodile_monitor",
+ "spawners": {
+  "type": "deadlywildlife:crocodile_monitor",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

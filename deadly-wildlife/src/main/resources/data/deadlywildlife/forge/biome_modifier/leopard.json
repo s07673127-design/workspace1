@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/leopard",
+ "spawners": {
+  "type": "deadlywildlife:leopard",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

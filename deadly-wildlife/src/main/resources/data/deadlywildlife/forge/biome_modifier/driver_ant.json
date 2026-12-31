@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/driver_ant",
+ "spawners": {
+  "type": "deadlywildlife:driver_ant",
+  "weight": 5,
+  "minCount": 6,
+  "maxCount": 9
+ }
+}

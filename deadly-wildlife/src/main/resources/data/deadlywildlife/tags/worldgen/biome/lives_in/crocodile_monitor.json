@@ -1,0 +1,16 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:is_jungle",
+  {
+   "id": "#forge:is_jungle",
+   "required": false
+  },
+  "minecraft:swamp",
+  "minecraft:mangrove_swamp",
+  {
+   "id": "#forge:is_swamp",
+   "required": false
+  }
+ ]
+}

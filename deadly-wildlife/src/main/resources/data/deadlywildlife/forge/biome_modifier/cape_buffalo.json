@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/cape_buffalo",
+ "spawners": {
+  "type": "deadlywildlife:cape_buffalo",
+  "weight": 5,
+  "minCount": 3,
+  "maxCount": 5
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/saw_scaled_viper",
+ "spawners": {
+  "type": "deadlywildlife:saw_scaled_viper",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

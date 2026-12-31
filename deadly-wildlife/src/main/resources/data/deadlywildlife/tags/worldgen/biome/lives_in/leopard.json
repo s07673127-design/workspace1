@@ -1,0 +1,20 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:is_savanna",
+  {
+   "id": "#forge:is_savanna",
+   "required": false
+  },
+  "minecraft:dark_forest",
+  "minecraft:flower_forest",
+  "minecraft:sparse_jungle",
+  "minecraft:wooded_badlands",
+  "minecraft:forest",
+  "minecraft:windswept_hills",
+  "minecraft:windswept_forest",
+  "minecraft:windswept_gravelly_hills",
+  "minecraft:stony_peaks",
+  "minecraft:meadow"
+ ]
+}

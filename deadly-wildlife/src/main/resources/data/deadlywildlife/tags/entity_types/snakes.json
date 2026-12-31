@@ -1,0 +1,32 @@
+{
+ "replace": false,
+ "values": [
+  "deadlywildlife:king_cobra",
+  "deadlywildlife:black_mamba",
+  "deadlywildlife:inland_taipan",
+  "deadlywildlife:gaboon_viper",
+  "deadlywildlife:coral_snake",
+  "deadlywildlife:boomslang",
+  "deadlywildlife:bushmaster",
+  "deadlywildlife:reticulated_python",
+  "deadlywildlife:death_adder",
+  "deadlywildlife:saw_scaled_viper",
+  "deadlywildlife:banded_sea_krait",
+  {
+   "id": "alexsmobs:rattlesnake",
+   "required": false
+  },
+  {
+   "id": "naturalist:snake",
+   "required": false
+  },
+  {
+   "id": "naturalist:coral_snake",
+   "required": false
+  },
+  {
+   "id": "naturalist:rattlesnake",
+   "required": false
+  }
+ ]
+}

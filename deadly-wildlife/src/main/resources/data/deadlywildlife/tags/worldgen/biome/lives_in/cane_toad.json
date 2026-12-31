@@ -1,0 +1,23 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:swamp",
+  "minecraft:mangrove_swamp",
+  {
+   "id": "#forge:is_swamp",
+   "required": false
+  },
+  "#minecraft:is_savanna",
+  {
+   "id": "#forge:is_savanna",
+   "required": false
+  },
+  "minecraft:plains",
+  "minecraft:sunflower_plains",
+  "#minecraft:is_jungle",
+  {
+   "id": "#forge:is_jungle",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/sloth_bear",
+ "spawners": {
+  "type": "deadlywildlife:sloth_bear",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

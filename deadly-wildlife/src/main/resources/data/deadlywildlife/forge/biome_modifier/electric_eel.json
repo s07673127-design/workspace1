@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/electric_eel",
+ "spawners": {
+  "type": "deadlywildlife:electric_eel",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

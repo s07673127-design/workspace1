@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/spotted_hyena",
+ "spawners": {
+  "type": "deadlywildlife:spotted_hyena",
+  "weight": 6,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/jaguar",
+ "spawners": {
+  "type": "deadlywildlife:jaguar",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

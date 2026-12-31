@@ -1,0 +1,1621 @@
+[
+ {
+  "id": "king_cobra",
+  "shape": "snake",
+  "scale": 0.8,
+  "width": 1.0,
+  "height": 0.5,
+  "health": 24,
+  "damage": 5,
+  "armor": 0,
+  "speed": 0.27,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 6,
+  "warning": 3,
+  "traits": [
+   "raise",
+   "hunts_snakes"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "hiss_deep",
+  "egg": [
+   6117941,
+   13221246
+  ],
+  "clear": false
+ },
+ {
+  "id": "black_mamba",
+  "shape": "snake",
+  "scale": 0.8,
+  "width": 0.9,
+  "height": 0.4,
+  "health": 18,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.4,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 7,
+  "warning": 1,
+  "traits": [
+   "raise",
+   "multi_strike"
+  ],
+  "attackEvery": 9,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 25,
+    "level": 2
+   }
+  ],
+  "voice": "hiss",
+  "egg": [
+   4869194,
+   12171954
+  ],
+  "clear": false
+ },
+ {
+  "id": "inland_taipan",
+  "shape": "snake",
+  "scale": 0.7,
+  "width": 0.8,
+  "height": 0.4,
+  "health": 16,
+  "damage": 5,
+  "armor": 0,
+  "speed": 0.33,
+  "move": "walk",
+  "attitude": "shy",
+  "radius": 6,
+  "warning": 0,
+  "traits": [
+   "raise",
+   "multi_strike"
+  ],
+  "attackEvery": 9,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 25,
+    "level": 2
+   },
+   {
+    "effect": "hemotoxin",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "hiss",
+  "egg": [
+   10123845,
+   7230768
+  ],
+  "clear": false
+ },
+ {
+  "id": "gaboon_viper",
+  "shape": "snake",
+  "scale": 0.75,
+  "width": 0.9,
+  "height": 0.45,
+  "health": 26,
+  "damage": 9,
+  "armor": 0,
+  "speed": 0.16,
+  "move": "walk",
+  "attitude": "ambush",
+  "radius": 2.6,
+  "warning": 0,
+  "traits": [
+   "hides"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 25,
+    "level": 2
+   },
+   {
+    "effect": "cytotoxin",
+    "seconds": 25,
+    "level": 1
+   }
+  ],
+  "voice": "hiss_deep",
+  "egg": [
+   11111014,
+   4863016
+  ],
+  "clear": false
+ },
+ {
+  "id": "coral_snake",
+  "shape": "snake",
+  "scale": 0.6,
+  "width": 0.7,
+  "height": 0.3,
+  "health": 12,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.26,
+  "move": "walk",
+  "attitude": "shy",
+  "radius": 5,
+  "warning": 0,
+  "traits": [
+   "hides"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 30,
+    "level": 1
+   }
+  ],
+  "voice": "hiss",
+  "egg": [
+   11739164,
+   1118481
+  ],
+  "clear": false
+ },
+ {
+  "id": "boomslang",
+  "shape": "snake",
+  "scale": 0.7,
+  "width": 0.8,
+  "height": 0.4,
+  "health": 14,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.3,
+  "move": "climb",
+  "attitude": "calm",
+  "radius": 4,
+  "warning": 0,
+  "traits": [
+   "raise"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 40,
+    "level": 1
+   }
+  ],
+  "voice": "hiss",
+  "egg": [
+   4168245,
+   2055202
+  ],
+  "clear": false
+ },
+ {
+  "id": "bushmaster",
+  "shape": "snake",
+  "scale": 0.85,
+  "width": 1.0,
+  "height": 0.45,
+  "health": 28,
+  "damage": 7,
+  "armor": 0,
+  "speed": 0.24,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 5,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 25,
+    "level": 2
+   }
+  ],
+  "voice": "rattle_hiss",
+  "egg": [
+   12159573,
+   3089435
+  ],
+  "clear": false
+ },
+ {
+  "id": "reticulated_python",
+  "shape": "snake",
+  "scale": 1.05,
+  "width": 1.5,
+  "height": 0.7,
+  "health": 60,
+  "damage": 7,
+  "armor": 2,
+  "speed": 0.22,
+  "move": "amphibious",
+  "attitude": "ambush",
+  "radius": 5,
+  "warning": 0,
+  "traits": [
+   "constrict",
+   "raise",
+   "hunts"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "hiss_deep",
+  "egg": [
+   11045199,
+   3023896
+  ],
+  "clear": false
+ },
+ {
+  "id": "death_adder",
+  "shape": "snake",
+  "scale": 0.65,
+  "width": 0.7,
+  "height": 0.35,
+  "health": 18,
+  "damage": 7,
+  "armor": 0,
+  "speed": 0.15,
+  "move": "walk",
+  "attitude": "ambush",
+  "radius": 2.4,
+  "warning": 0,
+  "traits": [
+   "hides",
+   "buries"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 25,
+    "level": 2
+   }
+  ],
+  "voice": "hiss",
+  "egg": [
+   9263674,
+   5849132
+  ],
+  "clear": false
+ },
+ {
+  "id": "saw_scaled_viper",
+  "shape": "snake",
+  "scale": 0.55,
+  "width": 0.7,
+  "height": 0.3,
+  "health": 14,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.29,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 5,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "multi_strike",
+   "night"
+  ],
+  "attackEvery": 12,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 35,
+    "level": 1
+   }
+  ],
+  "voice": "saw",
+  "egg": [
+   11571551,
+   15786686
+  ],
+  "clear": false
+ },
+ {
+  "id": "banded_sea_krait",
+  "shape": "snake",
+  "scale": 0.7,
+  "width": 0.8,
+  "height": 0.4,
+  "health": 16,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.3,
+  "move": "swim",
+  "attitude": "calm",
+  "radius": 3,
+  "warning": 0,
+  "traits": [
+   "airbreather"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 40,
+    "level": 2
+   }
+  ],
+  "voice": "hiss_wet",
+  "egg": [
+   9414840,
+   1777450
+  ],
+  "clear": false
+ },
+ {
+  "id": "funnel_web_spider",
+  "shape": "arachnid",
+  "scale": 0.45,
+  "width": 0.7,
+  "height": 0.4,
+  "health": 14,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.32,
+  "move": "climb",
+  "attitude": "hunter",
+  "radius": 6,
+  "warning": 0,
+  "traits": [
+   "raise",
+   "multi_strike",
+   "hides"
+  ],
+  "attackEvery": 12,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 20,
+    "level": 2
+   },
+   {
+    "effect": "agony",
+    "seconds": 15,
+    "level": 1
+   }
+  ],
+  "voice": "spider",
+  "egg": [
+   1512731,
+   2365980
+  ],
+  "clear": false
+ },
+ {
+  "id": "wandering_spider",
+  "shape": "arachnid",
+  "scale": 0.5,
+  "width": 0.9,
+  "height": 0.4,
+  "health": 14,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.38,
+  "move": "climb",
+  "attitude": "territorial",
+  "radius": 5,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "leaps",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 20,
+    "level": 1
+   },
+   {
+    "effect": "agony",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "spider",
+  "egg": [
+   7164216,
+   3811611
+  ],
+  "clear": false
+ },
+ {
+  "id": "black_widow",
+  "shape": "arachnid",
+  "scale": 0.38,
+  "width": 0.55,
+  "height": 0.35,
+  "health": 10,
+  "damage": 2,
+  "armor": 0,
+  "speed": 0.24,
+  "move": "climb",
+  "attitude": "calm",
+  "radius": 2,
+  "warning": 0,
+  "traits": [
+   "hides",
+   "web"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 40,
+    "level": 2
+   },
+   {
+    "effect": "neurotoxin",
+    "seconds": 15,
+    "level": 0
+   }
+  ],
+  "voice": "spider",
+  "egg": [
+   920848,
+   1841696
+  ],
+  "clear": false
+ },
+ {
+  "id": "goliath_birdeater",
+  "shape": "arachnid",
+  "scale": 0.62,
+  "width": 1.1,
+  "height": 0.6,
+  "health": 26,
+  "damage": 6,
+  "armor": 0,
+  "speed": 0.22,
+  "move": "climb",
+  "attitude": "territorial",
+  "radius": 4,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "hairs",
+   "hunts_small"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 8,
+    "level": 0
+   }
+  ],
+  "voice": "spider",
+  "egg": [
+   5913898,
+   8215361
+  ],
+  "clear": false
+ },
+ {
+  "id": "six_eyed_sand_spider",
+  "shape": "arachnid",
+  "scale": 0.48,
+  "width": 0.8,
+  "height": 0.3,
+  "health": 12,
+  "damage": 5,
+  "armor": 0,
+  "speed": 0.3,
+  "move": "climb",
+  "attitude": "ambush",
+  "radius": 3,
+  "warning": 0,
+  "traits": [
+   "hides",
+   "buries"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "cytotoxin",
+    "seconds": 40,
+    "level": 2
+   },
+   {
+    "effect": "hemotoxin",
+    "seconds": 25,
+    "level": 1
+   }
+  ],
+  "voice": "spider",
+  "egg": [
+   11569756,
+   13479552
+  ],
+  "clear": false
+ },
+ {
+  "id": "deathstalker",
+  "shape": "arachnid",
+  "scale": 0.5,
+  "width": 0.8,
+  "height": 0.45,
+  "health": 14,
+  "damage": 4,
+  "armor": 2,
+  "speed": 0.3,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 4,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 25,
+    "level": 2
+   },
+   {
+    "effect": "agony",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "scorpion",
+  "egg": [
+   13804872,
+   11041844
+  ],
+  "clear": false
+ },
+ {
+  "id": "fat_tailed_scorpion",
+  "shape": "arachnid",
+  "scale": 0.55,
+  "width": 0.9,
+  "height": 0.5,
+  "health": 20,
+  "damage": 5,
+  "armor": 4,
+  "speed": 0.26,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 4,
+  "warning": 1,
+  "traits": [
+   "raise",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 30,
+    "level": 2
+   }
+  ],
+  "voice": "scorpion",
+  "egg": [
+   4862755,
+   3088407
+  ],
+  "clear": false
+ },
+ {
+  "id": "giant_centipede",
+  "shape": "centipede",
+  "scale": 0.6,
+  "width": 1.0,
+  "height": 0.35,
+  "health": 18,
+  "damage": 5,
+  "armor": 2,
+  "speed": 0.33,
+  "move": "climb",
+  "attitude": "hunter",
+  "radius": 5,
+  "warning": 0,
+  "traits": [
+   "raise",
+   "night",
+   "hunts_small"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 25,
+    "level": 2
+   }
+  ],
+  "voice": "centipede",
+  "egg": [
+   7216918,
+   12748602
+  ],
+  "clear": false
+ },
+ {
+  "id": "giant_hornet",
+  "shape": "insect",
+  "scale": 0.42,
+  "width": 0.6,
+  "height": 0.5,
+  "health": 12,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.5,
+  "move": "fly",
+  "attitude": "territorial",
+  "radius": 7,
+  "warning": 2,
+  "traits": [
+   "pack",
+   "multi_strike"
+  ],
+  "attackEvery": 14,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 12,
+    "level": 1
+   },
+   {
+    "effect": "hemotoxin",
+    "seconds": 12,
+    "level": 0
+   }
+  ],
+  "voice": "buzz_low",
+  "egg": [
+   14256670,
+   3875088
+  ],
+  "clear": true
+ },
+ {
+  "id": "killer_bee",
+  "shape": "insect",
+  "scale": 0.28,
+  "width": 0.4,
+  "height": 0.35,
+  "health": 5,
+  "damage": 2,
+  "armor": 0,
+  "speed": 0.6,
+  "move": "fly",
+  "attitude": "territorial",
+  "radius": 9,
+  "warning": 1,
+  "traits": [
+   "pack",
+   "swarm",
+   "stings_once"
+  ],
+  "attackEvery": 12,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 6,
+    "level": 0
+   }
+  ],
+  "voice": "buzz",
+  "egg": [
+   11892778,
+   2759182
+  ],
+  "clear": true
+ },
+ {
+  "id": "bullet_ant",
+  "shape": "insect",
+  "scale": 0.36,
+  "width": 0.5,
+  "height": 0.3,
+  "health": 8,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.28,
+  "move": "climb",
+  "attitude": "territorial",
+  "radius": 3,
+  "warning": 1,
+  "traits": [
+   "pack"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 45,
+    "level": 3
+   }
+  ],
+  "voice": "ant",
+  "egg": [
+   3806994,
+   2101261
+  ],
+  "clear": true
+ },
+ {
+  "id": "driver_ant",
+  "shape": "insect",
+  "scale": 0.3,
+  "width": 0.45,
+  "height": 0.3,
+  "health": 6,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.26,
+  "move": "climb",
+  "attitude": "hunter",
+  "radius": 7,
+  "warning": 0,
+  "traits": [
+   "pack",
+   "swarm",
+   "hunts_small"
+  ],
+  "attackEvery": 12,
+  "venom": [],
+  "voice": "ant",
+  "egg": [
+   4857618,
+   2757131
+  ],
+  "clear": true
+ },
+ {
+  "id": "assassin_bug",
+  "shape": "insect",
+  "scale": 0.4,
+  "width": 0.6,
+  "height": 0.35,
+  "health": 9,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.26,
+  "move": "climb",
+  "attitude": "hunter",
+  "radius": 6,
+  "warning": 0,
+  "traits": [
+   "night",
+   "hides"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "cytotoxin",
+    "seconds": 90,
+    "level": 0
+   }
+  ],
+  "voice": "ant",
+  "egg": [
+   2037524,
+   12728866
+  ],
+  "clear": true
+ },
+ {
+  "id": "golden_poison_frog",
+  "shape": "frog",
+  "scale": 0.38,
+  "width": 0.45,
+  "height": 0.35,
+  "health": 6,
+  "damage": 0,
+  "armor": 0,
+  "speed": 0.22,
+  "move": "hop",
+  "attitude": "shy",
+  "radius": 3,
+  "warning": 0,
+  "traits": [
+   "toxic"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 40,
+    "level": 3
+   }
+  ],
+  "voice": "frog_high",
+  "egg": [
+   15775772,
+   15247384
+  ],
+  "clear": false
+ },
+ {
+  "id": "blue_poison_frog",
+  "shape": "frog",
+  "scale": 0.34,
+  "width": 0.4,
+  "height": 0.32,
+  "health": 5,
+  "damage": 0,
+  "armor": 0,
+  "speed": 0.22,
+  "move": "hop",
+  "attitude": "shy",
+  "radius": 3,
+  "warning": 0,
+  "traits": [
+   "toxic"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "frog_high",
+  "egg": [
+   2057174,
+   659488
+  ],
+  "clear": false
+ },
+ {
+  "id": "cane_toad",
+  "shape": "frog",
+  "scale": 0.5,
+  "width": 0.6,
+  "height": 0.5,
+  "health": 12,
+  "damage": 0,
+  "armor": 0,
+  "speed": 0.18,
+  "move": "hop",
+  "attitude": "calm",
+  "radius": 2,
+  "warning": 0,
+  "traits": [
+   "toxic"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "cardiotoxin",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "frog_low",
+  "egg": [
+   9072453,
+   6178860
+  ],
+  "clear": false
+ },
+ {
+  "id": "rough_skinned_newt",
+  "shape": "lizard",
+  "scale": 0.4,
+  "width": 0.5,
+  "height": 0.3,
+  "health": 8,
+  "damage": 0,
+  "armor": 0,
+  "speed": 0.18,
+  "move": "amphibious",
+  "attitude": "calm",
+  "radius": 2,
+  "warning": 0,
+  "traits": [
+   "toxic"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 45,
+    "level": 3
+   }
+  ],
+  "voice": "frog_low",
+  "egg": [
+   5190946,
+   4007961
+  ],
+  "clear": false
+ },
+ {
+  "id": "gila_monster",
+  "shape": "lizard",
+  "scale": 0.6,
+  "width": 0.9,
+  "height": 0.45,
+  "health": 24,
+  "damage": 5,
+  "armor": 3,
+  "speed": 0.17,
+  "move": "walk",
+  "attitude": "calm",
+  "radius": 3,
+  "warning": 1,
+  "traits": [
+   "raise",
+   "latch",
+   "hides"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 30,
+    "level": 2
+   },
+   {
+    "effect": "hemotoxin",
+    "seconds": 15,
+    "level": 0
+   }
+  ],
+  "voice": "hiss_deep",
+  "egg": [
+   14251850,
+   1511951
+  ],
+  "clear": false
+ },
+ {
+  "id": "crocodile_monitor",
+  "shape": "lizard",
+  "scale": 0.85,
+  "width": 1.2,
+  "height": 0.8,
+  "health": 36,
+  "damage": 7,
+  "armor": 2,
+  "speed": 0.3,
+  "move": "climb",
+  "attitude": "territorial",
+  "radius": 6,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "tail_whip"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 15,
+    "level": 1
+   }
+  ],
+  "voice": "hiss_deep",
+  "egg": [
+   3095076,
+   12895332
+  ],
+  "clear": false
+ },
+ {
+  "id": "saltwater_crocodile",
+  "shape": "lizard",
+  "scale": 1.15,
+  "width": 2.0,
+  "height": 1.0,
+  "health": 90,
+  "damage": 14,
+  "armor": 8,
+  "speed": 0.26,
+  "move": "amphibious",
+  "attitude": "ambush",
+  "radius": 9,
+  "warning": 0,
+  "traits": [
+   "death_roll",
+   "hunts",
+   "leaps"
+  ],
+  "attackEvery": 30,
+  "venom": [],
+  "voice": "growl_huge",
+  "egg": [
+   5593146,
+   3421727
+  ],
+  "clear": false
+ },
+ {
+  "id": "jaguar",
+  "shape": "beast",
+  "scale": 1.0,
+  "width": 1.1,
+  "height": 1.0,
+  "health": 45,
+  "damage": 9,
+  "armor": 2,
+  "speed": 0.33,
+  "move": "amphibious_land",
+  "attitude": "hunter",
+  "radius": 16,
+  "warning": 0,
+  "traits": [
+   "stalks",
+   "leaps",
+   "hunts",
+   "skull_bite"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "cat_big",
+  "egg": [
+   13867592,
+   2102799
+  ],
+  "clear": false
+ },
+ {
+  "id": "leopard",
+  "shape": "beast",
+  "scale": 0.92,
+  "width": 1.0,
+  "height": 1.0,
+  "health": 36,
+  "damage": 8,
+  "armor": 0,
+  "speed": 0.36,
+  "move": "climb",
+  "attitude": "hunter",
+  "radius": 16,
+  "warning": 0,
+  "traits": [
+   "stalks",
+   "leaps",
+   "hunts",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "cat_big",
+  "egg": [
+   14462562,
+   2037521
+  ],
+  "clear": false
+ },
+ {
+  "id": "cougar",
+  "shape": "beast",
+  "scale": 0.95,
+  "width": 1.0,
+  "height": 1.05,
+  "health": 38,
+  "damage": 8,
+  "armor": 0,
+  "speed": 0.37,
+  "move": "walk",
+  "attitude": "hunter",
+  "radius": 18,
+  "warning": 0,
+  "traits": [
+   "stalks",
+   "leaps",
+   "hunts"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "cat_scream",
+  "egg": [
+   12159580,
+   15721165
+  ],
+  "clear": false
+ },
+ {
+  "id": "spotted_hyena",
+  "shape": "beast",
+  "scale": 1.0,
+  "width": 1.1,
+  "height": 1.15,
+  "health": 40,
+  "damage": 8,
+  "armor": 0,
+  "speed": 0.33,
+  "move": "walk",
+  "attitude": "hunter",
+  "radius": 14,
+  "warning": 0,
+  "traits": [
+   "pack",
+   "bone_crush",
+   "night",
+   "hunts"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "hyena",
+  "egg": [
+   11901548,
+   4009506
+  ],
+  "clear": false
+ },
+ {
+  "id": "african_wild_dog",
+  "shape": "beast",
+  "scale": 0.85,
+  "width": 0.8,
+  "height": 1.0,
+  "health": 24,
+  "damage": 6,
+  "armor": 0,
+  "speed": 0.4,
+  "move": "walk",
+  "attitude": "hunter",
+  "radius": 20,
+  "warning": 0,
+  "traits": [
+   "pack",
+   "endless",
+   "hunts"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "dog_yap",
+  "egg": [
+   2827296,
+   12619594
+  ],
+  "clear": false
+ },
+ {
+  "id": "honey_badger",
+  "shape": "beast",
+  "scale": 0.75,
+  "width": 0.8,
+  "height": 0.6,
+  "health": 34,
+  "damage": 6,
+  "armor": 6,
+  "speed": 0.33,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 7,
+  "warning": 1,
+  "traits": [
+   "fearless",
+   "immune",
+   "hunts_snakes"
+  ],
+  "attackEvery": 12,
+  "venom": [],
+  "voice": "badger",
+  "egg": [
+   1512207,
+   13617851
+  ],
+  "clear": false
+ },
+ {
+  "id": "wolverine",
+  "shape": "beast",
+  "scale": 0.85,
+  "width": 0.95,
+  "height": 0.75,
+  "health": 38,
+  "damage": 8,
+  "armor": 4,
+  "speed": 0.32,
+  "move": "walk",
+  "attitude": "hunter",
+  "radius": 9,
+  "warning": 0,
+  "traits": [
+   "fearless",
+   "shield_breaker",
+   "hunts"
+  ],
+  "attackEvery": 14,
+  "venom": [],
+  "voice": "badger",
+  "egg": [
+   3811099,
+   10255186
+  ],
+  "clear": false
+ },
+ {
+  "id": "cape_buffalo",
+  "shape": "beast",
+  "scale": 1.2,
+  "width": 1.7,
+  "height": 1.75,
+  "health": 80,
+  "damage": 12,
+  "armor": 6,
+  "speed": 0.28,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 8,
+  "warning": 2,
+  "traits": [
+   "charges",
+   "pack",
+   "herd"
+  ],
+  "attackEvery": 30,
+  "venom": [],
+  "voice": "bull",
+  "egg": [
+   2893089,
+   3682344
+  ],
+  "clear": false
+ },
+ {
+  "id": "sloth_bear",
+  "shape": "beast",
+  "scale": 1.0,
+  "width": 1.35,
+  "height": 1.3,
+  "health": 60,
+  "damage": 11,
+  "armor": 4,
+  "speed": 0.3,
+  "move": "walk",
+  "attitude": "territorial",
+  "radius": 8,
+  "warning": 2,
+  "traits": [
+   "stands",
+   "fearless",
+   "rends"
+  ],
+  "attackEvery": 26,
+  "venom": [
+   {
+    "effect": "hemotoxin",
+    "seconds": 6,
+    "level": 1
+   }
+  ],
+  "voice": "growl_big",
+  "egg": [
+   1709587,
+   1183758
+  ],
+  "clear": false
+ },
+ {
+  "id": "chacma_baboon",
+  "shape": "beast",
+  "scale": 0.85,
+  "width": 0.85,
+  "height": 1.0,
+  "health": 28,
+  "damage": 7,
+  "armor": 0,
+  "speed": 0.34,
+  "move": "climb",
+  "attitude": "territorial",
+  "radius": 7,
+  "warning": 2,
+  "traits": [
+   "pack",
+   "steals"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "baboon",
+  "egg": [
+   7035459,
+   8219473
+  ],
+  "clear": false
+ },
+ {
+  "id": "slow_loris",
+  "shape": "beast",
+  "scale": 0.55,
+  "width": 0.45,
+  "height": 0.5,
+  "health": 12,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.12,
+  "move": "climb",
+  "attitude": "calm",
+  "radius": 2.5,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "night"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "cytotoxin",
+    "seconds": 40,
+    "level": 2
+   },
+   {
+    "effect": "agony",
+    "seconds": 20,
+    "level": 1
+   }
+  ],
+  "voice": "loris",
+  "egg": [
+   10254932,
+   4861984
+  ],
+  "clear": false
+ },
+ {
+  "id": "harpy_eagle",
+  "shape": "eagle",
+  "scale": 0.9,
+  "width": 0.9,
+  "height": 1.1,
+  "health": 26,
+  "damage": 8,
+  "armor": 0,
+  "speed": 0.45,
+  "move": "fly",
+  "attitude": "hunter",
+  "radius": 12,
+  "warning": 0,
+  "traits": [
+   "swoops",
+   "hunts_small"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "eagle",
+  "egg": [
+   3816258,
+   12172223
+  ],
+  "clear": false
+ },
+ {
+  "id": "blue_ringed_octopus",
+  "shape": "octopus",
+  "scale": 0.38,
+  "width": 0.45,
+  "height": 0.4,
+  "health": 8,
+  "damage": 2,
+  "armor": 0,
+  "speed": 0.2,
+  "move": "swim",
+  "attitude": "calm",
+  "radius": 2.5,
+  "warning": 2,
+  "traits": [
+   "raise",
+   "benthic",
+   "ink"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 60,
+    "level": 3
+   }
+  ],
+  "voice": "wet",
+  "egg": [
+   13214554,
+   1468671
+  ],
+  "clear": false
+ },
+ {
+  "id": "cone_snail",
+  "shape": "cone_snail",
+  "scale": 0.4,
+  "width": 0.45,
+  "height": 0.35,
+  "health": 10,
+  "damage": 3,
+  "armor": 10,
+  "speed": 0.06,
+  "move": "swim",
+  "attitude": "ambush",
+  "radius": 1.8,
+  "warning": 0,
+  "traits": [
+   "benthic"
+  ],
+  "attackEvery": 60,
+  "venom": [
+   {
+    "effect": "neurotoxin",
+    "seconds": 60,
+    "level": 3
+   }
+  ],
+  "voice": "wet",
+  "egg": [
+   15259071,
+   10243888
+  ],
+  "clear": false
+ },
+ {
+  "id": "man_o_war",
+  "shape": "man_o_war",
+  "scale": 0.75,
+  "width": 0.8,
+  "height": 0.9,
+  "health": 12,
+  "damage": 3,
+  "armor": 0,
+  "speed": 0.06,
+  "move": "drift",
+  "attitude": "calm",
+  "radius": 0,
+  "warning": 0,
+  "traits": [
+   "toxic",
+   "surface"
+  ],
+  "attackEvery": 20,
+  "venom": [
+   {
+    "effect": "agony",
+    "seconds": 30,
+    "level": 2
+   },
+   {
+    "effect": "cardiotoxin",
+    "seconds": 10,
+    "level": 0
+   }
+  ],
+  "voice": "wet",
+  "egg": [
+   9414890,
+   11898848
+  ],
+  "clear": true
+ },
+ {
+  "id": "electric_eel",
+  "shape": "snake",
+  "scale": 0.85,
+  "width": 1.1,
+  "height": 0.6,
+  "health": 34,
+  "damage": 4,
+  "armor": 0,
+  "speed": 0.28,
+  "move": "swim",
+  "attitude": "territorial",
+  "radius": 6,
+  "warning": 1,
+  "traits": [
+   "shock"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "wet",
+  "egg": [
+   4868664,
+   5592383
+  ],
+  "clear": false
+ },
+ {
+  "id": "leopard_seal",
+  "shape": "seal",
+  "scale": 1.1,
+  "width": 1.4,
+  "height": 1.0,
+  "health": 55,
+  "damage": 10,
+  "armor": 2,
+  "speed": 0.34,
+  "move": "swim",
+  "attitude": "hunter",
+  "radius": 14,
+  "warning": 0,
+  "traits": [
+   "hunts_sea",
+   "airbreather",
+   "drags"
+  ],
+  "attackEvery": 20,
+  "venom": [],
+  "voice": "seal",
+  "egg": [
+   7042688,
+   3818574
+  ],
+  "clear": false
+ },
+ {
+  "id": "humboldt_squid",
+  "shape": "squid",
+  "scale": 1.0,
+  "width": 1.0,
+  "height": 0.9,
+  "health": 28,
+  "damage": 6,
+  "armor": 0,
+  "speed": 0.36,
+  "move": "swim",
+  "attitude": "hunter",
+  "radius": 12,
+  "warning": 0,
+  "traits": [
+   "pack",
+   "ink",
+   "night",
+   "drags"
+  ],
+  "attackEvery": 16,
+  "venom": [],
+  "voice": "wet",
+  "egg": [
+   10696748,
+   12734527
+  ],
+  "clear": false
+ },
+ {
+  "id": "tiger_shark",
+  "shape": "shark",
+  "scale": 1.2,
+  "width": 1.9,
+  "height": 1.2,
+  "health": 70,
+  "damage": 13,
+  "armor": 4,
+  "speed": 0.38,
+  "move": "swim",
+  "attitude": "hunter",
+  "radius": 12,
+  "warning": 0,
+  "traits": [
+   "blood",
+   "circles",
+   "hunts_sea"
+  ],
+  "attackEvery": 24,
+  "venom": [],
+  "voice": "wet",
+  "egg": [
+   6254712,
+   4148308
+  ],
+  "clear": false
+ }
+]

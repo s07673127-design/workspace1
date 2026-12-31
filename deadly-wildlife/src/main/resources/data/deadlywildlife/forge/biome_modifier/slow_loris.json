@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/slow_loris",
+ "spawners": {
+  "type": "deadlywildlife:slow_loris",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

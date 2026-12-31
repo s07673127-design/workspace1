@@ -1,0 +1,1502 @@
+{
+ "king_cobra.ambient": {
+  "subtitle": "subtitles.deadlywildlife.king_cobra.ambient",
+  "sounds": [
+   "deadlywildlife:king_cobra/ambient"
+  ]
+ },
+ "king_cobra.warn": {
+  "subtitle": "subtitles.deadlywildlife.king_cobra.warn",
+  "sounds": [
+   "deadlywildlife:king_cobra/warn"
+  ]
+ },
+ "king_cobra.attack": {
+  "subtitle": "subtitles.deadlywildlife.king_cobra.attack",
+  "sounds": [
+   "deadlywildlife:king_cobra/attack"
+  ]
+ },
+ "king_cobra.hurt": {
+  "subtitle": "subtitles.deadlywildlife.king_cobra.hurt",
+  "sounds": [
+   "deadlywildlife:king_cobra/hurt"
+  ]
+ },
+ "king_cobra.death": {
+  "subtitle": "subtitles.deadlywildlife.king_cobra.death",
+  "sounds": [
+   "deadlywildlife:king_cobra/death"
+  ]
+ },
+ "black_mamba.ambient": {
+  "subtitle": "subtitles.deadlywildlife.black_mamba.ambient",
+  "sounds": [
+   "deadlywildlife:black_mamba/ambient"
+  ]
+ },
+ "black_mamba.warn": {
+  "subtitle": "subtitles.deadlywildlife.black_mamba.warn",
+  "sounds": [
+   "deadlywildlife:black_mamba/warn"
+  ]
+ },
+ "black_mamba.attack": {
+  "subtitle": "subtitles.deadlywildlife.black_mamba.attack",
+  "sounds": [
+   "deadlywildlife:black_mamba/attack"
+  ]
+ },
+ "black_mamba.hurt": {
+  "subtitle": "subtitles.deadlywildlife.black_mamba.hurt",
+  "sounds": [
+   "deadlywildlife:black_mamba/hurt"
+  ]
+ },
+ "black_mamba.death": {
+  "subtitle": "subtitles.deadlywildlife.black_mamba.death",
+  "sounds": [
+   "deadlywildlife:black_mamba/death"
+  ]
+ },
+ "inland_taipan.ambient": {
+  "subtitle": "subtitles.deadlywildlife.inland_taipan.ambient",
+  "sounds": [
+   "deadlywildlife:inland_taipan/ambient"
+  ]
+ },
+ "inland_taipan.warn": {
+  "subtitle": "subtitles.deadlywildlife.inland_taipan.warn",
+  "sounds": [
+   "deadlywildlife:inland_taipan/warn"
+  ]
+ },
+ "inland_taipan.attack": {
+  "subtitle": "subtitles.deadlywildlife.inland_taipan.attack",
+  "sounds": [
+   "deadlywildlife:inland_taipan/attack"
+  ]
+ },
+ "inland_taipan.hurt": {
+  "subtitle": "subtitles.deadlywildlife.inland_taipan.hurt",
+  "sounds": [
+   "deadlywildlife:inland_taipan/hurt"
+  ]
+ },
+ "inland_taipan.death": {
+  "subtitle": "subtitles.deadlywildlife.inland_taipan.death",
+  "sounds": [
+   "deadlywildlife:inland_taipan/death"
+  ]
+ },
+ "gaboon_viper.ambient": {
+  "subtitle": "subtitles.deadlywildlife.gaboon_viper.ambient",
+  "sounds": [
+   "deadlywildlife:gaboon_viper/ambient"
+  ]
+ },
+ "gaboon_viper.warn": {
+  "subtitle": "subtitles.deadlywildlife.gaboon_viper.warn",
+  "sounds": [
+   "deadlywildlife:gaboon_viper/warn"
+  ]
+ },
+ "gaboon_viper.attack": {
+  "subtitle": "subtitles.deadlywildlife.gaboon_viper.attack",
+  "sounds": [
+   "deadlywildlife:gaboon_viper/attack"
+  ]
+ },
+ "gaboon_viper.hurt": {
+  "subtitle": "subtitles.deadlywildlife.gaboon_viper.hurt",
+  "sounds": [
+   "deadlywildlife:gaboon_viper/hurt"
+  ]
+ },
+ "gaboon_viper.death": {
+  "subtitle": "subtitles.deadlywildlife.gaboon_viper.death",
+  "sounds": [
+   "deadlywildlife:gaboon_viper/death"
+  ]
+ },
+ "coral_snake.ambient": {
+  "subtitle": "subtitles.deadlywildlife.coral_snake.ambient",
+  "sounds": [
+   "deadlywildlife:coral_snake/ambient"
+  ]
+ },
+ "coral_snake.warn": {
+  "subtitle": "subtitles.deadlywildlife.coral_snake.warn",
+  "sounds": [
+   "deadlywildlife:coral_snake/warn"
+  ]
+ },
+ "coral_snake.attack": {
+  "subtitle": "subtitles.deadlywildlife.coral_snake.attack",
+  "sounds": [
+   "deadlywildlife:coral_snake/attack"
+  ]
+ },
+ "coral_snake.hurt": {
+  "subtitle": "subtitles.deadlywildlife.coral_snake.hurt",
+  "sounds": [
+   "deadlywildlife:coral_snake/hurt"
+  ]
+ },
+ "coral_snake.death": {
+  "subtitle": "subtitles.deadlywildlife.coral_snake.death",
+  "sounds": [
+   "deadlywildlife:coral_snake/death"
+  ]
+ },
+ "boomslang.ambient": {
+  "subtitle": "subtitles.deadlywildlife.boomslang.ambient",
+  "sounds": [
+   "deadlywildlife:boomslang/ambient"
+  ]
+ },
+ "boomslang.warn": {
+  "subtitle": "subtitles.deadlywildlife.boomslang.warn",
+  "sounds": [
+   "deadlywildlife:boomslang/warn"
+  ]
+ },
+ "boomslang.attack": {
+  "subtitle": "subtitles.deadlywildlife.boomslang.attack",
+  "sounds": [
+   "deadlywildlife:boomslang/attack"
+  ]
+ },
+ "boomslang.hurt": {
+  "subtitle": "subtitles.deadlywildlife.boomslang.hurt",
+  "sounds": [
+   "deadlywildlife:boomslang/hurt"
+  ]
+ },
+ "boomslang.death": {
+  "subtitle": "subtitles.deadlywildlife.boomslang.death",
+  "sounds": [
+   "deadlywildlife:boomslang/death"
+  ]
+ },
+ "bushmaster.ambient": {
+  "subtitle": "subtitles.deadlywildlife.bushmaster.ambient",
+  "sounds": [
+   "deadlywildlife:bushmaster/ambient"
+  ]
+ },
+ "bushmaster.warn": {
+  "subtitle": "subtitles.deadlywildlife.bushmaster.warn",
+  "sounds": [
+   "deadlywildlife:bushmaster/warn"
+  ]
+ },
+ "bushmaster.attack": {
+  "subtitle": "subtitles.deadlywildlife.bushmaster.attack",
+  "sounds": [
+   "deadlywildlife:bushmaster/attack"
+  ]
+ },
+ "bushmaster.hurt": {
+  "subtitle": "subtitles.deadlywildlife.bushmaster.hurt",
+  "sounds": [
+   "deadlywildlife:bushmaster/hurt"
+  ]
+ },
+ "bushmaster.death": {
+  "subtitle": "subtitles.deadlywildlife.bushmaster.death",
+  "sounds": [
+   "deadlywildlife:bushmaster/death"
+  ]
+ },
+ "reticulated_python.ambient": {
+  "subtitle": "subtitles.deadlywildlife.reticulated_python.ambient",
+  "sounds": [
+   "deadlywildlife:reticulated_python/ambient"
+  ]
+ },
+ "reticulated_python.warn": {
+  "subtitle": "subtitles.deadlywildlife.reticulated_python.warn",
+  "sounds": [
+   "deadlywildlife:reticulated_python/warn"
+  ]
+ },
+ "reticulated_python.attack": {
+  "subtitle": "subtitles.deadlywildlife.reticulated_python.attack",
+  "sounds": [
+   "deadlywildlife:reticulated_python/attack"
+  ]
+ },
+ "reticulated_python.hurt": {
+  "subtitle": "subtitles.deadlywildlife.reticulated_python.hurt",
+  "sounds": [
+   "deadlywildlife:reticulated_python/hurt"
+  ]
+ },
+ "reticulated_python.death": {
+  "subtitle": "subtitles.deadlywildlife.reticulated_python.death",
+  "sounds": [
+   "deadlywildlife:reticulated_python/death"
+  ]
+ },
+ "death_adder.ambient": {
+  "subtitle": "subtitles.deadlywildlife.death_adder.ambient",
+  "sounds": [
+   "deadlywildlife:death_adder/ambient"
+  ]
+ },
+ "death_adder.warn": {
+  "subtitle": "subtitles.deadlywildlife.death_adder.warn",
+  "sounds": [
+   "deadlywildlife:death_adder/warn"
+  ]
+ },
+ "death_adder.attack": {
+  "subtitle": "subtitles.deadlywildlife.death_adder.attack",
+  "sounds": [
+   "deadlywildlife:death_adder/attack"
+  ]
+ },
+ "death_adder.hurt": {
+  "subtitle": "subtitles.deadlywildlife.death_adder.hurt",
+  "sounds": [
+   "deadlywildlife:death_adder/hurt"
+  ]
+ },
+ "death_adder.death": {
+  "subtitle": "subtitles.deadlywildlife.death_adder.death",
+  "sounds": [
+   "deadlywildlife:death_adder/death"
+  ]
+ },
+ "saw_scaled_viper.ambient": {
+  "subtitle": "subtitles.deadlywildlife.saw_scaled_viper.ambient",
+  "sounds": [
+   "deadlywildlife:saw_scaled_viper/ambient"
+  ]
+ },
+ "saw_scaled_viper.warn": {
+  "subtitle": "subtitles.deadlywildlife.saw_scaled_viper.warn",
+  "sounds": [
+   "deadlywildlife:saw_scaled_viper/warn"
+  ]
+ },
+ "saw_scaled_viper.attack": {
+  "subtitle": "subtitles.deadlywildlife.saw_scaled_viper.attack",
+  "sounds": [
+   "deadlywildlife:saw_scaled_viper/attack"
+  ]
+ },
+ "saw_scaled_viper.hurt": {
+  "subtitle": "subtitles.deadlywildlife.saw_scaled_viper.hurt",
+  "sounds": [
+   "deadlywildlife:saw_scaled_viper/hurt"
+  ]
+ },
+ "saw_scaled_viper.death": {
+  "subtitle": "subtitles.deadlywildlife.saw_scaled_viper.death",
+  "sounds": [
+   "deadlywildlife:saw_scaled_viper/death"
+  ]
+ },
+ "banded_sea_krait.ambient": {
+  "subtitle": "subtitles.deadlywildlife.banded_sea_krait.ambient",
+  "sounds": [
+   "deadlywildlife:banded_sea_krait/ambient"
+  ]
+ },
+ "banded_sea_krait.warn": {
+  "subtitle": "subtitles.deadlywildlife.banded_sea_krait.warn",
+  "sounds": [
+   "deadlywildlife:banded_sea_krait/warn"
+  ]
+ },
+ "banded_sea_krait.attack": {
+  "subtitle": "subtitles.deadlywildlife.banded_sea_krait.attack",
+  "sounds": [
+   "deadlywildlife:banded_sea_krait/attack"
+  ]
+ },
+ "banded_sea_krait.hurt": {
+  "subtitle": "subtitles.deadlywildlife.banded_sea_krait.hurt",
+  "sounds": [
+   "deadlywildlife:banded_sea_krait/hurt"
+  ]
+ },
+ "banded_sea_krait.death": {
+  "subtitle": "subtitles.deadlywildlife.banded_sea_krait.death",
+  "sounds": [
+   "deadlywildlife:banded_sea_krait/death"
+  ]
+ },
+ "funnel_web_spider.ambient": {
+  "subtitle": "subtitles.deadlywildlife.funnel_web_spider.ambient",
+  "sounds": [
+   "deadlywildlife:funnel_web_spider/ambient"
+  ]
+ },
+ "funnel_web_spider.warn": {
+  "subtitle": "subtitles.deadlywildlife.funnel_web_spider.warn",
+  "sounds": [
+   "deadlywildlife:funnel_web_spider/warn"
+  ]
+ },
+ "funnel_web_spider.attack": {
+  "subtitle": "subtitles.deadlywildlife.funnel_web_spider.attack",
+  "sounds": [
+   "deadlywildlife:funnel_web_spider/attack"
+  ]
+ },
+ "funnel_web_spider.hurt": {
+  "subtitle": "subtitles.deadlywildlife.funnel_web_spider.hurt",
+  "sounds": [
+   "deadlywildlife:funnel_web_spider/hurt"
+  ]
+ },
+ "funnel_web_spider.death": {
+  "subtitle": "subtitles.deadlywildlife.funnel_web_spider.death",
+  "sounds": [
+   "deadlywildlife:funnel_web_spider/death"
+  ]
+ },
+ "wandering_spider.ambient": {
+  "subtitle": "subtitles.deadlywildlife.wandering_spider.ambient",
+  "sounds": [
+   "deadlywildlife:wandering_spider/ambient"
+  ]
+ },
+ "wandering_spider.warn": {
+  "subtitle": "subtitles.deadlywildlife.wandering_spider.warn",
+  "sounds": [
+   "deadlywildlife:wandering_spider/warn"
+  ]
+ },
+ "wandering_spider.attack": {
+  "subtitle": "subtitles.deadlywildlife.wandering_spider.attack",
+  "sounds": [
+   "deadlywildlife:wandering_spider/attack"
+  ]
+ },
+ "wandering_spider.hurt": {
+  "subtitle": "subtitles.deadlywildlife.wandering_spider.hurt",
+  "sounds": [
+   "deadlywildlife:wandering_spider/hurt"
+  ]
+ },
+ "wandering_spider.death": {
+  "subtitle": "subtitles.deadlywildlife.wandering_spider.death",
+  "sounds": [
+   "deadlywildlife:wandering_spider/death"
+  ]
+ },
+ "black_widow.ambient": {
+  "subtitle": "subtitles.deadlywildlife.black_widow.ambient",
+  "sounds": [
+   "deadlywildlife:black_widow/ambient"
+  ]
+ },
+ "black_widow.warn": {
+  "subtitle": "subtitles.deadlywildlife.black_widow.warn",
+  "sounds": [
+   "deadlywildlife:black_widow/warn"
+  ]
+ },
+ "black_widow.attack": {
+  "subtitle": "subtitles.deadlywildlife.black_widow.attack",
+  "sounds": [
+   "deadlywildlife:black_widow/attack"
+  ]
+ },
+ "black_widow.hurt": {
+  "subtitle": "subtitles.deadlywildlife.black_widow.hurt",
+  "sounds": [
+   "deadlywildlife:black_widow/hurt"
+  ]
+ },
+ "black_widow.death": {
+  "subtitle": "subtitles.deadlywildlife.black_widow.death",
+  "sounds": [
+   "deadlywildlife:black_widow/death"
+  ]
+ },
+ "goliath_birdeater.ambient": {
+  "subtitle": "subtitles.deadlywildlife.goliath_birdeater.ambient",
+  "sounds": [
+   "deadlywildlife:goliath_birdeater/ambient"
+  ]
+ },
+ "goliath_birdeater.warn": {
+  "subtitle": "subtitles.deadlywildlife.goliath_birdeater.warn",
+  "sounds": [
+   "deadlywildlife:goliath_birdeater/warn"
+  ]
+ },
+ "goliath_birdeater.attack": {
+  "subtitle": "subtitles.deadlywildlife.goliath_birdeater.attack",
+  "sounds": [
+   "deadlywildlife:goliath_birdeater/attack"
+  ]
+ },
+ "goliath_birdeater.hurt": {
+  "subtitle": "subtitles.deadlywildlife.goliath_birdeater.hurt",
+  "sounds": [
+   "deadlywildlife:goliath_birdeater/hurt"
+  ]
+ },
+ "goliath_birdeater.death": {
+  "subtitle": "subtitles.deadlywildlife.goliath_birdeater.death",
+  "sounds": [
+   "deadlywildlife:goliath_birdeater/death"
+  ]
+ },
+ "six_eyed_sand_spider.ambient": {
+  "subtitle": "subtitles.deadlywildlife.six_eyed_sand_spider.ambient",
+  "sounds": [
+   "deadlywildlife:six_eyed_sand_spider/ambient"
+  ]
+ },
+ "six_eyed_sand_spider.warn": {
+  "subtitle": "subtitles.deadlywildlife.six_eyed_sand_spider.warn",
+  "sounds": [
+   "deadlywildlife:six_eyed_sand_spider/warn"
+  ]
+ },
+ "six_eyed_sand_spider.attack": {
+  "subtitle": "subtitles.deadlywildlife.six_eyed_sand_spider.attack",
+  "sounds": [
+   "deadlywildlife:six_eyed_sand_spider/attack"
+  ]
+ },
+ "six_eyed_sand_spider.hurt": {
+  "subtitle": "subtitles.deadlywildlife.six_eyed_sand_spider.hurt",
+  "sounds": [
+   "deadlywildlife:six_eyed_sand_spider/hurt"
+  ]
+ },
+ "six_eyed_sand_spider.death": {
+  "subtitle": "subtitles.deadlywildlife.six_eyed_sand_spider.death",
+  "sounds": [
+   "deadlywildlife:six_eyed_sand_spider/death"
+  ]
+ },
+ "deathstalker.ambient": {
+  "subtitle": "subtitles.deadlywildlife.deathstalker.ambient",
+  "sounds": [
+   "deadlywildlife:deathstalker/ambient"
+  ]
+ },
+ "deathstalker.warn": {
+  "subtitle": "subtitles.deadlywildlife.deathstalker.warn",
+  "sounds": [
+   "deadlywildlife:deathstalker/warn"
+  ]
+ },
+ "deathstalker.attack": {
+  "subtitle": "subtitles.deadlywildlife.deathstalker.attack",
+  "sounds": [
+   "deadlywildlife:deathstalker/attack"
+  ]
+ },
+ "deathstalker.hurt": {
+  "subtitle": "subtitles.deadlywildlife.deathstalker.hurt",
+  "sounds": [
+   "deadlywildlife:deathstalker/hurt"
+  ]
+ },
+ "deathstalker.death": {
+  "subtitle": "subtitles.deadlywildlife.deathstalker.death",
+  "sounds": [
+   "deadlywildlife:deathstalker/death"
+  ]
+ },
+ "fat_tailed_scorpion.ambient": {
+  "subtitle": "subtitles.deadlywildlife.fat_tailed_scorpion.ambient",
+  "sounds": [
+   "deadlywildlife:fat_tailed_scorpion/ambient"
+  ]
+ },
+ "fat_tailed_scorpion.warn": {
+  "subtitle": "subtitles.deadlywildlife.fat_tailed_scorpion.warn",
+  "sounds": [
+   "deadlywildlife:fat_tailed_scorpion/warn"
+  ]
+ },
+ "fat_tailed_scorpion.attack": {
+  "subtitle": "subtitles.deadlywildlife.fat_tailed_scorpion.attack",
+  "sounds": [
+   "deadlywildlife:fat_tailed_scorpion/attack"
+  ]
+ },
+ "fat_tailed_scorpion.hurt": {
+  "subtitle": "subtitles.deadlywildlife.fat_tailed_scorpion.hurt",
+  "sounds": [
+   "deadlywildlife:fat_tailed_scorpion/hurt"
+  ]
+ },
+ "fat_tailed_scorpion.death": {
+  "subtitle": "subtitles.deadlywildlife.fat_tailed_scorpion.death",
+  "sounds": [
+   "deadlywildlife:fat_tailed_scorpion/death"
+  ]
+ },
+ "giant_centipede.ambient": {
+  "subtitle": "subtitles.deadlywildlife.giant_centipede.ambient",
+  "sounds": [
+   "deadlywildlife:giant_centipede/ambient"
+  ]
+ },
+ "giant_centipede.warn": {
+  "subtitle": "subtitles.deadlywildlife.giant_centipede.warn",
+  "sounds": [
+   "deadlywildlife:giant_centipede/warn"
+  ]
+ },
+ "giant_centipede.attack": {
+  "subtitle": "subtitles.deadlywildlife.giant_centipede.attack",
+  "sounds": [
+   "deadlywildlife:giant_centipede/attack"
+  ]
+ },
+ "giant_centipede.hurt": {
+  "subtitle": "subtitles.deadlywildlife.giant_centipede.hurt",
+  "sounds": [
+   "deadlywildlife:giant_centipede/hurt"
+  ]
+ },
+ "giant_centipede.death": {
+  "subtitle": "subtitles.deadlywildlife.giant_centipede.death",
+  "sounds": [
+   "deadlywildlife:giant_centipede/death"
+  ]
+ },
+ "giant_hornet.ambient": {
+  "subtitle": "subtitles.deadlywildlife.giant_hornet.ambient",
+  "sounds": [
+   "deadlywildlife:giant_hornet/ambient"
+  ]
+ },
+ "giant_hornet.warn": {
+  "subtitle": "subtitles.deadlywildlife.giant_hornet.warn",
+  "sounds": [
+   "deadlywildlife:giant_hornet/warn"
+  ]
+ },
+ "giant_hornet.attack": {
+  "subtitle": "subtitles.deadlywildlife.giant_hornet.attack",
+  "sounds": [
+   "deadlywildlife:giant_hornet/attack"
+  ]
+ },
+ "giant_hornet.hurt": {
+  "subtitle": "subtitles.deadlywildlife.giant_hornet.hurt",
+  "sounds": [
+   "deadlywildlife:giant_hornet/hurt"
+  ]
+ },
+ "giant_hornet.death": {
+  "subtitle": "subtitles.deadlywildlife.giant_hornet.death",
+  "sounds": [
+   "deadlywildlife:giant_hornet/death"
+  ]
+ },
+ "killer_bee.ambient": {
+  "subtitle": "subtitles.deadlywildlife.killer_bee.ambient",
+  "sounds": [
+   "deadlywildlife:killer_bee/ambient"
+  ]
+ },
+ "killer_bee.warn": {
+  "subtitle": "subtitles.deadlywildlife.killer_bee.warn",
+  "sounds": [
+   "deadlywildlife:killer_bee/warn"
+  ]
+ },
+ "killer_bee.attack": {
+  "subtitle": "subtitles.deadlywildlife.killer_bee.attack",
+  "sounds": [
+   "deadlywildlife:killer_bee/attack"
+  ]
+ },
+ "killer_bee.hurt": {
+  "subtitle": "subtitles.deadlywildlife.killer_bee.hurt",
+  "sounds": [
+   "deadlywildlife:killer_bee/hurt"
+  ]
+ },
+ "killer_bee.death": {
+  "subtitle": "subtitles.deadlywildlife.killer_bee.death",
+  "sounds": [
+   "deadlywildlife:killer_bee/death"
+  ]
+ },
+ "bullet_ant.ambient": {
+  "subtitle": "subtitles.deadlywildlife.bullet_ant.ambient",
+  "sounds": [
+   "deadlywildlife:bullet_ant/ambient"
+  ]
+ },
+ "bullet_ant.warn": {
+  "subtitle": "subtitles.deadlywildlife.bullet_ant.warn",
+  "sounds": [
+   "deadlywildlife:bullet_ant/warn"
+  ]
+ },
+ "bullet_ant.attack": {
+  "subtitle": "subtitles.deadlywildlife.bullet_ant.attack",
+  "sounds": [
+   "deadlywildlife:bullet_ant/attack"
+  ]
+ },
+ "bullet_ant.hurt": {
+  "subtitle": "subtitles.deadlywildlife.bullet_ant.hurt",
+  "sounds": [
+   "deadlywildlife:bullet_ant/hurt"
+  ]
+ },
+ "bullet_ant.death": {
+  "subtitle": "subtitles.deadlywildlife.bullet_ant.death",
+  "sounds": [
+   "deadlywildlife:bullet_ant/death"
+  ]
+ },
+ "driver_ant.ambient": {
+  "subtitle": "subtitles.deadlywildlife.driver_ant.ambient",
+  "sounds": [
+   "deadlywildlife:driver_ant/ambient"
+  ]
+ },
+ "driver_ant.warn": {
+  "subtitle": "subtitles.deadlywildlife.driver_ant.warn",
+  "sounds": [
+   "deadlywildlife:driver_ant/warn"
+  ]
+ },
+ "driver_ant.attack": {
+  "subtitle": "subtitles.deadlywildlife.driver_ant.attack",
+  "sounds": [
+   "deadlywildlife:driver_ant/attack"
+  ]
+ },
+ "driver_ant.hurt": {
+  "subtitle": "subtitles.deadlywildlife.driver_ant.hurt",
+  "sounds": [
+   "deadlywildlife:driver_ant/hurt"
+  ]
+ },
+ "driver_ant.death": {
+  "subtitle": "subtitles.deadlywildlife.driver_ant.death",
+  "sounds": [
+   "deadlywildlife:driver_ant/death"
+  ]
+ },
+ "assassin_bug.ambient": {
+  "subtitle": "subtitles.deadlywildlife.assassin_bug.ambient",
+  "sounds": [
+   "deadlywildlife:assassin_bug/ambient"
+  ]
+ },
+ "assassin_bug.warn": {
+  "subtitle": "subtitles.deadlywildlife.assassin_bug.warn",
+  "sounds": [
+   "deadlywildlife:assassin_bug/warn"
+  ]
+ },
+ "assassin_bug.attack": {
+  "subtitle": "subtitles.deadlywildlife.assassin_bug.attack",
+  "sounds": [
+   "deadlywildlife:assassin_bug/attack"
+  ]
+ },
+ "assassin_bug.hurt": {
+  "subtitle": "subtitles.deadlywildlife.assassin_bug.hurt",
+  "sounds": [
+   "deadlywildlife:assassin_bug/hurt"
+  ]
+ },
+ "assassin_bug.death": {
+  "subtitle": "subtitles.deadlywildlife.assassin_bug.death",
+  "sounds": [
+   "deadlywildlife:assassin_bug/death"
+  ]
+ },
+ "golden_poison_frog.ambient": {
+  "subtitle": "subtitles.deadlywildlife.golden_poison_frog.ambient",
+  "sounds": [
+   "deadlywildlife:golden_poison_frog/ambient"
+  ]
+ },
+ "golden_poison_frog.warn": {
+  "subtitle": "subtitles.deadlywildlife.golden_poison_frog.warn",
+  "sounds": [
+   "deadlywildlife:golden_poison_frog/warn"
+  ]
+ },
+ "golden_poison_frog.attack": {
+  "subtitle": "subtitles.deadlywildlife.golden_poison_frog.attack",
+  "sounds": [
+   "deadlywildlife:golden_poison_frog/attack"
+  ]
+ },
+ "golden_poison_frog.hurt": {
+  "subtitle": "subtitles.deadlywildlife.golden_poison_frog.hurt",
+  "sounds": [
+   "deadlywildlife:golden_poison_frog/hurt"
+  ]
+ },
+ "golden_poison_frog.death": {
+  "subtitle": "subtitles.deadlywildlife.golden_poison_frog.death",
+  "sounds": [
+   "deadlywildlife:golden_poison_frog/death"
+  ]
+ },
+ "blue_poison_frog.ambient": {
+  "subtitle": "subtitles.deadlywildlife.blue_poison_frog.ambient",
+  "sounds": [
+   "deadlywildlife:blue_poison_frog/ambient"
+  ]
+ },
+ "blue_poison_frog.warn": {
+  "subtitle": "subtitles.deadlywildlife.blue_poison_frog.warn",
+  "sounds": [
+   "deadlywildlife:blue_poison_frog/warn"
+  ]
+ },
+ "blue_poison_frog.attack": {
+  "subtitle": "subtitles.deadlywildlife.blue_poison_frog.attack",
+  "sounds": [
+   "deadlywildlife:blue_poison_frog/attack"
+  ]
+ },
+ "blue_poison_frog.hurt": {
+  "subtitle": "subtitles.deadlywildlife.blue_poison_frog.hurt",
+  "sounds": [
+   "deadlywildlife:blue_poison_frog/hurt"
+  ]
+ },
+ "blue_poison_frog.death": {
+  "subtitle": "subtitles.deadlywildlife.blue_poison_frog.death",
+  "sounds": [
+   "deadlywildlife:blue_poison_frog/death"
+  ]
+ },
+ "cane_toad.ambient": {
+  "subtitle": "subtitles.deadlywildlife.cane_toad.ambient",
+  "sounds": [
+   "deadlywildlife:cane_toad/ambient"
+  ]
+ },
+ "cane_toad.warn": {
+  "subtitle": "subtitles.deadlywildlife.cane_toad.warn",
+  "sounds": [
+   "deadlywildlife:cane_toad/warn"
+  ]
+ },
+ "cane_toad.attack": {
+  "subtitle": "subtitles.deadlywildlife.cane_toad.attack",
+  "sounds": [
+   "deadlywildlife:cane_toad/attack"
+  ]
+ },
+ "cane_toad.hurt": {
+  "subtitle": "subtitles.deadlywildlife.cane_toad.hurt",
+  "sounds": [
+   "deadlywildlife:cane_toad/hurt"
+  ]
+ },
+ "cane_toad.death": {
+  "subtitle": "subtitles.deadlywildlife.cane_toad.death",
+  "sounds": [
+   "deadlywildlife:cane_toad/death"
+  ]
+ },
+ "rough_skinned_newt.ambient": {
+  "subtitle": "subtitles.deadlywildlife.rough_skinned_newt.ambient",
+  "sounds": [
+   "deadlywildlife:rough_skinned_newt/ambient"
+  ]
+ },
+ "rough_skinned_newt.warn": {
+  "subtitle": "subtitles.deadlywildlife.rough_skinned_newt.warn",
+  "sounds": [
+   "deadlywildlife:rough_skinned_newt/warn"
+  ]
+ },
+ "rough_skinned_newt.attack": {
+  "subtitle": "subtitles.deadlywildlife.rough_skinned_newt.attack",
+  "sounds": [
+   "deadlywildlife:rough_skinned_newt/attack"
+  ]
+ },
+ "rough_skinned_newt.hurt": {
+  "subtitle": "subtitles.deadlywildlife.rough_skinned_newt.hurt",
+  "sounds": [
+   "deadlywildlife:rough_skinned_newt/hurt"
+  ]
+ },
+ "rough_skinned_newt.death": {
+  "subtitle": "subtitles.deadlywildlife.rough_skinned_newt.death",
+  "sounds": [
+   "deadlywildlife:rough_skinned_newt/death"
+  ]
+ },
+ "gila_monster.ambient": {
+  "subtitle": "subtitles.deadlywildlife.gila_monster.ambient",
+  "sounds": [
+   "deadlywildlife:gila_monster/ambient"
+  ]
+ },
+ "gila_monster.warn": {
+  "subtitle": "subtitles.deadlywildlife.gila_monster.warn",
+  "sounds": [
+   "deadlywildlife:gila_monster/warn"
+  ]
+ },
+ "gila_monster.attack": {
+  "subtitle": "subtitles.deadlywildlife.gila_monster.attack",
+  "sounds": [
+   "deadlywildlife:gila_monster/attack"
+  ]
+ },
+ "gila_monster.hurt": {
+  "subtitle": "subtitles.deadlywildlife.gila_monster.hurt",
+  "sounds": [
+   "deadlywildlife:gila_monster/hurt"
+  ]
+ },
+ "gila_monster.death": {
+  "subtitle": "subtitles.deadlywildlife.gila_monster.death",
+  "sounds": [
+   "deadlywildlife:gila_monster/death"
+  ]
+ },
+ "crocodile_monitor.ambient": {
+  "subtitle": "subtitles.deadlywildlife.crocodile_monitor.ambient",
+  "sounds": [
+   "deadlywildlife:crocodile_monitor/ambient"
+  ]
+ },
+ "crocodile_monitor.warn": {
+  "subtitle": "subtitles.deadlywildlife.crocodile_monitor.warn",
+  "sounds": [
+   "deadlywildlife:crocodile_monitor/warn"
+  ]
+ },
+ "crocodile_monitor.attack": {
+  "subtitle": "subtitles.deadlywildlife.crocodile_monitor.attack",
+  "sounds": [
+   "deadlywildlife:crocodile_monitor/attack"
+  ]
+ },
+ "crocodile_monitor.hurt": {
+  "subtitle": "subtitles.deadlywildlife.crocodile_monitor.hurt",
+  "sounds": [
+   "deadlywildlife:crocodile_monitor/hurt"
+  ]
+ },
+ "crocodile_monitor.death": {
+  "subtitle": "subtitles.deadlywildlife.crocodile_monitor.death",
+  "sounds": [
+   "deadlywildlife:crocodile_monitor/death"
+  ]
+ },
+ "saltwater_crocodile.ambient": {
+  "subtitle": "subtitles.deadlywildlife.saltwater_crocodile.ambient",
+  "sounds": [
+   "deadlywildlife:saltwater_crocodile/ambient"
+  ]
+ },
+ "saltwater_crocodile.warn": {
+  "subtitle": "subtitles.deadlywildlife.saltwater_crocodile.warn",
+  "sounds": [
+   "deadlywildlife:saltwater_crocodile/warn"
+  ]
+ },
+ "saltwater_crocodile.attack": {
+  "subtitle": "subtitles.deadlywildlife.saltwater_crocodile.attack",
+  "sounds": [
+   "deadlywildlife:saltwater_crocodile/attack"
+  ]
+ },
+ "saltwater_crocodile.hurt": {
+  "subtitle": "subtitles.deadlywildlife.saltwater_crocodile.hurt",
+  "sounds": [
+   "deadlywildlife:saltwater_crocodile/hurt"
+  ]
+ },
+ "saltwater_crocodile.death": {
+  "subtitle": "subtitles.deadlywildlife.saltwater_crocodile.death",
+  "sounds": [
+   "deadlywildlife:saltwater_crocodile/death"
+  ]
+ },
+ "jaguar.ambient": {
+  "subtitle": "subtitles.deadlywildlife.jaguar.ambient",
+  "sounds": [
+   "deadlywildlife:jaguar/ambient"
+  ]
+ },
+ "jaguar.warn": {
+  "subtitle": "subtitles.deadlywildlife.jaguar.warn",
+  "sounds": [
+   "deadlywildlife:jaguar/warn"
+  ]
+ },
+ "jaguar.attack": {
+  "subtitle": "subtitles.deadlywildlife.jaguar.attack",
+  "sounds": [
+   "deadlywildlife:jaguar/attack"
+  ]
+ },
+ "jaguar.hurt": {
+  "subtitle": "subtitles.deadlywildlife.jaguar.hurt",
+  "sounds": [
+   "deadlywildlife:jaguar/hurt"
+  ]
+ },
+ "jaguar.death": {
+  "subtitle": "subtitles.deadlywildlife.jaguar.death",
+  "sounds": [
+   "deadlywildlife:jaguar/death"
+  ]
+ },
+ "leopard.ambient": {
+  "subtitle": "subtitles.deadlywildlife.leopard.ambient",
+  "sounds": [
+   "deadlywildlife:leopard/ambient"
+  ]
+ },
+ "leopard.warn": {
+  "subtitle": "subtitles.deadlywildlife.leopard.warn",
+  "sounds": [
+   "deadlywildlife:leopard/warn"
+  ]
+ },
+ "leopard.attack": {
+  "subtitle": "subtitles.deadlywildlife.leopard.attack",
+  "sounds": [
+   "deadlywildlife:leopard/attack"
+  ]
+ },
+ "leopard.hurt": {
+  "subtitle": "subtitles.deadlywildlife.leopard.hurt",
+  "sounds": [
+   "deadlywildlife:leopard/hurt"
+  ]
+ },
+ "leopard.death": {
+  "subtitle": "subtitles.deadlywildlife.leopard.death",
+  "sounds": [
+   "deadlywildlife:leopard/death"
+  ]
+ },
+ "cougar.ambient": {
+  "subtitle": "subtitles.deadlywildlife.cougar.ambient",
+  "sounds": [
+   "deadlywildlife:cougar/ambient"
+  ]
+ },
+ "cougar.warn": {
+  "subtitle": "subtitles.deadlywildlife.cougar.warn",
+  "sounds": [
+   "deadlywildlife:cougar/warn"
+  ]
+ },
+ "cougar.attack": {
+  "subtitle": "subtitles.deadlywildlife.cougar.attack",
+  "sounds": [
+   "deadlywildlife:cougar/attack"
+  ]
+ },
+ "cougar.hurt": {
+  "subtitle": "subtitles.deadlywildlife.cougar.hurt",
+  "sounds": [
+   "deadlywildlife:cougar/hurt"
+  ]
+ },
+ "cougar.death": {
+  "subtitle": "subtitles.deadlywildlife.cougar.death",
+  "sounds": [
+   "deadlywildlife:cougar/death"
+  ]
+ },
+ "spotted_hyena.ambient": {
+  "subtitle": "subtitles.deadlywildlife.spotted_hyena.ambient",
+  "sounds": [
+   "deadlywildlife:spotted_hyena/ambient"
+  ]
+ },
+ "spotted_hyena.warn": {
+  "subtitle": "subtitles.deadlywildlife.spotted_hyena.warn",
+  "sounds": [
+   "deadlywildlife:spotted_hyena/warn"
+  ]
+ },
+ "spotted_hyena.attack": {
+  "subtitle": "subtitles.deadlywildlife.spotted_hyena.attack",
+  "sounds": [
+   "deadlywildlife:spotted_hyena/attack"
+  ]
+ },
+ "spotted_hyena.hurt": {
+  "subtitle": "subtitles.deadlywildlife.spotted_hyena.hurt",
+  "sounds": [
+   "deadlywildlife:spotted_hyena/hurt"
+  ]
+ },
+ "spotted_hyena.death": {
+  "subtitle": "subtitles.deadlywildlife.spotted_hyena.death",
+  "sounds": [
+   "deadlywildlife:spotted_hyena/death"
+  ]
+ },
+ "african_wild_dog.ambient": {
+  "subtitle": "subtitles.deadlywildlife.african_wild_dog.ambient",
+  "sounds": [
+   "deadlywildlife:african_wild_dog/ambient"
+  ]
+ },
+ "african_wild_dog.warn": {
+  "subtitle": "subtitles.deadlywildlife.african_wild_dog.warn",
+  "sounds": [
+   "deadlywildlife:african_wild_dog/warn"
+  ]
+ },
+ "african_wild_dog.attack": {
+  "subtitle": "subtitles.deadlywildlife.african_wild_dog.attack",
+  "sounds": [
+   "deadlywildlife:african_wild_dog/attack"
+  ]
+ },
+ "african_wild_dog.hurt": {
+  "subtitle": "subtitles.deadlywildlife.african_wild_dog.hurt",
+  "sounds": [
+   "deadlywildlife:african_wild_dog/hurt"
+  ]
+ },
+ "african_wild_dog.death": {
+  "subtitle": "subtitles.deadlywildlife.african_wild_dog.death",
+  "sounds": [
+   "deadlywildlife:african_wild_dog/death"
+  ]
+ },
+ "honey_badger.ambient": {
+  "subtitle": "subtitles.deadlywildlife.honey_badger.ambient",
+  "sounds": [
+   "deadlywildlife:honey_badger/ambient"
+  ]
+ },
+ "honey_badger.warn": {
+  "subtitle": "subtitles.deadlywildlife.honey_badger.warn",
+  "sounds": [
+   "deadlywildlife:honey_badger/warn"
+  ]
+ },
+ "honey_badger.attack": {
+  "subtitle": "subtitles.deadlywildlife.honey_badger.attack",
+  "sounds": [
+   "deadlywildlife:honey_badger/attack"
+  ]
+ },
+ "honey_badger.hurt": {
+  "subtitle": "subtitles.deadlywildlife.honey_badger.hurt",
+  "sounds": [
+   "deadlywildlife:honey_badger/hurt"
+  ]
+ },
+ "honey_badger.death": {
+  "subtitle": "subtitles.deadlywildlife.honey_badger.death",
+  "sounds": [
+   "deadlywildlife:honey_badger/death"
+  ]
+ },
+ "wolverine.ambient": {
+  "subtitle": "subtitles.deadlywildlife.wolverine.ambient",
+  "sounds": [
+   "deadlywildlife:wolverine/ambient"
+  ]
+ },
+ "wolverine.warn": {
+  "subtitle": "subtitles.deadlywildlife.wolverine.warn",
+  "sounds": [
+   "deadlywildlife:wolverine/warn"
+  ]
+ },
+ "wolverine.attack": {
+  "subtitle": "subtitles.deadlywildlife.wolverine.attack",
+  "sounds": [
+   "deadlywildlife:wolverine/attack"
+  ]
+ },
+ "wolverine.hurt": {
+  "subtitle": "subtitles.deadlywildlife.wolverine.hurt",
+  "sounds": [
+   "deadlywildlife:wolverine/hurt"
+  ]
+ },
+ "wolverine.death": {
+  "subtitle": "subtitles.deadlywildlife.wolverine.death",
+  "sounds": [
+   "deadlywildlife:wolverine/death"
+  ]
+ },
+ "cape_buffalo.ambient": {
+  "subtitle": "subtitles.deadlywildlife.cape_buffalo.ambient",
+  "sounds": [
+   "deadlywildlife:cape_buffalo/ambient"
+  ]
+ },
+ "cape_buffalo.warn": {
+  "subtitle": "subtitles.deadlywildlife.cape_buffalo.warn",
+  "sounds": [
+   "deadlywildlife:cape_buffalo/warn"
+  ]
+ },
+ "cape_buffalo.attack": {
+  "subtitle": "subtitles.deadlywildlife.cape_buffalo.attack",
+  "sounds": [
+   "deadlywildlife:cape_buffalo/attack"
+  ]
+ },
+ "cape_buffalo.hurt": {
+  "subtitle": "subtitles.deadlywildlife.cape_buffalo.hurt",
+  "sounds": [
+   "deadlywildlife:cape_buffalo/hurt"
+  ]
+ },
+ "cape_buffalo.death": {
+  "subtitle": "subtitles.deadlywildlife.cape_buffalo.death",
+  "sounds": [
+   "deadlywildlife:cape_buffalo/death"
+  ]
+ },
+ "sloth_bear.ambient": {
+  "subtitle": "subtitles.deadlywildlife.sloth_bear.ambient",
+  "sounds": [
+   "deadlywildlife:sloth_bear/ambient"
+  ]
+ },
+ "sloth_bear.warn": {
+  "subtitle": "subtitles.deadlywildlife.sloth_bear.warn",
+  "sounds": [
+   "deadlywildlife:sloth_bear/warn"
+  ]
+ },
+ "sloth_bear.attack": {
+  "subtitle": "subtitles.deadlywildlife.sloth_bear.attack",
+  "sounds": [
+   "deadlywildlife:sloth_bear/attack"
+  ]
+ },
+ "sloth_bear.hurt": {
+  "subtitle": "subtitles.deadlywildlife.sloth_bear.hurt",
+  "sounds": [
+   "deadlywildlife:sloth_bear/hurt"
+  ]
+ },
+ "sloth_bear.death": {
+  "subtitle": "subtitles.deadlywildlife.sloth_bear.death",
+  "sounds": [
+   "deadlywildlife:sloth_bear/death"
+  ]
+ },
+ "chacma_baboon.ambient": {
+  "subtitle": "subtitles.deadlywildlife.chacma_baboon.ambient",
+  "sounds": [
+   "deadlywildlife:chacma_baboon/ambient"
+  ]
+ },
+ "chacma_baboon.warn": {
+  "subtitle": "subtitles.deadlywildlife.chacma_baboon.warn",
+  "sounds": [
+   "deadlywildlife:chacma_baboon/warn"
+  ]
+ },
+ "chacma_baboon.attack": {
+  "subtitle": "subtitles.deadlywildlife.chacma_baboon.attack",
+  "sounds": [
+   "deadlywildlife:chacma_baboon/attack"
+  ]
+ },
+ "chacma_baboon.hurt": {
+  "subtitle": "subtitles.deadlywildlife.chacma_baboon.hurt",
+  "sounds": [
+   "deadlywildlife:chacma_baboon/hurt"
+  ]
+ },
+ "chacma_baboon.death": {
+  "subtitle": "subtitles.deadlywildlife.chacma_baboon.death",
+  "sounds": [
+   "deadlywildlife:chacma_baboon/death"
+  ]
+ },
+ "slow_loris.ambient": {
+  "subtitle": "subtitles.deadlywildlife.slow_loris.ambient",
+  "sounds": [
+   "deadlywildlife:slow_loris/ambient"
+  ]
+ },
+ "slow_loris.warn": {
+  "subtitle": "subtitles.deadlywildlife.slow_loris.warn",
+  "sounds": [
+   "deadlywildlife:slow_loris/warn"
+  ]
+ },
+ "slow_loris.attack": {
+  "subtitle": "subtitles.deadlywildlife.slow_loris.attack",
+  "sounds": [
+   "deadlywildlife:slow_loris/attack"
+  ]
+ },
+ "slow_loris.hurt": {
+  "subtitle": "subtitles.deadlywildlife.slow_loris.hurt",
+  "sounds": [
+   "deadlywildlife:slow_loris/hurt"
+  ]
+ },
+ "slow_loris.death": {
+  "subtitle": "subtitles.deadlywildlife.slow_loris.death",
+  "sounds": [
+   "deadlywildlife:slow_loris/death"
+  ]
+ },
+ "harpy_eagle.ambient": {
+  "subtitle": "subtitles.deadlywildlife.harpy_eagle.ambient",
+  "sounds": [
+   "deadlywildlife:harpy_eagle/ambient"
+  ]
+ },
+ "harpy_eagle.warn": {
+  "subtitle": "subtitles.deadlywildlife.harpy_eagle.warn",
+  "sounds": [
+   "deadlywildlife:harpy_eagle/warn"
+  ]
+ },
+ "harpy_eagle.attack": {
+  "subtitle": "subtitles.deadlywildlife.harpy_eagle.attack",
+  "sounds": [
+   "deadlywildlife:harpy_eagle/attack"
+  ]
+ },
+ "harpy_eagle.hurt": {
+  "subtitle": "subtitles.deadlywildlife.harpy_eagle.hurt",
+  "sounds": [
+   "deadlywildlife:harpy_eagle/hurt"
+  ]
+ },
+ "harpy_eagle.death": {
+  "subtitle": "subtitles.deadlywildlife.harpy_eagle.death",
+  "sounds": [
+   "deadlywildlife:harpy_eagle/death"
+  ]
+ },
+ "blue_ringed_octopus.ambient": {
+  "subtitle": "subtitles.deadlywildlife.blue_ringed_octopus.ambient",
+  "sounds": [
+   "deadlywildlife:blue_ringed_octopus/ambient"
+  ]
+ },
+ "blue_ringed_octopus.warn": {
+  "subtitle": "subtitles.deadlywildlife.blue_ringed_octopus.warn",
+  "sounds": [
+   "deadlywildlife:blue_ringed_octopus/warn"
+  ]
+ },
+ "blue_ringed_octopus.attack": {
+  "subtitle": "subtitles.deadlywildlife.blue_ringed_octopus.attack",
+  "sounds": [
+   "deadlywildlife:blue_ringed_octopus/attack"
+  ]
+ },
+ "blue_ringed_octopus.hurt": {
+  "subtitle": "subtitles.deadlywildlife.blue_ringed_octopus.hurt",
+  "sounds": [
+   "deadlywildlife:blue_ringed_octopus/hurt"
+  ]
+ },
+ "blue_ringed_octopus.death": {
+  "subtitle": "subtitles.deadlywildlife.blue_ringed_octopus.death",
+  "sounds": [
+   "deadlywildlife:blue_ringed_octopus/death"
+  ]
+ },
+ "cone_snail.ambient": {
+  "subtitle": "subtitles.deadlywildlife.cone_snail.ambient",
+  "sounds": [
+   "deadlywildlife:cone_snail/ambient"
+  ]
+ },
+ "cone_snail.warn": {
+  "subtitle": "subtitles.deadlywildlife.cone_snail.warn",
+  "sounds": [
+   "deadlywildlife:cone_snail/warn"
+  ]
+ },
+ "cone_snail.attack": {
+  "subtitle": "subtitles.deadlywildlife.cone_snail.attack",
+  "sounds": [
+   "deadlywildlife:cone_snail/attack"
+  ]
+ },
+ "cone_snail.hurt": {
+  "subtitle": "subtitles.deadlywildlife.cone_snail.hurt",
+  "sounds": [
+   "deadlywildlife:cone_snail/hurt"
+  ]
+ },
+ "cone_snail.death": {
+  "subtitle": "subtitles.deadlywildlife.cone_snail.death",
+  "sounds": [
+   "deadlywildlife:cone_snail/death"
+  ]
+ },
+ "man_o_war.ambient": {
+  "subtitle": "subtitles.deadlywildlife.man_o_war.ambient",
+  "sounds": [
+   "deadlywildlife:man_o_war/ambient"
+  ]
+ },
+ "man_o_war.warn": {
+  "subtitle": "subtitles.deadlywildlife.man_o_war.warn",
+  "sounds": [
+   "deadlywildlife:man_o_war/warn"
+  ]
+ },
+ "man_o_war.attack": {
+  "subtitle": "subtitles.deadlywildlife.man_o_war.attack",
+  "sounds": [
+   "deadlywildlife:man_o_war/attack"
+  ]
+ },
+ "man_o_war.hurt": {
+  "subtitle": "subtitles.deadlywildlife.man_o_war.hurt",
+  "sounds": [
+   "deadlywildlife:man_o_war/hurt"
+  ]
+ },
+ "man_o_war.death": {
+  "subtitle": "subtitles.deadlywildlife.man_o_war.death",
+  "sounds": [
+   "deadlywildlife:man_o_war/death"
+  ]
+ },
+ "electric_eel.ambient": {
+  "subtitle": "subtitles.deadlywildlife.electric_eel.ambient",
+  "sounds": [
+   "deadlywildlife:electric_eel/ambient"
+  ]
+ },
+ "electric_eel.warn": {
+  "subtitle": "subtitles.deadlywildlife.electric_eel.warn",
+  "sounds": [
+   "deadlywildlife:electric_eel/warn"
+  ]
+ },
+ "electric_eel.attack": {
+  "subtitle": "subtitles.deadlywildlife.electric_eel.attack",
+  "sounds": [
+   "deadlywildlife:electric_eel/attack"
+  ]
+ },
+ "electric_eel.hurt": {
+  "subtitle": "subtitles.deadlywildlife.electric_eel.hurt",
+  "sounds": [
+   "deadlywildlife:electric_eel/hurt"
+  ]
+ },
+ "electric_eel.death": {
+  "subtitle": "subtitles.deadlywildlife.electric_eel.death",
+  "sounds": [
+   "deadlywildlife:electric_eel/death"
+  ]
+ },
+ "leopard_seal.ambient": {
+  "subtitle": "subtitles.deadlywildlife.leopard_seal.ambient",
+  "sounds": [
+   "deadlywildlife:leopard_seal/ambient"
+  ]
+ },
+ "leopard_seal.warn": {
+  "subtitle": "subtitles.deadlywildlife.leopard_seal.warn",
+  "sounds": [
+   "deadlywildlife:leopard_seal/warn"
+  ]
+ },
+ "leopard_seal.attack": {
+  "subtitle": "subtitles.deadlywildlife.leopard_seal.attack",
+  "sounds": [
+   "deadlywildlife:leopard_seal/attack"
+  ]
+ },
+ "leopard_seal.hurt": {
+  "subtitle": "subtitles.deadlywildlife.leopard_seal.hurt",
+  "sounds": [
+   "deadlywildlife:leopard_seal/hurt"
+  ]
+ },
+ "leopard_seal.death": {
+  "subtitle": "subtitles.deadlywildlife.leopard_seal.death",
+  "sounds": [
+   "deadlywildlife:leopard_seal/death"
+  ]
+ },
+ "humboldt_squid.ambient": {
+  "subtitle": "subtitles.deadlywildlife.humboldt_squid.ambient",
+  "sounds": [
+   "deadlywildlife:humboldt_squid/ambient"
+  ]
+ },
+ "humboldt_squid.warn": {
+  "subtitle": "subtitles.deadlywildlife.humboldt_squid.warn",
+  "sounds": [
+   "deadlywildlife:humboldt_squid/warn"
+  ]
+ },
+ "humboldt_squid.attack": {
+  "subtitle": "subtitles.deadlywildlife.humboldt_squid.attack",
+  "sounds": [
+   "deadlywildlife:humboldt_squid/attack"
+  ]
+ },
+ "humboldt_squid.hurt": {
+  "subtitle": "subtitles.deadlywildlife.humboldt_squid.hurt",
+  "sounds": [
+   "deadlywildlife:humboldt_squid/hurt"
+  ]
+ },
+ "humboldt_squid.death": {
+  "subtitle": "subtitles.deadlywildlife.humboldt_squid.death",
+  "sounds": [
+   "deadlywildlife:humboldt_squid/death"
+  ]
+ },
+ "tiger_shark.ambient": {
+  "subtitle": "subtitles.deadlywildlife.tiger_shark.ambient",
+  "sounds": [
+   "deadlywildlife:tiger_shark/ambient"
+  ]
+ },
+ "tiger_shark.warn": {
+  "subtitle": "subtitles.deadlywildlife.tiger_shark.warn",
+  "sounds": [
+   "deadlywildlife:tiger_shark/warn"
+  ]
+ },
+ "tiger_shark.attack": {
+  "subtitle": "subtitles.deadlywildlife.tiger_shark.attack",
+  "sounds": [
+   "deadlywildlife:tiger_shark/attack"
+  ]
+ },
+ "tiger_shark.hurt": {
+  "subtitle": "subtitles.deadlywildlife.tiger_shark.hurt",
+  "sounds": [
+   "deadlywildlife:tiger_shark/hurt"
+  ]
+ },
+ "tiger_shark.death": {
+  "subtitle": "subtitles.deadlywildlife.tiger_shark.death",
+  "sounds": [
+   "deadlywildlife:tiger_shark/death"
+  ]
+ }
+}

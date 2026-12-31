@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/goliath_birdeater",
+ "spawners": {
+  "type": "deadlywildlife:goliath_birdeater",
+  "weight": 7,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

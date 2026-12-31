@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/humboldt_squid",
+ "spawners": {
+  "type": "deadlywildlife:humboldt_squid",
+  "weight": 6,
+  "minCount": 3,
+  "maxCount": 5
+ }
+}

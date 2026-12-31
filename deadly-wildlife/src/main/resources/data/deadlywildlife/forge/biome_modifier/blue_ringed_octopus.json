@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/blue_ringed_octopus",
+ "spawners": {
+  "type": "deadlywildlife:blue_ringed_octopus",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

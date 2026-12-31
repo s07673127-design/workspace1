@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/bushmaster",
+ "spawners": {
+  "type": "deadlywildlife:bushmaster",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

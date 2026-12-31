@@ -1,0 +1,39 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:chicken",
+  "minecraft:rabbit",
+  "minecraft:frog",
+  "minecraft:bat",
+  "minecraft:parrot",
+  "minecraft:silverfish",
+  {
+   "id": "naturalist:rat",
+   "required": false
+  },
+  {
+   "id": "naturalist:lizard",
+   "required": false
+  },
+  {
+   "id": "naturalist:bird",
+   "required": false
+  },
+  {
+   "id": "naturalist:duck",
+   "required": false
+  },
+  {
+   "id": "alexsmobs:cockroach",
+   "required": false
+  },
+  {
+   "id": "alexsmobs:jerboa",
+   "required": false
+  },
+  {
+   "id": "alexsmobs:capuchin_monkey",
+   "required": false
+  }
+ ]
+}

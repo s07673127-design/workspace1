@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/african_wild_dog",
+ "spawners": {
+  "type": "deadlywildlife:african_wild_dog",
+  "weight": 5,
+  "minCount": 3,
+  "maxCount": 6
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/inland_taipan",
+ "spawners": {
+  "type": "deadlywildlife:inland_taipan",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

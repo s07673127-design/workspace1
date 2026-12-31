@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/chacma_baboon",
+ "spawners": {
+  "type": "deadlywildlife:chacma_baboon",
+  "weight": 6,
+  "minCount": 3,
+  "maxCount": 5
+ }
+}

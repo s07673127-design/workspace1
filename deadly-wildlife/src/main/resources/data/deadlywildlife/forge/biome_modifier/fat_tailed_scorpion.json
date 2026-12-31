@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/fat_tailed_scorpion",
+ "spawners": {
+  "type": "deadlywildlife:fat_tailed_scorpion",
+  "weight": 7,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

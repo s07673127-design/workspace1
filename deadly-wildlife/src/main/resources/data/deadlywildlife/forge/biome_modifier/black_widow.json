@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/black_widow",
+ "spawners": {
+  "type": "deadlywildlife:black_widow",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

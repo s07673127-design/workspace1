@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/saltwater_crocodile",
+ "spawners": {
+  "type": "deadlywildlife:saltwater_crocodile",
+  "weight": 5,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

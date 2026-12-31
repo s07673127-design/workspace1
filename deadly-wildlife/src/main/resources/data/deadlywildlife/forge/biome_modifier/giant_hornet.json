@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/giant_hornet",
+ "spawners": {
+  "type": "deadlywildlife:giant_hornet",
+  "weight": 7,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

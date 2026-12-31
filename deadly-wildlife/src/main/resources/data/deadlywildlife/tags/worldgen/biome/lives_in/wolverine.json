@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:snowy_plains",
+  "minecraft:snowy_taiga",
+  "minecraft:grove",
+  "minecraft:snowy_slopes",
+  "#minecraft:is_taiga",
+  {
+   "id": "#forge:is_coniferous",
+   "required": false
+  }
+ ]
+}

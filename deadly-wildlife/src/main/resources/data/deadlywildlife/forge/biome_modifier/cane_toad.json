@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/cane_toad",
+ "spawners": {
+  "type": "deadlywildlife:cane_toad",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 3
+ }
+}

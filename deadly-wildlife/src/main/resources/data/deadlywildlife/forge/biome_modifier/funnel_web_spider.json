@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/funnel_web_spider",
+ "spawners": {
+  "type": "deadlywildlife:funnel_web_spider",
+  "weight": 7,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

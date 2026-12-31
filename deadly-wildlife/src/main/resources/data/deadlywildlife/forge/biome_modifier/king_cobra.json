@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#deadlywildlife:lives_in/king_cobra",
+ "spawners": {
+  "type": "deadlywildlife:king_cobra",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

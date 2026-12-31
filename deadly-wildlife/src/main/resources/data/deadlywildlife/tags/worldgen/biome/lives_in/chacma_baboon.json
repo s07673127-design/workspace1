@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:is_savanna",
+  {
+   "id": "#forge:is_savanna",
+   "required": false
+  },
+  "minecraft:windswept_savanna",
+  "minecraft:stony_peaks",
+  "minecraft:savanna_plateau",
+  "#minecraft:is_badlands"
+ ]
+}

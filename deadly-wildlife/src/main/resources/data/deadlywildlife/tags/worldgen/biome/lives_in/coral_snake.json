@@ -1,0 +1,21 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:dark_forest",
+  "minecraft:flower_forest",
+  "minecraft:sparse_jungle",
+  "minecraft:wooded_badlands",
+  "minecraft:forest",
+  "#minecraft:is_jungle",
+  {
+   "id": "#forge:is_jungle",
+   "required": false
+  },
+  "minecraft:swamp",
+  "minecraft:mangrove_swamp",
+  {
+   "id": "#forge:is_swamp",
+   "required": false
+  }
+ ]
+}
