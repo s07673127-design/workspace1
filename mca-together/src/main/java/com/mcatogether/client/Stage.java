@@ -113,6 +113,11 @@ public final class Stage {
         return ROLES.isEmpty() ? null : ROLES.get(entity.getId());
     }
 
+    public static boolean stays(Entity entity) {
+        Role role = of(entity);
+        return role != null && (!role.act().moves() || role.act() == Act.HOLD_HANDS);
+    }
+
     public static boolean isMine() {
         var player = Minecraft.getInstance().player;
         Role role = player == null ? null : of(player);

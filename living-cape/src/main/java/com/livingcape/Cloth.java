@@ -15,6 +15,8 @@ public final class Cloth {
     private static final double WIDE = 10 * PIXEL / (COLUMNS - 1);
     private static final double LONG = 16 * PIXEL / (ROWS - 1);
     private static final int ROUNDS = 7;
+    /** How far below the shoulders each part has to stay at least, compared to its place on a hanging cape: lifts up to about 70 degrees. */
+    private static final double LEAST_DROP = 0.33;
     private static final double LONGEST_STEP = 1 / 70.0;
 
     /** A part of the body: nothing may be between its front and {@code back}, inside of the given sides. Numbers in its own space. */
@@ -87,6 +89,9 @@ public final class Cloth {
         for (int c = 0; c < COLUMNS; c++) {
             goals[c] = body.transformPosition(hook(c, back, new Vector3d()));
         }
+        // Whoever stands has their cape behind them: a sudden stop must not throw it over the head.
+        boolean upright = body.transformDirection(new Vector3d(0, 1, 0)).normalize().y < -0.5;
+        Matrix4d toBody = new Matrix4d(body).invert();
         for (int s = 1; s <= steps; s++) {
             for (int i = 0; i < COUNT; i++) {
                 before[i].set(places[i]);
@@ -105,6 +110,16 @@ public final class Cloth {
             for (int round = 0; round < ROUNDS; round++) {
                 threads();
                 for (int i = COLUMNS; i < COUNT; i++) {
+                    if (upright) {
+                        toBody.transformPosition(places[i], local);
+                        double least = i / COLUMNS * LONG * LEAST_DROP;
+                        double behind = (back - 1) * PIXEL;
+                        if (local.y < least || local.z < behind) {
+                            local.y = Math.max(local.y, least);
+                            local.z = Math.max(local.z, behind);
+                            body.transformPosition(local, places[i]);
+                        }
+                    }
                     push(places[i], boxes);
                     if (places[i].y < air.floor[i]) {
                         places[i].y = air.floor[i];

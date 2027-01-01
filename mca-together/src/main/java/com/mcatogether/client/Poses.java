@@ -61,6 +61,7 @@ public final class Poses {
             outer(model);
             return;
         }
+        NpcLife.rest(model);
         float chestX = model.body.xRot;
         Poses poses = new Poses(model, role.blend(partialTick), role.age(partialTick));
         poses.pose(role, entity);
@@ -206,11 +207,11 @@ public final class Poses {
                 float up = show * show * (3 - 2 * show);
                 head(-0.12F, (npc ? -1 : 1) * 0.25F * up, 0);
                 if (npc) {
-                    left(-2.75F, 0.5F, 0.55F, -2.1F);
-                    right(Mth.lerp(up, -2.75F, -1.6F + wave(0.15F, 0.12F)), Mth.lerp(up, 0.5F, 0), Mth.lerp(up, 0.55F, 0.1F), Mth.lerp(up, -2.1F, -0.1F));
+                    left(-3.3F, -1, -0.5F, -1.5F);
+                    right(Mth.lerp(up, -3.3F, -1.6F + wave(0.15F, 0.12F)), Mth.lerp(up, -1, 0), Mth.lerp(up, -0.5F, 0.1F), Mth.lerp(up, -1.5F, -0.1F));
                 } else {
-                    right(-2.75F, 0.5F, 0.55F, -2.1F);
-                    left(Mth.lerp(up, -2.75F, -1.6F + wave(0.15F, 0.12F)), Mth.lerp(up, 0.5F, 0), Mth.lerp(up, 0.55F, 0.1F), Mth.lerp(up, -2.1F, -0.1F));
+                    right(-3.3F, -1, -0.5F, -1.5F);
+                    left(Mth.lerp(up, -3.3F, -1.6F + wave(0.15F, 0.12F)), Mth.lerp(up, -1, 0), Mth.lerp(up, -0.5F, 0.1F), Mth.lerp(up, -1.5F, -0.1F));
                 }
                 rightLeg(0, 0.06F, 0.02F);
                 leftLeg(-0.75F, 0.05F, 1.45F);

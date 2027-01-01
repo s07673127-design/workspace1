@@ -81,6 +81,24 @@ class ClothTest {
     }
 
     @Test
+    void suddenStopDoesNotThrowItOverTheHead() {
+        for (double fps : new double[]{8, 30, 144}) {
+            Cloth cloth = new Cloth();
+            cloth.reset(body(0, 0), BACK);
+            run(cloth, calm(), fps, 2, 8, 0);
+            // Thrown back by a wall, the whole way at once.
+            for (int i = 0; i < fps; i++) {
+                Matrix4d body = body(14.5, 0);
+                cloth.step(1 / fps, body, BACK, new Cloth.Box[]{Cloth.Box.of(body, 5.6, 0, 24, -3, BACK)}, calm());
+                for (int p = Cloth.COLUMNS; p < Cloth.COUNT; p++) {
+                    assertTrue(cloth.places[p].y < cloth.places[2].y + 0.03, fps + " fps: above the shoulders");
+                    assertTrue(cloth.places[p].x < 14.5, fps + " fps: in front of the body");
+                }
+            }
+        }
+    }
+
+    @Test
     void isCheap() {
         Cloth cloth = new Cloth();
         cloth.reset(body(0, 0), BACK);

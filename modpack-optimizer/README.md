@@ -17,6 +17,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Forge | kept the texts of all blockstate files after the models were made, about 45 MB | drops them (`memory.modelLeftovers`) |
 | Java | kept up to 70 % of its memory empty after loading | gives back what is above 30 % (`memory.sparePercent`; not below `-Xms`) |
 | Minecraft / WWOO / other datapacks | each clay, sand or grass patch asked for the same blocks dozens of times | asks once |
+| BetterNether + BetterEnd (BCLib) | now and then the game stopped at the start: "betterend has failed to load" (ConcurrentModificationException), because both fill the same tags at once | the lists can be filled by several at once |
 | Tan's Huge Trees | the world could freeze for ever while its tree pack was installed; on Linux and macOS the pack was deleted right after the download | opens the lock; keeps the download |
 | Cinematic Interactions | sitting down at a campfire in leggings or boots from a mod (Epic Knights, Hybrid Aquatic, ...) crashed the game | gives the armour texture its right name; leaves out armour that has no such texture |
 | Cinematic Interactions + Blur | the whole scene was blurred | keeps scenes sharp |

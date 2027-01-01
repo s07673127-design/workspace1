@@ -49,6 +49,7 @@ public final class Settings {
     public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");
     public static final int HYW_MAP_THREADS = number("hundredYearsWar.mapThreadCount", 1, 1, 8, "How many threads it may use (the mod itself takes up to 8).");
     public static final boolean TREES_LOCK = flag("tansHugeTrees.lock", "Tan's Huge Trees: the world no longer freezes for ever while its tree pack is being installed.");
+    public static final boolean BETTER_TAGS = flag("bclib.tags", "BetterNether with BetterEnd: the game no longer fails to start now and then because both fill the same lists at once.");
     public static final boolean CINEMATIC_ARMOR = flag("cinematicInteractions.armor", "Cinematic Interactions: sitting down at a campfire no longer crashes the game in armour from a mod.");
     public static final boolean CINEMATIC_BLUR = flag("cinematicInteractions.sharp", "Cinematic Interactions with Blur: the scene at a campfire or another station stays sharp.");
     public static final boolean RAGDOLL_MODELS = flag("ragdollified.models", "Ragdollified: dead zombies, skeletons, illagers and witches keep the model and the skin they had in life, also from a resource pack or GeckoLib.");

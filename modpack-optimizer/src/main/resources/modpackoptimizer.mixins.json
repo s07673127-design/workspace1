@@ -11,6 +11,7 @@
     "DiskFeatureMixin",
     "HundredYearsWarMapMixin",
     "StateTestingPredicateMixin",
+    "BetterTagsMixin",
     "TansHugeTreesDownloadMixin",
     "TansHugeTreesLockMixin",
     "ThinAirMixin",

@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -36,6 +37,15 @@ public final class Scenes {
             }
         }
         return null;
+    }
+
+    /** Whether somebody has to stay exactly where they are; known on both sides. */
+    public static boolean stays(Entity entity) {
+        if (entity.level().isClientSide) {
+            return DistExecutor.unsafeRunForDist(() -> () -> com.mcatogether.client.Stage.stays(entity), () -> () -> false);
+        }
+        Scene scene = of(entity);
+        return scene != null && (!scene.act.moves() || scene.act == Act.HOLD_HANDS);
     }
 
     static void clear() {

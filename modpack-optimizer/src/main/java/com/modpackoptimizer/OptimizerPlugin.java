@@ -25,6 +25,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("StateTestingPredicateMixin", DISK),
             Map.entry("WorldGenRegionMixin", DISK),
             Map.entry("HundredYearsWarMapMixin", new Fix("hundred_years_war", Settings.HYW_MAP)),
+            Map.entry("BetterTagsMixin", new Fix("bclib", Settings.BETTER_TAGS)),
             Map.entry("TansHugeTreesLockMixin", new Fix("tanshugetrees", Settings.TREES_LOCK)),
             Map.entry("TansHugeTreesDownloadMixin", new Fix("tanshugetrees", Settings.TREES_LOCK)),
             Map.entry("TerraForgedTilesMixin", new Fix("ultraterraforged", Settings.UTF_SHARED_CHUNKS > 0)),
