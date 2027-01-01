@@ -31,7 +31,8 @@ TEXT = {
     "hurt": [["Nai!"], ["Keth!"], ["Dah!"]],
     "death": [["Luma... nai."], ["Ori... selun."], ["Thara... vo."]],
 }
-LEVEL = {"idle": 0.09, "greet": 0.10, "angry": 0.16, "hurt": 0.13, "death": 0.11}
+# as loud as the Endermen of the game
+LEVEL = {"idle": 0.18, "greet": 0.18, "angry": 0.25, "hurt": 0.21, "death": 0.19}
 
 
 def ffmpeg(x, filters):

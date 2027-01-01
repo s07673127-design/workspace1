@@ -89,6 +89,7 @@ public final class DialogueService {
         }
         if (!isWilling(player, mob, citizen)) {
             player.displayClientMessage(Component.translatable("message.civilizations.refuses", citizen.name()), true);
+            EnderVoices.say(mob, EnderVoices.Kind.IDLE);
             return;
         }
         if (citizen.customer() != null && citizen.customer() != player) {
@@ -306,9 +307,16 @@ public final class DialogueService {
     private static void perform(ServerPlayer player, Mob mob, Citizen citizen, String action) {
         Component answer = null;
         switch (action) {
-            case "trade" -> TradeMenu.open(player, mob, false);
+            case "trade" -> {
+                if (TradeMenu.open(player, mob, false)) {
+                    EnderVoices.say(mob, EnderVoices.Kind.IDLE);
+                }
+            }
             case "eye_trade" -> answer = line(citizen, "eye_trade");
-            case "quests" -> CivNetwork.sendQuestBoard(player, mob, citizen);
+            case "quests" -> {
+                CivNetwork.sendQuestBoard(player, mob, citizen);
+                EnderVoices.say(mob, EnderVoices.Kind.IDLE);
+            }
             case "duel" -> send(player, mob, citizen, DialogueView.Kind.DUEL_OFFER,
                     List.of(line(citizen, variant(player, "duel_offer"))));
             case "free" -> {
@@ -324,12 +332,16 @@ public final class DialogueService {
                 Reputation.add(player, citizen.civilization(), 1.0);
                 answer = line(citizen, "gift_thanks");
             }
-            case "chat" -> send(player, mob, citizen, DialogueView.Kind.TALK, smallTalk(player, citizen));
+            case "chat" -> {
+                send(player, mob, citizen, DialogueView.Kind.TALK, smallTalk(player, citizen));
+                EnderVoices.say(mob, EnderVoices.Kind.IDLE);
+            }
             default -> {
             }
         }
         if (answer != null) {
             send(player, mob, citizen, DialogueView.Kind.TALK, List.of(answer));
+            EnderVoices.say(mob, EnderVoices.Kind.IDLE);
         }
     }
 

@@ -81,7 +81,12 @@ public final class EnderVoices {
     }
 
     public static void greet(Entity entity) {
-        SoundEvent voice = voice(entity, Kind.GREET);
+        say(entity, Kind.GREET);
+    }
+
+    /** Spoken aloud for everybody near; silent for others than Endermen. */
+    public static void say(Entity entity, Kind kind) {
+        SoundEvent voice = voice(entity, kind);
         if (voice != null) {
             entity.playSound(voice, 1.0F, 1.0F);
         }

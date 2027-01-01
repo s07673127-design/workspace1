@@ -646,7 +646,8 @@ public final class CivilizationsGameTests {
         EnderMan enderman = helper.spawn(EntityType.ENDERMAN, 2, 2, 2);
         Set<String> heard = new HashSet<>();
         java.util.function.Consumer<net.minecraftforge.event.PlayLevelSoundEvent.AtPosition> ear = event -> {
-            if (event.getLevel() == helper.getLevel() && event.getPosition().distanceTo(enderman.position()) < 0.01 && event.getSound() != null) {
+            if (event.getLevel() == helper.getLevel() && event.getPosition().distanceTo(enderman.position()) < 0.01 && event.getSound() != null
+                    && event.getSound().value() != net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT) {
                 heard.add(event.getSound().value().getLocation().getPath());
             }
         };
@@ -670,5 +671,32 @@ public final class CivilizationsGameTests {
         helper.assertTrue(heard.equals(Set.of("enderman.woman.idle", "enderman.man.idle", "enderman.wise_woman.idle", "enderman.wise_woman.greet",
                 "enderman.wise_man.hurt", "enderman.wise_man.death")), "heard " + heard);
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void everyAnswerInAConversationIsSpoken(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        set(player, ENDERMAN, 50.0);
+        EnderMan enderman = helper.spawn(EntityType.ENDERMAN, 2, 2, 2);
+        CitizenEvents.assign(enderman, BuiltinContent.WANDERER, Gender.FEMALE, false);
+        List<String> heard = new java.util.ArrayList<>();
+        java.util.function.Consumer<net.minecraftforge.event.PlayLevelSoundEvent.AtPosition> ear = event -> {
+            if (event.getLevel() == helper.getLevel() && event.getPosition().distanceTo(enderman.position()) < 0.01 && event.getSound() != null
+                    && event.getSound().value() != net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT) {
+                heard.add(event.getSound().value().getLocation().getPath());
+            }
+        };
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
+                net.minecraftforge.event.PlayLevelSoundEvent.AtPosition.class, ear);
+        try {
+            DialogueService.open(player, enderman);
+            DialogueService.choose(player, enderman.getId(), "chat");
+            DialogueService.choose(player, enderman.getId(), "chat");
+            DialogueService.choose(player, enderman.getId(), "close");
+        } finally {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(ear);
+        }
+        helper.assertTrue(heard.equals(List.of("enderman.woman.greet", "enderman.woman.idle", "enderman.woman.idle")), "heard " + heard);
+        end(helper, player);
     }
 }
