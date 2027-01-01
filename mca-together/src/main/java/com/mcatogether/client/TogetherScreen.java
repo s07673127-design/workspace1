@@ -13,11 +13,14 @@ import net.minecraft.world.entity.LivingEntity;
 /** Everything that can be done together, for partners on the left, for everybody on the right. */
 public final class TogetherScreen extends Screen {
     private final VillagerEntityMCA npc;
+    /** The window of MCA; the server closes every window as soon as that one says goodbye, so it does so last. */
+    private final Screen before;
     private boolean choosing;
 
-    public TogetherScreen(VillagerEntityMCA npc) {
+    public TogetherScreen(VillagerEntityMCA npc, Screen before) {
         super(Component.translatable("gui.mcatogether.title", npc.getDisplayName()));
         this.npc = npc;
+        this.before = before;
     }
 
     @Override
@@ -52,6 +55,11 @@ public final class TogetherScreen extends Screen {
             }).bounds(x, top + 14 + place % 7 * 23, wide, 20).tooltip(Tooltip.create(Component.translatable("gui.mcatogether." + act.id() + ".tip")
                     .append(act.hearts > 0 ? Component.translatable("gui.mcatogether.needs", act.hearts) : Component.empty()))).build());
         }
+    }
+
+    @Override
+    public void onClose() {
+        before.onClose();
     }
 
     private void ask(Act act, int choice) {

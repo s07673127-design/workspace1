@@ -112,8 +112,7 @@ public final class ClientEvents {
             event.setCanceled(true);
             Minecraft minecraft = Minecraft.getInstance();
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
-            screen.onClose();
-            minecraft.setScreen(new TogetherScreen(met));
+            minecraft.setScreen(new TogetherScreen(met, screen));
         }
     }
 

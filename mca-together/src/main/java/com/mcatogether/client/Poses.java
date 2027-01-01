@@ -65,6 +65,9 @@ public final class Poses {
         float chestX = model.body.xRot;
         Poses poses = new Poses(model, role.blend(partialTick), role.age(partialTick));
         poses.pose(role, entity);
+        if (role.act() == com.mcatogether.Act.MUSIC) {
+            Playing.pose(model, entity);
+        }
         chest(model, model.body.xRot - chestX);
         model.hat.copyFrom(model.head);
         outer(model);

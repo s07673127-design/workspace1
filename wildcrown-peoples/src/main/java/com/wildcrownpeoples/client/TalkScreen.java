@@ -1,5 +1,11 @@
 package com.wildcrownpeoples.client;
 
+import com.wildcrownpeoples.WildcrownPeoples;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderNameTagEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import com.wildcrownpeoples.Talk;
 import com.wildcrownpeoples.entity.Member;
 import net.minecraft.client.Minecraft;
@@ -13,6 +19,8 @@ import java.util.List;
 
 /** The window of a leader or an elf. The game goes on meanwhile. */
 public final class TalkScreen extends Screen {
+    private static boolean drawing;
+
     private static final int WIDTH = 300;
     private final Talk.Open talk;
     private final Member member;
@@ -60,7 +68,12 @@ public final class TalkScreen extends Screen {
         for (int i = 0; i < lines.size(); i++) {
             graphics.drawString(font, lines.get(i), left + 78, top + 28 + i * 11, 0xFFF0E8D8);
         }
-        InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, left + 40, top + 104, 42, left + 40 - mouseX, top + 40 - mouseY, member);
+        drawing = true;
+        try {
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, left + 40, top + 104, 42, left + 40 - mouseX, top + 40 - mouseY, member);
+        } finally {
+            drawing = false;
+        }
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
@@ -74,5 +87,19 @@ public final class TalkScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    /** The name stands beside the picture already. */
+    @Mod.EventBusSubscriber(modid = WildcrownPeoples.ID, value = Dist.CLIENT)
+    static final class Names {
+        private Names() {
+        }
+
+        @SubscribeEvent
+        public static void onName(RenderNameTagEvent event) {
+            if (drawing) {
+                event.setResult(Event.Result.DENY);
+            }
+        }
     }
 }
