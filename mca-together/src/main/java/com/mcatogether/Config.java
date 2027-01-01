@@ -1,0 +1,28 @@
+package com.mcatogether;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+
+/** config/mcatogether-common.toml */
+public final class Config {
+    static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue DOORS;
+    public static final ForgeConfigSpec.BooleanValue MEALS;
+    public static final ForgeConfigSpec.BooleanValue TOILET;
+    public static final ForgeConfigSpec.IntValue TOILET_SECONDS;
+    public static final ForgeConfigSpec.IntValue VANISH_SECONDS;
+    public static final ForgeConfigSpec.IntValue PAUSE;
+
+    static {
+        var builder = new ForgeConfigSpec.Builder();
+        DOORS = builder.comment("Villagers close wooden doors behind them.").define("everyday.closeDoors", true);
+        MEALS = builder.comment("MCA villagers eat in the morning and in the evening.").define("everyday.meals", true);
+        TOILET = builder.comment("Adult MCA villagers use the toilet: once a day small, once a day big, at different times.").define("everyday.toilet", true);
+        TOILET_SECONDS = builder.comment("How long that takes.").defineInRange("everyday.toiletSeconds", 30, 5, 120);
+        VANISH_SECONDS = builder.comment("Seconds after which the result is gone.").defineInRange("everyday.vanishSeconds", 60, 5, 3600);
+        PAUSE = builder.comment("Minutes until the same interaction gives hearts again.").defineInRange("together.minutesBetweenHearts", 5, 0, 1000);
+        SPEC = builder.build();
+    }
+
+    private Config() {
+    }
+}

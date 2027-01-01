@@ -112,6 +112,7 @@ public final class CityPlan {
             set(elf.getX(), elf.getY(), elf.getZ(), null);
             set(elf.getX(), elf.getY() + 1, elf.getZ(), null);
         }
+        closeRailings();
         joinFences();
     }
 
@@ -205,8 +206,7 @@ public final class CityPlan {
                 for (int up = 1; up <= 4; up++) {
                     set(foot.getX() + x, y + up, foot.getZ() + z, null);
                 }
-                boolean edge = (x + 1) * (x + 1) + z * z > wide * wide + 2 || (x - 1) * (x - 1) + z * z > wide * wide + 2
-                        || x * x + (z + 1) * (z + 1) > wide * wide + 2 || x * x + (z - 1) * (z - 1) > wide * wide + 2;
+                boolean edge = (Math.abs(x) + 1) * (Math.abs(x) + 1) + (Math.abs(z) + 1) * (Math.abs(z) + 1) > wide * wide + 2;
                 if (edge) {
                     set(foot.getX() + x, y + 1, foot.getZ() + z, fence);
                 }
@@ -373,6 +373,36 @@ public final class CityPlan {
         } else {
             blocks.put(corner.asLong(), Blocks.FLOWERING_AZALEA.defaultBlockState());
         }
+    }
+
+    /** Railings that only touch at a corner leave a gap to fall through; one more piece on the outside closes it. */
+    private void closeRailings() {
+        for (long key : blocks.keySet().toLongArray()) {
+            if (!fenced(key)) {
+                continue;
+            }
+            BlockPos at = BlockPos.of(key);
+            for (int side = -1; side <= 1; side += 2) {
+                BlockPos across = at.offset(1, 0, side);
+                BlockPos one = at.offset(1, 0, 0);
+                BlockPos two = at.offset(0, 0, side);
+                if (!fenced(across.asLong()) || fenced(one.asLong()) || fenced(two.asLong())) {
+                    continue;
+                }
+                for (BlockPos gap : new BlockPos[]{one, two}) {
+                    if (!blocks.containsKey(gap.asLong()) && !blocks.containsKey(gap.below().asLong())) {
+                        blocks.put(gap.asLong(), fence);
+                        blocks.put(gap.below().asLong(), planks);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean fenced(long at) {
+        BlockState state = blocks.get(at);
+        return state != null && state.is(fence.getBlock());
     }
 
     private void joinFences() {
