@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Paints what the player layout of generate_skins.py does not cover: dwarf bandits, cannibals, the jungle bandit, heads of Spartan Weaponry and the
-dead bandits that replace the skeleton decorations of Realm RPG. The boxes here are the ones in Meshes.java. Run it after generate_skins.py."""
+"""Paints what the player layout of generate_skins.py does not cover: dwarf bandits, cannibals, the jungle bandit, heads of Spartan Weaponry. The boxes here are the ones in Meshes.java. Run it after generate_skins.py."""
 import sys
 import zlib
 import numpy as np
@@ -377,31 +376,6 @@ def head_block(a):
     return out
 
 
-def dead(name, o):
-    """Somebody who has been lying there for a while: pale, eyes closed."""
-    a = paint(name, o)
-    s = Skin("dead " + name)
-    s.a = a
-    skin = tone(g.SKIN[o.get("skin", "fair")], -0.4) * 0.75 + rgb(0x8A9088) * 0.25
-    if "mask" not in o:
-        for x in (3, 4):
-            s.px("head", "front", x, 6, 0x5A3A34)
-    for x in (1, 2, 5, 6):
-        s.px("head", "front", x, 4, skin, -1.6)
-    return s.a
-
-
-def bust(a):
-    """A 16x16 picture of head and shoulders."""
-    a = merged(a)
-    out = np.zeros((16, 16, 4), np.uint8)
-    out[4:12, 4:12] = a[8:16, 8:16]
-    out[12:16, 4:12] = a[20:24, 20:28]
-    out[12:16, 2:4] = a[20:24, 44:46]
-    out[12:16, 12:14] = a[20:24, 46:48]
-    return out
-
-
 def main():
     shown = []
     for kind, skins in DWARFS.items():
@@ -421,12 +395,6 @@ def main():
         save(paint(name, o), ASSETS / f"bandits/textures/entity/jungle/jungle{i}.png")
     save(head_block(paint("river_pirate", g.RIVER["river_pirate"])), ASSETS / "spartanweaponry/textures/entity/skull/drowned_head.png")
     save(head_block(paint("snow_hood", g.SNOW["snow_hood"])), ASSETS / "spartanweaponry/textures/entity/skull/stray_skull.png")
-    # the mod lays these over the textures of Realm RPG, so bows, cacti and arrows of the decorations stay
-    for kind, name, group in (("common1", "forest_hood", g.ARCHERS), ("common2", "blond_hunter", g.ARCHERS), ("common3", "red_scarf", g.RAIDERS), ("desert", "red_nomad", g.DESERT),
-                              ("river", "fisher", g.RIVER), ("snow", "fur_archer", g.SNOW), ("dark", "ash_raider", g.WITHER)):
-        save(thin(dead(name, group[name])), ASSETS / f"bandits/textures/dead/{kind}.png")
-    for base, name, group in (("adventurer", "forest_hood", g.ARCHERS), ("stray", "fur_archer", g.SNOW), ("wither", "ash_raider", g.WITHER)):
-        save(bust(paint(name, group[name])), ASSETS / f"realmrpg_skeletons/textures/block/{base}_skeleton_base.png")
     if len(sys.argv) > 1:
         sheet = Image.new("RGBA", (6 * 330, (len(shown) + 5) // 6 * 330), (90, 90, 140, 255))
         for n, (_, a) in enumerate(shown):

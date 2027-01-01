@@ -15,7 +15,9 @@ Its pictures and sounds are always on: nobody can switch them off in the resourc
 | Preserved, Berserker (Galosphere) | Cave Cannibals and their chief | 5 + 1 |
 | Jungle Skeleton (BetterNether) | Jungle Bandit | 3 |
 | Skeletons of Hundred Years War | Bandit soldiers, mages and riders | as above |
-| Heads of Minecraft and Spartan Weaponry, skeleton decorations of Realm RPG | Heads and bodies of bandits | |
+| Heads of Minecraft and Spartan Weaponry | Heads of bandits | |
+
+The skeleton decorations of Realm RPG stay skeletons (since 2.0.1).
 
 - Dwarf bandits also live in dark caves of the Overworld (never more than a few near each other, gone when no player is near), do not burn in the sun,
   and the barrel of a bomber does not break blocks. The king only lives in the ruins of his own mod.
