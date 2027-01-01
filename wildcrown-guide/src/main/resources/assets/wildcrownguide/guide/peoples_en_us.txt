@@ -22,6 +22,7 @@ You are not alone in this land. Some peoples trade, some hire out their swords, 
 # Friends
 - Villagers in the villages.
 - Human companions, as soon as you have fed them.
+- Ribbits, the frog people of the swamps.
 
 # Who fights whom
 - Pillagers hunt villagers.
@@ -170,6 +171,56 @@ Companions live alone in small houses. You can find one almost anywhere: in plai
 - Give him a weapon of his kind and armour.
 - Keep food in his inventory. Below half health he asks for it.
 - He gets levels from fights and more health with them.
+=== peoples_frogs | minecraft:lily_pad | Ribbits
+== peoples_ribbits | ribbits:swamp_lantern | Ribbits
+@needs ribbits
+# The frog people
+Small, friendly frogs with villages of their own in the swamps. They never attack you.
+- Nitwit: plays music and enjoys life.
+- Merchant: sells toadstool blocks, mossy oak planks, swamp lanterns and the maraca.
+- Fisherman: fishes, sells cooked fish, living axolotls and tropical fish in buckets and an enchanted rod. He buys raw cod and salmon.
+- Gardener: waters crops nearby.
+- Sorcerer: now and then casts a spell on a player nearby: regeneration, resistance, strength, jump boost, haste or more health, for one or two minutes.
+
+# Trade
+- They count in amethyst shards, not in emeralds. Bring some from a geode, or sell raw fish to the fisherman.
+- Right-click the merchant or the fisherman to trade.
+
+# Music
+- Ribbits sit down together and play bass, bongos, flute and guitar. Take a maraca and join in.
+
+# A new home
+- At night every ribbit goes home.
+- To move one: sneak + right-click it with an amethyst shard. Its home is now where it stands. The shard is used up.
+== peoples_useful_ribbits | useful_ribbits:ribbit_bed | Useful ribbits
+@needs useful_ribbits
+# Helpers for your house
+These ribbits do not live in the villages. You call them yourself.
+
+# How to get one
+- Craft a ribbit bed: two sticks with a toadstool between them, a mossy oak plank above the left stick.
+- Put it down, right-click it and lay an iron ingot into the slot.
+- Press one of the buttons: miner, chef or farmer. One ingot calls one ribbit.
+
+# The ribbit chest
+- Craft it from a chest and a slime ball. Chef and farmer only use this chest, no other.
+
+# Who does what
+- Chef: needs a smoker and a ribbit chest within 16 blocks. Put raw meat or fish into the chest, he cooks it and brings it back.
+- Farmer: needs a ribbit chest with wheat seeds near a field. He sows wheat, harvests it and brings it to the chest. He only knows wheat: keep other crops away from his field.
+- Miner: only for decoration so far.
+- They work by day and rest at night.
+== peoples_guard_ribbits | minecraft:shield | Guard ribbits
+@needs guardribbits
+# The protectors
+Armed ribbits who live in the ribbit villages.
+- They attack zombies and everybody who rides in a raid: pillagers, vindicators, evokers, ravagers and witches.
+- The night bandits that took the place of zombies count too. Bandit archers do not.
+- They have 20 health and hit harder than they look.
+
+# Be careful
+- Do not hit a guard: he hits back.
+- They are afraid of polar bears.
 === peoples_valarian | minecraft:white_banner | Valarian Conquest
 == peoples_factions | minecraft:white_banner | The factions
 @needs valarian_conquest

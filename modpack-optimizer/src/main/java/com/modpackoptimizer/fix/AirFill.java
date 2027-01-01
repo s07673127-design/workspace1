@@ -38,8 +38,9 @@ public final class AirFill {
         if (!tested[at.source().getAxis().ordinal()].add(key)) {
             return;
         }
-        // A chunk that is not loaded yet is a wall: reading it would stop the server until it has been generated.
-        if (!level.hasChunk(at.pos().getX() >> 4, at.pos().getZ() >> 4)) {
+        // A chunk that is not finished yet is a wall: reading it would stop the server until it has been generated.
+        // Level.hasChunk also says yes to a chunk that is only planned.
+        if (level.getChunkSource().getChunkNow(at.pos().getX() >> 4, at.pos().getZ() >> 4) == null) {
             return;
         }
         if (checker.isPassable(level, at)) {

@@ -1,0 +1,16 @@
+{
+  "female.breath_light": {
+    "subtitle": "subtitles.wildcrowntweaks.breath",
+    "sounds": [
+      "wildcrowntweaks:breath_light1",
+      "wildcrowntweaks:breath_light2"
+    ]
+  },
+  "female.breath_heavy": {
+    "subtitle": "subtitles.wildcrowntweaks.breath",
+    "sounds": [
+      "wildcrowntweaks:breath_heavy1",
+      "wildcrowntweaks:breath_heavy2"
+    ]
+  }
+}

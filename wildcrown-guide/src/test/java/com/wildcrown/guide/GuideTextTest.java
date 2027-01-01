@@ -17,7 +17,7 @@ class GuideTextTest {
     @Test
     void bothLanguagesHaveTheSameChapters() throws IOException {
         compare("", 5);
-        compare("peoples_", 6);
+        compare("peoples_", 7);
     }
 
     private static void compare(String book, int sections) throws IOException {

@@ -29,17 +29,21 @@ public final class Settings {
 
     private static final String WEAK_PC = word("weakPc.profile", "auto", "Lighter game settings for a weak computer (4 threads or fewer, or 8 GB of memory), written once. auto, always, off, or done once written: change to always to write them again.");
     private static final String WEAK_PC_MORE = word("weakPc.effects", "auto", "The same for effects (moving grass near the player only, less rain, simpler echo and hand-held light), written once by version 1.4.0. auto, always, off, or done.");
+    private static final String WEAK_PC_VIEW = word("weakPc.view", "auto", "Once, by version 1.5.0: render distance 8 instead of the 6 of weakPc.profile, simulation distance 4 instead of 5. auto, always, off, or done.");
     public static final boolean THREAD_ORDER = flag("threads.pictureFirst", "Processor: the picture goes before work in the background (new land, streams, maps).");
     public static final boolean PICTURE = flag("window.pictureAfterFreeze", "Window: the picture no longer stands still after a freeze while the game goes on (Dynamic FPS, Windows).");
     public static final int SPARE_MEMORY = number("memory.sparePercent", 30, 10, 70, "Memory: how much of Java's memory may stay empty before the rest goes back to the system. 70 = as without this mod.");
+    public static final boolean MODEL_LEFTOVERS = flag("memory.modelLeftovers", "Memory: drop the texts of all blockstate files once the models are made.");
     public static final boolean DISK_FEATURES = flag("worldgen.diskFeatures", "World generation: test each block of a clay/sand/grass patch once instead of dozens of times.");
     public static final int UTF_SHARED_CHUNKS = number("ultraTerraForged.sharedChunks", 1024, 0, 8192, "UltraTerraForged: chunks of terrain kept so that neighbouring tiles need not work them out again; 1024 take about 40 MB. 0 = off.");
-    public static final int UTF_TILES = number("ultraTerraForged.keptTiles", 0, 0, 256, "UltraTerraForged: finished terrain tiles kept in memory, 4.7 MB each; the mod itself keeps up to 256. 0 = one for every 64 MB of Java's memory, 256 = as without this mod. Same land.");
+    public static final int UTF_TILES = number("ultraTerraForged.keptTiles", 0, 0, 256, "UltraTerraForged: finished terrain tiles kept in memory, 4.7 MB each; the mod itself keeps up to 256. 0 = one for every 128 MB of Java's memory, 256 = as without this mod. Same land.");
     public static final boolean UTF_EROSION = flag("ultraTerraForged.erosionNoise", "UltraTerraForged: work out the gullies of mountains once per place instead of once per column.");
     public static final boolean UTF_CLIMATE = flag("ultraTerraForged.climate", "UltraTerraForged: work out the climate of an area once instead of once per column. Same land.");
     public static final boolean UTF_PUPFISH = flag("ultraTerraForged.pupfishSearch", "UltraTerraForged with Alex's Mobs: search the home of the pupfish in a new world without making whole tiles of far land.");
+    public static final boolean BIOME_TWICE = flag("worldgen.biomeOnce", "World generation with Elysium API and TerraBlender: look up the biome of a place once, not twice. Same land.");
     public static final boolean UTF_DROPLETS = flag("ultraTerraForged.rain", "UltraTerraForged 1.0.4: a faster way to work out how rain wears down the land. Same land.");
     public static final boolean UTF_STREAMS = flag("ultraTerraForged.streamReads", "UltraTerraForged with Streams Reflowing: plan streams (and draw the campaign map of Hundred Years War) from a quick look at the land instead of making whole tiles for it. Streams of new land may run slightly differently.");
+    public static final boolean MCA_NEWCOMERS = flag("mca.newcomers", "Minecraft Comes Alive: villagers of new land wait until it is finished, instead of the whole server.");
     public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");
     public static final int HYW_MAP_THREADS = number("hundredYearsWar.mapThreadCount", 1, 1, 8, "How many threads it may use (the mod itself takes up to 8).");
     public static final boolean TREES_LOCK = flag("tansHugeTrees.lock", "Tan's Huge Trees: the world no longer freezes for ever while its tree pack is being installed.");
@@ -67,6 +71,10 @@ public final class Settings {
             if (WEAK_PC_MORE.equals("always") || WEAK_PC_MORE.equals("auto") && !WEAK_PC.equals("off") && WeakPcProfile.weak()) {
                 WeakPcProfile.apply(WeakPcProfile.EFFECTS);
                 text = text.replace("weakPc.effects=" + WEAK_PC_MORE, "weakPc.effects=done");
+            }
+            if (WEAK_PC_VIEW.equals("always") || WEAK_PC_VIEW.equals("auto") && !WEAK_PC.equals("off") && WeakPcProfile.weak()) {
+                WeakPcProfile.farther();
+                text = text.replace("weakPc.view=" + WEAK_PC_VIEW, "weakPc.view=done");
             }
             Files.createDirectories(PATH.getParent());
             if (!Files.exists(PATH) || !Files.readString(PATH).equals(text)) {

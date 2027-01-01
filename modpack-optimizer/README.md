@@ -7,12 +7,14 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Mod | What was slow | What this does |
 |---|---|---|
 | UltraTerraForged | neighbouring terrain tiles worked out their overlap 2 to 4 times | keeps the overlap until its last tile has it |
-| UltraTerraForged | kept up to 256 finished terrain tiles of 4.7 MB and 100 empty ones, over 1 GB | keeps the ones used last, 64 with 4 GB for Java (`ultraTerraForged.keptTiles`), and 6 empty ones |
+| UltraTerraForged | kept up to 256 finished terrain tiles of 4.7 MB and 100 empty ones, over 1 GB | keeps the ones used last, 32 with 4 GB for Java (`ultraTerraForged.keptTiles`), and 6 empty ones |
 | UltraTerraForged | gullies of mountains worked out for every column | once per place |
 | UltraTerraForged 1.0.4 | rain erosion over scattered objects | the same sums over flat arrays |
 | UltraTerraForged + Streams Reflowing, Hundred Years War | planning streams and drawing the campaign map made whole terrain tiles of far land | uses UltraTerraForged's own quick look for these reads, and leaves out the empty air above the ground |
-| UltraTerraForged + Alex's Mobs | in a new world, a whole terrain tile twice a second for up to 5 minutes to find a home for the pupfish | the same quick look |
+| UltraTerraForged + Alex's Mobs | in a new world, a whole terrain tile twice a second for up to 5 minutes to find a home for the pupfish, while the server waited | the same quick look, on a thread of its own |
 | UltraTerraForged | the climate of an area worked out for every column | once per area |
+| Elysium API + TerraBlender | looked up the biome of every place twice | once (`worldgen.biomeOnce`) |
+| Forge | kept the texts of all blockstate files after the models were made, about 45 MB | drops them (`memory.modelLeftovers`) |
 | Java | kept up to 70 % of its memory empty after loading | gives back what is above 30 % (`memory.sparePercent`; not below `-Xms`) |
 | Minecraft / WWOO / other datapacks | each clay, sand or grass patch asked for the same blocks dozens of times | asks once |
 | Tan's Huge Trees | the world could freeze for ever while its tree pack was installed; on Linux and macOS the pack was deleted right after the download | opens the lock; keeps the download |
@@ -21,15 +23,16 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Ragdollified | dead zombies, skeletons, illagers and witches lost the model and skin of their resource pack; mobs of GeckoLib and of other mods became somebody else | the body keeps the model and skin it had in life |
 | KeepItHealthy | a player who should die lies blind on the ground for 90 seconds | dies at once, with the usual message in the chat |
 | Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
-| Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still |
+| Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still; land that is not finished counts as a wall instead of stopping the server until it is |
+| Minecraft Comes Alive | the server stood still for each villager of new land until that land was finished | the villager waits (`mca.newcomers`) |
 | Thin Air | checked the air of every creature each tick | every 5 ticks while standing still |
 | Thin Air | looked at up to 98304 blocks of a new chunk in one tick | leaves out the parts without a block that changes the air |
 | Blood N' Particles, Incendium, True Ending | their commands saved each creature completely, many times a tick, to see whether it is hurt | looks up that number first |
 | Subtle Effects | asked about 30 questions for each of 1300 blocks a tick | asks once a second per kind of block |
-| all background work | took the processor away from the picture on computers with few cores | gets a lower priority (Windows; Java ignores it on Linux) |
+| all background work | took the processor away from the picture and the mobs on computers with few cores | gets a lower priority, C2ME's threads too; picture and server a higher one (Windows; Java ignores it on Linux) |
 | Soft Imprints | drew the hidden body for footprints each frame | once per tick |
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
-| Dynamic FPS, Windows | after a long freeze the picture could stand still while the game went on | asks the window itself twice a second whether it is in use; Windows shows no snapshot in place of the frozen game and refreshes the window afterwards |
+| Dynamic FPS, Windows | after a long freeze the picture could stand still while the game went on | asks the window itself whether it is in front and then never leaves out a picture; after a freeze of 4 seconds or more the window gets one pixel lower for a moment, so that the old picture goes; Windows shows no snapshot in place of the frozen game and refreshes the window afterwards |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
 
 The land of UltraTerraForged is the same with the first three and with the climate; `streamReads` can move Streams
@@ -43,6 +46,7 @@ simulation distance 5, fast graphics, 60 FPS cap, shaders off, lighter weather a
 The old files are kept in `config/modpackoptimizer-backup`; you can change everything afterwards in the game.
 Version 1.4.0 does the same once for effects (`weakPc.effects`): plants move near the player only, less rain, simpler
 echo and hand-held light.
+Version 1.5.0 once sets render distance 8 and simulation distance 4 (`weakPc.view`), where the 6 and 5 from above still stand.
 `weakPc.profile=off` before the first start prevents it, `always` writes the settings again.
 
 ## Not touched

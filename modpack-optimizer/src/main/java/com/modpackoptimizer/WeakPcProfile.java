@@ -57,6 +57,38 @@ public final class WeakPcProfile {
             new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_count", "16"),
             new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_bounces", "3"));
 
+    /**
+     * Third round: a third more view, now that land is made faster, for a little less distance at which mobs and plants
+     * move. Only where the first round's values still stand; whoever chose others keeps them.
+     */
+    static int farther(Path game) {
+        Path file = game.resolve("options.txt");
+        try {
+            String before = Files.isRegularFile(file) ? Files.readString(file) : "";
+            String after = farther(before);
+            if (!after.equals(before)) {
+                Files.writeString(file, after);
+                LOG.info("Render distance 8 and simulation distance 4 written to options.txt");
+                return 1;
+            }
+        } catch (IOException e) {
+            LOG.error("Cannot change {}", file, e);
+        }
+        return 0;
+    }
+
+    public static String farther(String options) {
+        if (!Pattern.compile("(?m)^renderDistance:6\\s*$").matcher(options).find()) {
+            return options;
+        }
+        return options.replaceAll("(?m)^renderDistance:6(\\s*)$", "renderDistance:8$1")
+                .replaceAll("(?m)^simulationDistance:5(\\s*)$", "simulationDistance:4$1");
+    }
+
+    static void farther() {
+        farther(FMLPaths.GAMEDIR.get());
+    }
+
     private WeakPcProfile() {}
 
     static boolean weak() {

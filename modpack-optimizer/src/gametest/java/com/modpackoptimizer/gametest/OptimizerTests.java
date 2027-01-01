@@ -171,6 +171,8 @@ public final class OptimizerTests {
     public static void onlyLowersNumbersInSettings(GameTestHelper helper) {
         check(helper, WeakPcProfile.set("a:1\nrenderDistance:20\nb:2\n", "renderDistance", "6").equals("a:1\nrenderDistance:6\nb:2\n"), "options.txt");
         check(helper, WeakPcProfile.set("renderDistance:4\n", "renderDistance", "6").equals("renderDistance:4\n"), "not raised");
+        check(helper, WeakPcProfile.farther("a:1\nrenderDistance:6\nsimulationDistance:5\n").equals("a:1\nrenderDistance:8\nsimulationDistance:4\n"), "farther");
+        check(helper, WeakPcProfile.farther("renderDistance:10\nsimulationDistance:5\n").equals("renderDistance:10\nsimulationDistance:5\n"), "own distance kept");
         check(helper, WeakPcProfile.set("{\n  \"leaves_quality\": \"FANCY\",\n  \"x\": 1\n}", "leaves_quality", "\"FAST\"").equals("{\n  \"leaves_quality\": \"FAST\",\n  \"x\": 1\n}"), "json");
         check(helper, WeakPcProfile.set("\t#preset\n\tpreset = \"HIGH\"\n", "preset", "\"LOW\"").equals("\t#preset\n\tpreset = \"LOW\"\n"), "toml");
         check(helper, WeakPcProfile.set("a=1\r\n", "b", "2").equals("a=1\r\n"), "unknown key");
@@ -236,7 +238,7 @@ public final class OptimizerTests {
     public static void pictureGoesFirst(GameTestHelper helper) {
         check(helper, ThreadOrder.wanted("Render thread", 5) == 7 && ThreadOrder.wanted("Render thread", 10) == 10, "picture");
         check(helper, ThreadOrder.wanted("streamsreflowing-sampler", 5) == 2 && ThreadOrder.wanted("HYW-map-io", 1) == 1, "maps");
-        check(helper, ThreadOrder.wanted("Worker-Main-3", 5) == 4 && ThreadOrder.wanted("Server thread", 8) == 8, "others");
+        check(helper, ThreadOrder.wanted("Worker-Main-3", 5) == 4 && ThreadOrder.wanted("Server thread", 8) == 8 && ThreadOrder.wanted("Server thread", 5) == 7 && ThreadOrder.wanted("C2ME worker #2", 5) == 4, "others");
         helper.succeed();
     }
 
@@ -251,7 +253,7 @@ public final class OptimizerTests {
         check(helper, tiles.get(2) == null && tiles.get(1) != null && tiles.get(3) != null && tiles.size() == 3, "the one used longest ago goes");
         check(helper, "tile 4".equals(tiles.computeIfAbsent(4, k -> "again")), "not made twice");
         check(helper, tiles.removeIf("tile 1"::equals) == 1 && tiles.size() == 2, "expired");
-        check(helper, UsedLast.limit(0, 4L << 30) == 64 && UsedLast.limit(0, 2L << 30) == 48
+        check(helper, UsedLast.limit(0, 6L << 30) == 48 && UsedLast.limit(0, 4L << 30) == 32 && UsedLast.limit(0, 2L << 30) == 32
                 && UsedLast.limit(0, 32L << 30) == 256 && UsedLast.limit(90, 1) == 90, "limit");
         helper.succeed();
     }

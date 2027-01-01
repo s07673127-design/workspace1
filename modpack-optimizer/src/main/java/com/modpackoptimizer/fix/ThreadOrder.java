@@ -35,13 +35,16 @@ public final class ThreadOrder {
 
     /** Background work is only ever put further back, the picture only ever further forward. */
     public static int wanted(String name, int now) {
-        if (name.equals("Render thread")) {
+        // With four processors or fewer the game leaves the thread that moves the mobs among all the others. Below 7 Windows
+        // would see no difference.
+        if (name.equals("Render thread") || name.equals("Server thread")) {
             return Math.max(now, FIRST);
         }
-        if (name.startsWith("streamsreflowing-") || name.startsWith("HYW-")) {
+        if (name.startsWith("streamsreflowing-") || name.regionMatches(true, 0, "HYW-", 0, 4)) {
             return Math.min(now, LAST);
         }
-        if (name.startsWith("Worker-Main") || name.startsWith("UTF-WorldGen")) {
+        // C2ME makes the land on threads of its own, as many as the processor has.
+        if (name.startsWith("C2ME worker") || name.startsWith("Worker-Main") || name.startsWith("UTF-WorldGen")) {
             return Math.min(now, LATER);
         }
         return now;

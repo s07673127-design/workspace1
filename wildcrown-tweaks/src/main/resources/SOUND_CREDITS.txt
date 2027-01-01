@@ -1,0 +1,5 @@
+Breathing of women, from Freesound through ESC-50 by K. J. Piczak (https://github.com/karolpiczak/ESC-50). Cut and made louder or quieter.
+breath_light1: breathing_female.wav by Kuroseishin, http://www.freesound.org/people/Kuroseishin/sounds/95567/ (CC0)
+breath_light2: female deep breathing.aif by Walter_Odington, http://www.freesound.org/people/Walter_Odington/sounds/18631/ (CC0)
+breath_heavy1: Girl_Heavy_Breathing.wav by tcrocker68, http://www.freesound.org/people/tcrocker68/sounds/235593/ (CC0)
+breath_heavy2: Female Breathing heavily by OwlStorm, http://www.freesound.org/people/OwlStorm/sounds/151206/ (CC-BY 3.0, https://creativecommons.org/licenses/by/3.0/)

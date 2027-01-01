@@ -14,7 +14,7 @@ import java.util.function.Predicate;
  */
 public class UsedLast<T> {
     /** Up to this many a player and the edge of their view need at once. */
-    private static final int LEAST = 48;
+    private static final int LEAST = 32;
     private static final int MOST = 256;
     private final int capacity;
     private final Long2ObjectLinkedOpenHashMap<T> map = new Long2ObjectLinkedOpenHashMap<>();
@@ -23,9 +23,9 @@ public class UsedLast<T> {
         this.capacity = capacity;
     }
 
-    /** One tile for every 64 MB of Java's memory: 64 tiles, 300 MB, with 4 GB. */
+    /** One tile for every 128 MB of Java's memory: 32 tiles, 150 MB, with 4 GB. */
     public static int limit(int setting, long heap) {
-        return setting > 0 ? setting : (int) Math.max(LEAST, Math.min(MOST, heap >> 26));
+        return setting > 0 ? setting : (int) Math.max(LEAST, Math.min(MOST, heap >> 27));
     }
 
     public static int limit() {

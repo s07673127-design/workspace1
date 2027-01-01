@@ -16,6 +16,8 @@
     "ThinAirMixin",
     "PupfishSearchMixin",
     "StreamReadsMixin",
+    "McaNewcomersMixin",
+    "TerraBlenderTwiceMixin",
     "TerraForgedClimateMixin",
     "TerraForgedDropletsMixin",
     "TerraForgedErosionMixin",
@@ -41,6 +43,8 @@
     "SubtleFireflyMixin",
     "SubtleBlocksMixin",
     "SubtleGeyserMixin",
+    "ModelManagerMixin",
+    "DynamicFpsDrawMixin",
     "WindowObserverMixin"
   ],
   "injectors": {
