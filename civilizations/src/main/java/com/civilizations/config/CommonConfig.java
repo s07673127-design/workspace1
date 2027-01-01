@@ -16,6 +16,7 @@ public final class CommonConfig {
     public static final BooleanValue ENDERMEN_ENABLED;
     public static final BooleanValue GENDERS;
     public static final DoubleValue FEMALE_SHARE;
+    public static final BooleanValue ENDERMAN_VOICES;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DISABLED_PROFESSIONS;
     public static final DoubleValue PIGLIN_START;
     public static final DoubleValue ENDERMAN_START;
@@ -47,6 +48,8 @@ public final class CommonConfig {
         ENDERMEN_ENABLED = builder.define("endermen", true);
         GENDERS = builder.comment("Male and female looks, names, dialogue and trades.").define("genders", true);
         FEMALE_SHARE = builder.defineInRange("femaleShare", 0.5, 0.0, 1.0);
+        ENDERMAN_VOICES = builder.comment("Endermen speak with the voices of men and women instead of the sounds of the game. Needs genders.")
+                .define("endermanVoices", true);
         DISABLED_PROFESSIONS = builder.comment("Professions that are never given to newly met citizens. Piglins: warrior,",
                         "elder, guard, merchant, blacksmith, miner, hunter. Endermen: ender_elder, wanderer, sentinel,",
                         "builder, collector, scholar.")

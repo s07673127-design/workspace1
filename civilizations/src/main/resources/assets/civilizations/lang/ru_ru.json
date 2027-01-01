@@ -284,5 +284,9 @@
   "dialogue.civilizations.enderman.relation.good": "%s зовут тебя другом? Они шумные, но не лгут.",
   "dialogue.civilizations.enderman.relation.neutral": "%s любят то, что блестит. Мы любим то, что молчит.",
   "dialogue.civilizations.enderman.relation.bad": "%s проклинают твоё имя. Это слышно даже здесь.",
-  "dialogue.civilizations.enderman.gift_thanks": "Один шаг вернулся к нам. Спасибо."
+  "dialogue.civilizations.enderman.gift_thanks": "Один шаг вернулся к нам. Спасибо.",
+  "subtitles.civilizations.enderman.speaks": "Эндермен говорит",
+  "subtitles.civilizations.enderman.angry": "Эндермен в ярости",
+  "subtitles.civilizations.enderman.hurt": "Эндермену больно",
+  "subtitles.civilizations.enderman.death": "Эндермен умирает"
 }

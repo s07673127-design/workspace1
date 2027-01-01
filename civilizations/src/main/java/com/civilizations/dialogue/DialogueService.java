@@ -9,6 +9,7 @@ import com.civilizations.citizen.Gender;
 import com.civilizations.citizen.Memory;
 import com.civilizations.config.CommonConfig;
 import com.civilizations.data.CivilizationData;
+import com.civilizations.ender.EnderVoices;
 import com.civilizations.network.CivNetwork;
 import com.civilizations.piglin.Crafts;
 import com.civilizations.piglin.Duels;
@@ -99,6 +100,7 @@ public final class DialogueService {
         QuestService.advance(player, Objectives.Visit.class,
                 objective -> objective.isFor(citizen.profession()), mob.getStringUUID());
         send(player, mob, citizen, DialogueView.Kind.TALK, greeting(player, citizen));
+        EnderVoices.greet(mob);
     }
 
     private static boolean isWilling(ServerPlayer player, Mob mob, Citizen citizen) {

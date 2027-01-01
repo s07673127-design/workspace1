@@ -93,6 +93,7 @@ public final class ModRegistry {
     }
 
     public static void register(IEventBus bus) {
+        com.civilizations.ender.EnderVoices.register(bus);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ENTITIES.register(bus);

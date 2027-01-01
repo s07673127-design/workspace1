@@ -284,5 +284,9 @@
   "dialogue.civilizations.enderman.relation.good": "%s call you a friend? They are loud, but they do not lie.",
   "dialogue.civilizations.enderman.relation.neutral": "%s love what glitters. We love what stays silent.",
   "dialogue.civilizations.enderman.relation.bad": "%s curse your name. We hear it even here.",
-  "dialogue.civilizations.enderman.gift_thanks": "A step returned to us. Thank you."
+  "dialogue.civilizations.enderman.gift_thanks": "A step returned to us. Thank you.",
+  "subtitles.civilizations.enderman.speaks": "Enderman speaks",
+  "subtitles.civilizations.enderman.angry": "Enderman rages",
+  "subtitles.civilizations.enderman.hurt": "Enderman groans in pain",
+  "subtitles.civilizations.enderman.death": "Enderman dies"
 }

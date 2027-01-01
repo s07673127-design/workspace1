@@ -122,7 +122,11 @@ public final class EyeContact {
         if (gaze.ticks >= CommonConfig.EYE_TICKS.get()) {
             gaze.ticks = 0;
             if (TradeMenu.open(player, enderman, true)) {
-                enderman.playSound(SoundEvents.ENDERMAN_AMBIENT, 0.7F, 1.3F);
+                if (EnderVoices.speaker(enderman) == null) {
+                    enderman.playSound(SoundEvents.ENDERMAN_AMBIENT, 0.7F, 1.3F);
+                } else {
+                    EnderVoices.greet(enderman);
+                }
             } else {
                 gaze.finished = true;
             }

@@ -101,4 +101,18 @@ class ResourcesTest {
         assertTrue(found[0] > 30, "keys found: " + found[0]);
         assertEquals(new TreeSet<String>(), missing);
     }
+
+    @Test
+    void everyVoiceHasItsRecordings() throws IOException {
+        JsonObject sounds = JsonParser.parseString(Files.readString(ASSETS.resolve("sounds.json"))).getAsJsonObject();
+        JsonObject english = language("en_us");
+        for (String speaker : List.of("man", "woman", "wise_man", "wise_woman")) {
+            for (String kind : List.of("idle", "greet", "angry", "hurt", "death")) {
+                JsonObject sound = sounds.getAsJsonObject("enderman." + speaker + "." + kind);
+                assertTrue(english.has(sound.get("subtitle").getAsString()), speaker + " " + kind);
+                sound.getAsJsonArray("sounds").forEach(name -> assertTrue(
+                        Files.isRegularFile(ASSETS.resolve("sounds/" + name.getAsString().substring("civilizations:".length()) + ".ogg")), name.getAsString()));
+            }
+        }
+    }
 }

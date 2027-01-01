@@ -1,0 +1,202 @@
+{
+  "enderman.woman.idle": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/woman/idle1",
+      "civilizations:enderman/woman/idle2",
+      "civilizations:enderman/woman/idle3",
+      "civilizations:enderman/woman/idle4",
+      "civilizations:enderman/woman/idle5",
+      "civilizations:enderman/woman/idle6",
+      "civilizations:enderman/woman/idle7",
+      "civilizations:enderman/woman/idle8",
+      "civilizations:enderman/woman/idle9"
+    ]
+  },
+  "enderman.woman.greet": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/woman/greet1",
+      "civilizations:enderman/woman/greet2",
+      "civilizations:enderman/woman/greet3",
+      "civilizations:enderman/woman/greet4"
+    ]
+  },
+  "enderman.woman.angry": {
+    "subtitle": "subtitles.civilizations.enderman.angry",
+    "sounds": [
+      "civilizations:enderman/woman/angry1",
+      "civilizations:enderman/woman/angry2",
+      "civilizations:enderman/woman/angry3",
+      "civilizations:enderman/woman/angry4"
+    ]
+  },
+  "enderman.woman.hurt": {
+    "subtitle": "subtitles.civilizations.enderman.hurt",
+    "sounds": [
+      "civilizations:enderman/woman/hurt1",
+      "civilizations:enderman/woman/hurt2",
+      "civilizations:enderman/woman/hurt3",
+      "civilizations:enderman/woman/hurt4"
+    ]
+  },
+  "enderman.woman.death": {
+    "subtitle": "subtitles.civilizations.enderman.death",
+    "sounds": [
+      "civilizations:enderman/woman/death1",
+      "civilizations:enderman/woman/death2",
+      "civilizations:enderman/woman/death3",
+      "civilizations:enderman/woman/death4"
+    ]
+  },
+  "enderman.wise_woman.idle": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/wise_woman/idle1",
+      "civilizations:enderman/wise_woman/idle2",
+      "civilizations:enderman/wise_woman/idle3",
+      "civilizations:enderman/wise_woman/idle4",
+      "civilizations:enderman/wise_woman/idle5",
+      "civilizations:enderman/wise_woman/idle6",
+      "civilizations:enderman/wise_woman/idle7",
+      "civilizations:enderman/wise_woman/idle8",
+      "civilizations:enderman/wise_woman/idle9"
+    ]
+  },
+  "enderman.wise_woman.greet": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/wise_woman/greet1",
+      "civilizations:enderman/wise_woman/greet2",
+      "civilizations:enderman/wise_woman/greet3",
+      "civilizations:enderman/wise_woman/greet4"
+    ]
+  },
+  "enderman.wise_woman.angry": {
+    "subtitle": "subtitles.civilizations.enderman.angry",
+    "sounds": [
+      "civilizations:enderman/wise_woman/angry1",
+      "civilizations:enderman/wise_woman/angry2",
+      "civilizations:enderman/wise_woman/angry3",
+      "civilizations:enderman/wise_woman/angry4"
+    ]
+  },
+  "enderman.wise_woman.hurt": {
+    "subtitle": "subtitles.civilizations.enderman.hurt",
+    "sounds": [
+      "civilizations:enderman/wise_woman/hurt1",
+      "civilizations:enderman/wise_woman/hurt2",
+      "civilizations:enderman/wise_woman/hurt3",
+      "civilizations:enderman/wise_woman/hurt4"
+    ]
+  },
+  "enderman.wise_woman.death": {
+    "subtitle": "subtitles.civilizations.enderman.death",
+    "sounds": [
+      "civilizations:enderman/wise_woman/death1",
+      "civilizations:enderman/wise_woman/death2",
+      "civilizations:enderman/wise_woman/death3",
+      "civilizations:enderman/wise_woman/death4"
+    ]
+  },
+  "enderman.man.idle": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/man/idle1",
+      "civilizations:enderman/man/idle2",
+      "civilizations:enderman/man/idle3",
+      "civilizations:enderman/man/idle4",
+      "civilizations:enderman/man/idle5",
+      "civilizations:enderman/man/idle6",
+      "civilizations:enderman/man/idle7",
+      "civilizations:enderman/man/idle8",
+      "civilizations:enderman/man/idle9"
+    ]
+  },
+  "enderman.man.greet": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/man/greet1",
+      "civilizations:enderman/man/greet2",
+      "civilizations:enderman/man/greet3",
+      "civilizations:enderman/man/greet4"
+    ]
+  },
+  "enderman.man.angry": {
+    "subtitle": "subtitles.civilizations.enderman.angry",
+    "sounds": [
+      "civilizations:enderman/man/angry1",
+      "civilizations:enderman/man/angry2",
+      "civilizations:enderman/man/angry3",
+      "civilizations:enderman/man/angry4"
+    ]
+  },
+  "enderman.man.hurt": {
+    "subtitle": "subtitles.civilizations.enderman.hurt",
+    "sounds": [
+      "civilizations:enderman/man/hurt1",
+      "civilizations:enderman/man/hurt2",
+      "civilizations:enderman/man/hurt3",
+      "civilizations:enderman/man/hurt4"
+    ]
+  },
+  "enderman.man.death": {
+    "subtitle": "subtitles.civilizations.enderman.death",
+    "sounds": [
+      "civilizations:enderman/man/death1",
+      "civilizations:enderman/man/death2",
+      "civilizations:enderman/man/death3",
+      "civilizations:enderman/man/death4"
+    ]
+  },
+  "enderman.wise_man.idle": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/wise_man/idle1",
+      "civilizations:enderman/wise_man/idle2",
+      "civilizations:enderman/wise_man/idle3",
+      "civilizations:enderman/wise_man/idle4",
+      "civilizations:enderman/wise_man/idle5",
+      "civilizations:enderman/wise_man/idle6",
+      "civilizations:enderman/wise_man/idle7",
+      "civilizations:enderman/wise_man/idle8",
+      "civilizations:enderman/wise_man/idle9"
+    ]
+  },
+  "enderman.wise_man.greet": {
+    "subtitle": "subtitles.civilizations.enderman.speaks",
+    "sounds": [
+      "civilizations:enderman/wise_man/greet1",
+      "civilizations:enderman/wise_man/greet2",
+      "civilizations:enderman/wise_man/greet3",
+      "civilizations:enderman/wise_man/greet4"
+    ]
+  },
+  "enderman.wise_man.angry": {
+    "subtitle": "subtitles.civilizations.enderman.angry",
+    "sounds": [
+      "civilizations:enderman/wise_man/angry1",
+      "civilizations:enderman/wise_man/angry2",
+      "civilizations:enderman/wise_man/angry3",
+      "civilizations:enderman/wise_man/angry4"
+    ]
+  },
+  "enderman.wise_man.hurt": {
+    "subtitle": "subtitles.civilizations.enderman.hurt",
+    "sounds": [
+      "civilizations:enderman/wise_man/hurt1",
+      "civilizations:enderman/wise_man/hurt2",
+      "civilizations:enderman/wise_man/hurt3",
+      "civilizations:enderman/wise_man/hurt4"
+    ]
+  },
+  "enderman.wise_man.death": {
+    "subtitle": "subtitles.civilizations.enderman.death",
+    "sounds": [
+      "civilizations:enderman/wise_man/death1",
+      "civilizations:enderman/wise_man/death2",
+      "civilizations:enderman/wise_man/death3",
+      "civilizations:enderman/wise_man/death4"
+    ]
+  }
+}

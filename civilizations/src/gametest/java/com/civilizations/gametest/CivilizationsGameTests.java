@@ -15,6 +15,7 @@ import com.civilizations.data.PlayerRecord;
 import com.civilizations.dialogue.Attention;
 import com.civilizations.dialogue.DialogueService;
 import com.civilizations.ender.EndermanElder;
+import com.civilizations.ender.EnderVoices;
 import com.civilizations.ender.EyeContact;
 import com.civilizations.piglin.Duels;
 import com.civilizations.piglin.PiglinRelations;
@@ -635,6 +636,39 @@ public final class CivilizationsGameTests {
 
     private static void end(GameTestHelper helper, ServerPlayer player) {
         helper.getLevel().getServer().getPlayerList().remove(player);
+        helper.succeed();
+    }
+
+    // ---- voices ----------------------------------------------------------------------------------------------------
+
+    @GameTest(template = "empty")
+    public static void endermenSpeakWithTheirOwnVoices(GameTestHelper helper) {
+        EnderMan enderman = helper.spawn(EntityType.ENDERMAN, 2, 2, 2);
+        Set<String> heard = new HashSet<>();
+        java.util.function.Consumer<net.minecraftforge.event.PlayLevelSoundEvent.AtPosition> ear = event -> {
+            if (event.getLevel() == helper.getLevel() && event.getPosition().distanceTo(enderman.position()) < 0.01 && event.getSound() != null) {
+                heard.add(event.getSound().value().getLocation().getPath());
+            }
+        };
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
+                net.minecraftforge.event.PlayLevelSoundEvent.AtPosition.class, ear);
+        try {
+            CitizenEvents.assign(enderman, BuiltinContent.WANDERER, Gender.FEMALE, false);
+            enderman.playAmbientSound();
+            CitizenEvents.assign(enderman, BuiltinContent.WANDERER, Gender.MALE, false);
+            enderman.playAmbientSound();
+            CitizenEvents.assign(enderman, BuiltinContent.SENTINEL, Gender.FEMALE, false);
+            enderman.playAmbientSound();
+            EnderVoices.greet(enderman);
+            CitizenEvents.assign(enderman, BuiltinContent.ENDER_ELDER, Gender.MALE, false);
+            enderman.hurt(enderman.damageSources().generic(), 1.0F);
+            enderman.invulnerableTime = 0;
+            enderman.hurt(enderman.damageSources().genericKill(), 1000.0F);
+        } finally {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(ear);
+        }
+        helper.assertTrue(heard.equals(Set.of("enderman.woman.idle", "enderman.man.idle", "enderman.wise_woman.idle", "enderman.wise_woman.greet",
+                "enderman.wise_man.hurt", "enderman.wise_man.death")), "heard " + heard);
         helper.succeed();
     }
 }

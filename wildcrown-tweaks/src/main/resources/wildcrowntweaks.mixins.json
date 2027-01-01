@@ -9,8 +9,7 @@
     "WarmEndMixin"
   ],
   "client": [
-    "HeldItemMixin",
-    "ItemShapeMixin"
+    "HeldItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -12,9 +12,6 @@ import java.util.Set;
 public final class TweaksPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
-        if (mixin.endsWith("ItemShapeMixin")) {
-            return true;
-        }
         return LoadingModList.get().getModFileById(mixin.endsWith("HeldItemMixin") ? "holdmyitems" : mixin.endsWith("WarmEndMixin") ? "kih" : "thinair") != null;
     }
 
