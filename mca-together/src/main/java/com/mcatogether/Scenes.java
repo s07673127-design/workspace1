@@ -185,7 +185,7 @@ public final class Scenes {
         return new Scene(act, player, npc, mine, middle.add(right.scale(apart)), yaw, yaw, 0);
     }
 
-    static void stop(ServerPlayer player) {
+    public static void stop(ServerPlayer player) {
         Scene scene = player == null ? null : of(player);
         if (scene != null) {
             end(scene, false);

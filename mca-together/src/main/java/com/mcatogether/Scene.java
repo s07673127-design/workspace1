@@ -28,6 +28,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** One running interaction on the server. */
 public final class Scene {
     /** In the data of the NPC: what they really hold while they hold something for the scene. */
@@ -51,6 +54,8 @@ public final class Scene {
     int npcPoints;
     /** MUSIC: the song has begun. */
     boolean playing;
+    /** What the NPC holds during the scene; villagers like to empty their hands on their own. */
+    private ItemStack held = ItemStack.EMPTY;
     private final Vec3 from;
     private int pause;
     private int apart;
@@ -105,6 +110,7 @@ public final class Scene {
             data.put(HAND, npc.getMainHandItem().save(new CompoundTag()));
         }
         npc.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        held = stack;
     }
 
     static void giveBack(VillagerEntityMCA npc) {
@@ -124,6 +130,9 @@ public final class Scene {
         }
         if (length() > 0 && age >= length()) {
             return false;
+        }
+        if (!held.isEmpty() && npc.getMainHandItem() != held) {
+            npc.setItemInHand(InteractionHand.MAIN_HAND, held);
         }
         Mca.hold(npc, act != Act.TAG && act != Act.SNOWBALLS);
         if (act.moves()) {
@@ -382,15 +391,16 @@ public final class Scene {
         npc.swing(InteractionHand.MAIN_HAND);
         level.playSound(null, npc.blockPosition(), SoundEvents.VILLAGER_WORK_FARMER, SoundSource.NEUTRAL, 0.5F, 1);
         if (farms()) {
-            for (int i = 0; i < 40; i++) {
-                BlockPos at = npc.blockPosition().offset(npc.getRandom().nextInt(13) - 6, npc.getRandom().nextInt(3) - 1, npc.getRandom().nextInt(13) - 6);
-                var state = level.getBlockState(at);
-                if (state.getBlock() instanceof CropBlock crop && crop.isValidBonemealTarget(level, at, state, false)) {
-                    ((BonemealableBlock) crop).performBonemeal(level, level.random, at, state);
-                    level.levelEvent(1505, at, 0);
-                    playerPoints++;
-                    break;
+            List<BlockPos> crops = new ArrayList<>();
+            for (BlockPos at : BlockPos.betweenClosed(npc.blockPosition().offset(-6, -1, -6), npc.blockPosition().offset(6, 1, 6))) {
+                if (level.getBlockState(at).getBlock() instanceof CropBlock crop && crop.isValidBonemealTarget(level, at, level.getBlockState(at), false)) {
+                    crops.add(at.immutable());
                 }
+            }
+            if (!crops.isEmpty()) {
+                BlockPos at = crops.get(npc.getRandom().nextInt(crops.size()));
+                ((BonemealableBlock) level.getBlockState(at).getBlock()).performBonemeal(level, level.random, at, level.getBlockState(at));
+                level.levelEvent(1505, at, 0);
             }
         }
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1, npc.getZ(), 3, 0.5, 0.5, 0.5, 0);

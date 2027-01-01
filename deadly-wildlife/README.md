@@ -67,7 +67,7 @@ Milk removes all of them. Venom can kill (setting `danger.venomKills`). It works
 - Animals that warn (hood, raised tail, standing up) let you go when you step back. Sneaking gives you twice as much time.
 - Every animal has a spawn egg in the tab "Deadly Wildlife".
 - `config/deadlywildlife-common.toml`: how often they appear, animals to switch off, damage, length and deadliness of venom, hunting, stealing.
-- They attack players and hunt some animals. They leave villagers alone.
+- The meat eaters among them hunt animals and everybody who walks on two legs: villagers, MCA people, raiders, samurai, elves, pillagers, piglins and golems (setting `behaviour.hunting`). Further mobs can be added with the entity tag `deadlywildlife:factions`. The peaceful ones still only defend themselves.
 
 ## Building
 

@@ -1,0 +1,445 @@
+package com.mcatogether.gametest;
+
+import com.mcatogether.Act;
+import com.mcatogether.Config;
+import com.mcatogether.Everyday;
+import com.mcatogether.Litter;
+import com.mcatogether.Mca;
+import com.mcatogether.McaTogether;
+import com.mcatogether.Scene;
+import com.mcatogether.Scenes;
+import com.mojang.authlib.GameProfile;
+import forge.net.conczin.mca.entity.VillagerEntityMCA;
+import forge.net.conczin.mca.entity.VillagerFactory;
+import forge.net.conczin.mca.entity.ai.relationship.Gender;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.projectile.Snowball;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.UUID;
+
+@GameTestHolder(McaTogether.ID)
+@PrefixGameTestTemplate(false)
+public final class TogetherGameTests {
+    private static final String ARENA = "arena";
+
+    private TogetherGameTests() {
+    }
+
+    private static void room(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 16, 8, 16)) {
+            boolean edge = pos.getX() == 0 || pos.getX() == 16 || pos.getZ() == 0 || pos.getZ() == 16;
+            helper.setBlock(pos, pos.getY() == 1 ? Blocks.DIRT : edge ? Blocks.STONE : Blocks.AIR);
+        }
+        helper.getLevel().setDayTime(6000);
+        // Nobody goes away for lunch in the middle of a test.
+        Config.MEALS.set(false);
+        Config.TOILET.set(false);
+    }
+
+    private static ServerPlayer player(GameTestHelper helper, double x, double z) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-player"));
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player);
+        player.setGameMode(GameType.SURVIVAL);
+        Vec3 spot = helper.absoluteVec(new Vec3(x, 2, z));
+        player.teleportTo(helper.getLevel(), spot.x, spot.y, spot.z, 0, 0);
+        player.setOnGround(true);
+        return player;
+    }
+
+    private static VillagerEntityMCA npc(GameTestHelper helper, double x, double z, VillagerProfession job) {
+        Vec3 spot = helper.absoluteVec(new Vec3(x, 2, z));
+        VillagerEntityMCA npc = VillagerFactory.newVillager(helper.getLevel()).withGender(Gender.FEMALE).withAge(0).withProfession(job, 2)
+                .withPosition(spot).spawn(MobSpawnType.COMMAND);
+        npc.setPersistenceRequired();
+        return npc;
+    }
+
+    private static void done(GameTestHelper helper, ServerPlayer player) {
+        Scenes.stop(player);
+        player.connection.disconnect(net.minecraft.network.chat.Component.literal("done"));
+        helper.getLevel().getServer().getPlayerList().remove(player);
+        helper.succeed();
+    }
+
+    /** With an NPC that is a friend, but not the partner. */
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void onlyPartnersGetClose(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        Mca.reward(npc, player, 100);
+        for (Act act : Act.values()) {
+            if (act.who != Act.Who.FRIEND) {
+                Scenes.ask(player, npc.getId(), act, 0);
+                helper.assertTrue(Scenes.of(npc) == null, act + " must not work with a friend");
+            }
+        }
+        done(helper, player);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void strangersRefuse(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        int hearts = Mca.hearts(npc, player);
+        Mca.reward(npc, player, -hearts);
+        Scenes.ask(player, npc.getId(), Act.STARGAZE, 0);
+        helper.assertTrue(Scenes.of(npc) == null, "a stranger does not lie down next to somebody");
+        Scenes.ask(player, npc.getId(), Act.ROCK_PAPER_SCISSORS, 1);
+        helper.assertTrue(Scenes.of(npc) != null, "but they play");
+        done(helper, player);
+    }
+
+    private static void plays(GameTestHelper helper, Act act, ItemStack hand, boolean married) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hand);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        Mca.reward(npc, player, 60);
+        if (married) {
+            npc.getRelationships().marry(player);
+            helper.assertTrue(Mca.isPartner(npc, player), "married");
+        }
+        int hearts = Mca.hearts(npc, player);
+        float health = npc.getHealth();
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, npc.getId(), act, 1);
+            Scene scene = Scenes.of(npc);
+            helper.assertTrue(scene != null && Scenes.of(player) == scene, act + " did not begin");
+        });
+        helper.runAfterDelay(30, () -> helper.assertTrue(Scenes.of(npc) != null, act + " broke off"));
+        helper.runAfterDelay(act.ticks + 12, () -> {
+            helper.assertTrue(Scenes.of(npc) == null && Scenes.of(player) == null, act + " did not end");
+            helper.assertTrue(npc.getMainHandItem().isEmpty(), act + ": the NPC keeps " + npc.getMainHandItem());
+            helper.assertTrue(Mca.hearts(npc, player) > hearts, act + " gave no hearts");
+            helper.assertTrue(npc.getHealth() >= health, act + " hurt the NPC");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void lift(GameTestHelper helper) {
+        plays(helper, Act.LIFT, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 500)
+    public static void slowDance(GameTestHelper helper) {
+        plays(helper, Act.SLOW_DANCE, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void foreheadKiss(GameTestHelper helper) {
+        plays(helper, Act.FOREHEAD_KISS, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 250)
+    public static void massage(GameTestHelper helper) {
+        plays(helper, Act.MASSAGE, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void rockPaperScissors(GameTestHelper helper) {
+        plays(helper, Act.ROCK_PAPER_SCISSORS, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void toast(GameTestHelper helper) {
+        plays(helper, Act.TOAST, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 250)
+    public static void meal(GameTestHelper helper) {
+        plays(helper, Act.MEAL, new ItemStack(Items.BREAD, 3), false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void pinkyPromise(GameTestHelper helper) {
+        plays(helper, Act.PINKY_PROMISE, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 700)
+    public static void snowballFight(GameTestHelper helper) {
+        plays(helper, Act.SNOWBALLS, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 1100)
+    public static void tagGame(GameTestHelper helper) {
+        plays(helper, Act.TAG, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void touchInTagIsNoBlow(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 7, VillagerProfession.NONE);
+        Mca.reward(npc, player, 60);
+        Scenes.ask(player, npc.getId(), Act.TAG, 0);
+        float health = npc.getHealth();
+        int hearts = Mca.hearts(npc, player);
+        float own = player.getHealth();
+        player.attack(npc);
+        helper.assertTrue(npc.getHealth() == health && Mca.hearts(npc, player) == hearts, "a touch must not hurt");
+        // Now the NPC has to catch the player, who stands still.
+        helper.runAfterDelay(140, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, "the game goes on");
+            helper.assertTrue(player.getHealth() >= own, "nor the player: " + player.getHealth() + " " + player.getLastDamageSource());
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void snowballOfFriendDoesNotHurt(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        Mca.reward(npc, player, 60);
+        Scenes.ask(player, npc.getId(), Act.SNOWBALLS, 0);
+        int hearts = Mca.hearts(npc, player);
+        float health = npc.getHealth();
+        Snowball ball = new Snowball(helper.getLevel(), player);
+        ball.shoot(0, 0, 1, 1.5F, 0);
+        helper.getLevel().addFreshEntity(ball);
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(ball.isRemoved(), "the ball has hit");
+            helper.assertTrue(npc.getHealth() >= health && Mca.hearts(npc, player) == hearts && npc.hurtTime == 0,
+                    "hurt: " + npc.getHealth() + "/" + npc.getMaxHealth() + " hearts " + hearts + " -> " + Mca.hearts(npc, player) + " " + npc.hurtTime);
+            helper.assertTrue(Scenes.of(npc) != null, "the fight goes on");
+            done(helper, player);
+        });
+    }
+
+    private static void endless(GameTestHelper helper, Act act, boolean married) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        Mca.reward(npc, player, 60);
+        if (married) {
+            npc.getRelationships().marry(player);
+        }
+        bed(helper, new BlockPos(7, 2, 5));
+        bed(helper, new BlockPos(8, 2, 5));
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, npc.getId(), act, 0);
+            helper.assertTrue(Scenes.of(npc) != null, act + " did not begin");
+        });
+        helper.runAfterDelay(260, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, act + " broke off");
+            helper.assertTrue(npc.distanceTo(player) < 1.3, act + ": they are not together: " + npc.distanceTo(player));
+            player.setShiftKeyDown(true);
+        });
+        helper.runAfterDelay(265, () -> {
+            helper.assertTrue(Scenes.of(npc) == null, act + " must end when the player sneaks");
+            done(helper, player);
+        });
+    }
+
+    private static void bed(GameTestHelper helper, BlockPos foot) {
+        var bed = Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH);
+        helper.setBlock(foot, bed.setValue(BedBlock.PART, BedPart.FOOT));
+        helper.setBlock(foot.south(), bed.setValue(BedBlock.PART, BedPart.HEAD));
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void stargaze(GameTestHelper helper) {
+        endless(helper, Act.STARGAZE, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void backToBack(GameTestHelper helper) {
+        endless(helper, Act.BACK_TO_BACK, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void lieHug(GameTestHelper helper) {
+        endless(helper, Act.LIE_HUG, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void holdHandsFollowsThePlayer(GameTestHelper helper) {
+        room(helper);
+        // One step up on the way.
+        for (int x = 1; x < 16; x++) {
+            for (int z = 9; z < 16; z++) {
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.DIRT);
+            }
+        }
+        ServerPlayer player = player(helper, 8.5, 2.5);
+        VillagerEntityMCA npc = npc(helper, 8.5, 4.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        Scenes.ask(player, npc.getId(), Act.HOLD_HANDS, 0);
+        helper.assertTrue(Scenes.of(npc) != null, "did not begin");
+        for (int i = 1; i <= 100; i++) {
+            double z = 2.5 + i * 0.1;
+            helper.runAfterDelay(30 + i, () -> {
+                Vec3 to = helper.absoluteVec(new Vec3(8.5, z > 8.7 ? 3 : 2, z));
+                player.teleportTo(to.x, to.y, to.z);
+            });
+        }
+        helper.runAfterDelay(140, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, "let go");
+            double far = npc.distanceTo(player);
+            helper.assertTrue(far > 0.6 && far < 1.2, "hand in hand, not " + far);
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void helpMakesCropsGrow(GameTestHelper helper) {
+        room(helper);
+        for (int x = 3; x < 9; x++) {
+            helper.setBlock(new BlockPos(x, 1, 10), Blocks.FARMLAND);
+            helper.setBlock(new BlockPos(x, 2, 12), Blocks.GLOWSTONE);
+        }
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.FARMER);
+        helper.runAfterDelay(30, () -> {
+            for (int x = 3; x < 9; x++) {
+                helper.setBlock(new BlockPos(x, 2, 10), Blocks.WHEAT);
+            }
+            Scenes.ask(player, npc.getId(), Act.HELP, 0);
+            helper.assertTrue(Scenes.of(npc) != null, "did not begin");
+        });
+        helper.runAfterDelay(240, () -> {
+            int grown = 0;
+            for (int x = 3; x < 9; x++) {
+                grown += helper.getBlockState(new BlockPos(x, 2, 10)).getOptionalValue(CropBlock.AGE).orElse(0);
+            }
+            helper.assertTrue(grown >= 6, "grown only " + grown + " " + helper.getBlockState(new BlockPos(4, 2, 10)));
+            done(helper, player);
+        });
+    }
+
+    /** What they hold for a scene is swapped back even if the game was stopped in the middle. */
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void handIsSaved(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 7.5, VillagerProfession.NONE);
+        npc.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.COMPASS));
+        Mca.reward(npc, player, 60);
+        Scenes.ask(player, npc.getId(), Act.TOAST, 0);
+        helper.assertTrue(npc.getMainHandItem().is(Items.HONEY_BOTTLE), "holds a bottle");
+        var saved = new net.minecraft.nbt.CompoundTag();
+        npc.saveWithoutId(saved);
+        saved.putUUID("UUID", UUID.randomUUID());
+        VillagerEntityMCA again = VillagerFactory.newVillager(helper.getLevel()).build();
+        again.load(saved);
+        helper.getLevel().addFreshEntity(again);
+        helper.assertTrue(again.getMainHandItem().is(Items.COMPASS), "has the compass again, not " + again.getMainHandItem());
+        done(helper, player);
+    }
+
+    private static void door(GameTestHelper helper, BlockPos at, boolean open) {
+        var door = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.OPEN, open).setValue(DoorBlock.FACING, Direction.SOUTH);
+        helper.setBlock(at, door.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        helper.setBlock(at.above(), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void closesDoorBehind(GameTestHelper helper) {
+        room(helper);
+        BlockPos at = new BlockPos(8, 2, 8);
+        BlockPos other = new BlockPos(12, 2, 12);
+        door(helper, at, true);
+        door(helper, other, true);
+        VillagerEntityMCA npc = npc(helper, 8.5, 5.5, VillagerProfession.NONE);
+        npc.setNoAi(true);
+        for (int i = 1; i <= 60; i++) {
+            double z = 5.5 + i * 0.1;
+            helper.runAfterDelay(i, () -> {
+                Vec3 to = helper.absoluteVec(new Vec3(8.5, 2, z));
+                npc.setPos(to.x, to.y, to.z);
+                if (Math.abs(z - 8.5) < 0.5) {
+                    helper.assertTrue(helper.getBlockState(at).getValue(DoorBlock.OPEN), "closed in their face");
+                }
+            });
+        }
+        helper.runAfterDelay(75, () -> {
+            helper.assertTrue(!helper.getBlockState(at).getValue(DoorBlock.OPEN), "the door is still open");
+            helper.assertTrue(helper.getBlockState(other).getValue(DoorBlock.OPEN), "a door that nobody used stays as it is");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void mealsAndToiletOncePerDay(GameTestHelper helper) {
+        room(helper);
+        for (int i = 0; i < 30; i++) {
+            VillagerEntityMCA npc = npc(helper, 5.5, 5.5, VillagerProfession.NONE);
+            int pee = Everyday.when(npc, Act.PEE, false);
+            int poop = Everyday.when(npc, Act.POOP, false);
+            helper.assertTrue(poop - pee >= 1500, "two different times: " + pee + " and " + poop);
+            helper.assertTrue(pee > 0 && poop < 12000, "by day");
+            npc.discard();
+        }
+        helper.succeed();
+    }
+
+    /** The whole thing: 30 seconds long. */
+    @GameTest(template = ARENA, timeoutTicks = 1400)
+    public static void toiletTakesThirtySeconds(GameTestHelper helper) {
+        room(helper);
+        VillagerEntityMCA npc = npc(helper, 8.5, 8.5, VillagerProfession.NONE);
+        int[] seen = new int[2];
+        Everyday.begin(npc, Act.POOP);
+        helper.onEachTick(() -> {
+            Scene scene = Scenes.of(npc);
+            if (scene != null) {
+                seen[0]++;
+            } else if (seen[0] > 0 && seen[1]++ == 0) {
+                if (seen[0] >= 595 && seen[0] <= 603) {
+                    helper.succeed();
+                } else {
+                    helper.fail("lasted " + seen[0] + " ticks");
+                }
+            }
+        });
+    }
+
+    /** What is left disappears after its time, and only if it is still there. */
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void litterVanishes(GameTestHelper helper) {
+        room(helper);
+        Litter litter = Litter.of(helper.getLevel());
+        BlockPos first = new BlockPos(4, 2, 4);
+        BlockPos second = new BlockPos(6, 2, 4);
+        helper.setBlock(new BlockPos(9, 2, 4), Blocks.GOLD_BLOCK);
+        helper.assertTrue(litter.put(helper.getLevel(), helper.absolutePos(first), Blocks.RED_CARPET.defaultBlockState(), 60), "put");
+        helper.assertTrue(litter.put(helper.getLevel(), helper.absolutePos(second), Blocks.RED_CARPET.defaultBlockState(), 60), "put");
+        helper.assertTrue(!litter.put(helper.getLevel(), helper.absolutePos(new BlockPos(9, 2, 4)), Blocks.RED_CARPET.defaultBlockState(), 60), "never replaces a block");
+        helper.setBlock(second, Blocks.CHEST);
+        helper.runAfterDelay(40, () -> helper.assertBlockPresent(Blocks.RED_CARPET, first));
+        helper.runAfterDelay(90, () -> {
+            helper.assertBlockPresent(Blocks.AIR, first);
+            helper.assertBlockPresent(Blocks.CHEST, second);
+            helper.assertBlockPresent(Blocks.GOLD_BLOCK, new BlockPos(9, 2, 4));
+            helper.succeed();
+        });
+    }
+}

@@ -10,6 +10,7 @@ Small changes for the Wildcrown pack, Minecraft 1.20.1, Forge 47.4. Needed on th
   and the bandits of Valarian Conquest.
 - They also attack all pillagers: every illager of the game and of other mods, and the soldiers of The Pillager Legion (entity tag
   `wildcrowntweaks:pillagers`, setting `animalium.attackPillagers`). The legion's guard that players can hire is left alone.
+- They attack villagers (also those of Minecraft Comes Alive), iron golems and the animals of Deadly Wildlife (setting `animalium.attackVillages`).
 - In the End no mobs appear but Endermen and the dragon, End cities and other mods included. Mobs that players bring along, call or
   build are let in; mobs that already live there stay. The list is in the settings.
 - With Thin Air the air of the End can be breathed, and with KeepItHealthy nobody freezes there any more.
