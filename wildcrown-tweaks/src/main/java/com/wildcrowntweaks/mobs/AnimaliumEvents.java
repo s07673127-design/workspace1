@@ -9,7 +9,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -42,8 +44,15 @@ public final class AnimaliumEvents {
         return other.getTeam() != null && other.getTeam().getName().equals("Bandits");
     }
 
+    private static boolean isDeadlyWildlife(LivingEntity other) {
+        var id = ForgeRegistries.ENTITY_TYPES.getKey(other.getType());
+        return id != null && id.getNamespace().equals("deadlywildlife");
+    }
+
     private static boolean isPrey(LivingEntity other) {
         return Config.ANIMALIUM_AGAINST_BANDITS.get() && (other.getType().is(BANDITS) || isValarianBandit(other))
-                || Config.ANIMALIUM_AGAINST_PILLAGERS.get() && (other instanceof AbstractIllager || other.getType().is(PILLAGERS));
+                || Config.ANIMALIUM_AGAINST_PILLAGERS.get() && (other instanceof AbstractIllager || other.getType().is(PILLAGERS))
+                || Config.ANIMALIUM_AGAINST_VILLAGES.get() && (other instanceof AbstractVillager || other instanceof IronGolem)
+                || Config.ANIMALIUM_AGAINST_WILDLIFE.get() && isDeadlyWildlife(other);
     }
 }

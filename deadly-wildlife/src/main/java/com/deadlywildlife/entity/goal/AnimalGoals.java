@@ -90,6 +90,12 @@ public final class AnimalGoals {
             targets.addGoal(2, new NearestAttackableTargetGoal<>(animal, Player.class, 10, true, false,
                     player -> !animal.isFleeing() && animal.isActive() && player.distanceToSqr(animal) < species.radius * species.radius));
         }
+        if (species.is("hunter") || species.is("ambush") || species.is("territorial")) {
+            double reach = Math.max(12, Math.min(species.radius, 24));
+            targets.addGoal(3, new NearestAttackableTargetGoal<>(animal, LivingEntity.class, 20, true, false,
+                    other -> !animal.isFleeing() && animal.isActive() && Factions.contains(other) && other.distanceToSqr(animal) < reach * reach
+                            && (species.swims() ? other.isInWater() : !other.isEyeInFluid(FluidTags.WATER))));
+        }
         if (species.has("blood")) {
             // A wounded swimmer is noticed from far away.
             targets.addGoal(2, new NearestAttackableTargetGoal<>(animal, LivingEntity.class, 20, false, false,
