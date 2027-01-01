@@ -1,94 +1,139 @@
 {
   "variants": {
-    "layers=1": [
-      {
-        "model": "realisticlife:block/waste_1",
-        "y": 0
-      },
-      {
-        "model": "realisticlife:block/waste_1",
-        "y": 90
-      },
-      {
-        "model": "realisticlife:block/waste_1",
-        "y": 180
-      },
-      {
-        "model": "realisticlife:block/waste_1",
-        "y": 270
-      }
-    ],
-    "layers=2": [
-      {
-        "model": "realisticlife:block/waste_2",
-        "y": 0
-      },
-      {
-        "model": "realisticlife:block/waste_2",
-        "y": 90
-      },
-      {
-        "model": "realisticlife:block/waste_2",
-        "y": 180
-      },
-      {
-        "model": "realisticlife:block/waste_2",
-        "y": 270
-      }
-    ],
-    "layers=3": [
-      {
-        "model": "realisticlife:block/waste_3",
-        "y": 0
-      },
-      {
-        "model": "realisticlife:block/waste_3",
-        "y": 90
-      },
-      {
-        "model": "realisticlife:block/waste_3",
-        "y": 180
-      },
-      {
-        "model": "realisticlife:block/waste_3",
-        "y": 270
-      }
-    ],
-    "layers=4": [
-      {
-        "model": "realisticlife:block/waste_4",
-        "y": 0
-      },
-      {
-        "model": "realisticlife:block/waste_4",
-        "y": 90
-      },
-      {
-        "model": "realisticlife:block/waste_4",
-        "y": 180
-      },
-      {
-        "model": "realisticlife:block/waste_4",
-        "y": 270
-      }
-    ],
-    "layers=5": [
-      {
-        "model": "realisticlife:block/waste_5",
-        "y": 0
-      },
-      {
-        "model": "realisticlife:block/waste_5",
-        "y": 90
-      },
-      {
-        "model": "realisticlife:block/waste_5",
-        "y": 180
-      },
-      {
-        "model": "realisticlife:block/waste_5",
-        "y": 270
-      }
-    ]
+    "layers=1,x=0,z=0": {
+      "model": "realisticlife:block/waste_1_00"
+    },
+    "layers=1,x=0,z=1": {
+      "model": "realisticlife:block/waste_1_01"
+    },
+    "layers=1,x=0,z=2": {
+      "model": "realisticlife:block/waste_1_02"
+    },
+    "layers=1,x=1,z=0": {
+      "model": "realisticlife:block/waste_1_10"
+    },
+    "layers=1,x=1,z=1": {
+      "model": "realisticlife:block/waste_1"
+    },
+    "layers=1,x=1,z=2": {
+      "model": "realisticlife:block/waste_1_12"
+    },
+    "layers=1,x=2,z=0": {
+      "model": "realisticlife:block/waste_1_20"
+    },
+    "layers=1,x=2,z=1": {
+      "model": "realisticlife:block/waste_1_21"
+    },
+    "layers=1,x=2,z=2": {
+      "model": "realisticlife:block/waste_1_22"
+    },
+    "layers=2,x=0,z=0": {
+      "model": "realisticlife:block/waste_2_00"
+    },
+    "layers=2,x=0,z=1": {
+      "model": "realisticlife:block/waste_2_01"
+    },
+    "layers=2,x=0,z=2": {
+      "model": "realisticlife:block/waste_2_02"
+    },
+    "layers=2,x=1,z=0": {
+      "model": "realisticlife:block/waste_2_10"
+    },
+    "layers=2,x=1,z=1": {
+      "model": "realisticlife:block/waste_2"
+    },
+    "layers=2,x=1,z=2": {
+      "model": "realisticlife:block/waste_2_12"
+    },
+    "layers=2,x=2,z=0": {
+      "model": "realisticlife:block/waste_2_20"
+    },
+    "layers=2,x=2,z=1": {
+      "model": "realisticlife:block/waste_2_21"
+    },
+    "layers=2,x=2,z=2": {
+      "model": "realisticlife:block/waste_2_22"
+    },
+    "layers=3,x=0,z=0": {
+      "model": "realisticlife:block/waste_3_00"
+    },
+    "layers=3,x=0,z=1": {
+      "model": "realisticlife:block/waste_3_01"
+    },
+    "layers=3,x=0,z=2": {
+      "model": "realisticlife:block/waste_3_02"
+    },
+    "layers=3,x=1,z=0": {
+      "model": "realisticlife:block/waste_3_10"
+    },
+    "layers=3,x=1,z=1": {
+      "model": "realisticlife:block/waste_3"
+    },
+    "layers=3,x=1,z=2": {
+      "model": "realisticlife:block/waste_3_12"
+    },
+    "layers=3,x=2,z=0": {
+      "model": "realisticlife:block/waste_3_20"
+    },
+    "layers=3,x=2,z=1": {
+      "model": "realisticlife:block/waste_3_21"
+    },
+    "layers=3,x=2,z=2": {
+      "model": "realisticlife:block/waste_3_22"
+    },
+    "layers=4,x=0,z=0": {
+      "model": "realisticlife:block/waste_4_00"
+    },
+    "layers=4,x=0,z=1": {
+      "model": "realisticlife:block/waste_4_01"
+    },
+    "layers=4,x=0,z=2": {
+      "model": "realisticlife:block/waste_4_02"
+    },
+    "layers=4,x=1,z=0": {
+      "model": "realisticlife:block/waste_4_10"
+    },
+    "layers=4,x=1,z=1": {
+      "model": "realisticlife:block/waste_4"
+    },
+    "layers=4,x=1,z=2": {
+      "model": "realisticlife:block/waste_4_12"
+    },
+    "layers=4,x=2,z=0": {
+      "model": "realisticlife:block/waste_4_20"
+    },
+    "layers=4,x=2,z=1": {
+      "model": "realisticlife:block/waste_4_21"
+    },
+    "layers=4,x=2,z=2": {
+      "model": "realisticlife:block/waste_4_22"
+    },
+    "layers=5,x=0,z=0": {
+      "model": "realisticlife:block/waste_5_00"
+    },
+    "layers=5,x=0,z=1": {
+      "model": "realisticlife:block/waste_5_01"
+    },
+    "layers=5,x=0,z=2": {
+      "model": "realisticlife:block/waste_5_02"
+    },
+    "layers=5,x=1,z=0": {
+      "model": "realisticlife:block/waste_5_10"
+    },
+    "layers=5,x=1,z=1": {
+      "model": "realisticlife:block/waste_5"
+    },
+    "layers=5,x=1,z=2": {
+      "model": "realisticlife:block/waste_5_12"
+    },
+    "layers=5,x=2,z=0": {
+      "model": "realisticlife:block/waste_5_20"
+    },
+    "layers=5,x=2,z=1": {
+      "model": "realisticlife:block/waste_5_21"
+    },
+    "layers=5,x=2,z=2": {
+      "model": "realisticlife:block/waste_5_22"
+    }
   }
 }

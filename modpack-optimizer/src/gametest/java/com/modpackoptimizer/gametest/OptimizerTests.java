@@ -42,6 +42,36 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(ModpackOptimizer.ID)
 @PrefixGameTestTemplate(false)
 public final class OptimizerTests {
+    /** "Do not load it" must not wait for land that is being made; asking properly still gives the land. */
+    @GameTest(template = "empty")
+    public static void unfinishedLandIsNotWaitedFor(GameTestHelper helper) {
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        var chunks = level.getChunkSource();
+        var full = net.minecraft.world.level.chunk.ChunkStatus.FULL;
+        chunks.addRegionTicket(net.minecraft.server.level.TicketType.PORTAL, new net.minecraft.world.level.ChunkPos(4100, 4100), 3, new BlockPos(65600, 64, 65600));
+        // Takes up the ticket: from here on the land is being made.
+        chunks.save(false);
+        helper.assertTrue(chunks.getChunk(4100, 4100, full, false) == null, "waited for the land");
+        helper.assertTrue(chunks.getChunk(4100, 4100, full, true) != null, "no land");
+        helper.assertTrue(chunks.getChunk(4100, 4100, full, false) != null, "finished land is not given");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void stepsIntoUnfinishedLandAreHeld(GameTestHelper helper) {
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        level.getChunk(4200, 4200);
+        var player = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        player.setPos(4200 * 16 + 15.5, 80, 4200 * 16 + 8);
+        double z = player.getZ();
+        helper.assertTrue(com.modpackoptimizer.fix.EdgeOfLand.unfinished(player, 4201 * 16 + 0.3, z), "a step over the edge");
+        helper.assertTrue(!com.modpackoptimizer.fix.EdgeOfLand.unfinished(player, 4200 * 16 + 8, z), "a step on finished land");
+        helper.assertTrue(!com.modpackoptimizer.fix.EdgeOfLand.unfinished(player, 4300 * 16, z), "sent far away");
+        level.getChunk(4201, 4200);
+        helper.assertTrue(!com.modpackoptimizer.fix.EdgeOfLand.unfinished(player, 4201 * 16 + 0.3, z), "the land is there now");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void combinedPredicatesAnswerAsBefore(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

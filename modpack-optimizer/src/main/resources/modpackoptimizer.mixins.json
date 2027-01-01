@@ -26,6 +26,8 @@
     "TerraForgedTilesMixin",
     "ToughAsNailsFillMixin",
     "ToughAsNailsPlayerMixin",
+    "EdgeOfLandMixin",
+    "UnfinishedLandMixin",
     "WorldGenRegionMixin",
     "EntitySelectorMixin",
     "ThinAirScanMixin",
@@ -43,10 +45,17 @@
     "SubtleFireflyMixin",
     "SubtleBlocksMixin",
     "SubtleGeyserMixin",
+    "JeiGrindstoneMixin",
+    "JeiGrindstoneMenuMixin",
     "MinecraftFrameMixin",
     "ModelManagerMixin",
     "DynamicFpsDrawMixin",
-    "WindowObserverMixin"
+    "WindowObserverMixin",
+    "EdgeOfLandClientMixin",
+    "WorldScaleFrameMixin",
+    "WorldScalePictureMixin",
+    "WorldScaleWindowMixin",
+    "WorldScaleOutlineMixin"
   ],
   "injectors": {
     "defaultRequire": 0

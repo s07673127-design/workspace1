@@ -43,6 +43,8 @@ public final class Settings {
     public static final boolean BIOME_TWICE = flag("worldgen.biomeOnce", "World generation with Elysium API and TerraBlender: look up the biome of a place once, not twice. Same land.");
     public static final boolean UTF_DROPLETS = flag("ultraTerraForged.rain", "UltraTerraForged 1.0.4: a faster way to work out how rain wears down the land. Same land.");
     public static final boolean UTF_STREAMS = flag("ultraTerraForged.streamReads", "UltraTerraForged with Streams Reflowing: plan streams (and draw the campaign map of Hundred Years War) from a quick look at the land instead of making whole tiles for it. Streams of new land may run slightly differently.");
+    public static final int WORLD_SCALE = number("video.worldScalePercent", !WEAK_PC.equals("off") && WeakPcProfile.weak() ? 75 : 100, 40, 100, "Video: draw the world with this many percent of the pixels in width and height; hotbar, text and menus stay sharp. Lower = more FPS and a softer picture, 100 = as without this mod.");
+    public static final boolean UNFINISHED_LAND = flag("server.unfinishedLand", "Server: does not stand still for the land a player moves towards until that land is finished.");
     public static final boolean MCA_NEWCOMERS = flag("mca.newcomers", "Minecraft Comes Alive: villagers of new land wait until it is finished, instead of the whole server.");
     public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");
     public static final int HYW_MAP_THREADS = number("hundredYearsWar.mapThreadCount", 1, 1, 8, "How many threads it may use (the mod itself takes up to 8).");
@@ -59,6 +61,7 @@ public final class Settings {
     public static final boolean SUBTLE_BLOCKS = flag("subtleEffects.blocks", "Subtle Effects: ask which effects a kind of block has once a second instead of for every single block.");
     public static final boolean SOFT_IMPRINTS = flag("softImprints.firstPerson", "Soft Imprints: draw the hidden body for footprints once per tick, not once per frame.");
     public static final boolean SUBTLE_EFFECTS = flag("subtleEffects.ambient", "Subtle Effects: cheap checks first for pollen, spores and fireflies.");
+    public static final boolean JEI_GRINDSTONE = flag("jei.grindstone", "JEI: work out each grindstone recipe once instead of five times when a world is entered. Same recipes.");
     public static final int AMBIENT_MILLIS = number("ambientSounds.scanMillis", 1000, 0, 5000, "Ambient Sounds: least time between two scans of the room around you. 0 = without a pause.");
 
     static {

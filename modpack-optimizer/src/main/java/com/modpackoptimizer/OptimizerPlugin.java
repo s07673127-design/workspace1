@@ -16,6 +16,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
     private static final Fix DISK = new Fix(null, Settings.DISK_FEATURES);
     private static final Fix SUBTLE = new Fix("subtle_effects", Settings.SUBTLE_EFFECTS);
     private static final Fix RAGDOLL = new Fix("ragdollified", Settings.RAGDOLL_MODELS);
+    private static final Fix SCALE = new Fix(null, Settings.WORLD_SCALE < 100);
     private static final Map<String, Fix> FIXES = Map.ofEntries(
             Map.entry("AllOfPredicateMixin", DISK),
             Map.entry("AnyOfPredicateMixin", DISK),
@@ -45,10 +46,19 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("WindowObserverMixin", new Fix("dynamic_fps", Settings.PICTURE)),
             Map.entry("DynamicFpsDrawMixin", new Fix("dynamic_fps", Settings.PICTURE)),
             Map.entry("TerraBlenderTwiceMixin", new Fix("elysium_api", Settings.BIOME_TWICE && !version("terrablender").isEmpty())),
+            Map.entry("WorldScaleFrameMixin", SCALE),
+            Map.entry("WorldScalePictureMixin", SCALE),
+            Map.entry("WorldScaleWindowMixin", SCALE),
+            Map.entry("WorldScaleOutlineMixin", SCALE),
+            Map.entry("EdgeOfLandClientMixin", new Fix(null, Settings.UNFINISHED_LAND)),
+            Map.entry("EdgeOfLandMixin", new Fix(null, Settings.UNFINISHED_LAND)),
+            Map.entry("UnfinishedLandMixin", new Fix(null, Settings.UNFINISHED_LAND)),
             Map.entry("ModelManagerMixin", new Fix(null, Settings.MODEL_LEFTOVERS)),
             Map.entry("McaNewcomersMixin", new Fix("mca", Settings.MCA_NEWCOMERS)),
             Map.entry("SubtleGeyserMixin", new Fix("subtle_effects", Settings.SUBTLE_BLOCKS)),
             Map.entry("SoftImprintsMixin", new Fix("softimprints", Settings.SOFT_IMPRINTS)),
+            Map.entry("JeiGrindstoneMixin", new Fix("jei", Settings.JEI_GRINDSTONE)),
+            Map.entry("JeiGrindstoneMenuMixin", new Fix("jei", Settings.JEI_GRINDSTONE)),
             Map.entry("SubtleBiomeMixin", SUBTLE),
             Map.entry("SubtleFireflyMixin", SUBTLE),
             Map.entry("CinematicArmorMixin", new Fix("cinematic", Settings.CINEMATIC_ARMOR)),

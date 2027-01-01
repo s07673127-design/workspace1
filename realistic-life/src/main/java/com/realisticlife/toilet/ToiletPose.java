@@ -17,6 +17,15 @@ public enum ToiletPose {
         };
     }
 
+    /** How far behind the feet the seat of the trousers is, in blocks. */
+    public double back() {
+        return switch (this) {
+            case STANDING -> 0.22;
+            case SITTING -> 0.33;
+            case SQUATTING -> 0.30;
+        };
+    }
+
     public String id() {
         return name().toLowerCase(Locale.ROOT);
     }

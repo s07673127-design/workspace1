@@ -34,7 +34,12 @@ public final class ToiletInteraction {
 
     /** Ticks until the pose is reached and the stream starts. */
     public static final int STREAM_DELAY = 8;
-    public static final int LUMPS = 3;
+    public static final int LUMPS = 7;
+    /** Ticks in which a lump comes out, and then falls. */
+    public static final int EMERGE_TICKS = 18;
+    public static final int FALL_TICKS = 18;
+    /** Three pushes with two or three lumps each, as parts of the time up to the last lump. */
+    private static final float[] LUMP_TIMES = {0.0F, 0.13F, 0.24F, 0.50F, 0.62F, 0.88F, 1.0F};
 
     private ToiletInteraction() {
     }
@@ -48,12 +53,15 @@ public final class ToiletInteraction {
             player.displayClientMessage(Component.translatable("message.realisticlife.no_need"), true);
             return;
         }
-        life.begin(need, life.isAdult() ? pose : ToiletPose.STANDING, CommonConfig.need(need).duration().get() * 20, player.position());
+        life.begin(need, life.isAdult() ? pose : ToiletPose.STANDING, CommonConfig.need(need).duration().get() * 20, player.position(),
+                player.yBodyRot);
     }
 
-    /** Start of the fall of a lump; the last one lands shortly before the interaction ends. */
+    /** When a lump begins to come out; the last one has come to rest shortly before the interaction ends. */
     public static int lumpTick(int lump, int duration) {
-        return Math.round(duration * (0.35F + 0.25F * lump));
+        int first = Math.min(STREAM_DELAY + 8, duration / 6);
+        int last = Math.max(first, duration - EMERGE_TICKS - FALL_TICKS - 8);
+        return first + Math.round((last - first) * LUMP_TIMES[lump]);
     }
 
     public static void cancel(ServerPlayer player) {
@@ -85,9 +93,9 @@ public final class ToiletInteraction {
         }
         if (need == ToiletNeed.DEFECATION) {
             for (int lump = 0; lump < LUMPS; lump++) {
-                if (ticks == lumpTick(lump, life.actionDuration()) + 6) {
+                if (ticks == lumpTick(lump, life.actionDuration()) + EMERGE_TICKS + FALL_TICKS) {
                     player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.SLIME_BLOCK_FALL,
-                            SoundSource.PLAYERS, 0.35F, 0.9F + lump * 0.1F);
+                            SoundSource.PLAYERS, 0.25F, 0.9F + lump % 3 * 0.12F);
                 }
             }
         }
@@ -134,12 +142,13 @@ public final class ToiletInteraction {
     }
 
     private static void defecate(ServerPlayer player, ToiletSurface surface) {
+        PlayerLife life = PlayerLife.get(player);
         ServerLevel level = player.serverLevel();
         if (surface.kind() == ToiletSurface.Kind.TOILET) {
             return;
         }
         if (surface.kind() == ToiletSurface.Kind.GROUND && mayChange(player, surface.pos())
-                && addLayer(level, surface.pos())) {
+                && addLayer(level, surface.pos(), ToiletSurface.rear(player.position(), life))) {
             level.playSound(null, surface.pos(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.PLAYERS, 0.5F, 0.8F);
             return;
         }
@@ -151,7 +160,7 @@ public final class ToiletInteraction {
     }
 
     /** @return false if the place is taken or already holds the maximum number of layers */
-    public static boolean addLayer(ServerLevel level, BlockPos pos) {
+    public static boolean addLayer(ServerLevel level, BlockPos pos, Vec3 place) {
         BlockState state = level.getBlockState(pos);
         BlockState result;
         if (state.getBlock() instanceof WasteBlock) {
@@ -161,7 +170,7 @@ public final class ToiletInteraction {
             }
             result = state.setValue(WasteBlock.LAYERS, layers + 1);
         } else if (state.isAir() || state.is(ModBlocks.PUDDLE.get())) {
-            result = ModBlocks.WASTE.get().defaultBlockState();
+            result = ModBlocks.WASTE.get().at(pos, place);
         } else {
             return false;
         }

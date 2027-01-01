@@ -49,6 +49,18 @@ public final class ToiletAnimation {
         return (24.0F - legs.reach(blend, lean(life, age) * blend)) / 16.0F * 0.9375F * scale(player);
     }
 
+    /** Height of the lower end of the body above the feet, in blocks. */
+    public static float seat(Player player, float partialTick) {
+        PlayerLife life = active(player);
+        if (life == null) {
+            return 0.7F;
+        }
+        float age = player.tickCount + partialTick;
+        float blend = blend(life, age);
+        float lean = lean(life, age) * blend;
+        return (Legs.of(life).reach(blend, lean) - 12.0F * Mth.cos(lean)) / 16.0F * 0.9375F * scale(player);
+    }
+
     /** Angles of the thighs and knees; the feet are where these put them. */
     private record Legs(float rightHip, float rightKnee, float leftHip, float leftKnee) {
         static Legs of(PlayerLife life) {
@@ -146,12 +158,13 @@ public final class ToiletAnimation {
         model.jacket.copyFrom(model.body);
     }
 
-    /** A short bend of the body whenever a lump falls. */
+    /** A slow bend of the body for each push. */
     private static float strain(PlayerLife life, float age) {
         float result = 0.0F;
-        for (int lump = 0; lump < ToiletInteraction.LUMPS; lump++) {
-            float time = (age - life.animationStart() - ToiletInteraction.lumpTick(lump, life.actionDuration()) + 14.0F) / 18.0F;
-            result += time > 0.0F && time < 1.0F ? Mth.sin(time * Mth.PI) * 0.14F : 0.0F;
+        // The first lump of each of the three pushes.
+        for (int lump : new int[]{0, 3, 5}) {
+            float time = (age - life.animationStart() - ToiletInteraction.lumpTick(lump, life.actionDuration()) + 10.0F) / 30.0F;
+            result += time > 0.0F && time < 1.0F ? Mth.sin(time * Mth.PI) * 0.12F : 0.0F;
         }
         return result;
     }

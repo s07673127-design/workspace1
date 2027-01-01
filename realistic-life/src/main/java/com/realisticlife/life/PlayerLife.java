@@ -39,6 +39,7 @@ public final class PlayerLife {
     private ToiletPose pose = ToiletPose.STANDING;
     private int actionTicks;
     private int actionDuration;
+    private float actionYaw;
     private Vec3 actionStart = Vec3.ZERO;
     private double streamRange = 2.0;
     /** Client: entity age at which the interaction started. */
@@ -156,16 +157,34 @@ public final class PlayerLife {
         return streamRange;
     }
 
+    /** Direction of the body at the start: decides where the heap lies, also when the player looks around meanwhile. */
+    public float actionYaw() {
+        return actionYaw;
+    }
+
+    /** Who squats or sits turns only the head, so that everything lands below the back; the body follows a wide turn. */
+    public void holdBody(Player holder) {
+        if (action != ToiletNeed.DEFECATION) {
+            return;
+        }
+        float turn = Mth.wrapDegrees(holder.getYRot() - actionYaw);
+        if (Math.abs(turn) > 75.0F) {
+            actionYaw += turn - Math.copySign(75.0F, turn);
+        }
+        holder.yBodyRot = actionYaw;
+    }
+
     public int animationStart() {
         return animationStart;
     }
 
-    public void begin(ToiletNeed need, ToiletPose newPose, int duration, Vec3 position) {
+    public void begin(ToiletNeed need, ToiletPose newPose, int duration, Vec3 position, float bodyYaw) {
         action = need;
         pose = newPose;
         actionTicks = 0;
         actionDuration = duration;
         actionStart = position;
+        actionYaw = bodyYaw;
         dirty = true;
     }
 
@@ -220,6 +239,7 @@ public final class PlayerLife {
             tag.putInt("Pose", pose.ordinal());
             tag.putInt("Ticks", actionTicks);
             tag.putInt("Duration", actionDuration);
+            tag.putFloat("Yaw", actionYaw);
             tag.putDouble("Range", CommonConfig.STREAM_RANGE.get());
         }
         return tag;
@@ -235,6 +255,7 @@ public final class PlayerLife {
             action = ToiletNeed.values()[Mth.clamp(tag.getInt("Action"), 0, 1)];
             pose = ToiletPose.values()[Mth.clamp(tag.getInt("Pose"), 0, 2)];
             actionDuration = tag.getInt("Duration");
+            actionYaw = tag.getFloat("Yaw");
             streamRange = tag.getDouble("Range");
         } else {
             action = null;

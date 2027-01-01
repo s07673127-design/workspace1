@@ -28,6 +28,7 @@ of a Forge 1.20.1 profile, on the server as well as on every client.
 * **V** switches between the front camera and first person during an interaction; the choice is remembered.
 * Water source: becomes a yellow source for three minutes, then water again. A bucket takes the yellow fluid and leaves the
   water. Sources placed with such a bucket stay forever.
+* Seven lumps come out one after another and fall slowly behind the player, where the heap then stays. Who squats or sits turns only the head.
 * Solid ground: a puddle that dries up, or a pile of up to five layers. A full pile, water, lava and unsuitable places
   give an item instead. Existing blocks are never replaced.
 * The medieval bra and underpants are black. Adult female characters wear them as a fitted top and shorts; whatever one of

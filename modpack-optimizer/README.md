@@ -24,6 +24,9 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | KeepItHealthy | a player who should die lies blind on the ground for 90 seconds | dies at once, with the usual message in the chat |
 | Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
 | Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still; land that is not finished counts as a wall instead of stopping the server until it is |
+| Minecraft | the whole server stood still whenever the player moved towards land that was still being made (77 of 120 seconds in a fast flight over new land) | waits only when the land is asked for; the player stops at the edge of the finished land until it is there (`server.unfinishedLand`; 3 of 114 seconds in the same flight) |
+| Minecraft, weak computers | drew the world with every pixel of the screen | draws the world with 75 % of the width and height, hotbar, text and menus stay sharp (`video.worldScalePercent`, 100 = off). Helps when the graphics chip is the limit, above all with shaders |
+| JEI | worked out each grindstone recipe five times while a world was entered | once (`jei.grindstone`) |
 | Minecraft Comes Alive | the server stood still for each villager of new land until that land was finished | the villager waits (`mca.newcomers`) |
 | Thin Air | checked the air of every creature each tick | every 5 ticks while standing still |
 | Thin Air | looked at up to 98304 blocks of a new chunk in one tick | leaves out the parts without a block that changes the air |

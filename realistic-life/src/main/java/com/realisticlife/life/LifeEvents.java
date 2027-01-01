@@ -50,7 +50,14 @@ public final class LifeEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        PlayerLife held = PlayerLife.get(event.player);
+        if (held != null) {
+            held.holdBody(event.player);
+        }
+        if (!(event.player instanceof ServerPlayer player)) {
             return;
         }
         PlayerLife life = PlayerLife.get(player);

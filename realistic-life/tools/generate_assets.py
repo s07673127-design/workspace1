@@ -583,10 +583,51 @@ def models():
                                         **({"down": flat} if i == 0 and tier == 0 else {})}})
         parts.append(layer)
         ground += height * 0.86
+    # On top of the older layers lies the fresh heap, lump by lump as in ToiletEffects.LUMPS:
+    # place in pixels, row, direction in degrees, length and radius in blocks.
+    lumps = [
+        (-2.0, -1.6, 0, 22.5, 0.25, 0.052),
+        (1.9, 0.8, 0, 112.5, 0.17, 0.058),
+        (-1.4, 2.4, 0, 67.5, 0.2, 0.05),
+        (1.3, -2.6, 0, 157.5, 0.15, 0.055),
+        (-0.5, 0.2, 1, 45, 0.22, 0.054),
+        (0.9, 1.1, 1, 135, 0.13, 0.048),
+        (0.1, 0.1, 2, 90, 0.16, 0.046),
+    ]
+    heights = [0.0, 2.4, 4.264, 6.056, 7.762]
     for n in range(1, 6):
+        heap = []
+        for i, (x, z, row, yaw, length, radius) in enumerate(lumps):
+            x, z, half, r = 8 + x, 8 + z, length * 8, radius * 16
+            y = heights[n - 1] + r + row * 0.085 * 16
+            turn = (yaw + 45) % 180 - 45                          # -45..45 along x, the rest along z
+            along_x = turn <= 45
+            turn = turn if along_x else turn - 90
+            for k, (long, high, wide) in enumerate(((1.0, 0.5, 0.5), (0.86, 0.94, 0.66), (0.84, 0.66, 0.94))):
+                a, c = (half * long, r * wide) if along_x else (r * wide, half * long)
+                h = r * high - 0.004 * i
+                v = 2 * i % 14
+                sides = lambda w: {"uv": [round(8 - w, 2), v, round(8 + w, 2), v + 1.5], "texture": "#all"}
+                flat = {"uv": [round(8 - a, 2), round(8 - c, 2), round(8 + a, 2), round(8 + c, 2)], "texture": "#all"}
+                heap.append({"from": [round(x - a, 3), round(y - h, 3), round(z - c, 3)], "to": [round(x + a, 3), round(y + h, 3), round(z + c, 3)],
+                             "rotation": {"origin": [x, 8, z], "axis": "y", "angle": turn},
+                             "faces": {"north": sides(a), "south": sides(a), "east": sides(c), "west": sides(c), "up": flat, "down": flat}})
         put(A / f"models/block/waste_{n}.json", {"parent": "block/block", "textures": {"all": "realisticlife:block/waste", "particle": "realisticlife:block/waste"},
-            "elements": [element for layer in parts[:n] for element in layer]})
-    put(A / "blockstates/waste.json", {"variants": {f"layers={n}": [{"model": f"realisticlife:block/waste_{n}", "y": y} for y in (0, 90, 180, 270)] for n in range(1, 6)}})
+            "elements": [element for layer in parts[:n - 1] for element in layer] + heap})
+    # The pile can lie in nine places of the block, 5 pixels apart (WasteBlock.X and Z).
+    variants = {}
+    for n in range(1, 6):
+        model = json.loads((A / f"models/block/waste_{n}.json").read_text())
+        for x in range(3):
+            for z in range(3):
+                if (x, z) != (1, 1):
+                    moved = json.loads(json.dumps(model))
+                    for e in moved["elements"]:
+                        for end in [e["from"], e["to"]] + ([e["rotation"]["origin"]] if "rotation" in e else []):
+                            end[0], end[2] = round(end[0] + 5 * (x - 1), 3), round(end[2] + 5 * (z - 1), 3)
+                    put(A / f"models/block/waste_{n}_{x}{z}.json", moved)
+                variants[f"layers={n},x={x},z={z}"] = {"model": f"realisticlife:block/waste_{n}" + ("" if (x, z) == (1, 1) else f"_{x}{z}")}
+    put(A / "blockstates/waste.json", {"variants": variants})
     put(A / "models/block/puddle.json", {"render_type": "minecraft:translucent", "textures": {"all": "realisticlife:block/puddle", "particle": "realisticlife:block/puddle"},
         "elements": [cube([0, 0.3, 0], [16, 0.3, 16], "#all", "up")]})
     put(A / "blockstates/puddle.json", {"variants": {"": [{"model": "realisticlife:block/puddle", "y": y} for y in (0, 90, 180, 270)]}})

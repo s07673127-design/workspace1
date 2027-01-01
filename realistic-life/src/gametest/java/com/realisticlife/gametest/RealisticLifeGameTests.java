@@ -197,6 +197,38 @@ public final class RealisticLifeGameTests {
         end(helper, player);
     }
 
+    /** The pile lies below the back of the player, also in the next block, but not in or on a wall. */
+    @GameTest(template = "empty")
+    public static void thePileLiesBehindThePlayer(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        BlockPos own = helper.absolutePos(SPOT);
+        BlockPos behind = own.north();
+        for (BlockPos pos : List.of(own, behind)) {
+            helper.getLevel().setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+            helper.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        }
+        // Looks south.
+        player.setYRot(0.0F);
+        player.yBodyRot = 0.0F;
+        player.setPos(own.getX() + 0.85, own.getY(), own.getZ() + 0.6);
+        use(player, ToiletNeed.DEFECATION);
+        BlockState pile = helper.getLevel().getBlockState(own);
+        helper.assertTrue(pile.is(ModBlocks.WASTE.get()) && pile.getValue(WasteBlock.X) == 2 && pile.getValue(WasteBlock.Z) < 2, "in the own block: " + pile);
+        helper.getLevel().setBlockAndUpdate(own, Blocks.AIR.defaultBlockState());
+        player.setPos(own.getX() + 0.5, own.getY(), own.getZ() + 0.05);
+        use(player, ToiletNeed.DEFECATION);
+        pile = helper.getLevel().getBlockState(behind);
+        helper.assertTrue(pile.is(ModBlocks.WASTE.get()) && pile.getValue(WasteBlock.X) == 1 && pile.getValue(WasteBlock.Z) == 2, "in the next block: " + pile);
+        helper.assertTrue(helper.getLevel().getBlockState(own).isAir(), "nothing in the own block");
+        helper.getLevel().setBlockAndUpdate(behind, Blocks.STONE.defaultBlockState());
+        use(player, ToiletNeed.DEFECATION);
+        helper.assertTrue(helper.getLevel().getBlockState(own).is(ModBlocks.WASTE.get())
+                && helper.getLevel().getBlockState(behind.above()).isAir(), "a wall behind the player");
+        helper.getLevel().setBlockAndUpdate(behind, Blocks.AIR.defaultBlockState());
+        helper.getLevel().setBlockAndUpdate(own, Blocks.AIR.defaultBlockState());
+        end(helper, player);
+    }
+
     @GameTest(template = "empty")
     public static void groundGetsPuddleAndFiveLayersThenItems(GameTestHelper helper) {
         ServerPlayer player = player(helper);
