@@ -53,6 +53,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("SubtleFireflyMixin", SUBTLE),
             Map.entry("CinematicArmorMixin", new Fix("cinematic", Settings.CINEMATIC_ARMOR)),
             Map.entry("RagdollMixin", RAGDOLL),
+            Map.entry("MinecraftFrameMixin", new Fix(null, Settings.PICTURE)),
             Map.entry("RagdollSnapshotMixin", RAGDOLL),
             Map.entry("BlurSceneMixin", new Fix("blur", Settings.CINEMATIC_BLUR && !version("cinematic").isEmpty())),
             Map.entry("AmbientSoundsMixin", new Fix("ambientsounds", Settings.AMBIENT_MILLIS > 0)));

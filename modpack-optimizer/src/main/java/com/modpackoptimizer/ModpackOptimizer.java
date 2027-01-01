@@ -2,16 +2,21 @@ package com.modpackoptimizer;
 
 import com.modpackoptimizer.fix.InstantDeath;
 import com.modpackoptimizer.fix.PictureAfterFreeze;
+import com.modpackoptimizer.fix.PictureGuard;
+import com.modpackoptimizer.fix.PictureKey;
 import com.modpackoptimizer.fix.SpareMemory;
 import com.modpackoptimizer.fix.StateAnswers;
 import com.modpackoptimizer.fix.ThreadOrder;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -51,7 +56,15 @@ public final class ModpackOptimizer {
     /** Apart, so that a server never loads it. */
     private static final class Client {
         private static void keepPicture() {
-            MinecraftForge.EVENT_BUS.addListener(new PictureAfterFreeze()::onTick);
+            PictureAfterFreeze window = new PictureAfterFreeze();
+            MinecraftForge.EVENT_BUS.addListener(window::onTick);
+            MinecraftForge.EVENT_BUS.addListener(new PictureKey(window)::onKey);
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (TickEvent.RenderTickEvent event) -> {
+                if (event.phase == TickEvent.Phase.START) {
+                    PictureGuard.beforeFrame();
+                }
+            });
+            FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterKeyMappingsEvent event) -> event.register(PictureKey.KEY));
         }
     }
 }

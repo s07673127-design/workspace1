@@ -43,6 +43,7 @@
     "SubtleFireflyMixin",
     "SubtleBlocksMixin",
     "SubtleGeyserMixin",
+    "MinecraftFrameMixin",
     "ModelManagerMixin",
     "DynamicFpsDrawMixin",
     "WindowObserverMixin"

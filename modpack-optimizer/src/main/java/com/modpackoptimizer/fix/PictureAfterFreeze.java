@@ -25,6 +25,7 @@ public final class PictureAfterFreeze {
     /** From here on Windows may have put its snapshot over the window. */
     private static final long SNAPSHOT_MILLIS = 4000L;
     private static final int LOOK_TICKS = 10;
+    private static final long RESIZE_PAUSE = 60000L;
 
     /** The memory of Dynamic FPS about the window, see WindowObserverMixin. */
     public interface Remembered {
@@ -39,6 +40,7 @@ public final class PictureAfterFreeze {
     private int redrawIn;
     private int restoreIn;
     private boolean snapshot;
+    private long nextResize;
     private int[] size;
 
     public void onTick(TickEvent.ClientTickEvent event) {
@@ -53,7 +55,11 @@ public final class PictureAfterFreeze {
         if (lastTick != 0L && now - lastTick > FREEZE_MILLIS) {
             // First let the window answer what has piled up.
             redrawIn = LOOK_TICKS;
-            snapshot |= now - lastTick > SNAPSHOT_MILLIS;
+            // A new size costs time as well, so not after every stutter of a slow computer.
+            if (now - lastTick > SNAPSHOT_MILLIS && now >= nextResize) {
+                snapshot = true;
+                nextResize = now + RESIZE_PAUSE;
+            }
         }
         lastTick = now;
         long window = Minecraft.getInstance().getWindow().getWindow();
@@ -66,6 +72,12 @@ public final class PictureAfterFreeze {
         if (redrawIn > 0 && --redrawIn == 0) {
             redraw(window);
         }
+    }
+
+    /** The window lets go of its old picture in a moment. */
+    public void newWindowPicture() {
+        snapshot = true;
+        redrawIn = 2;
     }
 
     /**
