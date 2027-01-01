@@ -24,6 +24,10 @@ import org.lwjgl.system.MemoryStack;
  * outside the window, or colours that may not be written. Minecraft remembers such switches itself and leaves out what it
  * takes for done, so it never repairs one that a mod moved behind its back. Here they are set right in every frame, and once
  * a second the guard makes sure that the frame was drawn and did reach the window.
+ *
+ * <p>The worst case cannot be repaired from inside: Windows restarts a graphics driver that has not answered for some
+ * seconds, and everything a game had in it is gone. OpenGL then takes every further command and does nothing, without an
+ * error. The guard tells this from the other cases, writes it down and says so in a window of its own.
  */
 public final class PictureGuard {
     private static final long LOOK_MILLIS = 1000L;
@@ -33,6 +37,8 @@ public final class PictureGuard {
 
     private static long nextLook;
     private static boolean look;
+    private static boolean deaf;
+    private static int deafFrames;
     private static int emptyFrames;
     private static int lostFrames;
     private static int repairs;
@@ -44,10 +50,13 @@ public final class PictureGuard {
     public static void beforeFrame() {
         setRight("before the frame");
         long now = Util.getMillis();
-        look = now >= nextLook;
+        // Dynamic FPS leaves pictures out on purpose while the window is not in front.
+        look = now >= nextLook && PictureAfterFreeze.inFront();
         if (look) {
             nextLook = now + LOOK_MILLIS;
-            mark(Minecraft.getInstance().getMainRenderTarget().frameBufferId, true);
+            RenderTarget picture = Minecraft.getInstance().getMainRenderTarget();
+            mark(picture.frameBufferId, true);
+            deaf = !marked(picture.frameBufferId, picture.viewWidth, picture.viewHeight);
         }
     }
 
@@ -57,7 +66,7 @@ public final class PictureGuard {
         Minecraft game = Minecraft.getInstance();
         RenderTarget picture = game.getMainRenderTarget();
         if (look) {
-            boolean empty = marked(picture.frameBufferId, picture.viewWidth, picture.viewHeight);
+            boolean empty = !deaf && !DynamicFpsSaves.onPurpose() && marked(picture.frameBufferId, picture.viewWidth, picture.viewHeight);
             emptyFrames = empty ? emptyFrames + 1 : 0;
         }
         GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
@@ -67,6 +76,7 @@ public final class PictureGuard {
         }
         if (look) {
             mark(0, false);
+            deaf &= !marked(0, game.getWindow().getWidth(), game.getWindow().getHeight());
         }
     }
 
@@ -80,6 +90,14 @@ public final class PictureGuard {
         int width = game.getWindow().getWidth();
         int height = game.getWindow().getHeight();
         if (width <= 0 || height <= 0) {
+            return;
+        }
+        // Not even a plain clear arrives, neither in the picture nor in the window.
+        deafFrames = deaf ? deafFrames + 1 : 0;
+        if (deaf) {
+            if (deafFrames == 3) {
+                DriverGone.tell(state());
+            }
             return;
         }
         boolean lost = marked(0, width, height);

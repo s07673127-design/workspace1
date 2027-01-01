@@ -1,5 +1,5 @@
 package dynamic_fps.impl;
 
 public enum PowerState {
-    FOCUSED, HOVERED, UNFOCUSED, INVISIBLE
+    FOCUSED, HOVERED, ABANDONED, UNFOCUSED, INVISIBLE
 }
