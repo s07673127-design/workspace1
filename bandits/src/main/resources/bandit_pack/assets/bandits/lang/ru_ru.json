@@ -1,0 +1,13 @@
+{
+ "subtitles.bandits.dwarf.ambient": "Гном-бандит ворчит",
+ "subtitles.bandits.dwarf.hurt": "Гном-бандит ранен",
+ "subtitles.bandits.dwarf.death": "Гном-бандит погибает",
+ "subtitles.bandits.dwarf.shout": "Гном-бандит кричит",
+ "subtitles.bandits.cannibal.ambient": "Каннибал шепчет",
+ "subtitles.bandits.cannibal.hurt": "Каннибал ранен",
+ "subtitles.bandits.cannibal.death": "Каннибал погибает",
+ "subtitles.bandits.cannibal.chief_ambient": "Вождь каннибалов рычит",
+ "subtitles.bandits.cannibal.chief_hurt": "Вождь каннибалов ранен",
+ "subtitles.bandits.cannibal.chief_death": "Вождь каннибалов погибает",
+ "subtitles.bandits.cannibal.chief_roar": "Вождь каннибалов ревёт"
+}

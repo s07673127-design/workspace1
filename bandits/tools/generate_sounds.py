@@ -10,7 +10,7 @@ import json, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 
-MC = Path(__file__).resolve().parent.parent / "pack/assets/minecraft"
+MC = Path(__file__).resolve().parent.parent / "src/main/resources/bandit_pack/assets/minecraft"
 OUT = MC / "sounds/bandits"
 RATE = 44100
 CLIPS = [l.strip().split("|") for l in (Path(__file__).parent / "clips.txt").read_text().splitlines() if l and l[0] != "#"]

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-PACK = Path(__file__).resolve().parent.parent / "pack"
+PACK = Path(__file__).resolve().parent.parent / "src/main/resources/bandit_pack"
 MC = PACK / "assets/minecraft"
 # region name -> (u, v, width, height, depth) of the usual 64x64 player layout; "+" is the outer layer
 BOX = {"head": (0, 0, 8, 8, 8), "head+": (32, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "body+": (16, 32, 8, 12, 4),
@@ -567,7 +567,21 @@ SNOW = {
     "black_bear": dict(skin="tan", hair=0x1A1412, style="topknot", beard="full", scar=True, shirt=0x4A4038, coat=0x2A2420, coat_weave="fur", tails=7, strap=True,
                        gloves=0x1E1814, belt=0x4B3322, pants=0x33302E, high=6, frost=1),
 }
-GROUPS = {"zombie": ("zombie/zombie", RAIDERS), "husk": ("zombie/husk", DESERT), "drowned": ("zombie/drowned", RIVER),
+WITHER = {
+    "black_guard": dict(skin="pale", hair=0x0E0D10, eyes=0xB02A1E, gear=("helmet", 0x2B2B31), nasal=True, mask=0x121215, shirt=0x1D1D22, weave="mail", plate=0x34343C,
+                        pads=0x34343C, bracers=0x26262C, belt=0x3A1512, pants=0x17171B, high=6, gloves=0x101013),
+    "soot_hood": dict(skin="dark", hair=0x0E0B0A, eyes=0xC8501E, gear=("hood", 0x1A1A1F), mask=0x0F0F12, shirt=0x202026, coat=0x17171C, tails=9, strap=True, belt=0x4A1A14,
+                      pants=0x141418, high=6, gloves=0x0E0E10),
+    "ember_brute": dict(skin="dark", hair=0x0E0B0A, style="mohawk", beard="full", eyes=0xC8501E, paint=(0x7A1E16, "half"), shirt=0x1B1B1F, vest=0x24242A, pads=0x2C2C33,
+                        bracers=0x26262C, belt=0x5A1E16, pants=0x1A1A1E, high=5, cut=4),
+    "ash_raider": dict(skin="pale", hair=0x15141A, style="long", beard="stubble", eyes=0x9A2A1E, scar=True, shirt=0x2A2A30, coat=0x1A1A1F, coat_weave="fur", tails=8,
+                       belt=0x3A1512, pants=0x17171B, high=6, gloves=0x0E0E10),
+    "black_wrap": dict(skin="dark", hair=0x0E0B0A, gear=("wrap", 0x1C1C21), shirt=0x17171B, scarf=0x5A1A14, rig=True, leather=0x2A1C18, belt=0x3A1512, pants=0x141418, high=6,
+                       gloves=0x0E0E10),
+    "coal_knight": dict(skin="tan", hair=0x15141A, beard="full", gear=("helmet", 0x222227), shirt=0x26262C, weave="mail", coat=0x1E1E23, scarf=0x4A1612, strap=True,
+                        belt=0x2A2A30, pants=0x17171B, high=7, gloves=0x1A1A1E),
+}
+GROUPS = {"wither_skeleton": ("skeleton/wither_skeleton", WITHER), "zombie": ("zombie/zombie", RAIDERS), "husk": ("zombie/husk", DESERT), "drowned": ("zombie/drowned", RIVER),
           "skeleton": ("skeleton/skeleton", ARCHERS), "stray": ("skeleton/stray", SNOW)}
 
 
@@ -637,7 +651,7 @@ def main():
     sheet = []
     for mob, (path, skins) in GROUPS.items():
         folder, file = path.split("/")
-        slim = mob in ("skeleton", "stray")
+        slim = mob in ("skeleton", "stray", "wither_skeleton")
         # Children of a zombie are grown-up bandits of small height; the bearded ones stay out.
         young = [i for i, o in enumerate(skins.values(), 1) if o.get("beard") in (None, "stubble")]
         for i, (name, options) in enumerate(skins.items(), 1):

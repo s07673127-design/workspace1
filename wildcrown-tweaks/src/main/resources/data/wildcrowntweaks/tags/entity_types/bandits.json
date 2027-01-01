@@ -4,6 +4,31 @@
     "minecraft:husk",
     "minecraft:drowned",
     "minecraft:skeleton",
-    "minecraft:stray"
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_villager",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_guard",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_blacksmith",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_innkeeper",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_jeweler",
+      "required": false
+    },
+    {
+      "id": "dwarfs_tyranny:skeleton_dwarf_king",
+      "required": false
+    }
   ]
 }

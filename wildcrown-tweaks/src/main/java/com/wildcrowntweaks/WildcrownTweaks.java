@@ -32,6 +32,7 @@ public final class WildcrownTweaks {
         ENTITIES.register(bus);
         bus.addListener((EntityAttributeCreationEvent event) -> event.put(BABY_CREEPER.get(), Creeper.createAttributes().build()));
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, com.wildcrowntweaks.client.HandsConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(CreeperEvents.class);
         MinecraftForge.EVENT_BUS.register(AnimaliumEvents.class);
         MinecraftForge.EVENT_BUS.register(EndEvents.class);

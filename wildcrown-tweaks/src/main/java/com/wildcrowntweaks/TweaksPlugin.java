@@ -8,11 +8,14 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** The only mixin is for Thin Air, which may be missing. */
+/** Two mixins are for Thin Air and Hold My Items, which may be missing. */
 public final class TweaksPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
-        return LoadingModList.get().getModFileById("thinair") != null;
+        if (mixin.endsWith("ItemShapeMixin")) {
+            return true;
+        }
+        return LoadingModList.get().getModFileById(mixin.endsWith("HeldItemMixin") ? "holdmyitems" : "thinair") != null;
     }
 
     @Override

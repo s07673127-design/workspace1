@@ -1,0 +1,23 @@
+{
+ "entity.dwarfs_tyranny.skeleton_dwarf_villager": "Гном-бандит",
+ "item.dwarfs_tyranny.skeleton_dwarf_villager_spawn_egg": "Яйцо призыва (гном-бандит)",
+ "entity.dwarfs_tyranny.skeleton_dwarf_guard": "Гном-бандит: страж",
+ "item.dwarfs_tyranny.skeleton_dwarf_guard_spawn_egg": "Яйцо призыва (гном-бандит: страж)",
+ "entity.dwarfs_tyranny.skeleton_dwarf_blacksmith": "Гном-бандит: молотобоец",
+ "item.dwarfs_tyranny.skeleton_dwarf_blacksmith_spawn_egg": "Яйцо призыва (гном-бандит: молотобоец)",
+ "entity.dwarfs_tyranny.skeleton_dwarf_innkeeper": "Гном-бандит: подрывник",
+ "item.dwarfs_tyranny.skeleton_dwarf_innkeeper_spawn_egg": "Яйцо призыва (гном-бандит: подрывник)",
+ "entity.dwarfs_tyranny.skeleton_dwarf_jeweler": "Гном-бандит: мародёр",
+ "item.dwarfs_tyranny.skeleton_dwarf_jeweler_spawn_egg": "Яйцо призыва (гном-бандит: мародёр)",
+ "entity.dwarfs_tyranny.skeleton_dwarf_king": "Король гномов-бандитов",
+ "item.dwarfs_tyranny.skeleton_dwarf_king_spawn_egg": "Яйцо призыва (король гномов-бандитов)",
+ "quest.dwarfs_tyranny.skeleton_dwarf_blacksmith_hunt.description": "Убей гномов-молотобойцев: %s.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_guard_hunt.description": "Убей стражей гномов-бандитов: %s.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_innkeeper_hunt.description": "Убей гномов-подрывников, пока они не взорвались: %s.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_king_hunt.description": "Победи короля гномов-бандитов.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_villager_hunt.description": "Убей гномов-бандитов: %s.",
+ "quest.dwarfs_tyranny.skeleton_hunt.title": "Охота на лучников",
+ "quest.dwarfs_tyranny.skeleton_hunt.description": "Убей бандитов-лучников у дорог гномов: %s",
+ "quest.dwarfs_tyranny.wither_skeleton_hunt.description": "Убей бандитов-иссушителей в крепости Незера: %s.",
+ "quest.dwarfs_tyranny.heart_of_the_stone.description": "Победи королей гномов-бандитов (%s) в честь древних кланов и вернись к королю за пластинкой «Heart of the Stone»."
+}

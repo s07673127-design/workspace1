@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.bandits.mixin",
+  "plugin": "com.bandits.BanditsPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "DwarfSunMixin", "DwarfVoiceMixin"
+  ],
+  "client": [
+    "DwarfVillagerModelMixin",
+    "DwarfGuardModelMixin",
+    "DwarfBlacksmithModelMixin",
+    "DwarfInnkeeperModelMixin",
+    "DwarfJewelerModelMixin",
+    "DwarfKingModelMixin",
+    "HywSkeletonModelMixin",
+    "JungleSkeletonModelMixin",
+    "PreservedModelMixin",
+    "BerserkerModelMixin",
+    "LooksMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

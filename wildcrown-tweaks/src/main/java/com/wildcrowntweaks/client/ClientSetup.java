@@ -20,6 +20,12 @@ public final class ClientSetup {
         event.registerEntityRenderer(WildcrownTweaks.BABY_CREEPER.get(), BabyRenderer::new);
     }
 
+    /** The pictures of the items may have changed. */
+    @SubscribeEvent
+    public static void onReload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> Relief.forget());
+    }
+
     private static final class BabyRenderer extends CreeperRenderer {
         private BabyRenderer(EntityRendererProvider.Context context) {
             super(context);

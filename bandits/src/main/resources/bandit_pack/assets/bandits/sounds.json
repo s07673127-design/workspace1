@@ -1,0 +1,256 @@
+{
+ "entity.dwarf.ambient": {
+  "subtitle": "subtitles.bandits.dwarf.ambient",
+  "sounds": [
+   {
+    "name": "bandits:dwarf/line1",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line2",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line3",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line4",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line5",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line6",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line7",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line8",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line9",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line10",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line11",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/line12",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/laugh1",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/laugh2",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/laugh3",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/laugh4",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/laugh5",
+    "weight": 4,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/cough1",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   },
+   {
+    "name": "bandits:dwarf/cough2",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   },
+   {
+    "name": "bandits:dwarf/cough3",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.dwarf.hurt": {
+  "subtitle": "subtitles.bandits.dwarf.hurt",
+  "sounds": [
+   {
+    "name": "bandits:dwarf/hurt1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/hurt2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/hurt3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/hurt4",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/hurt5",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/hurt6",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.dwarf.death": {
+  "subtitle": "subtitles.bandits.dwarf.death",
+  "sounds": [
+   {
+    "name": "bandits:dwarf/death1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/death2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/death3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/death4",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/death5",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.dwarf.shout": {
+  "subtitle": "subtitles.bandits.dwarf.shout",
+  "sounds": [
+   {
+    "name": "bandits:dwarf/shout1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout4",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout5",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout6",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout7",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:dwarf/shout8",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "entity.preserved.idle": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.ambient",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/whisper1",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/whisper2",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/whisper3",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/whisper4",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl1",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl2",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl3",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl4",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl5",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/growl6",
+    "weight": 3,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/laugh1",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/laugh2",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/laugh3",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/crack1",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   },
+   {
+    "name": "bandits:cannibal/crack2",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   },
+   {
+    "name": "bandits:cannibal/crack3",
+    "weight": 2,
+    "pitch": 1,
+    "volume": 0.8
+   }
+  ]
+ },
+ "entity.preserved.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.hurt",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/hurt1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/hurt2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/hurt3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/hurt4",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.preserved.death": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.death",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/death1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/death2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/death3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.berserker.idle": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.chief_ambient",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/chief1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/chief2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/chief3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.berserker.hurt": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.chief_hurt",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/chief_hurt1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/chief_hurt2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/chief_hurt3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.berserker.death": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.chief_death",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/roar1",
+    "weight": 1,
+    "pitch": 0.85,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/roar2",
+    "weight": 1,
+    "pitch": 0.85,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/roar3",
+    "weight": 1,
+    "pitch": 0.85,
+    "volume": 1
+   }
+  ]
+ },
+ "entity.berserker.roar": {
+  "replace": true,
+  "subtitle": "subtitles.bandits.cannibal.chief_roar",
+  "sounds": [
+   {
+    "name": "bandits:cannibal/roar1",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/roar2",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   },
+   {
+    "name": "bandits:cannibal/roar3",
+    "weight": 1,
+    "pitch": 1,
+    "volume": 1
+   }
+  ]
+ }
+}

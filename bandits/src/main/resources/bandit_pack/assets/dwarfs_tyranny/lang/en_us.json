@@ -1,0 +1,23 @@
+{
+ "entity.dwarfs_tyranny.skeleton_dwarf_villager": "Dwarf Bandit",
+ "item.dwarfs_tyranny.skeleton_dwarf_villager_spawn_egg": "Dwarf Bandit Spawn Egg",
+ "entity.dwarfs_tyranny.skeleton_dwarf_guard": "Dwarf Bandit Guard",
+ "item.dwarfs_tyranny.skeleton_dwarf_guard_spawn_egg": "Dwarf Bandit Guard Spawn Egg",
+ "entity.dwarfs_tyranny.skeleton_dwarf_blacksmith": "Dwarf Bandit Hammerer",
+ "item.dwarfs_tyranny.skeleton_dwarf_blacksmith_spawn_egg": "Dwarf Bandit Hammerer Spawn Egg",
+ "entity.dwarfs_tyranny.skeleton_dwarf_innkeeper": "Dwarf Bandit Bomber",
+ "item.dwarfs_tyranny.skeleton_dwarf_innkeeper_spawn_egg": "Dwarf Bandit Bomber Spawn Egg",
+ "entity.dwarfs_tyranny.skeleton_dwarf_jeweler": "Dwarf Bandit Looter",
+ "item.dwarfs_tyranny.skeleton_dwarf_jeweler_spawn_egg": "Dwarf Bandit Looter Spawn Egg",
+ "entity.dwarfs_tyranny.skeleton_dwarf_king": "Dwarf Bandit King",
+ "item.dwarfs_tyranny.skeleton_dwarf_king_spawn_egg": "Dwarf Bandit King Spawn Egg",
+ "quest.dwarfs_tyranny.skeleton_dwarf_blacksmith_hunt.description": "Kill %s dwarf bandit hammerers.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_guard_hunt.description": "Kill %s dwarf bandit guards.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_innkeeper_hunt.description": "Kill %s dwarf bandit bombers before they detonate.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_king_hunt.description": "Defeat a dwarf bandit king and end its command.",
+ "quest.dwarfs_tyranny.skeleton_dwarf_villager_hunt.description": "Kill %s dwarf bandits.",
+ "quest.dwarfs_tyranny.skeleton_hunt.title": "Archer Hunt",
+ "quest.dwarfs_tyranny.skeleton_hunt.description": "Kill %s bandit archers roaming near the dwarf roads",
+ "quest.dwarfs_tyranny.wither_skeleton_hunt.description": "Kill %s wither bandits in a Nether fortress.",
+ "quest.dwarfs_tyranny.heart_of_the_stone.description": "Defeat %s dwarf bandit kings to honor the ancient clans, then return to the king to receive the music disc Heart of the Stone."
+}

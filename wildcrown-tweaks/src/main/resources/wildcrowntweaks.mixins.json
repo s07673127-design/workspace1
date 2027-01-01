@@ -7,6 +7,10 @@
   "mixins": [
     "ThinAirEndMixin"
   ],
+  "client": [
+    "HeldItemMixin",
+    "ItemShapeMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

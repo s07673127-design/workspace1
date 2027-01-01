@@ -11,7 +11,8 @@ You are not alone in this land. Some peoples trade, some hire out their swords, 
 == peoples_who | minecraft:iron_sword | Friend or foe
 # Always attack
 - Pillagers and all other illagers, the soldiers of the Pillager Legion.
-- Night bandits.
+- Night bandits, and under the ground dwarf bandits.
+- Cave cannibals.
 - Hostile humans.
 
 # It depends on you
@@ -26,6 +27,7 @@ You are not alone in this land. Some peoples trade, some hire out their swords, 
 
 # Who fights whom
 - Pillagers hunt villagers.
+- Cave cannibals attack you, villagers and iron golems.
 - The wild animals of Animalium attack bandits and pillagers. Lead your enemies to a bear, but do not stand next to it.
 - Groups of hostile humans sometimes fight each other or pillagers. Wait until it is over and collect what is left.
 === peoples_enemies | minecraft:crossbow | Pillagers
@@ -102,6 +104,7 @@ In this land no dead walk at night, but bandits. Every one has a face, clothes a
 - Desert bandit: in the sand. Sunlight does not stop him, and his hits make you hungry.
 - River pirate: in rivers and seas, sometimes with a trident.
 - Snow bandit: in the snow. His arrows slow you down.
+- Wither bandit: in the fortresses of the Nether. His stone sword makes you wither.
 
 # When
 - They come at night and in dark caves. Light keeps them away.
@@ -112,6 +115,22 @@ In this land no dead walk at night, but bandits. Every one has a face, clothes a
 - They come in groups: stand in a doorway, so that only one can reach you.
 - You do not have to fight: a bed ends the night.
 - The animals of Animalium attack them.
+== peoples_dwarf_bandits | minecraft:iron_pickaxe | Dwarf bandits
+@needs dwarfs_tyranny
+# Thieves of the deep
+Small, broad and loud. They live where it is dark and talk with deep, rough voices. They attack you and the honest dwarfs.
+- Dwarf bandit: fights with his fists.
+- Guard: wears a horned helmet and hits hard.
+- Hammerer: throws hammers from up to 12 blocks away. Hide behind a corner and come close.
+- Bomber: carries a powder barrel and runs at you. Kill him from far away or run.
+- Looter: does not fight, he runs away with his backpack. Catch him, he can drop good loot.
+
+# The king
+- The dwarf bandit king is big, strong and smashes the ground. He lives in the ruins of the dwarfs, not in normal caves.
+
+# Where
+- In dark caves of the Overworld, deep below the surface, never more than a few at once.
+- Light keeps them away: put torches into your mine.
 == peoples_hostile | minecraft:iron_chestplate | Hostile humans
 @needs hostile_humans
 # Other survivors
@@ -133,6 +152,39 @@ They look and fight like players, and they do not want to share.
 
 # Reward
 - Their houses have chests, and they carry good gear. Come back when you are ready.
+=== peoples_cannibals | minecraft:bone | Cave cannibals
+== peoples_cannibals_who | minecraft:bone | The cannibals
+@needs galosphere
+# The people of the pink salt
+People who went into the caves long ago and never came back. They wear hides and bones, paint their skin and eat whoever comes to them.
+- You hear them before you see them: whispers, growls, laughter and cracking bones.
+- They see you from 35 blocks away.
+- They hunt in groups of up to four.
+
+# Where
+- In the pink salt caves, deep under the ground.
+- In pink salt shrines they can climb out of the floor right behind you.
+
+# How to fight
+- They only have their hands, and their skin is hardly better than leather. One alone is easy, four are not.
+- Stand in a narrow tunnel, so that only one can reach you.
+- They carry no loot. You do not have to fight them.
+== peoples_cannibals_chief | minecraft:skeleton_skull | The chief
+@needs galosphere
+# The giant of the shrine
+He is twice as broad as a man, with skulls on stakes on his back. He sleeps in the pink salt shrine.
+- He has a lot of health: 155, more than seven times as much as you.
+- One blow takes five hearts without armor.
+
+# What he can do
+- Strikes with both fists and smashes the ground. Stay behind him or jump away.
+- Roars and calls his cannibals out of the ground.
+- Puts a curse of salt on you for one minute.
+
+# Advice
+- Come with good armor, a shield, food and a bow.
+- Keep moving and do not fight in a corner.
+- He drops two smithing templates and preserved flesh.
 === peoples_humans | minecraft:emerald | Humans
 == peoples_villagers | minecraft:emerald | Villagers
 @needs mca

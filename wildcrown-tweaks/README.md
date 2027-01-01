@@ -6,7 +6,7 @@ Small changes for the Wildcrown pack, Minecraft 1.20.1, Forge 47.4. Needed on th
 - Creepers do not attack players by day (Overworld clock, also in caves and thunderstorms).
 - By day two creepers can hop around each other with hearts and get a harmless baby. It dies after
   two seconds; the settings can let it grow up instead, or leave it out.
-- Animals of Animalium attack the mobs that the Bandits resource pack turns into bandits (entity tag `wildcrowntweaks:bandits`)
+- Animals of Animalium attack the mobs that the mod Bandits turns into bandits (entity tag `wildcrowntweaks:bandits`)
   and the bandits of Valarian Conquest.
 - They also attack all pillagers: every illager of the game and of other mods, and the soldiers of The Pillager Legion (entity tag
   `wildcrowntweaks:pillagers`, setting `animalium.attackPillagers`). The legion's guard that players can hire is left alone.
@@ -15,6 +15,10 @@ Small changes for the Wildcrown pack, Minecraft 1.20.1, Forge 47.4. Needed on th
 - With Thin Air the air of the End can be breathed.
 - Women of Minecraft Comes Alive cough with the female voice of that mod in KeepItHealthy and pant with a female voice in Exhausted.
 - KeepItHealthy often wrote "*cough cough*" into the chat without playing the sound (server and client each rolled for themselves). The message now brings the sound.
+- Flat items (swords, tools, food, flowers and so on, of the game and of other mods) get a real 3D shape in the hand, on the ground and on
+  mobs: thin at the rim, thick in the middle, made from their own picture. Items whose model is 3D already stay as they are.
+- With Hold My Items, items turn their face to the player and a shield that does not block covers less of the screen.
+  Both can be changed in `config/wildcrowntweaks-client.toml`.
 
 Minecraft Comes Alive, KeepItHealthy, Exhausted, Thin Air and Animalium are optional. Everything can be switched off in `config/wildcrowntweaks-common.toml`.
 

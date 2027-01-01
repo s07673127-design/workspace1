@@ -1,0 +1,10 @@
+{
+ "entity.hundred_years_war.hyw_skeleton": "Bandit Soldier",
+ "entity.hundred_years_war.hyw_skeleton_archer": "Bandit Archer",
+ "entity.hundred_years_war.hyw_skeleton_light_cavalry": "Bandit Light Cavalry",
+ "entity.hundred_years_war.hyw_skeleton_mounted_archer": "Bandit Mounted Archer",
+ "entity.hundred_years_war.hyw_wither_skeleton": "Wither Bandit",
+ "entity.hundred_years_war.hyw_skeleton_mage": "Bandit Mage",
+ "entity.hundred_years_war.hyw_wither_skeleton_mage": "Wither Bandit Mage",
+ "entity.hundred_years_war.hyw_skeleton_siege_engineer": "Bandit Siege Engineer"
+}

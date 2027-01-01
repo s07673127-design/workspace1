@@ -1,0 +1,10 @@
+{
+ "entity.hundred_years_war.hyw_skeleton": "Солдат-бандит",
+ "entity.hundred_years_war.hyw_skeleton_archer": "Бандит-лучник",
+ "entity.hundred_years_war.hyw_skeleton_light_cavalry": "Лёгкая конница бандитов",
+ "entity.hundred_years_war.hyw_skeleton_mounted_archer": "Конный лучник бандитов",
+ "entity.hundred_years_war.hyw_wither_skeleton": "Бандит-иссушитель",
+ "entity.hundred_years_war.hyw_skeleton_mage": "Маг бандитов",
+ "entity.hundred_years_war.hyw_wither_skeleton_mage": "Маг-иссушитель",
+ "entity.hundred_years_war.hyw_skeleton_siege_engineer": "Осадный инженер бандитов"
+}

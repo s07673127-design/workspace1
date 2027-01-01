@@ -1,0 +1,13 @@
+{
+ "subtitles.bandits.dwarf.ambient": "Dwarf bandit mutters",
+ "subtitles.bandits.dwarf.hurt": "Dwarf bandit is hurt",
+ "subtitles.bandits.dwarf.death": "Dwarf bandit dies",
+ "subtitles.bandits.dwarf.shout": "Dwarf bandit shouts",
+ "subtitles.bandits.cannibal.ambient": "Cannibal whispers",
+ "subtitles.bandits.cannibal.hurt": "Cannibal is hurt",
+ "subtitles.bandits.cannibal.death": "Cannibal dies",
+ "subtitles.bandits.cannibal.chief_ambient": "Cannibal chief growls",
+ "subtitles.bandits.cannibal.chief_hurt": "Cannibal chief is hurt",
+ "subtitles.bandits.cannibal.chief_death": "Cannibal chief dies",
+ "subtitles.bandits.cannibal.chief_roar": "Cannibal chief roars"
+}
