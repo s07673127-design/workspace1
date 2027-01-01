@@ -33,6 +33,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Soft Imprints | drew the hidden body for footprints each frame | once per tick |
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
 | Dynamic FPS, Windows | after a long freeze the picture could stand still while the game went on | asks the window itself whether it is in front and then never leaves out a picture; after a freeze of 4 seconds or more the window gets one pixel lower for a moment, so that the old picture goes; Windows shows no snapshot in place of the frozen game and refreshes the window afterwards |
+| any mod, graphics driver | the picture stood still for good while the game went on with sound and controls | checks once a second that a frame is drawn and reaches the window; sets forgotten switches of the graphics driver right (drawing area, colours, stencil, draw buffer), makes the pictures of the game anew if that is not enough, and writes the cause into the log. The key F8 does it by hand. If Windows has restarted the graphics driver, no game can draw any more: then the world is paused and saved and a window of its own asks whether to close the game |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
 
 The land of UltraTerraForged is the same with the first three and with the climate; `streamReads` can move Streams
