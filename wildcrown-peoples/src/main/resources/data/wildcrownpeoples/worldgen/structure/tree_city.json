@@ -1,0 +1,7 @@
+{
+  "type": "wildcrownpeoples:tree_city",
+  "biomes": "#wildcrownpeoples:tree_cities",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

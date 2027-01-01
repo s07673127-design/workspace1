@@ -90,7 +90,8 @@ public final class AnimalGoals {
             targets.addGoal(2, new NearestAttackableTargetGoal<>(animal, Player.class, 10, true, false,
                     player -> !animal.isFleeing() && animal.isActive() && player.distanceToSqr(animal) < species.radius * species.radius));
         }
-        if (species.is("hunter") || species.is("ambush") || species.is("territorial")) {
+        // Not the insects and other tiny ones: an iron golem would only step on them.
+        if (species.health >= 10 && (species.is("hunter") || species.is("ambush") || species.is("territorial"))) {
             double reach = Math.max(12, Math.min(species.radius, 24));
             targets.addGoal(3, new NearestAttackableTargetGoal<>(animal, LivingEntity.class, 20, true, false,
                     other -> !animal.isFleeing() && animal.isActive() && Factions.contains(other) && other.distanceToSqr(animal) < reach * reach

@@ -134,8 +134,8 @@ public final class WildlifeGameTests {
             }
         });
         helper.runAfterDelay(120, () -> {
-            helper.assertTrue(animal.isAlive(), "died by itself");
-            helper.assertTrue(animal.getHealth() == animal.getMaxHealth(), "lost health by itself: " + animal.getHealth());
+            helper.assertTrue(animal.isAlive(), "died: " + animal.getLastDamageSource() + " by " + animal.getLastHurtByMob() + " at " + animal.position());
+            helper.assertTrue(animal.getHealth() == animal.getMaxHealth(), "lost health: " + animal.getHealth() + ", last hurt " + animal.getLastDamageSource() + " by " + animal.getLastHurtByMob());
             helper.assertTrue(animal.position().distanceTo(start) < (species.flies() ? 60 : 14) && Double.isFinite(animal.getX()), "left the room");
             helper.succeed();
         });
@@ -321,6 +321,35 @@ public final class WildlifeGameTests {
             helper.assertTrue(player.getHealth() == 400, "bit already");
         }).thenExecute(() -> player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absoluteVec(new Vec3(16, 3, 30))))
           .thenWaitUntil(() -> helper.assertTrue(player.getHealth() < 400, "never attacks")).thenExecute(() -> done(helper, player));
+    }
+
+    private static void huntsFaction(GameTestHelper helper, String id, EntityType<? extends Mob> type) {
+        room(helper, false);
+        // Bright and dark enough for both the animals of the day and those of the night.
+        helper.setDayTime(Species.ALL.stream().filter(species -> species.id.equals(id)).findFirst().orElseThrow().has("night") ? 18000 : 6000);
+        DeadlyAnimal hunter = animal(helper, id, MIDDLE);
+        LivingEntity victim = dummy(helper, type, new BlockPos(11, 2, 8), 300);
+        helper.succeedWhen(() -> helper.assertTrue(victim.getLastHurtByMob() == hunter, id + " has not attacked, target " + hunter.getTarget()));
+    }
+
+    @GameTest(template = ARENA, batch = "faction_a", timeoutTicks = 600)
+    public static void wildDogHuntsVillager(GameTestHelper helper) {
+        huntsFaction(helper, "african_wild_dog", EntityType.VILLAGER);
+    }
+
+    @GameTest(template = ARENA, batch = "faction_b", timeoutTicks = 600)
+    public static void wildDogHuntsPillager(GameTestHelper helper) {
+        huntsFaction(helper, "african_wild_dog", EntityType.PILLAGER);
+    }
+
+    @GameTest(template = ARENA, batch = "faction_c", timeoutTicks = 600)
+    public static void buffaloAttacksGolem(GameTestHelper helper) {
+        huntsFaction(helper, "cape_buffalo", EntityType.IRON_GOLEM);
+    }
+
+    @GameTest(template = ARENA, batch = "faction_d", timeoutTicks = 600)
+    public static void leopardHuntsBandit(GameTestHelper helper) {
+        huntsFaction(helper, "leopard", EntityType.HUSK);
     }
 
     @GameTest(template = ARENA, batch = "small", timeoutTicks = 200)

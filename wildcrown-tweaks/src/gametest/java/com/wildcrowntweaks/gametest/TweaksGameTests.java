@@ -250,10 +250,20 @@ public final class TweaksGameTests {
         hunts(helper, "rat", EntityType.EVOKER);
     }
 
+    @GameTest(template = "empty", batch = "o_villager", timeoutTicks = 300)
+    public static void wildDogHuntsVillager(GameTestHelper helper) {
+        hunts(helper, "wild_dog", EntityType.VILLAGER);
+    }
+
+    @GameTest(template = "empty", batch = "p_golem", timeoutTicks = 300)
+    public static void wildDogHuntsIronGolem(GameTestHelper helper) {
+        hunts(helper, "wild_dog", EntityType.IRON_GOLEM);
+    }
+
     /** Stands in for a bandit of Valarian Conquest: an entity nobody hunts, in the team of the bandits. */
     @GameTest(template = "empty", batch = "n_team", timeoutTicks = 300)
     public static void wildDogHuntsTheBanditTeam(GameTestHelper helper) {
-        hunts(helper, "wild_dog", EntityType.IRON_GOLEM, "Bandits");
+        hunts(helper, "wild_dog", EntityType.SNOW_GOLEM, "Bandits");
     }
 
     private static void hunts(GameTestHelper helper, String animal, EntityType<? extends Mob> bandit) {
