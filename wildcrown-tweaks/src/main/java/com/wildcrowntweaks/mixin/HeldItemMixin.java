@@ -33,6 +33,8 @@ abstract class HeldItemMixin {
             }
         } else if (!Minecraft.getInstance().getItemRenderer().getModel(stack, holder.level(), holder, 0).isGui3d()) {
             pose.mulPose(Axis.YP.rotationDegrees(HandsConfig.TURN.get().floatValue() * (left ? -1 : 1)));
+            float size = HandsConfig.SIZE.get().floatValue();
+            pose.scale(size, size, size);
         }
     }
 

@@ -24,10 +24,12 @@ You are not alone in this land. Some peoples trade, some hire out their swords, 
 - Villagers in the villages.
 - Human companions, as soon as you have fed them.
 - Ribbits, the frog people of the swamps.
+- The honest dwarfs in their villages under the ground, as long as you do not hurt them.
 
 # Who fights whom
 - Pillagers hunt villagers.
 - Cave cannibals attack you, villagers and iron golems.
+- Honest dwarfs and dwarf bandits are at war.
 - The wild animals of Animalium attack bandits and pillagers. Lead your enemies to a bear, but do not stand next to it.
 - Groups of hostile humans sometimes fight each other or pillagers. Wait until it is over and collect what is left.
 === peoples_enemies | minecraft:crossbow | Pillagers
@@ -115,22 +117,6 @@ In this land no dead walk at night, but bandits. Every one has a face, clothes a
 - They come in groups: stand in a doorway, so that only one can reach you.
 - You do not have to fight: a bed ends the night.
 - The animals of Animalium attack them.
-== peoples_dwarf_bandits | minecraft:iron_pickaxe | Dwarf bandits
-@needs dwarfs_tyranny
-# Thieves of the deep
-Small, broad and loud. They live where it is dark and talk with deep, rough voices. They attack you and the honest dwarfs.
-- Dwarf bandit: fights with his fists.
-- Guard: wears a horned helmet and hits hard.
-- Hammerer: throws hammers from up to 12 blocks away. Hide behind a corner and come close.
-- Bomber: carries a powder barrel and runs at you. Kill him from far away or run.
-- Looter: does not fight, he runs away with his backpack. Catch him, he can drop good loot.
-
-# The king
-- The dwarf bandit king is big, strong and smashes the ground. He lives in the ruins of the dwarfs, not in normal caves.
-
-# Where
-- In dark caves of the Overworld, deep below the surface, never more than a few at once.
-- Light keeps them away: put torches into your mine.
 == peoples_hostile | minecraft:iron_chestplate | Hostile humans
 @needs hostile_humans
 # Other survivors
@@ -152,6 +138,49 @@ They look and fight like players, and they do not want to share.
 
 # Reward
 - Their houses have chests, and they carry good gear. Come back when you are ready.
+=== peoples_dwarfs | dwarfs_tyranny:mythril_ingot | Dwarfs
+== peoples_honest_dwarfs | dwarfs_tyranny:mythril_ingot | The honest dwarfs
+@needs dwarfs_tyranny
+# Two factions
+There are two kinds of dwarfs. The honest ones have villages, a king and a trade. The bandits are dwarfs that were thrown out. The two are enemies: guards and the king attack every bandit, and the bandits attack every honest dwarf.
+
+# Where
+- In villages deep under the ground, about 20 to 32 blocks below zero. No monsters appear inside a village.
+- Abandoned villages look the same, but nobody good lives there.
+- Sometimes a patrol of dwarfs walks on the surface.
+
+# Who lives there
+- King: gives you quests.
+- Guard: protects the village.
+- Blacksmith: sells coal, metals, runes and tools.
+- Jeweler: sells gems.
+- Innkeeper: sells rare things like slime balls, ghast tears and echo shards.
+- Villager: sometimes asks for a gem and gives you something for it.
+
+# Reputation
+It goes from -5 to 5 and starts at 0.
+- It grows when you finish quests for the king.
+- It is also your money: everything in their shops costs 1 to 5 points of reputation.
+- It falls when you wound or kill dwarfs.
+- At -2 they do not talk or trade with you any more.
+- At -3 they walk away from you, at -4 the guards follow you.
+- At -5 the guards and the king attack you. After a day it rises to -4 by itself.
+== peoples_dwarf_bandits | minecraft:iron_pickaxe | Dwarf bandits
+@needs dwarfs_tyranny
+# Thieves of the deep
+Small, broad and loud. They live where it is dark and talk with deep, rough voices. They attack you and the honest dwarfs.
+- Dwarf bandit: fights with his fists.
+- Guard: wears a horned helmet and hits hard.
+- Hammerer: throws hammers from up to 12 blocks away. Hide behind a corner and come close.
+- Bomber: carries a powder barrel and runs at you. Kill him from far away or run.
+- Looter: does not fight, he runs away with his backpack. Catch him, he can drop good loot.
+
+# The king
+- The dwarf bandit king is big, strong and smashes the ground. He lives in the ruins of the dwarfs, not in normal caves.
+
+# Where
+- In dark caves of the Overworld, deep below the surface, never more than a few at once.
+- Light keeps them away: put torches into your mine.
 === peoples_cannibals | minecraft:bone | Cave cannibals
 == peoples_cannibals_who | minecraft:bone | The cannibals
 @needs galosphere

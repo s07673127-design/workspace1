@@ -21,6 +21,7 @@ public final class Config {
 
     public static final ForgeConfigSpec.BooleanValue END_ONLY_ENDERMEN;
     public static final ForgeConfigSpec.BooleanValue END_SAFE_AIR;
+    public static final ForgeConfigSpec.BooleanValue END_WARM;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> END_ALLOWED;
 
     static {
@@ -38,6 +39,7 @@ public final class Config {
         FEMALE_VOICE = builder.comment("Women of Minecraft Comes Alive cough (KeepItHealthy) and pant (Exhausted) with a female voice.").define("voice.female", true);
         END_ONLY_ENDERMEN = builder.comment("In the End no mobs appear but those in the list below.").define("end.onlyEndermenAndDragon", true);
         END_SAFE_AIR = builder.comment("Thin Air: the air of the End can be breathed.").define("end.safeAir", true);
+        END_WARM = builder.comment("KeepItHealthy: the End is as warm as a plain at noon, so nobody catches a cold there.").define("end.warm", true);
         END_ALLOWED = builder.comment("Mobs that may appear in the End. Golems and the wither are here because players build them.")
                 .defineListAllowEmpty(List.of("end.allowed"), () -> List.of("minecraft:enderman", "minecraft:ender_dragon",
                         "civilizations:enderman_elder", "enderguardian:guardian_dragon", "minecraft:iron_golem", "minecraft:snow_golem",

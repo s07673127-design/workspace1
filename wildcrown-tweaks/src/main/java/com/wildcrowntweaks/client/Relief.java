@@ -20,15 +20,22 @@ import net.minecraftforge.client.model.data.ModelData;
 import org.joml.Vector3f;
 
 /**
- * A flat item with a real shape: thin at the rim, thick in the middle. The shape comes from the picture of the item, so it works for the items of
+ * A flat item with a real shape, built like a torch: straight bars with smooth sides. Tools are drawn across the corners of their picture, which makes
+ * stairs of their edges; here they are read along their handle, so blades and handles become straight. The dark outline of the drawing stays on the front, but not on the sides. The shape comes from the picture of the item, so it works for the items of
  * every mod that uses ordinary flat item models. Models that are already 3D stay as they are.
  */
 public final class Relief extends BakedModelWrapper<BakedModel> {
     private static final Map<BakedModel, BakedModel> CACHE = new IdentityHashMap<>();
     private static final int MOST = 2000;
     private static final int LARGEST_PICTURE = 64;
-    /** Half the thickness in pixels of a 16x16 picture: at the rim, one pixel further in, in the middle. */
-    private static final float[] STEPS = {0.3F, 0.7F, 1.05F};
+    private static final int LARGEST_TOOL = 32;
+    /** Half the thickness in pixels of a 16x16 picture, from the rim to the middle. */
+    private static final float[] ROUND = {0.55F, 1.0F, 1.4F, 1.7F};
+    private static final float[] BLADE = {0.45F, 0.8F, 1.1F};
+    /** Handles and other narrow parts are square bars, like a torch. */
+    private static final float BAR = 0.95F;
+    /** A rim that is darker than this part of the colour next to it is only the outline of the drawing. */
+    private static final float OUTLINE = 0.72F;
 
     private final List<BakedQuad> shape;
 
@@ -83,7 +90,22 @@ public final class Relief extends BakedModelWrapper<BakedModel> {
         return side == null ? shape : List.of();
     }
 
+    /** The corners (0,0), (1,0) and (0,1) of the picture on the front of a flat item. */
+    private static final float[][] FULL = {{0, 1, 8.5F / 16}, {1, 1, 8.5F / 16}, {0, 0, 8.5F / 16}};
+
     private record Layer(TextureAtlasSprite sprite, int tint, boolean shade, int light, float[][] corners) {}
+
+    /** One pixel of one of the pictures. */
+    private record Texel(Layer layer, int x, int y) {
+        int colour() {
+            return layer.sprite.getPixelRGBA(0, x, y);
+        }
+
+        float brightness() {
+            int c = colour();
+            return 0.3F * (c & 255) + 0.59F * (c >> 8 & 255) + 0.11F * (c >> 16 & 255);
+        }
+    }
 
     private static List<BakedQuad> carve(BakedModel model) {
         RandomSource random = RandomSource.create(42);
@@ -93,14 +115,12 @@ public final class Relief extends BakedModelWrapper<BakedModel> {
         }
         Map<String, Layer> layers = new LinkedHashMap<>();
         for (BakedQuad quad : flat) {
-            if (quad.getDirection() == Direction.SOUTH) {
-                Layer layer = face(quad);
-                if (layer == null) {
+            if (quad.getDirection().getAxis() == Direction.Axis.Z) {
+                if (!lies(quad)) {
                     return null;
                 }
-                layers.putIfAbsent(quad.getSprite().contents().name() + "#" + quad.getTintIndex(), layer);
-            } else if (quad.getDirection() == Direction.NORTH && face(quad) == null) {
-                return null;
+                layers.computeIfAbsent(quad.getSprite().contents().name() + "#" + quad.getTintIndex(), name -> new Layer(quad.getSprite(), quad.getTintIndex(),
+                        quad.isShade(), quad.getVertices()[6], FULL));
             }
         }
         if (layers.isEmpty()) {
@@ -114,188 +134,333 @@ public final class Relief extends BakedModelWrapper<BakedModel> {
             }
             size = width;
         }
-        boolean[][] solid = new boolean[size][size];
+        Texel[][] picture = new Texel[size][size];
         for (Layer layer : layers.values()) {
             for (int y = 0; y < size; y++) {
                 for (int x = 0; x < size; x++) {
-                    solid[y][x] |= opaque(layer.sprite, x, y);
+                    if (!layer.sprite.contents().isTransparent(0, x, y)) {
+                        picture[y][x] = new Texel(layer, x, y);
+                    }
                 }
             }
         }
-        float[][] height = heights(solid, size);
+        boolean tool = size <= LARGEST_TOOL && isTool(model, picture, size);
+        Texel[][] cells = tool ? straighten(picture, size) : picture;
+        float cell = 16.0F / size * (tool ? (float) Math.sqrt(0.5) : 1);
+        int[][] depth = depths(cells);
+        float[][] height = heights(cells, depth, cell, tool);
         List<BakedQuad> out = new ArrayList<>();
-        for (Layer layer : layers.values()) {
-            build(layer, height, size, out);
-        }
+        new Shape(layers.values().iterator().next(), cells, withoutOutline(cells, depth), height, size, tool, out).build();
         return out.isEmpty() ? null : List.copyOf(out);
     }
 
-    private static boolean opaque(TextureAtlasSprite sprite, int x, int y) {
-        return !sprite.contents().isTransparent(0, x, y);
+    /** Is the item drawn from the lower left to the upper right corner and held by its lower end? */
+    private static boolean isTool(BakedModel model, Texel[][] picture, int size) {
+        float turned = Math.abs(model.getTransforms().thirdPersonRightHand.rotation.z());
+        double along = 0;
+        double across = 0;
+        double mean = 0;
+        int count = 0;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                if (picture[y][x] != null) {
+                    mean += x - y;
+                    count++;
+                }
+            }
+        }
+        if (count == 0) {
+            return false;
+        }
+        mean /= count;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                if (picture[y][x] != null) {
+                    along += (x - y - mean) * (x - y - mean);
+                    across += (x + y - size + 1) * (x + y - size + 1);
+                }
+            }
+        }
+        return turned > 20 && turned < 70 || along > 3 * across;
     }
 
-    /** The front or the back of a flat item: one square that shows the whole picture. Returns the corners for the picture's (0,0), (1,0) and (0,1). */
-    private static Layer face(BakedQuad quad) {
+    /**
+     * The picture turned by 45 degrees on a grid of half diagonals. Every second cell is a pixel of the picture; the cells between them take the
+     * pixel before or after them along the handle, or else the one beside them.
+     */
+    private static Texel[][] straighten(Texel[][] picture, int size) {
+        int wide = 2 * size - 1;
+        Texel[][] cells = new Texel[wide][wide];
+        for (int j = 0; j < wide; j++) {
+            for (int i = 0; i < wide; i++) {
+                if ((i + j + size) % 2 == 0) {
+                    continue;
+                }
+                cells[j][i] = pixel(picture, size, i, j);
+            }
+        }
+        for (int j = 0; j < wide; j++) {
+            for (int i = 0; i < wide; i++) {
+                if ((i + j + size) % 2 == 1) {
+                    continue;
+                }
+                Texel before = pixel(picture, size, i, j + 1);
+                Texel after = pixel(picture, size, i, j - 1);
+                Texel left = pixel(picture, size, i - 1, j);
+                Texel right = pixel(picture, size, i + 1, j);
+                if (before != null && after != null) {
+                    cells[j][i] = before;
+                } else if (left != null && right != null) {
+                    cells[j][i] = left;
+                }
+            }
+        }
+        return cells;
+    }
+
+    private static Texel pixel(Texel[][] picture, int size, int i, int j) {
+        // i counts across the handle, j from the tip down to the grip
+        int x2 = i - j + size - 1;
+        int y2 = i + j - size + 1;
+        if ((x2 & 1) != 0 || x2 < 0 || y2 < 0 || x2 >= 2 * size || y2 >= 2 * size) {
+            return null;
+        }
+        return picture[y2 / 2][x2 / 2];
+    }
+
+    /**
+     * Is this a piece of an ordinary flat item, where every point shows the point of the picture at the same place? Some mods cut the faces into many
+     * pieces, so only the places of the corners count.
+     */
+    private static boolean lies(BakedQuad quad) {
         TextureAtlasSprite sprite = quad.getSprite();
         int[] data = quad.getVertices();
         int stride = data.length / 4;
-        float[][] corners = new float[3][];
         float width = sprite.getU1() - sprite.getU0();
         float tall = sprite.getV1() - sprite.getV0();
-        int seen = 0;
         for (int i = 0; i < 4; i++) {
             int at = i * stride;
             float u = (Float.intBitsToFloat(data[at + 4]) - sprite.getU0()) / width;
             float v = (Float.intBitsToFloat(data[at + 5]) - sprite.getV0()) / tall;
-            boolean right = u > 0.5F;
-            boolean low = v > 0.5F;
-            if (Math.abs(u - (right ? 1 : 0)) > 0.06F || Math.abs(v - (low ? 1 : 0)) > 0.06F) {
-                return null;
-            }
-            seen |= 1 << (right ? 1 : 0) + (low ? 2 : 0);
-            int corner = right ? low ? -1 : 1 : low ? 2 : 0;
-            if (corner >= 0) {
-                corners[corner] = new float[] {Float.intBitsToFloat(data[at]), Float.intBitsToFloat(data[at + 1]), Float.intBitsToFloat(data[at + 2])};
-            }
-        }
-        return seen == 15 ? new Layer(sprite, quad.getTintIndex(), quad.isShade(), data[6], corners) : null;
-    }
-
-    private static float[][] heights(boolean[][] solid, int size) {
-        float[][] height = new float[size][size];
-        float pixel = 16.0F / size;
-        int reach = Math.max(1, Math.round(STEPS.length / pixel));
-        for (int y = 0; y < size; y++) {
-            for (int x = 0; x < size; x++) {
-                if (solid[y][x]) {
-                    int inside = 1;
-                    while (inside < reach && filled(solid, size, x, y, inside)) {
-                        inside++;
-                    }
-                    int step = Math.min(STEPS.length - 1, (int) ((inside - 1) * pixel + 0.001F));
-                    height[y][x] = STEPS[step] / 16;
-                }
-            }
-        }
-        return height;
-    }
-
-    private static boolean filled(boolean[][] solid, int size, int x, int y, int distance) {
-        for (int d = -distance; d <= distance; d++) {
-            int other = distance - Math.abs(d);
-            if (!at(solid, size, x + d, y + other) || !at(solid, size, x + d, y - other)) {
+            float x = Float.intBitsToFloat(data[at]);
+            float y = Float.intBitsToFloat(data[at + 1]);
+            float z = Float.intBitsToFloat(data[at + 2]);
+            if (Math.abs(u - x) > 0.07F || Math.abs(v - (1 - y)) > 0.07F || z < 7.3F / 16 || z > 8.7F / 16) {
                 return false;
             }
         }
         return true;
     }
 
-    private static boolean at(boolean[][] solid, int size, int x, int y) {
-        return x >= 0 && y >= 0 && x < size && y < size && solid[y][x];
+    /** How many cells away the nearest empty cell is. 0 is empty. */
+    private static int[][] depths(Texel[][] cells) {
+        int n = cells.length;
+        int[][] depth = new int[n][n];
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                if (cells[y][x] != null) {
+                    int inside = 1;
+                    while (inside < 12 && filled(cells, x, y, inside)) {
+                        inside++;
+                    }
+                    depth[y][x] = inside;
+                }
+            }
+        }
+        return depth;
     }
 
-    private static void build(Layer layer, float[][] height, int size, List<BakedQuad> out) {
-        Vector3f origin = new Vector3f(layer.corners[0]);
-        Vector3f across = new Vector3f(layer.corners[1]).sub(origin).div(size);
-        Vector3f down = new Vector3f(layer.corners[2]).sub(origin).div(size);
-        Vector3f front = new Vector3f(down).cross(across).normalize();
-        // the middle of the item lies half a pixel behind its front
-        origin.sub(new Vector3f(front).mul(0.5F / 16));
-        Shape shape = new Shape(layer, size, origin, across, down, front, out);
-        for (int y = 0; y < size; y++) {
-            for (int x = 0; x < size; ) {
-                int end = x + 1;
-                if (opaque(layer.sprite, x, y)) {
-                    while (end < size && opaque(layer.sprite, end, y) && height[y][end] == height[y][x]) {
+    private static boolean filled(Texel[][] cells, int x, int y, int distance) {
+        for (int d = -distance; d <= distance; d++) {
+            int other = distance - Math.abs(d);
+            if (!at(cells, x + d, y + other) || !at(cells, x + d, y - other)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean at(Texel[][] cells, int x, int y) {
+        return x >= 0 && y >= 0 && x < cells.length && y < cells.length && cells[y][x] != null;
+    }
+
+    private static float[][] heights(Texel[][] cells, int[][] depth, float cell, boolean tool) {
+        int n = cells.length;
+        float[][] height = new float[n][n];
+        float[] steps = tool ? BLADE : ROUND;
+        int reach = Math.round(2 / cell);
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                if (depth[y][x] == 0) {
+                    continue;
+                }
+                int deepest = 0;
+                for (int j = Math.max(0, y - reach); j <= Math.min(n - 1, y + reach); j++) {
+                    for (int i = Math.max(0, x - reach); i <= Math.min(n - 1, x + reach); i++) {
+                        deepest = Math.max(deepest, depth[j][i]);
+                    }
+                }
+                boolean narrow = tool && deepest * cell < 1.5F;
+                height[y][x] = (narrow ? BAR : steps[Math.min(steps.length - 1, (int) ((depth[y][x] - 1) * cell + 0.01F))]) / 16;
+            }
+        }
+        return height;
+    }
+
+    /** Cells of the dark outline take the colour of the brightest cell further inside. */
+    private static Texel[][] withoutOutline(Texel[][] cells, int[][] depth) {
+        int n = cells.length;
+        Texel[][] out = new Texel[n][n];
+        for (int y = 0; y < n; y++) {
+            for (int x = 0; x < n; x++) {
+                Texel own = cells[y][x];
+                out[y][x] = own;
+                if (own == null || depth[y][x] > 2) {
+                    continue;
+                }
+                Texel best = null;
+                for (int j = Math.max(0, y - 2); j <= Math.min(n - 1, y + 2); j++) {
+                    for (int i = Math.max(0, x - 2); i <= Math.min(n - 1, x + 2); i++) {
+                        if (depth[j][i] > depth[y][x] && (best == null || cells[j][i].brightness() > best.brightness())) {
+                            best = cells[j][i];
+                        }
+                    }
+                }
+                if (best != null && own.brightness() < OUTLINE * best.brightness()) {
+                    out[y][x] = best;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static final class Shape {
+        private final Texel[][] cells;
+        /** The colours of the sides: without the dark outline, which would look like a thick black edge. */
+        private final Texel[][] sides;
+        private final float[][] height;
+        private final int n;
+        private final int size;
+        private final List<BakedQuad> out;
+        private final Vector3f origin;
+        private final Vector3f across;
+        private final Vector3f down;
+        private final Vector3f front;
+
+        Shape(Layer base, Texel[][] cells, Texel[][] sides, float[][] height, int size, boolean tool, List<BakedQuad> out) {
+            this.cells = cells;
+            this.sides = sides;
+            this.height = height;
+            this.n = cells.length;
+            this.size = size;
+            this.out = out;
+            Vector3f corner = new Vector3f(base.corners[0]);
+            Vector3f right = new Vector3f(base.corners[1]).sub(corner).div(size);
+            Vector3f low = new Vector3f(base.corners[2]).sub(corner).div(size);
+            front = new Vector3f(low).cross(right).normalize();
+            // the middle of the item lies half a pixel behind its front
+            corner.sub(new Vector3f(front).mul(0.5F / 16));
+            if (tool) {
+                across = new Vector3f(right).add(low).mul(0.5F);
+                down = new Vector3f(low).sub(right).mul(0.5F);
+                // the middle of cell (0,0) is the picture's point ((size-1)/2, (1-size)/2) plus half a pixel
+                origin = corner.add(new Vector3f(right).mul(size / 2.0F)).add(new Vector3f(low).mul(1 - size / 2.0F))
+                        .sub(new Vector3f(across).mul(0.5F)).sub(new Vector3f(down).mul(0.5F));
+            } else {
+                across = right;
+                down = low;
+                origin = corner;
+            }
+        }
+
+        void build() {
+            for (int y = 0; y < n; y++) {
+                for (int x = 0; x < n; ) {
+                    int end = x + 1;
+                    Texel texel = cells[y][x];
+                    if (texel != null) {
+                        float h = height[y][x];
+                        while (end < n && texel.equals(cells[y][end]) && height[y][end] == h) {
+                            end++;
+                        }
+                        quad(texel, x, y, h, x, y + 1, h, end, y + 1, h, end, y, h, Direction.SOUTH);
+                        quad(texel, end, y, -h, end, y + 1, -h, x, y + 1, -h, x, y, -h, Direction.NORTH);
+                    }
+                    x = end;
+                }
+            }
+            for (int line = 0; line < n; line++) {
+                for (int side = 0; side < 4; side++) {
+                    walls(line, side);
+                }
+            }
+        }
+
+        /** The steps between two heights. Neighbours of the same kind and colour become one long wall. */
+        private void walls(int line, int side) {
+            boolean upright = side >= 2;
+            int away = side % 2 == 0 ? -1 : 1;
+            for (int i = 0; i < n; ) {
+                Texel texel = upright ? sides[i][line] : sides[line][i];
+                int end = i + 1;
+                float high = height(upright, line, i);
+                float low = height(upright, line + away, i);
+                if (texel != null && high > low) {
+                    while (end < n && texel.equals(upright ? sides[end][line] : sides[line][end]) && height(upright, line, end) == high
+                            && height(upright, line + away, end) == low) {
                         end++;
                     }
-                    float h = height[y][x];
-                    shape.quad(x, y, h, x, y + 1, h, end, y + 1, h, end, y, h, x, y, end, y + 1, Direction.SOUTH);
-                    shape.quad(end, y, -h, end, y + 1, -h, x, y + 1, -h, x, y, -h, end, y, x, y + 1, Direction.NORTH);
-                }
-                x = end;
-            }
-        }
-        for (int line = 0; line < size; line++) {
-            for (int side = 0; side < 4; side++) {
-                walls(layer, height, size, line, side, shape);
-            }
-        }
-    }
-
-    /** The steps between two heights. Neighbours of the same kind become one long wall. */
-    private static void walls(Layer layer, float[][] height, int size, int line, int side, Shape shape) {
-        boolean upright = side >= 2;
-        int away = side % 2 == 0 ? -1 : 1;
-        for (int i = 0; i < size; ) {
-            int x = upright ? line : i;
-            int y = upright ? i : line;
-            float low = neighbour(height, size, upright ? x + away : x, upright ? y : y + away);
-            int end = i + 1;
-            if (opaque(layer.sprite, x, y) && height[y][x] > low) {
-                float high = height[y][x];
-                while (end < size) {
-                    int nx = upright ? line : end;
-                    int ny = upright ? end : line;
-                    if (!opaque(layer.sprite, nx, ny) || height[ny][nx] != high || neighbour(height, size, upright ? nx + away : nx, upright ? ny : ny + away) != low) {
-                        break;
+                    if (low > 0) {
+                        wall(texel, upright, away, line, i, end, low, high);
+                        wall(texel, upright, away, line, i, end, -high, -low);
+                    } else {
+                        wall(texel, upright, away, line, i, end, -high, high);
                     }
-                    end++;
                 }
-                shape.wall(upright, away, line, i, end, low, high);
-                if (low > 0) {
-                    shape.wall(upright, away, line, i, end, -high, -low);
-                }
+                i = end;
             }
-            i = end;
         }
-    }
 
-    private static float neighbour(float[][] height, int size, int x, int y) {
-        return x < 0 || y < 0 || x >= size || y >= size ? 0 : height[y][x];
-    }
+        private float height(boolean upright, int line, int i) {
+            return line < 0 || line >= n ? 0 : upright ? height[i][line] : height[line][i];
+        }
 
-    private record Shape(Layer layer, int size, Vector3f origin, Vector3f across, Vector3f down, Vector3f front, List<BakedQuad> out) {
-        void wall(boolean upright, int away, int line, int from, int to, float low, float high) {
-            float back = low == 0 ? -high : low;
+        private void wall(Texel texel, boolean upright, int away, int line, int from, int to, float back, float high) {
             int edge = away > 0 ? line + 1 : line;
-            if (upright) {
-                if (away > 0) {
-                    quad(edge, from, high, edge, to, high, edge, to, back, edge, from, back, line, from, line + 1, to, Direction.EAST);
-                } else {
-                    quad(edge, from, back, edge, to, back, edge, to, high, edge, from, high, line, from, line + 1, to, Direction.WEST);
-                }
+            if (upright && away > 0) {
+                quad(texel, edge, from, high, edge, to, high, edge, to, back, edge, from, back, Direction.EAST);
+            } else if (upright) {
+                quad(texel, edge, from, back, edge, to, back, edge, to, high, edge, from, high, Direction.WEST);
             } else if (away > 0) {
-                quad(from, edge, high, from, edge, back, to, edge, back, to, edge, high, from, line, to, line + 1, Direction.DOWN);
+                quad(texel, from, edge, high, from, edge, back, to, edge, back, to, edge, high, Direction.DOWN);
             } else {
-                quad(from, edge, back, from, edge, high, to, edge, high, to, edge, back, from, line, to, line + 1, Direction.UP);
+                quad(texel, from, edge, back, from, edge, high, to, edge, high, to, edge, back, Direction.UP);
             }
         }
 
-        /** Four corners as picture x, picture y and height, then the part of the picture from (u0,v0) to (u1,v1). */
-        void quad(float x0, float y0, float h0, float x1, float y1, float h1, float x2, float y2, float h2, float x3, float y3, float h3,
-                  float u0, float v0, float u1, float v1, Direction side) {
+        /** Four corners as cell x, cell y and height, all in the colour of one pixel. */
+        private void quad(Texel texel, float x0, float y0, float h0, float x1, float y1, float h1, float x2, float y2, float h2, float x3, float y3, float h3,
+                          Direction side) {
             Vector3f[] p = {point(x0, y0, h0), point(x1, y1, h1), point(x2, y2, h2), point(x3, y3, h3)};
             Vector3f n = new Vector3f(p[1]).sub(p[0]).cross(new Vector3f(p[3]).sub(p[0])).normalize();
             int normal = (Math.round(n.x * 127) & 255) | (Math.round(n.y * 127) & 255) << 8 | (Math.round(n.z * 127) & 255) << 16;
+            TextureAtlasSprite sprite = texel.layer.sprite;
             int[] data = new int[32];
             for (int i = 0; i < 4; i++) {
-                float u = i < 2 ? u0 : u1;
-                float v = i == 0 || i == 3 ? v0 : v1;
-                // a hair inside the pixel, so that no neighbour shines through
-                u += (u == Math.min(u0, u1) ? 1 : -1) * 0.02F;
-                v += (v == Math.min(v0, v1) ? 1 : -1) * 0.02F;
+                // well inside the pixel, so that no neighbour shines through
+                float u = texel.x + (i < 2 ? 0.25F : 0.75F);
+                float v = texel.y + (i == 0 || i == 3 ? 0.25F : 0.75F);
                 int at = i * 8;
                 data[at] = Float.floatToRawIntBits(p[i].x);
                 data[at + 1] = Float.floatToRawIntBits(p[i].y);
                 data[at + 2] = Float.floatToRawIntBits(p[i].z);
                 data[at + 3] = -1;
-                data[at + 4] = Float.floatToRawIntBits(layer.sprite.getU(u * 16 / size));
-                data[at + 5] = Float.floatToRawIntBits(layer.sprite.getV(v * 16 / size));
-                data[at + 6] = layer.light;
+                data[at + 4] = Float.floatToRawIntBits(sprite.getU(u * 16 / size));
+                data[at + 5] = Float.floatToRawIntBits(sprite.getV(v * 16 / size));
+                data[at + 6] = texel.layer.light;
                 data[at + 7] = normal;
             }
-            out.add(new BakedQuad(data, layer.tint, side, layer.sprite, layer.shade));
+            out.add(new BakedQuad(data, texel.layer.tint, side, sprite, texel.layer.shade));
         }
 
         private Vector3f point(float x, float y, float h) {
