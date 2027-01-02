@@ -14,7 +14,11 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | UltraTerraForged + Alex's Mobs | in a new world, a whole terrain tile twice a second for up to 5 minutes to find a home for the pupfish, while the server waited | the same quick look, on a thread of its own |
 | UltraTerraForged | the climate of an area worked out for every column | once per area |
 | Elysium API + TerraBlender | looked up the biome of every place twice | once (`worldgen.biomeOnce`) |
-| Forge | kept the texts of all blockstate files after the models were made, about 45 MB | drops them (`memory.modelLeftovers`) |
+| Minecraft, Forge | kept the texts of all blockstate files and the plans of all models after the models were made, about 145 MB | drops them (`memory.modelLeftovers`) |
+| Forge | kept each mod that lies inside of another mod in memory, often several times, 114 MB | reads them from files in `modpackoptimizer-cache`, 26 MB on the disk (`memory.nestedJars`) |
+| Java | kept over a gigabyte of waste from starting the game and making a world | cleans up in the main menu, at the end of a loading screen and in the pause menu, about a second each (`memory.tidyUp`) |
+| ModernFix, ImmediatelyFast, spark | settings that cost memory: leftovers of the start, 16 MB pictures for each kind of letters, measuring in the background | changed once, the old files are in `config/modpackoptimizer-backup` (`memory.otherMods`; ModernFix from the second start on) |
+| Minecraft, slow graphics chips | fewer than 60 FPS when the chip has too much to draw | measures how long the chip takes for a picture and draws the world with fewer pixels, at least 55 %, until it fits into 60 FPS; sharper again when there is time, and not when the processor is the slow one (`video.targetFps`, 0 = off; `video.leastScalePercent`) |
 | Java | kept up to 70 % of its memory empty after loading | gives back what is above 30 % (`memory.sparePercent`; not below `-Xms`) |
 | Minecraft / WWOO / other datapacks | each clay, sand or grass patch asked for the same blocks dozens of times | asks once |
 | BetterNether + BetterEnd (BCLib) | now and then the game stopped at the start: "betterend has failed to load" (ConcurrentModificationException), because both fill the same tags at once | the lists can be filled by several at once |
@@ -23,7 +27,7 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Cinematic Interactions + Blur | the whole scene was blurred | keeps scenes sharp |
 | Ragdollified | dead zombies, skeletons, illagers and witches lost the model and skin of their resource pack; mobs of GeckoLib and of other mods became somebody else | the body keeps the model and skin it had in life |
 | KeepItHealthy | a player who should die lies blind on the ground for 90 seconds | dies at once, with the usual message in the chat |
-| Hundred Years War | up to 8 threads drew the campaign map | 1 thread |
+| Hundred Years War | up to 8 threads drew the campaign map, each with half a processor core for minutes in a new place | 1 thread with a fifth of a core; the map fills more slowly (`hundredYearsWar.mapSharePercent`) |
 | Tough As Nails | looked at every block around a player many times each tick | once per block, every 10 ticks while standing still; land that is not finished counts as a wall instead of stopping the server until it is |
 | Minecraft | the whole server stood still whenever the player moved towards land that was still being made (77 of 120 seconds in a fast flight over new land) | waits only when the land is asked for; the player stops at the edge of the finished land until it is there (`server.unfinishedLand`; 3 of 114 seconds in the same flight) |
 | Minecraft, weak computers | drew the world with every pixel of the screen | draws the world with 75 % of the width and height, hotbar, text and menus stay sharp (`video.worldScalePercent`, 100 = off). Helps when the graphics chip is the limit, above all with shaders |

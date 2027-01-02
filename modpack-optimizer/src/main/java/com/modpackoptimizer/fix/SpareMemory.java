@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
  * Loading this many mods makes Java's memory grow to its limit, and Java keeps up to 70 % of it empty afterwards.
  * These two options, which Java lets a running program change, make it give more of that back to the system whenever
  * it cleans up. The limit (-Xmx) stays: the memory is taken again when needed. With -Xms Java never goes below that.
+ * Not too tight either: with little room left Java cleans up again and again, which costs up to one processor core.
  */
 public final class SpareMemory {
     private SpareMemory() {}
@@ -19,7 +20,7 @@ public final class SpareMemory {
             if (Integer.parseInt(java.getVMOption("MaxHeapFreeRatio").getValue()) <= most) {
                 return true;
             }
-            java.setVMOption("MinHeapFreeRatio", "" + Math.min(least, most / 2));
+            java.setVMOption("MinHeapFreeRatio", "" + Math.min(least, most * 5 / 6));
             java.setVMOption("MaxHeapFreeRatio", "" + most);
             return true;
         } catch (RuntimeException | LinkageError e) { // another kind of Java

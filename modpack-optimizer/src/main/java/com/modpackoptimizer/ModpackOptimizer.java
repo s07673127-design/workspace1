@@ -2,10 +2,12 @@ package com.modpackoptimizer;
 
 import com.modpackoptimizer.fix.GraphicsLoad;
 import com.modpackoptimizer.fix.InstantDeath;
+import com.modpackoptimizer.fix.NestedJars;
 import com.modpackoptimizer.fix.PictureAfterFreeze;
 import com.modpackoptimizer.fix.PictureGuard;
 import com.modpackoptimizer.fix.PictureKey;
 import com.modpackoptimizer.fix.SpareMemory;
+import com.modpackoptimizer.fix.TidyUp;
 import com.modpackoptimizer.fix.StateAnswers;
 import com.modpackoptimizer.fix.ThreadOrder;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -26,6 +28,8 @@ import org.slf4j.LoggerFactory;
 public final class ModpackOptimizer {
     public static final String ID = "modpackoptimizer";
     public static final Logger LOG = LoggerFactory.getLogger("Modpack Optimizer");
+
+    private static boolean movedJars;
 
     public ModpackOptimizer() {
         // Nothing is sent over the network: a client with the mod may join a server without it, and the reverse.
@@ -48,22 +52,35 @@ public final class ModpackOptimizer {
         if (Settings.GRAPHICS_LOAD && FMLEnvironment.dist.isClient()) {
             Client.spareGraphics();
         }
+        if (Settings.TIDY_UP && FMLEnvironment.dist.isClient()) {
+            Client.tidyUp();
+        }
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             // most classes are only loaded, and fixed, once a world runs
             if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() == 600) {
                 LOG.info("Active fixes: {}", OptimizerPlugin.active());
+                if (Settings.NESTED_JARS && !movedJars) {
+                    movedJars = true;
+                    NestedJars.start();
+                }
             }
         });
     }
 
     /** Apart, so that a server never loads it. */
     private static final class Client {
+        private static void tidyUp() {
+            TidyUp.register();
+        }
+
         private static void spareGraphics() {
             MinecraftForge.EVENT_BUS.addListener(GraphicsLoad::onStage);
             MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent event) -> {
                 if (event.phase == TickEvent.Phase.END) {
                     GraphicsLoad.afterFrame();
+                } else {
+                    GraphicsLoad.beforeFrame();
                 }
             });
         }

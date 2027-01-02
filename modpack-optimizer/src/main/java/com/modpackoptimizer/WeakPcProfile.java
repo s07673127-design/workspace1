@@ -112,6 +112,29 @@ public final class WeakPcProfile {
         farther(FMLPaths.GAMEDIR.get());
     }
 
+    /** Fifth round, for every computer: memory that other mods take for very little. Works from the next start at the latest. */
+    static final List<Edit> MEMORY = List.of(
+            new Edit("config/immediatelyfast.json", "font_atlas_resizing", "false"),
+            new Edit("config/spark/config.json", "backgroundProfiler", "false"));
+    private static final String FORGET = "mixin.perf.clear_mixin_classinfo";
+
+    static void saveMemory() {
+        saveMemory(FMLPaths.GAMEDIR.get());
+    }
+
+    static void saveMemory(Path game) {
+        apply(game, MEMORY);
+        Path file = game.resolve("config/modernfix-mixins.properties");
+        try {
+            String before = Files.isRegularFile(file) ? Files.readString(file) : "";
+            if (!before.isEmpty() && !Pattern.compile("(?m)^\\s*" + Pattern.quote(FORGET) + "\\s*=").matcher(before).find()) {
+                Files.writeString(file, before + (before.endsWith("\n") ? "" : "\n") + FORGET + "=true\n");
+            }
+        } catch (IOException e) {
+            LOG.error("Cannot change {}", file, e);
+        }
+    }
+
     private WeakPcProfile() {}
 
     static boolean weak() {

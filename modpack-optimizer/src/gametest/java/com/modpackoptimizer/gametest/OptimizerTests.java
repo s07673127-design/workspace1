@@ -183,7 +183,7 @@ public final class OptimizerTests {
         check(helper, SpareMemory.giveBack(30), "Java takes the setting");
         var options = java.lang.management.ManagementFactory.getPlatformMXBean(com.sun.management.HotSpotDiagnosticMXBean.class);
         check(helper, options.getVMOption("MaxHeapFreeRatio").getValue().equals("30"), "at most 30 % stay empty");
-        check(helper, Integer.parseInt(options.getVMOption("MinHeapFreeRatio").getValue()) <= 15, "at least at most half of it");
+        check(helper, Integer.parseInt(options.getVMOption("MinHeapFreeRatio").getValue()) <= 25, "a little less at least");
         helper.succeed();
     }
 
@@ -306,6 +306,87 @@ public final class OptimizerTests {
             judge.look(5 * ms);
         }
         check(helper, judge.percent() == 75, "back to what was chosen, not above");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void worldIsAsSharpAsTheTimeForAPictureAllows(GameTestHelper helper) {
+        var pace = new com.modpackoptimizer.fix.GraphicsLoad.Pace(100, 55);
+        long time = 16_666_667L;
+        // A chip that takes 8 ms for everything that does not depend on the pixels, and 16 ms for all of them.
+        for (int i = 0; i < 400; i++) {
+            pace.look(chip(pace.percent(), 8, 16), 9_000_000L, time);
+        }
+        check(helper, chip(pace.percent(), 8, 16) <= time && pace.percent() >= 65, "60 pictures a second at " + pace.percent());
+        int settled = pace.percent();
+        for (int i = 0; i < 400; i++) {
+            check(helper, !pace.look(chip(settled, 8, 16), 9_000_000L, time), "does not go to and fro");
+        }
+        for (int i = 0; i < 400; i++) {
+            pace.look(40_000_000L, 500_000L, time);
+        }
+        check(helper, pace.percent() == 100, "a slow processor is no reason for blur");
+        for (int i = 0; i < 7; i++) {
+            check(helper, !pace.look(90_000_000L, 50_000_000L, time), "a few slow pictures are no reason");
+        }
+        for (int i = 0; i < 400; i++) {
+            pace.look(90_000_000L, 50_000_000L, time);
+        }
+        check(helper, pace.percent() == 55, "not below the least");
+        for (int i = 0; i < 800; i++) {
+            pace.look(3_000_000L, 1_000_000L, time);
+        }
+        check(helper, pace.percent() == 100, "sharp again");
+        helper.succeed();
+    }
+
+    private static long chip(int percent, double always, double pixels) {
+        return (long) ((always + pixels * percent * percent / 10_000) * 1_000_000);
+    }
+
+    /** A jar inside a jar reads the same from its file, also for several at once and after an interrupted thread. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void jarInsideAJarIsReadFromAFile(GameTestHelper helper) throws Exception {
+        java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("nested");
+        byte[][] content = new byte[40][];
+        var random = new java.util.Random(5);
+        var inner = new java.io.ByteArrayOutputStream();
+        try (var zip = new java.util.zip.ZipOutputStream(inner)) {
+            for (int i = 0; i < content.length; i++) {
+                content[i] = new byte[3000 + i * 500];
+                random.nextBytes(content[i]);
+                zip.putNextEntry(new java.util.zip.ZipEntry("a/" + i + ".bin"));
+                zip.write(content[i]);
+            }
+        }
+        java.nio.file.Path outer = folder.resolve("outer.jar");
+        try (var zip = new java.util.zip.ZipOutputStream(java.nio.file.Files.newOutputStream(outer))) {
+            zip.putNextEntry(new java.util.zip.ZipEntry("in.jar"));
+            zip.write(inner.toByteArray());
+        }
+        try (var first = java.nio.file.FileSystems.newFileSystem(outer); var second = java.nio.file.FileSystems.newFileSystem(first.getPath("in.jar"))) {
+            java.nio.file.Path files = folder.resolve("cache");
+            check(helper, com.modpackoptimizer.fix.NestedJars.move(second, files) >= inner.size(), "moved");
+            check(helper, com.modpackoptimizer.fix.NestedJars.move(second, files.resolveSibling("other")) == 0, "only once");
+            Thread hurried = new Thread(() -> {
+                Thread.currentThread().interrupt();
+                try {
+                    java.nio.file.Files.readAllBytes(second.getPath("a/3.bin"));
+                } catch (java.io.IOException e) {
+                    // its own problem
+                }
+            });
+            hurried.start();
+            hurried.join();
+            boolean same = java.util.stream.IntStream.range(0, 400).parallel().allMatch(i -> {
+                try {
+                    return java.util.Arrays.equals(content[i % 40], java.nio.file.Files.readAllBytes(second.getPath("a/" + i % 40 + ".bin")));
+                } catch (java.io.IOException e) {
+                    return false;
+                }
+            });
+            check(helper, same, "the same content");
+        }
         helper.succeed();
     }
 }
