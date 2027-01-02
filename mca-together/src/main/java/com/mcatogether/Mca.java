@@ -65,4 +65,11 @@ public final class Mca {
     static ServerLevel level(VillagerEntityMCA npc) {
         return (ServerLevel) npc.level();
     }
+
+    /** Into the inventory, or at their feet if it is full. */
+    static void give(ServerPlayer player, net.minecraft.world.item.ItemStack stack) {
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+    }
 }

@@ -49,7 +49,8 @@ public final class TogetherGameTests {
     private static void room(GameTestHelper helper) {
         for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 16, 8, 16)) {
             boolean edge = pos.getX() == 0 || pos.getX() == 16 || pos.getZ() == 0 || pos.getZ() == 16;
-            helper.setBlock(pos, pos.getY() == 1 ? Blocks.DIRT : edge ? Blocks.STONE : Blocks.AIR);
+            helper.setBlock(pos, pos.getY() == 1 ? Blocks.DIRT : edge ? Blocks.STONE
+                    : pos.getY() == 8 ? Blocks.GLASS : Blocks.AIR); // a roof: the rooms lie below underground lakes
         }
         helper.getLevel().setDayTime(6000);
         // Nobody goes away for lunch in the middle of a test.
@@ -177,6 +178,21 @@ public final class TogetherGameTests {
             helper.assertTrue(Scenes.of(npc) != null, "got up again");
             done(helper, player);
         });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 450)
+    public static void dinner(GameTestHelper helper) {
+        plays(helper, Act.DINNER, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 450)
+    public static void feedCake(GameTestHelper helper) {
+        plays(helper, Act.FEED_CAKE, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 450)
+    public static void loveLetter(GameTestHelper helper) {
+        plays(helper, Act.LOVE_LETTER, ItemStack.EMPTY, true);
     }
 
     @GameTest(template = ARENA, timeoutTicks = 300)
@@ -460,6 +476,38 @@ public final class TogetherGameTests {
     @GameTest(template = ARENA, timeoutTicks = 400)
     public static void bedTalk(GameTestHelper helper) {
         endless(helper, Act.BED_TALK, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedBackHug(GameTestHelper helper) {
+        endless(helper, Act.BED_BACK_HUG, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedCuddle(GameTestHelper helper) {
+        endless(helper, Act.BED_CUDDLE, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedRead(GameTestHelper helper) {
+        endless(helper, Act.BED_READ, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void findsAnotherBed(GameTestHelper helper) {
+        room(helper);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        bed(helper, new BlockPos(7, 2, 5));
+        var home = net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME;
+        // Their old bed is gone.
+        npc.getBrain().setMemory(home, net.minecraft.core.GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(new BlockPos(3, 2, 3))));
+        helper.runAfterDelay(5, () -> {
+            BlockPos bed = com.mcatogether.Beds.find(npc);
+            helper.assertTrue(bed != null && helper.getLevel().getBlockState(bed).getBlock() instanceof BedBlock, "no bed: " + bed);
+            helper.assertTrue(npc.getBrain().getMemory(home).orElseThrow().pos().equals(bed), "does not know the bed");
+            helper.assertTrue(com.mcatogether.Beds.find(npc) == null, "changes a good bed");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = ARENA, timeoutTicks = 400)

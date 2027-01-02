@@ -33,9 +33,16 @@ public enum Act {
     BED_HANDS(Who.PARTNER, 0, 0),
     BED_SHOULDER(Who.PARTNER, 0, 0),
     BED_TALK(Who.PARTNER, 0, 0),
+    BED_BACK_HUG(Who.PARTNER, 0, 0),
+    BED_CUDDLE(Who.PARTNER, 0, 0),
+    BED_READ(Who.PARTNER, 0, 0),
     PICNIC(Who.PARTNER, 300, 0),
     CAMPFIRE(Who.PARTNER, 0, 0),
     UMBRELLA(Who.PARTNER, 0, 0),
+    DINNER(Who.PARTNER, 320, 0),
+    FEED_CAKE(Who.PARTNER, 160, 0),
+    LOVE_LETTER(Who.PARTNER, 110, 0),
+    RAIN_DANCE(Who.PARTNER, 300, 0),
     HIGH_FIVE(Who.FRIEND, 50, 0),
     FIST_BUMP(Who.FRIEND, 50, 5),
     JOKE(Who.FRIEND, 110, 5),
@@ -49,7 +56,7 @@ public enum Act {
 
     public enum Who { PARTNER, FRIEND, BEST, VILLAGE, ALONE }
 
-    public static final int TOGETHER = 39;
+    public static final int TOGETHER = 46;
 
     public final Who who;
     /** Length in ticks; 0 goes on until somebody ends it. */
@@ -87,11 +94,12 @@ public enum Act {
     }
 
     public boolean inBed() {
-        return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK;
+        return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK
+                || this == BED_BACK_HUG || this == BED_CUDDLE || this == BED_READ;
     }
 
     /** Sits on the ground. The masseur stands. */
     public boolean sits(boolean npc) {
-        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc;
+        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == DINNER || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc;
     }
 }

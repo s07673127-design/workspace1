@@ -122,7 +122,7 @@ public final class Scenes {
             no(player, "instrument");
             return;
         }
-        if (act == Act.UMBRELLA && !player.level().isRainingAt(player.blockPosition().above())) {
+        if ((act == Act.UMBRELLA || act == Act.RAIN_DANCE) && !player.level().isRainingAt(player.blockPosition().above())) {
             no(player, "rain");
             return;
         }
@@ -165,6 +165,10 @@ public final class Scenes {
             case ROCK_PAPER_SCISSORS -> ahead.scale(1.35);
             case TOAST -> ahead.scale(1.25);
             case MEAL, PICNIC -> ahead.scale(1.5);
+            case DINNER -> ahead.scale(1.9);
+            case FEED_CAKE -> ahead.scale(0.9);
+            case LOVE_LETTER -> ahead.scale(1.05);
+            case RAIN_DANCE -> ahead.scale(0.8);
             case PINKY_PROMISE, FLOWERS -> ahead.scale(1.05);
             case HUG -> ahead.scale(0.42);
             case HAND_KISS, HIGH_FIVE -> ahead.scale(0.95);
@@ -223,7 +227,7 @@ public final class Scenes {
         float yaw = head.getOpposite().toYRot();
         // The right hand of somebody who lies on their back with the head at the head of the bed.
         Vec3 right = Vec3.directionFromRotation(0, yaw + 90);
-        double apart = act == Act.BED_TALK ? 0.34 : act == Act.BED_HANDS ? 0.3 : 0.2;
+        double apart = act == Act.BED_TALK ? 0.34 : act == Act.BED_HANDS || act == Act.BED_BACK_HUG || act == Act.BED_READ ? 0.28 : 0.2;
         if (act == Act.SLEEP_HUG) {
             player.startSleepInBed(bed);
             if (!player.isSleeping()) {

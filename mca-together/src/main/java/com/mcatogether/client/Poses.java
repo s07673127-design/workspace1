@@ -235,6 +235,50 @@ public final class Poses {
                     head(0.08F, -0.35F, 0);
                 }
             }
+            case BED_BACK_HUG -> {
+                if (npc) {
+                    // Looks away and holds the arm that lies around them.
+                    left(-0.9F + breath, 0.45F, 0.05F, -1.5F);
+                    right(-2.2F, 0.3F, 0.05F, -1.6F);
+                } else {
+                    left(-1.3F + breath, 0.1F, 0.1F, -0.6F);
+                    right(-2.3F, 0.2F, 0.1F, -1.5F);
+                }
+                legs(-0.35F, 0, 0.65F);
+                head(0.1F + breath, 0, 0);
+            }
+            case BED_CUDDLE -> {
+                if (npc) {
+                    // The head on the chest of the player, one arm across.
+                    right(-1.45F + breath, 0.1F, 0.1F, -0.35F);
+                    left(-0.4F, 0.3F, 0.05F, -1.6F);
+                    rightLeg(-0.3F, 0, 0.5F);
+                    leftLeg(-0.1F, 0, 0.2F);
+                    head(0.35F + breath, 0, 0.3F);
+                } else {
+                    // One arm around the partner, the other hand below the own head.
+                    right(-0.3F, -0.15F, 0.95F, -1.1F);
+                    left(-2.75F, 0.55F, 0.1F, -1.75F);
+                    rightLeg(0, 0.06F, 0.05F);
+                    leftLeg(-0.45F, 0.06F, 0.8F);
+                    head(0.2F + breath, -0.25F, 0);
+                }
+            }
+            case BED_READ -> {
+                // The partner holds the book for both.
+                float turnPage = Math.max(0, Mth.sin((age - 60) * Mth.TWO_PI / 160) - 0.9F) * 10;
+                if (npc) {
+                    right(-1.3F + breath, 0.35F, 0.03F, -0.6F);
+                    left(-1.25F + breath, 0.35F - 0.3F * turnPage, 0.03F, -0.65F);
+                    head(0.35F, 0.1F, 0.06F);
+                } else {
+                    right(-0.3F + breath, 0.5F, 0, -1.0F);
+                    left(-0.3F + breath, 0.5F, 0, -1.0F);
+                    head(0.35F, -0.4F, -0.12F);
+                }
+                leftLeg(-0.5F, 0.05F, 0.95F);
+                rightLeg(0, 0.05F, 0.05F);
+            }
             case BED_TALK -> {
                 // Face to face, hands below the cheek.
                 float talk = Math.max(0, wave(0.05F, npc ? 1 : -1));
@@ -420,6 +464,46 @@ public final class Poses {
                 left(-0.55F, npc ? 0.1F : 0.35F, 0.02F, -0.55F);
                 head(0.05F + breath, 0, npc ? -0.38F : 0.3F);
                 turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
+            }
+            case DINNER -> {
+                sit(breath);
+                float bite = Math.max(0, Mth.sin(age * 0.196F)) * (1 - at(180, 195));
+                float meet = at(205, 228) * (1 - at(248, 258));
+                float drink = at(258, 268) * (1 - at(290, 302));
+                left(-0.55F, 0.35F, 0, -0.7F);
+                right(-1.0F - 0.55F * bite - 0.45F * meet - 0.8F * drink, 0.35F + 0.2F * bite, 0.02F, -1.15F - 0.55F * bite + 0.9F * meet - 0.6F * drink);
+                head(0.08F - 0.3F * drink, 0, 0);
+            }
+            case FEED_CAKE -> {
+                // First the partner feeds the player, then the other way round.
+                boolean gives = npc == age < 78;
+                float reach = gives ? npc ? at(15, 40) * (1 - at(58, 72)) : at(90, 115) * (1 - at(133, 148)) : 0;
+                right(-0.7F - 0.75F * reach, 0.25F, 0.03F, -0.9F + 0.65F * reach);
+                left(0, 0, 0.06F, -0.2F);
+                float chew = gives ? 0 : npc ? at(122, 126) : at(47, 51) * (1 - at(72, 78));
+                head(-0.06F + wave(1.1F, 0.05F) * chew, 0, 0.08F * reach);
+            }
+            case LOVE_LETTER -> {
+                float show = at(8, 28);
+                if (npc) {
+                    right(-1.3F * show, 0.2F, 0.03F, -0.3F * show);
+                    left(-0.9F * show, 0.6F, 0, -1.4F * show);
+                    head(0.22F, 0, 0.1F * show);
+                } else {
+                    float takes = at(40, 54);
+                    right(-1.15F * takes, 0.25F, 0.05F, -0.8F * takes);
+                    left(-1.15F * takes, 0.25F, 0.05F, -0.8F * takes);
+                    head(0.2F * takes, 0, 0);
+                }
+            }
+            case RAIN_DANCE -> {
+                float step = Mth.sin(age * 0.42F);
+                right(-1.2F + 0.15F * step, -0.15F, 0.25F, -0.35F);
+                left(-1.2F - 0.15F * step, -0.15F, 0.25F, -0.35F);
+                rightLeg(Math.max(0, step) * -0.75F, 0.05F, Math.max(0, step) * 1.1F);
+                leftLeg(Math.max(0, -step) * -0.75F, 0.05F, Math.max(0, -step) * 1.1F);
+                turn(model.body, 0.03F, 0, step * 0.05F);
+                head(-0.12F, 0, step * 0.1F);
             }
             case CAMPFIRE -> {
                 // Both hold their hands to the fire and rub them from time to time.

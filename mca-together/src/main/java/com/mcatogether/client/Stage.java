@@ -192,11 +192,14 @@ public final class Stage {
         if (role.act().lies()) {
             float roll = switch (role.act()) {
                 case STARGAZE, BED_HANDS -> 0;
+                case BED_READ -> 12;
+                case BED_BACK_HUG -> role.npc ? -68 : 68; // both look the same way
+                case BED_CUDDLE -> role.npc ? 72 : 0;
                 case BED_SHOULDER -> role.npc ? 55 : 0;
                 default -> 68;
             };
             pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
-            pose.translate(0, (0.13 + 0.13 * roll / 68) * scale * blend, -0.9 * scale * blend);
+            pose.translate(0, (0.13 + 0.13 * Math.abs(roll) / 68) * scale * blend, -0.9 * scale * blend);
             pose.mulPose(Axis.XP.rotationDegrees(90 * blend));
             // The two turn to each other.
             pose.mulPose(Axis.YP.rotationDegrees((role.npc ? roll : -roll) * blend));

@@ -50,6 +50,9 @@ public final class Events {
                 Mca.hold(npc, false);
             }
             Everyday.tick(npc);
+            if (Config.BEDS.get()) {
+                Beds.tick(npc);
+            }
         }
     }
 

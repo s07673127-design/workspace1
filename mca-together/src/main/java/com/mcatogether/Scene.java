@@ -73,7 +73,8 @@ public final class Scene {
         this.playerYaw = playerYaw;
         this.npcYaw = npcYaw;
         this.detail = detail;
-        from = npc.position();
+        // Not straight across: the fire is in the way.
+        from = act == Act.CAMPFIRE ? npcAt.add(npcAt.subtract(playerAt)) : npc.position();
     }
 
     /** When a villager pushes: three times, as the player does in Realistic Life. */
@@ -117,6 +118,17 @@ public final class Scene {
                     }
                 }
             }
+            case DINNER -> {
+                hold(new ItemStack(Items.COOKED_BEEF));
+                BlockPos middle = BlockPos.containing(playerAt.add(npcAt).scale(0.5).add(0, 0.1, 0));
+                if (Litter.of(Mca.level(npc)).put(Mca.level(npc), middle, Blocks.RED_CANDLE.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.CandleBlock.CANDLES, 3).setValue(net.minecraft.world.level.block.CandleBlock.LIT, true), length() + 40)) {
+                    blanket.add(middle);
+                }
+            }
+            case BED_READ -> hold(new ItemStack(Items.BOOK));
+            case FEED_CAKE -> hold(new ItemStack(Items.CAKE));
+            case LOVE_LETTER -> hold(new ItemStack(Items.PAPER));
             case FLOWERS -> hold(new ItemStack(Items.POPPY));
             case TAG -> Mca.say(npc, player, "tag.start");
             default -> {
@@ -169,6 +181,9 @@ public final class Scene {
         if (player != null && (player.isShiftKeyDown() && age > 15 || player.position().distanceToSqr(playerAt) > (act == Act.SLEEP_HUG ? 2.5 : 0.5) && age > 5)) {
             return false;
         }
+        if (act == Act.RAIN_DANCE && !npc.level().isRaining()) {
+            return false;
+        }
         if (act == Act.SLEEP_HUG && age > 5 && !player.isSleeping()) {
             return false;
         }
@@ -187,12 +202,20 @@ public final class Scene {
         ServerLevel level = Mca.level(npc);
         RandomSource random = npc.getRandom();
         switch (act) {
+            case BED_READ -> {
+                if (age % 160 == 80) {
+                    level.playSound(null, npc.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 0.7F, 1);
+                }
+                if (age % 400 == 100) {
+                    Mca.say(npc, player, "read." + (1 + random.nextInt(3)));
+                }
+            }
             case BED_TALK -> {
                 if (age % 300 == 60) {
                     Mca.say(npc, player, "pillow." + (1 + random.nextInt(4)));
                 }
             }
-            case LIFT, SLOW_DANCE, LIE_HUG, SLEEP_HUG, BED_HANDS, BED_SHOULDER -> {
+            case LIFT, SLOW_DANCE, LIE_HUG, SLEEP_HUG, BED_HANDS, BED_SHOULDER, BED_BACK_HUG, BED_CUDDLE -> {
                 if (age % 50 == 20) {
                     hearts(level, 1);
                 }
@@ -218,6 +241,41 @@ public final class Scene {
                     if (player != null) {
                         bite(level, player, food);
                     }
+                }
+            }
+            case DINNER -> {
+                if (age == 200) {
+                    hold(new ItemStack(Items.HONEY_BOTTLE));
+                    Mca.say(npc, player, "dinner");
+                } else if (age == 240) {
+                    level.playSound(null, npc.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1, 1.6F);
+                } else if (age == 300) {
+                    hearts(level, 4);
+                } else if (age > 20 && age < 185 && age % 8 == 0) {
+                    bite(level, npc, npc.getMainHandItem());
+                }
+            }
+            case FEED_CAKE -> {
+                if (age == 50 || age == 125) {
+                    level.playSound(null, npc.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.6F, 1);
+                    hearts(level, 2);
+                } else if (age == 70) {
+                    Mca.say(npc, player, "cake");
+                }
+            }
+            case LOVE_LETTER -> {
+                if (age == 50) {
+                    hearts(level, 3);
+                    Mca.say(npc, player, "letter");
+                }
+            }
+            case RAIN_DANCE -> {
+                if (age % 10 == 0) {
+                    level.sendParticles(ParticleTypes.SPLASH, npc.getX(), npc.getY() + 0.1, npc.getZ(), 12, 0.5, 0.05, 0.5, 0);
+                    level.playSound(null, npc.blockPosition(), SoundEvents.PLAYER_SPLASH, SoundSource.PLAYERS, 0.12F, 1.7F);
+                }
+                if (age % 80 == 60) {
+                    hearts(level, 2);
                 }
             }
             case TOAST -> {
@@ -556,6 +614,20 @@ public final class Scene {
         return job == VillagerProfession.FARMER || job == VillagerProfession.NONE;
     }
 
+    /** A written book that the player keeps. */
+    private ItemStack letter() {
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        CompoundTag tag = book.getOrCreateTag();
+        tag.putString("title", "Love letter");
+        tag.putString("author", npc.getName().getString());
+        net.minecraft.nbt.ListTag pages = new net.minecraft.nbt.ListTag();
+        pages.add(net.minecraft.nbt.StringTag.valueOf(net.minecraft.network.chat.Component.Serializer.toJson(
+                net.minecraft.network.chat.Component.translatable("book.mcatogether.letter." + (1 + npc.getRandom().nextInt(3)), player.getName(), npc.getName()))));
+        tag.put("pages", pages);
+        book.setHoverName(net.minecraft.network.chat.Component.translatable("book.mcatogether.letter", npc.getName()));
+        return book;
+    }
+
     void end(boolean finished) {
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));
@@ -587,6 +659,13 @@ public final class Scene {
         }
         if (act == Act.FLOWERS && finished && Scenes.daily(npc, player)) {
             player.getInventory().add(new ItemStack(Items.POPPY));
+        }
+        if (act == Act.LOVE_LETTER && finished && Scenes.daily(npc, player)) {
+            Mca.give(player, letter());
+        }
+        if ((act == Act.DINNER || act == Act.FEED_CAKE) && finished && Scenes.daily(npc, player)) {
+            player.getFoodData().eat(act == Act.DINNER ? 8 : 2, 0.6F);
+            npc.heal(4);
         }
         if (act == Act.PICNIC && finished && Scenes.daily(npc, player)) {
             player.getFoodData().eat(6, 0.6F);
