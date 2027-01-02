@@ -3,6 +3,12 @@
   "minVersion": "0.8",
   "package": "com.realisticlife.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": ["HumanoidModelMixin", "McaPlayerModelMixin", "PlayerModelMixin"],
+  "client": [
+    "HumanoidModelMixin",
+    "McaOutfitMixin",
+    "McaPaintedTextureMixin",
+    "McaPlayerModelMixin",
+    "PlayerModelMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }

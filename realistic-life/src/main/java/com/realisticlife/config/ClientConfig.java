@@ -14,6 +14,7 @@ public final class ClientConfig {
     public static final ForgeConfigSpec.BooleanValue TOILET_CAMERA;
     public static final ForgeConfigSpec.BooleanValue FIRST_PERSON;
     public static final ForgeConfigSpec.BooleanValue SHOW_MCA_OUTFIT;
+    public static final ForgeConfigSpec.BooleanValue OUTFIT_WITH_CLOTHES;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -34,6 +35,9 @@ public final class ClientConfig {
         builder.push("clothing");
         SHOW_MCA_OUTFIT = builder.comment("Also draw the outfit painted by Minecraft Comes Alive below the clothing.")
                 .define("showMcaOutfit", false);
+        OUTFIT_WITH_CLOTHES = builder.comment("The medieval shirt and trousers look like the outfit chosen in Minecraft Comes Alive.",
+                        "Off: they have their own look, which a resource pack can repaint.")
+                .define("medievalClothesShowMcaOutfit", true);
         builder.pop();
         SPEC = builder.build();
     }

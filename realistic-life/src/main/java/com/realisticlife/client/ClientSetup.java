@@ -13,8 +13,10 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -66,13 +68,24 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void onRegisterReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> DirtyOutfits.clear());
+    }
+
+    @SubscribeEvent
     public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
         for (String skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
                 renderer.layers.replaceAll(layer -> layer instanceof forge.net.conczin.mca.client.render.layer.ClothingLayer
                         ? new McaOutfitLayer(renderer, layer) : layer);
-                renderer.addLayer(new ClothingLayer(renderer, skin.equals("slim")));
+                McaOutfitLayer outfits = null;
+                for (var layer : renderer.layers) {
+                    if (layer instanceof McaOutfitLayer found) {
+                        outfits = found;
+                    }
+                }
+                renderer.addLayer(new ClothingLayer(renderer, skin.equals("slim"), outfits));
             }
         }
     }

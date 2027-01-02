@@ -6,6 +6,7 @@ import com.realisticlife.RealisticLife;
 import com.realisticlife.clothing.ClothingItem;
 import com.realisticlife.clothing.ClothingType;
 import com.realisticlife.clothing.Contamination;
+import com.realisticlife.config.ClientConfig;
 import com.realisticlife.life.PlayerLife;
 import forge.net.conczin.mca.MCAClient;
 import forge.net.conczin.mca.client.model.PlayerEntityExtendedModel;
@@ -23,6 +24,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -31,7 +33,8 @@ import java.util.Map;
 /**
  * Draws the plain undergarment that every character starts with, then underpants, bra, trousers and shirt, each a
  * little wider than the one below and all of them inside normal armour. For characters of Minecraft Comes Alive the
- * shape comes from MCA's own model, so clothing follows the chosen body size.
+ * shape comes from MCA's own model, so clothing follows the chosen body size, and the medieval shirt and trousers look
+ * like the outfit chosen in MCA.
  */
 public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final ResourceLocation UNDERGARMENT = RealisticLife.id("textures/clothing/undergarment.png");
@@ -45,6 +48,9 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     private static final Map<String, ResourceLocation[]> TEXTURES = new HashMap<>();
 
     private final Shape undergarment;
+    /** Null if MCA's outfit layer was not found. */
+    @Nullable
+    private final McaOutfitLayer outfits;
     /** Whether the player being drawn has the villager body. */
     private boolean villager;
     private final Map<ClothingType, Shape> shapes = new EnumMap<>(ClothingType.class);
@@ -67,8 +73,10 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         }
     }
 
-    public ClothingLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, boolean slim) {
+    public ClothingLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, boolean slim,
+                         @Nullable McaOutfitLayer outfits) {
         super(parent);
+        this.outfits = outfits;
         undergarment = Shape.create(0.27F, slim);
         shapes.put(ClothingType.UNDERWEAR, Shape.create(0.30F, slim));
         shapes.put(ClothingType.BRA, Shape.create(0.30F, slim));
@@ -93,8 +101,13 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         if (life.isFemale()) {
             draw(player, life, ClothingType.BRA, pose, buffers, light, overlay);
         }
-        draw(player, life, ClothingType.SHIRT, pose, buffers, light, overlay);
-        draw(player, life, ClothingType.TROUSERS, pose, buffers, light, overlay);
+        ResourceLocation outfit = outfits == null || !ClientConfig.OUTFIT_WITH_CLOTHES.get() ? null : outfits.texture(player);
+        if (outfit == null) {
+            draw(player, life, ClothingType.SHIRT, pose, buffers, light, overlay);
+            draw(player, life, ClothingType.TROUSERS, pose, buffers, light, overlay);
+        } else {
+            drawOutfit(player, life, outfit, pose, buffers, light, overlay);
+        }
     }
 
     private static ResourceLocation texture(String name, int stage) {
@@ -145,8 +158,36 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
         }
     }
 
+    /** The shirt brings the upper part of MCA's outfit and its hat, the trousers bring the legs. */
+    private void drawOutfit(AbstractClientPlayer player, PlayerLife life, ResourceLocation outfit, PoseStack pose,
+                            MultiBufferSource buffers, int light, int overlay) {
+        ItemStack shirt = life.visibleClothing(ClothingType.SHIRT);
+        ItemStack trousers = life.visibleClothing(ClothingType.TROUSERS);
+        if (shirt.getItem() instanceof ClothingItem) {
+            ResourceLocation texture = DirtyOutfits.get(outfit, Contamination.stage(shirt));
+            draw(shapes.get(ClothingType.SHIRT), texture, pose, buffers, light, overlay, isFree(player, EquipmentSlot.CHEST),
+                    false, Part.UPPER);
+            if (isFree(player, EquipmentSlot.HEAD)) {
+                outfits.renderHead(pose, buffers, light, texture);
+            }
+        }
+        if (trousers.getItem() instanceof ClothingItem) {
+            draw(shapes.get(ClothingType.TROUSERS), DirtyOutfits.get(outfit, Contamination.stage(trousers)), pose, buffers,
+                    light, overlay, false, isFree(player, EquipmentSlot.LEGS) && isFree(player, EquipmentSlot.FEET), Part.LEGS);
+        }
+    }
+
+    private enum Part {
+        ALL, UPPER, LEGS
+    }
+
     private void draw(Shape shape, ResourceLocation texture, PoseStack pose, MultiBufferSource buffers, int light,
                       int overlay, boolean raisedTop, boolean raisedLegs) {
+        draw(shape, texture, pose, buffers, light, overlay, raisedTop, raisedLegs, Part.ALL);
+    }
+
+    private void draw(Shape shape, ResourceLocation texture, PoseStack pose, MultiBufferSource buffers, int light,
+                      int overlay, boolean raisedTop, boolean raisedLegs, Part part) {
         PlayerModel<AbstractClientPlayer> parent = getParentModel();
         PlayerModel<AbstractClientPlayer> model;
         if (parent instanceof PlayerEntityExtendedModel<AbstractClientPlayer> extended) {
@@ -162,6 +203,11 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
             shape.vanilla().leftLeg.visible = parent.leftLeg.visible;
             shape.vanilla().rightLeg.visible = parent.rightLeg.visible;
             model = shape.vanilla();
+        }
+        if (part == Part.LEGS) {
+            model.body.visible = model.leftArm.visible = model.rightArm.visible = false;
+        } else if (part == Part.UPPER) {
+            model.leftLeg.visible = model.rightLeg.visible = false;
         }
         // The outer parts of the model are the vest, the cuffs and the boots.
         model.head.visible = model.hat.visible = false;
