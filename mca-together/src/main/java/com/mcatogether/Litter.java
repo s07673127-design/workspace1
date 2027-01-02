@@ -37,6 +37,21 @@ public final class Litter extends SavedData {
         return true;
     }
 
+    /** Before its time; only if it is still there. */
+    void take(ServerLevel level, BlockPos pos) {
+        Entry entry = entries.remove(pos);
+        if (entry != null) {
+            setDirty();
+            if (level.getBlockState(pos).is(entry.block)) {
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    public boolean has(BlockPos pos) {
+        return entries.containsKey(pos);
+    }
+
     public int size() {
         return entries.size();
     }

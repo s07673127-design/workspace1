@@ -61,6 +61,9 @@ public final class ClientEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onEnd(RenderLivingEvent.Post<?, ?> event) {
         LivingEntity who = event.getEntity();
+        if (who instanceof VillagerEntityMCA npc) {
+            Umbrella.draw(npc, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick());
+        }
         boolean window = Minecraft.getInstance().screen instanceof TogetherScreen;
         if (who instanceof VillagerEntityMCA npc && !window) {
             NeedSigns.draw(npc, event.getPoseStack(), event.getMultiBufferSource());

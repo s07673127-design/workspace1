@@ -142,6 +142,43 @@ public final class TogetherGameTests {
         });
     }
 
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void picnicTakesTheBlanketAway(GameTestHelper helper) {
+        plays(helper, Act.PICNIC, ItemStack.EMPTY, true);
+        helper.runAfterDelay(30, () -> helper.assertTrue(carpets(helper) > 3, "no blanket"));
+        helper.runAfterDelay(Act.PICNIC.ticks + 8, () -> helper.assertTrue(carpets(helper) == 0, "the blanket stays"));
+    }
+
+    private static int carpets(GameTestHelper helper) {
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(1, 2, 1, 15, 3, 15)) {
+            count += helper.getBlockState(pos).is(Blocks.RED_CARPET) ? 1 : 0;
+        }
+        return count;
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void campfireAndUmbrellaNeedFireAndRain(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        Scenes.ask(player, npc.getId(), Act.UMBRELLA, 0);
+        helper.assertTrue(Scenes.of(npc) == null, "an umbrella without rain");
+        Scenes.ask(player, npc.getId(), Act.CAMPFIRE, 0);
+        helper.assertTrue(Scenes.of(npc) == null, "a campfire without a fire");
+        helper.setBlock(new BlockPos(5, 2, 7), Blocks.CAMPFIRE);
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, npc.getId(), Act.CAMPFIRE, 0);
+            helper.assertTrue(Scenes.of(npc) != null, "did not sit down at the fire");
+        });
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, "got up again");
+            done(helper, player);
+        });
+    }
+
     @GameTest(template = ARENA, timeoutTicks = 300)
     public static void fixHair(GameTestHelper helper) {
         plays(helper, Act.FIX_HAIR, ItemStack.EMPTY, true);

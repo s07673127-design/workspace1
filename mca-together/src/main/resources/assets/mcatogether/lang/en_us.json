@@ -151,5 +151,13 @@
   "chat.mcatogether.pillow.1": "What was the best part of your day?",
   "chat.mcatogether.pillow.2": "Tomorrow we should bake a cake.",
   "chat.mcatogether.pillow.3": "Do you hear the rain? No? Then I dreamed it.",
-  "chat.mcatogether.pillow.4": "One day we will build a house by the sea."
+  "chat.mcatogether.pillow.4": "One day we will build a house by the sea.",
+  "gui.mcatogether.picnic": "Picnic",
+  "gui.mcatogether.picnic.tip": "You sit on a blanket and share what your partner has brought.",
+  "gui.mcatogether.campfire": "Sit at the campfire",
+  "gui.mcatogether.campfire.tip": "You sit close together and warm your hands. Needs a burning campfire near you. Sneak to get up.",
+  "gui.mcatogether.umbrella": "Walk under one umbrella",
+  "gui.mcatogether.umbrella.tip": "Only in the rain: you walk together under one umbrella. Sneak to stop.",
+  "chat.mcatogether.no.rain": "It is not raining here.",
+  "chat.mcatogether.no.campfire": "No burning campfire near you."
 }

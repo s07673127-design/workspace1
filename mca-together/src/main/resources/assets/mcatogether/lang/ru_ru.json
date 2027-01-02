@@ -151,5 +151,13 @@
   "chat.mcatogether.pillow.1": "Что сегодня было самым хорошим?",
   "chat.mcatogether.pillow.2": "Завтра надо испечь пирог.",
   "chat.mcatogether.pillow.3": "Слышишь дождь? Нет? Значит, приснилось.",
-  "chat.mcatogether.pillow.4": "Однажды мы построим дом у моря."
+  "chat.mcatogether.pillow.4": "Однажды мы построим дом у моря.",
+  "gui.mcatogether.picnic": "Пикник",
+  "gui.mcatogether.picnic.tip": "Вы сидите на пледе и едите то, что принёс партнёр.",
+  "gui.mcatogether.campfire": "Посидеть у костра",
+  "gui.mcatogether.campfire.tip": "Вы сидите рядом и греете руки. Нужен горящий костёр рядом. Присядьте, чтобы встать.",
+  "gui.mcatogether.umbrella": "Гулять под зонтом",
+  "gui.mcatogether.umbrella.tip": "Только в дождь: вы гуляете вместе под одним зонтом. Присядьте, чтобы закончить.",
+  "chat.mcatogether.no.rain": "Здесь нет дождя.",
+  "chat.mcatogether.no.campfire": "Рядом нет горящего костра."
 }

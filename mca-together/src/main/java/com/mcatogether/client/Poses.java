@@ -342,8 +342,8 @@ public final class Poses {
                 right(-0.7F - 0.75F * meet - 1.1F * drink, 0.05F + 0.55F * drink, 0.05F, -0.75F + 0.6F * meet - 1.05F * drink);
                 head(-0.32F * drink, 0, 0);
             }
-            case MEAL, EAT -> {
-                if (role.act() == Act.MEAL) {
+            case MEAL, EAT, PICNIC -> {
+                if (role.act() != Act.EAT) {
                     sit(breath);
                     left(-0.55F, 0.35F, 0, -0.7F);
                 }
@@ -420,6 +420,22 @@ public final class Poses {
                 left(-0.55F, npc ? 0.1F : 0.35F, 0.02F, -0.55F);
                 head(0.05F + breath, 0, npc ? -0.38F : 0.3F);
                 turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
+            }
+            case CAMPFIRE -> {
+                // Both hold their hands to the fire and rub them from time to time.
+                sit(breath);
+                float rub = Math.max(0, wave(0.04F, 1)) * wave(0.9F, 0.1F);
+                right(-1.15F + rub, 0.15F, 0.02F, -0.35F);
+                left(-1.15F - rub, 0.15F, 0.02F, -0.35F);
+                head(0.1F + breath, 0, npc ? -0.15F : 0.15F);
+            }
+            case UMBRELLA -> {
+                // The partner holds the umbrella in the hand between the two.
+                if (npc) {
+                    left(-0.95F + breath, -0.1F, 0.1F, -1.35F);
+                } else {
+                    right(-0.6F + breath, 0.1F, 0.12F, -1.1F);
+                }
             }
             case HEART_HANDS -> {
                 // Each of the two makes one half of the heart with the arm between them.

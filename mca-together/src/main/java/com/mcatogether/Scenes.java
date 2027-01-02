@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
@@ -46,7 +47,7 @@ public final class Scenes {
             return DistExecutor.unsafeRunForDist(() -> () -> com.mcatogether.client.Stage.stays(entity), () -> () -> false);
         }
         Scene scene = of(entity);
-        return scene != null && (!scene.act.moves() || scene.act == Act.HOLD_HANDS);
+        return scene != null && (!scene.act.moves() || scene.act.walks());
     }
 
     static void clear() {
@@ -79,6 +80,11 @@ public final class Scenes {
             return Mca.isPartner(npc, player) ? null : "partner";
         }
         return Mca.hearts(npc, player) >= act.hearts || Mca.isPartner(npc, player) || Mca.isFamily(npc, player) ? null : "hearts";
+    }
+
+    @Nullable
+    static BlockPos fire(ServerPlayer player) {
+        return BlockPos.findClosestMatch(player.blockPosition(), 3, 1, pos -> CampfireBlock.isLitCampfire(player.level().getBlockState(pos))).orElse(null);
     }
 
     /** Somebody who is met within 64 blocks of the bed of the player. */
@@ -116,6 +122,14 @@ public final class Scenes {
             no(player, "instrument");
             return;
         }
+        if (act == Act.UMBRELLA && !player.level().isRainingAt(player.blockPosition().above())) {
+            no(player, "rain");
+            return;
+        }
+        if (act == Act.CAMPFIRE && fire(player) == null) {
+            no(player, "campfire");
+            return;
+        }
         if (act == Act.MEAL && !player.getMainHandItem().isEdible()) {
             no(player, "food");
             return;
@@ -136,6 +150,10 @@ public final class Scenes {
     @Nullable
     private static Scene place(ServerPlayer player, VillagerEntityMCA npc, Act act, int choice) {
         float yaw = player.getYRot();
+        if (act == Act.CAMPFIRE) {
+            Vec3 way = Vec3.atBottomCenterOf(fire(player)).subtract(player.position());
+            yaw = (float) Math.toDegrees(Mth.atan2(-way.x, way.z));
+        }
         Vec3 ahead = Vec3.directionFromRotation(0, yaw);
         Vec3 right = Vec3.directionFromRotation(0, yaw + 90);
         Vec3 offset = switch (act) {
@@ -146,7 +164,7 @@ public final class Scenes {
             case BACK_TO_BACK -> ahead.scale(-0.36);
             case ROCK_PAPER_SCISSORS -> ahead.scale(1.35);
             case TOAST -> ahead.scale(1.25);
-            case MEAL -> ahead.scale(1.5);
+            case MEAL, PICNIC -> ahead.scale(1.5);
             case PINKY_PROMISE, FLOWERS -> ahead.scale(1.05);
             case HUG -> ahead.scale(0.42);
             case HAND_KISS, HIGH_FIVE -> ahead.scale(0.95);
@@ -157,11 +175,12 @@ public final class Scenes {
             case TWIRL -> ahead.scale(0.75);
             case FIX_HAIR -> ahead.scale(0.72);
             case SWEET_WORDS -> ahead.scale(0.7);
+            case CAMPFIRE -> right.scale(0.6);
             case SHOULDER_REST, ARM_IN_ARM -> right.scale(0.55);
             case HEART_HANDS -> right.scale(0.62);
             default -> null;
         };
-        float npcYaw = act == Act.MASSAGE || act == Act.STARGAZE || act == Act.SHOULDER_REST || act == Act.ARM_IN_ARM || act == Act.HEART_HANDS ? yaw : yaw + 180;
+        float npcYaw = act == Act.MASSAGE || act == Act.STARGAZE || act == Act.CAMPFIRE || act == Act.SHOULDER_REST || act == Act.ARM_IN_ARM || act == Act.HEART_HANDS ? yaw : yaw + 180;
         if (offset == null) {
             return new Scene(act, player, npc, player.position(), npc.position(), yaw, npc.getYRot(), 0);
         }

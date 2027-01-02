@@ -23,6 +23,7 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.phys.Vec3;
@@ -61,6 +62,7 @@ public final class Scene {
     private final Vec3 from;
     private int pause;
     private int apart;
+    private final List<BlockPos> blanket = new ArrayList<>();
 
     Scene(Act act, @Nullable ServerPlayer player, VillagerEntityMCA npc, Vec3 playerAt, Vec3 npcAt, float playerYaw, float npcYaw, int detail) {
         this.act = act;
@@ -106,6 +108,15 @@ public final class Scene {
                 }
             }
             case MUSIC -> Music.begin(this);
+            case PICNIC -> {
+                hold(new ItemStack(npc.getRandom().nextBoolean() ? Items.BREAD : Items.PUMPKIN_PIE));
+                BlockPos middle = BlockPos.containing(playerAt.add(npcAt).scale(0.5).add(0, 0.1, 0));
+                for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-1, 0, -1), middle.offset(1, 0, 1))) {
+                    if (Litter.of(Mca.level(npc)).put(Mca.level(npc), pos.immutable(), Blocks.RED_CARPET.defaultBlockState(), length() + 40)) {
+                        blanket.add(pos.immutable());
+                    }
+                }
+            }
             case FLOWERS -> hold(new ItemStack(Items.POPPY));
             case TAG -> Mca.say(npc, player, "tag.start");
             default -> {
@@ -194,7 +205,13 @@ public final class Scene {
                             low[beat / 3 % 4] * (beat % 3 == 0 ? 1 : beat % 3 == 1 ? 1.5F : 1.89F));
                 }
             }
-            case MEAL, EAT -> {
+            case CAMPFIRE -> {
+                if (age % 60 == 40) {
+                    hearts(level, 1);
+                }
+                return;
+            }
+            case MEAL, EAT, PICNIC -> {
                 if (age > 20 && age % 8 == 0 && age < length() - 15) {
                     ItemStack food = npc.getMainHandItem();
                     bite(level, npc, food);
@@ -379,7 +396,10 @@ public final class Scene {
     private boolean move() {
         double distance = npc.distanceTo(player);
         switch (act) {
-            case HOLD_HANDS -> {
+            case HOLD_HANDS, UMBRELLA -> {
+                if (act == Act.UMBRELLA && age % 20 == 0 && !npc.level().isRaining()) {
+                    return false;
+                }
                 if (distance > 8 || player.isShiftKeyDown() && age > 15 || player.isPassenger() || player.getAbilities().flying) {
                     return false;
                 }
@@ -538,6 +558,7 @@ public final class Scene {
 
     void end(boolean finished) {
         giveBack(npc);
+        blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));
         npc.setMaxUpStep(0.6F);
         if (npc.isAlive()) {
             npc.getNavigation().stop();
@@ -566,6 +587,10 @@ public final class Scene {
         }
         if (act == Act.FLOWERS && finished && Scenes.daily(npc, player)) {
             player.getInventory().add(new ItemStack(Items.POPPY));
+        }
+        if (act == Act.PICNIC && finished && Scenes.daily(npc, player)) {
+            player.getFoodData().eat(6, 0.6F);
+            npc.heal(4);
         }
         if (act == Act.MEAL && finished) {
             player.getFoodData().eat(3, 0.6F);

@@ -33,6 +33,9 @@ public enum Act {
     BED_HANDS(Who.PARTNER, 0, 0),
     BED_SHOULDER(Who.PARTNER, 0, 0),
     BED_TALK(Who.PARTNER, 0, 0),
+    PICNIC(Who.PARTNER, 300, 0),
+    CAMPFIRE(Who.PARTNER, 0, 0),
+    UMBRELLA(Who.PARTNER, 0, 0),
     HIGH_FIVE(Who.FRIEND, 50, 0),
     FIST_BUMP(Who.FRIEND, 50, 5),
     JOKE(Who.FRIEND, 110, 5),
@@ -46,7 +49,7 @@ public enum Act {
 
     public enum Who { PARTNER, FRIEND, BEST, VILLAGE, ALONE }
 
-    public static final int TOGETHER = 36;
+    public static final int TOGETHER = 39;
 
     public final Who who;
     /** Length in ticks; 0 goes on until somebody ends it. */
@@ -66,7 +69,7 @@ public enum Act {
 
     /** Both stay free to walk. */
     public boolean moves() {
-        return this == HOLD_HANDS || this == TAG || this == SNOWBALLS || this == HELP || this == MUSIC;
+        return walks() || this == TAG || this == SNOWBALLS || this == HELP || this == MUSIC;
     }
 
     /** What an NPC does alone, but can be sent to. */
@@ -78,12 +81,17 @@ public enum Act {
         return inBed() || this == STARGAZE;
     }
 
+    /** Side by side, wherever the player goes. */
+    public boolean walks() {
+        return this == HOLD_HANDS || this == UMBRELLA;
+    }
+
     public boolean inBed() {
         return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK;
     }
 
     /** Sits on the ground. The masseur stands. */
     public boolean sits(boolean npc) {
-        return this == BACK_TO_BACK || this == MEAL || this == SHOULDER_REST || this == MASSAGE && npc;
+        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc;
     }
 }

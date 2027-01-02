@@ -116,7 +116,7 @@ public final class Stage {
 
     public static boolean stays(Entity entity) {
         Role role = of(entity);
-        return role != null && (!role.act().moves() || role.act() == Act.HOLD_HANDS);
+        return role != null && (!role.act().moves() || role.act().walks());
     }
 
     public static boolean isMine() {
