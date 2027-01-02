@@ -1,0 +1,11 @@
+SOUNDS OF THE IRON GOLEM WITH THE LOOK OF A WOMAN
+
+The recordings were cut, cleaned from noise, mixed and levelled by tools/generate_girl_sounds.py. Files: assets/bandits/sounds/girl
+
+attack, thanks: voices of 0 A.D. by Wildfire Games and its voice actors, https://play0ad.com
+  Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/ - the cut files are under the same licence
+
+swing, hurt, death, damage and the mace in attack: Battle for Wesnoth, https://www.wesnoth.org
+  GNU General Public License 2 or later, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+step and the clank of the armour: calculated for this mod

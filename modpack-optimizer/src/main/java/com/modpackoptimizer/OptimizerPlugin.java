@@ -58,6 +58,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
             Map.entry("McaNewcomersMixin", new Fix("mca", Settings.MCA_NEWCOMERS)),
             Map.entry("SubtleGeyserMixin", new Fix("subtle_effects", Settings.SUBTLE_BLOCKS)),
             Map.entry("SoftImprintsMixin", new Fix("softimprints", Settings.SOFT_IMPRINTS)),
+            Map.entry("SoftImprintsConfigMixin", new Fix("softimprints", Settings.SOFT_IMPRINTS_WORDS)),
             Map.entry("JeiGrindstoneMixin", new Fix("jei", Settings.JEI_GRINDSTONE)),
             Map.entry("JeiGrindstoneMenuMixin", new Fix("jei", Settings.JEI_GRINDSTONE)),
             Map.entry("SubtleBiomeMixin", SUBTLE),

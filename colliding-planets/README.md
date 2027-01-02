@@ -43,6 +43,7 @@ The great events happen at night and last three to five minutes. Look south for 
   `cameraShake` (0 turns it off, 1 is normal, 3 is the most). The shaking only moves the picture, not the aim.
 
 `quality = "MEDIUM"` paints soft light in a smaller picture and is much faster than `HIGH`; use `LOW` for weak graphics cards.
+Since 1.3.0 only the part of the sky with a planet and its halo is worked out; while the planets are small, they cost next to nothing.
 
 ## Other mods
 

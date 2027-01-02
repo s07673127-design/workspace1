@@ -17,6 +17,7 @@ import java.util.function.Consumer;
 public final class WeatherShaders {
     static ShaderInstance volumetric;
     static ShaderInstance composite;
+    static ShaderInstance denoise;
     static ShaderInstance surface;
     static ShaderInstance particle;
 
@@ -26,6 +27,7 @@ public final class WeatherShaders {
     @SubscribeEvent
     public static void register(RegisterShadersEvent event) {
         load(event, "volumetric", DefaultVertexFormat.POSITION, shader -> volumetric = shader);
+        load(event, "denoise", DefaultVertexFormat.POSITION, shader -> denoise = shader);
         load(event, "composite", DefaultVertexFormat.POSITION, shader -> composite = shader);
         load(event, "surface", DefaultVertexFormat.POSITION, shader -> surface = shader);
         load(event, "weather_particle", DefaultVertexFormat.POSITION_TEX_COLOR, shader -> particle = shader);

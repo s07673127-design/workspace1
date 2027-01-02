@@ -235,9 +235,14 @@ public final class SkyGameTests {
         float health = cow.getHealth();
         List<BlockState> blocks = new ArrayList<>();
         BlockPos.betweenClosed(o.offset(-12, -4, -12), o.offset(16, 12, 16)).forEach(p -> blocks.add(level.getBlockState(p)));
-        int difficulty = level.getSkyDarken();
-        int brightness = level.getMaxLocalRawBrightness(o.offset(1, 3, 1));
-        helper.runAtTickTime(5, () -> {
+        int[] light = new int[2];
+        helper.runAtTickTime(40, () -> {
+            // Noon, far from sunrise and sunset: the test world goes on with the time of the last run. And not at once, because the light of
+            // the blocks is worked out on another thread.
+            helper.getLevel().setDayTime(6000);
+            level.updateSkyBrightness();
+            light[0] = level.getSkyDarken();
+            light[1] = level.getMaxLocalRawBrightness(o.offset(1, 3, 1));
             // One minute instead of four.
             CommonConfig.FINALE_SECONDS.set(60);
             command(helper, "planets finale");
@@ -258,7 +263,8 @@ public final class SkyGameTests {
             BlockPos.betweenClosed(o.offset(-12, -4, -12), o.offset(16, 12, 16)).forEach(p ->
                     check(blocks.get(i[0]++) == level.getBlockState(p), "Block changed at " + p.toShortString()));
             check(cow.isAlive() && cow.getHealth() == health, "The cow was hurt");
-            check(level.getSkyDarken() == difficulty && level.getMaxLocalRawBrightness(o.offset(1, 3, 1)) == brightness, "Real light changed");
+            check(level.getSkyDarken() == light[0] && level.getMaxLocalRawBrightness(o.offset(1, 3, 1)) == light[1], "Real light changed: " + level.getSkyDarken() + " instead of " + light[0] + ", " + level.getMaxLocalRawBrightness(o.offset(1, 3, 1)) + " instead of " + light[1]
+                            + ", rain " + level.getRainLevel(1.0F) + ", time " + level.getDayTime());
             command(helper, "planets event stop all");
             command(helper, "planets day 1");
             check(Countdown.day(SkyData.get(level.getServer()).elapsed()) == 1 && !SkyData.get(level.getServer()).isOver(), "The countdown did not restart");

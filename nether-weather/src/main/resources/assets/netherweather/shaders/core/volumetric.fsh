@@ -75,9 +75,11 @@ void main() {
     float transmittance = 1.0;
     vec3 light = vec3(0.0);
     float previous = 0.0;
-    for (float i = 0.0; i < Steps; i += 1.0) {
+    // A wall close by leaves little air in front of it, which needs fewer slices for the same distance between them.
+    float steps = clamp(ceil(Steps * sqrt(limit / MaxDistance)), min(5.0, Steps), Steps);
+    for (float i = 0.0; i < steps; i += 1.0) {
         // Short steps near the viewer, long ones in the distance.
-        float t = limit * pow((i + 1.0) / Steps, 1.5);
+        float t = limit * pow((i + 1.0) / steps, 1.5);
         float at = mix(previous, t, jitter);
         float span = t - previous;
         previous = t;
@@ -104,6 +106,11 @@ void main() {
         float density = zone.a * MaxDensity * cloud;
         density *= mix(1.0, smoothstep(5.0, 18.0, at), Shelter);
         density *= smoothstep(0.0, 3.0, at);
+
+        if (density * span < 0.0015) {
+            // Invisible: the light in it does not have to be worked out.
+            continue;
+        }
 
         // The upper side of a cloud catches more of the ambient glow than its core.
         float above = noise(q + vec3(0.35, 0.55, 0.2));

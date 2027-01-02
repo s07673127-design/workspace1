@@ -45,6 +45,7 @@ public final class WeatherRenderer {
     private static WeatherMapTextures map;
     private static RenderTarget depthCopy;
     private static RenderTarget fogTarget;
+    private static RenderTarget smoothTarget;
     private static boolean depthReady;
 
     private WeatherRenderer() {
@@ -52,7 +53,7 @@ public final class WeatherRenderer {
 
     private static boolean passesEnabled(GraphicsPreset preset) {
         return preset != GraphicsPreset.LOW && !ShaderPackCheck.isPackActive() && WeatherShaders.volumetric != null
-                && WeatherShaders.composite != null && WeatherShaders.surface != null;
+                && WeatherShaders.composite != null && WeatherShaders.denoise != null && WeatherShaders.surface != null;
     }
 
     /** After the terrain and before the particles: deposits, light and volumetric fog. */
@@ -130,12 +131,36 @@ public final class WeatherRenderer {
                 (float) Mth.positiveModulo(camera.y, COVER_PERIOD), (float) Mth.positiveModulo(camera.z, COVER_PERIOD));
         RenderSystem.enableBlend();
 
+        boolean covered = false;
+        boolean stormy = false;
+        for (int zone = 0; zone < WeatherZone.COUNT; zone++) {
+            covered |= weather.cover(zone) > 0.004F;
+            stormy |= ClientWeather.storminess(weather.intensity(zone)) > 0.002F;
+        }
+        double time = weather.time(partialTick);
+        boolean reduced = ClientConfig.REDUCE_FLASHES.get();
+        for (StormEvents.Flash flash : weather.events().flashes()) {
+            stormy |= flash.light(time, reduced) > 0.0F;
+        }
+
+        // Each of both goes over the whole screen, so they only run when there is something to draw.
+        if (covered) {
+            drawDeposits(shader);
+        }
+        if (stormy) {
+            drawLight(shader);
+        }
+    }
+
+    private static void drawDeposits(ShaderInstance shader) {
         shader.safeGetUniform("Mode").set(0.0F);
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
                 GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO,
                 GlStateManager.DestFactor.ONE);
         fullScreen(shader);
+    }
 
+    private static void drawLight(ShaderInstance shader) {
         // target = 2 * source * target: darkens below 0.5 and brightens above.
         shader.safeGetUniform("Mode").set(1.0F);
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.SRC_COLOR,
@@ -147,11 +172,8 @@ public final class WeatherRenderer {
                                 float partialTick, RenderTarget main) {
         int width = Math.max(1, Math.round(main.width * preset.fogScale()));
         int height = Math.max(1, Math.round(main.height * preset.fogScale()));
-        if (fogTarget == null) {
-            fogTarget = new TextureTarget(width, height, false, Minecraft.ON_OSX);
-        } else if (fogTarget.width != width || fogTarget.height != height) {
-            fogTarget.resize(width, height, Minecraft.ON_OSX);
-        }
+        fogTarget = sized(fogTarget, width, height);
+        smoothTarget = sized(smoothTarget, width, height);
 
         ShaderInstance shader = WeatherShaders.volumetric;
         common(shader, weather, inverse, camera, partialTick);
@@ -165,14 +187,32 @@ public final class WeatherRenderer {
         RenderSystem.disableBlend();
         fullScreen(shader);
 
-        shader = WeatherShaders.composite;
+        // Smoothed while it is still small: a few thousand pixels instead of all pixels of the screen.
+        shader = WeatherShaders.denoise;
         shader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
         shader.setSampler("FogSampler", fogTarget.getColorTextureId());
+        shader.safeGetUniform("FogSize").set((float) width, (float) height);
+        smoothTarget.bindWrite(true);
+        fullScreen(shader);
+
+        shader = WeatherShaders.composite;
+        shader.setSampler("DepthSampler", depthCopy.getDepthTextureId());
+        shader.setSampler("FogSampler", smoothTarget.getColorTextureId());
         shader.safeGetUniform("FogSize").set((float) width, (float) height);
         main.bindWrite(true);
         RenderSystem.enableBlend();
         premultipliedBlend();
         fullScreen(shader);
+    }
+
+    private static RenderTarget sized(RenderTarget target, int width, int height) {
+        if (target == null) {
+            return new TextureTarget(width, height, false, Minecraft.ON_OSX);
+        }
+        if (target.width != width || target.height != height) {
+            target.resize(width, height, Minecraft.ON_OSX);
+        }
+        return target;
     }
 
     private static void common(ShaderInstance shader, ClientWeather weather, Matrix4f inverse, Vec3 camera,
@@ -255,7 +295,8 @@ public final class WeatherRenderer {
                 Minecraft.getInstance().options.getEffectiveRenderDistance() * 12.0F);
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        weather.particles().addTo(builder, poseStack.last().pose(), camera, weather, partialTick, reach);
+        weather.particles().addTo(builder, poseStack.last().pose(), camera, weather, partialTick, reach,
+                RenderSystem.getProjectionMatrix());
         BufferUploader.drawWithShader(builder.end());
 
         RenderSystem.defaultBlendFunc();

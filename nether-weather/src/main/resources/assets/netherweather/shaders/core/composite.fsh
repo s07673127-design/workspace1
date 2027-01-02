@@ -20,14 +20,13 @@ void main() {
     vec2 f = screenUv * FogSize - 0.5 - base;
     vec4 sum = vec4(0.0);
     float total = 0.0;
-    // The marching jitter repeats within a small window; averaging over 4x4 texels removes it.
-    for (int y = -1; y <= 2; y++) {
-        for (int x = -1; x <= 2; x++) {
+    // The four texels around the pixel. They have been smoothed before, by denoise.fsh.
+    for (int y = 0; y <= 1; y++) {
+        for (int x = 0; x <= 1; x++) {
             vec2 texel = clamp(base + vec2(x, y), vec2(0.0), FogSize - 1.0);
-            vec2 d = (vec2(x, y) - f) * 0.62;
-            float weight = exp(-dot(d, d));
+            vec2 near = mix(1.0 - f, f, vec2(x, y));
             float difference = abs(linearDepth((texel + 0.5) / FogSize) - depth) / (depth * 0.08 + 0.25);
-            weight *= 1.0 / (1.0 + difference * difference * 4.0) + 0.0001;
+            float weight = (near.x * near.y + 0.001) / (1.0 + difference * difference * 4.0) + 0.0001;
             sum += texelFetch(FogSampler, ivec2(texel), 0) * weight;
             total += weight;
         }

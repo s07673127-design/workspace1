@@ -18,7 +18,10 @@
     "JungleSkeletonModelMixin",
     "PreservedModelMixin",
     "BerserkerModelMixin",
-    "LooksMixin"
+    "LooksMixin",
+    "RagdollTypeMixin",
+    "RagdollClientTypeMixin",
+    "RagdollModelMixin"
   ],
   "injectors": {
     "defaultRequire": 0

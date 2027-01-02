@@ -277,7 +277,10 @@ public final class WeatherParticles {
      * covered. Glowing sparks and dark ash can thus share one draw call.
      */
     public void addTo(BufferBuilder builder, Matrix4f pose, Camera camera, ClientWeather weather, float partialTick,
-                      float reach) {
+                      float reach, Matrix4f projection) {
+        // How far the corners of the picture are from its middle, one block away from the viewer.
+        float wide = (float) Math.sqrt(1.0 / (projection.m00() * projection.m00()) + 1.0 / (projection.m11() * projection.m11())) * 1.05F;
+        float slant = Mth.sqrt(1.0F + wide * wide);
         Vec3 origin = camera.getPosition();
         float cx = (float) (origin.x - baseX);
         float cy = (float) origin.y;
@@ -288,7 +291,7 @@ public final class WeatherParticles {
         float flash = weather.flashAtCamera(origin, partialTick);
 
         // Clouds first, so that sparks and spores stay visible in front of them.
-        for (int pass = 0; pass < 2; pass++) {
+        for (int pass = clouds > 0 ? 0 : 1; pass < 2; pass++) {
             for (int i = 0; i < count; i++) {
                 ParticleKind kind = ParticleKind.VALUES[kinds[i]];
                 boolean cloud = kind == ParticleKind.CLOUD;
@@ -300,10 +303,14 @@ public final class WeatherParticles {
                 float pz = Mth.lerp(partialTick, oz[i], z[i]) - cz;
                 float s = size[i];
                 float depth = px * forward.x() + py * forward.y() + pz * forward.z();
-                if (depth < -s) {
+                float square = px * px + py * py + pz * pz;
+                // Most of them are beside or behind the viewer. The quad reaches at most this far from its middle.
+                float half = s * (kind.stretch > 0.0F ? 2.0F + kind.stretch * 4.0F * (Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(vz[i])) : 1.5F) + 0.3F;
+                float border = depth * wide + half * slant;
+                if (depth < -half || border < 0.0F || square - depth * depth > border * border) {
                     continue;
                 }
-                float distance = Mth.sqrt(px * px + py * py + pz * pz);
+                float distance = Mth.sqrt(square);
                 if (!cloud) {
                     // Below about two pixels a sprite would flicker in and out between pixel centres.
                     s = Math.max(s, distance * 0.0042F);

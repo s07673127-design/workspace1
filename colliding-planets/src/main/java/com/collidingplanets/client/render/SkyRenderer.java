@@ -34,6 +34,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 /**
  * Paints everything over the finished vanilla sky and below clouds and landscape. The sky of vanilla or of other mods
@@ -240,7 +241,82 @@ public final class SkyRenderer {
             s.safeGetUniform("Flare").set(place.x, place.y, place.z, f.strength(CosmicEvent.GIANT_SOLAR_FLARE));
             s.safeGetUniform("FlareAge").set((float) SkyFrame.progress(flare, partialTick));
         }
-        SoftLayer.paint(size, s);
+        // Everything of a planet, its halo included, ends 2.6 times its radius from the rim. Only a giant flare shines further.
+        double dots = 24.0 * shared.pixel / size;
+        Area one = flare != null ? Area.ALL : Area.around(shared.viewProjection, a, reach(f.planets.radiusA(), dots));
+        Area two = flare != null ? Area.ALL : Area.around(shared.viewProjection, b, reach(f.planets.radiusB(), dots));
+        if (one.touches(two)) {
+            one.and(two).paint(size, s);
+        } else {
+            one.paint(size, s);
+            two.paint(size, s);
+        }
+    }
+
+    private static double reach(double radius, double dots) {
+        double far = 3.65 * Math.sin(radius) + dots;
+        return far >= 0.95 ? Math.PI : Math.asin(far);
+    }
+
+    /** A part of the picture, from 0 to 1. At the beginning the planets are small, and nothing has to be worked out for the rest of the sky. */
+    private record Area(double left, double bottom, double right, double top) {
+        static final Area ALL = new Area(0.0, 0.0, 1.0, 1.0);
+        private static final int CORNERS = 24;
+        private static final float NEAR = 0.05F;
+
+        static Area around(Matrix4f viewProjection, Vector3f direction, double reach) {
+            if (reach > 1.1) {
+                return ALL;
+            }
+            Sprites.Frame frame = Sprites.Frame.of(direction);
+            // The corners lie a little outside, so that the circle fits in between them.
+            float wide = (float) (Math.tan(reach) / Math.cos(Math.PI / CORNERS) * 1.02);
+            double[] box = {1.0, 1.0, -1.0, -1.0};
+            Vector4f[] corners = new Vector4f[CORNERS];
+            for (int i = 0; i < CORNERS; i++) {
+                double turn = Math.PI * 2.0 * i / CORNERS;
+                corners[i] = viewProjection.transform(new Vector4f(new Vector3f(direction).normalize()
+                        .add(new Vector3f(frame.right()).mul((float) Math.cos(turn) * wide))
+                        .add(new Vector3f(frame.up()).mul((float) Math.sin(turn) * wide)).mul(100.0F), 1.0F));
+            }
+            // What lies behind the viewer is cut off along the edge of his field of view.
+            for (int i = 0; i < CORNERS; i++) {
+                Vector4f p = corners[i];
+                Vector4f next = corners[(i + 1) % CORNERS];
+                if (p.w >= NEAR) {
+                    include(box, p);
+                }
+                if (p.w >= NEAR != next.w >= NEAR) {
+                    include(box, new Vector4f(p).lerp(next, (NEAR - p.w) / (next.w - p.w)));
+                }
+            }
+            return new Area(part(box[0] - 0.01), part(box[1] - 0.01), part(box[2] + 0.01), part(box[3] + 0.01));
+        }
+
+        private static void include(double[] box, Vector4f p) {
+            box[0] = Math.min(box[0], p.x / p.w);
+            box[1] = Math.min(box[1], p.y / p.w);
+            box[2] = Math.max(box[2], p.x / p.w);
+            box[3] = Math.max(box[3], p.y / p.w);
+        }
+
+        private static double part(double x) {
+            return Math.max(0.0, Math.min(1.0, x * 0.5 + 0.5));
+        }
+
+        boolean touches(Area o) {
+            return left < o.right && o.left < right && bottom < o.top && o.bottom < top;
+        }
+
+        Area and(Area o) {
+            return new Area(Math.min(left, o.left), Math.min(bottom, o.bottom), Math.max(right, o.right), Math.max(top, o.top));
+        }
+
+        void paint(double size, ShaderInstance shader) {
+            if (right > left && top > bottom) {
+                SoftLayer.paint(size, shader, left, bottom, right, top);
+            }
+        }
     }
 
     /** The great events. They stand in the southern sky, opposite the planets; the moon stays where it is. */

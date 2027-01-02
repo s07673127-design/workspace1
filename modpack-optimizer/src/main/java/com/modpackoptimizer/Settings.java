@@ -78,6 +78,7 @@ public final class Settings {
     public static final boolean SELECTORS = flag("commands.nbtSelectors", "Commands of datapacks (Blood N' Particles and others): look up whether a creature is hurt instead of saving the whole creature for it.");
     public static final boolean SUBTLE_BLOCKS = flag("subtleEffects.blocks", "Subtle Effects: ask which effects a kind of block has once a second instead of for every single block.");
     public static final boolean SOFT_IMPRINTS = flag("softImprints.firstPerson", "Soft Imprints: draw the hidden body for footprints once per tick, not once per frame.");
+    public static final boolean SOFT_IMPRINTS_WORDS = flag("softImprints.words", "Soft Imprints: keep the meaning of its settings instead of causing a Java error for each look at them.");
     public static final boolean SUBTLE_EFFECTS = flag("subtleEffects.ambient", "Subtle Effects: cheap checks first for pollen, spores and fireflies.");
     public static final boolean JEI_GRINDSTONE = flag("jei.grindstone", "JEI: work out each grindstone recipe once instead of five times when a world is entered. Same recipes.");
     public static final int AMBIENT_MILLIS = number("ambientSounds.scanMillis", 1000, 0, 5000, "Ambient Sounds: least time between two scans of the room around you. 0 = without a pause.");

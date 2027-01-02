@@ -1,0 +1,146 @@
+{
+ "entity.clay_golem.attack": {
+  "replace": true,
+  "subtitle": "subtitle.takesapillage.entity.clay_golem.attack",
+  "sounds": [
+   {
+    "name": "bandits:girl/attack1",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/attack2",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/attack3",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/attack4",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/attack5",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/attack6",
+    "weight": 1
+   },
+   {
+    "name": "bandits:girl/swing1",
+    "weight": 3
+   },
+   {
+    "name": "bandits:girl/swing2",
+    "weight": 3
+   },
+   {
+    "name": "bandits:girl/swing3",
+    "weight": 3
+   }
+  ]
+ },
+ "entity.clay_golem.hurt": {
+  "replace": true,
+  "subtitle": "subtitle.takesapillage.entity.clay_golem.hurt",
+  "sounds": [
+   {
+    "name": "bandits:girl/hurt1"
+   },
+   {
+    "name": "bandits:girl/hurt2"
+   },
+   {
+    "name": "bandits:girl/hurt3"
+   },
+   {
+    "name": "bandits:girl/hurt1",
+    "pitch": 0.94
+   },
+   {
+    "name": "bandits:girl/hurt2",
+    "pitch": 0.94
+   },
+   {
+    "name": "bandits:girl/hurt3",
+    "pitch": 0.94
+   }
+  ]
+ },
+ "entity.clay_golem.death": {
+  "replace": true,
+  "subtitle": "subtitle.takesapillage.entity.clay_golem.death",
+  "sounds": [
+   {
+    "name": "bandits:girl/death1"
+   },
+   {
+    "name": "bandits:girl/death2"
+   },
+   {
+    "name": "bandits:girl/death3"
+   }
+  ]
+ },
+ "entity.clay_golem.damage": {
+  "replace": true,
+  "subtitle": "subtitle.takesapillage.entity.clay_golem.damage",
+  "sounds": [
+   {
+    "name": "bandits:girl/damage1"
+   },
+   {
+    "name": "bandits:girl/damage2"
+   },
+   {
+    "name": "bandits:girl/damage3"
+   }
+  ]
+ },
+ "entity.clay_golem.repair": {
+  "replace": true,
+  "subtitle": "subtitle.takesapillage.entity.clay_golem.repair",
+  "sounds": [
+   {
+    "name": "bandits:girl/thanks1"
+   },
+   {
+    "name": "bandits:girl/thanks2"
+   },
+   {
+    "name": "bandits:girl/thanks3"
+   }
+  ]
+ },
+ "entity.clay_golem.step": {
+  "replace": true,
+  "subtitle": "subtitles.block.generic.footsteps",
+  "sounds": [
+   {
+    "name": "bandits:girl/step1",
+    "volume": 0.45
+   },
+   {
+    "name": "bandits:girl/step2",
+    "volume": 0.45
+   },
+   {
+    "name": "bandits:girl/step3",
+    "volume": 0.45
+   },
+   {
+    "name": "bandits:girl/step4",
+    "volume": 0.45
+   },
+   {
+    "name": "bandits:girl/step5",
+    "volume": 0.45
+   },
+   {
+    "name": "bandits:girl/step6",
+    "volume": 0.45
+   }
+  ]
+ }
+}

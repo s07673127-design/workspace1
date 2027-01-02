@@ -6,7 +6,7 @@ volumetric storms, wind, light and sound. No other mods are needed.
 ## Install
 
 1. Install Forge for Minecraft 1.20.1 (47.4.0 or newer).
-2. Put `netherweather-1.20.1-1.0.0.jar` into the `mods` folder (Windows: `%appdata%\.minecraft\mods`).
+2. Put `netherweather-1.20.1-1.1.0.jar` into the `mods` folder (Windows: `%appdata%\.minecraft\mods`).
 3. For multiplayer, install the same file on the server **and** on every client.
 
 ## The weather
@@ -44,6 +44,9 @@ volumetric storms, wind, light and sound. No other mods are needed.
 | Medium | 3500 | 10 at 40 % | on |
 | High (default) | 7000 | 18 at 50 % | on |
 | Ultra | 14000 | 30 at 75 % | on |
+
+Since 1.1.0 the same picture costs much less: particles beside and behind the viewer are left out, the fog is smoothed in its small picture and not in
+the large one, a wall close by needs fewer samples, and ash on the ground and storm light only run while there is some.
 
 Vanilla's *Particles* option is applied on top (Decreased = half, Minimal = a fifth).
 

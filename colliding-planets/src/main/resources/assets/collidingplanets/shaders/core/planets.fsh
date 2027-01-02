@@ -232,10 +232,21 @@ float depthOf(vec3 d, vec3 dir, float R) {
     return along > 0.0 && off < R ? along - sqrt(R * R - off * off) : 9.0;
 }
 
+/** Whether the planet or its halo is here; the same limit as in planet(). */
+bool reaches(vec3 d, vec3 dir, float R) {
+    float along = dot(d, dir);
+    return along >= 0.0 && length(d * along - dir) - max(R, 0.8 * PixelSize) <= R * 2.6 + PixelSize * 20.0;
+}
+
 void main() {
     vec3 d = normalize(ray);
     if (Horizon > 0.5 && d.y < -0.06) {
         discard;
+    }
+    if (Flare.w <= 0.0 && !reaches(d, DirA, Radius.x) && !reaches(d, DirB, Radius.y)) {
+        // Empty sky: nothing below would be seen.
+        fragColor = vec4(0.0);
+        return;
     }
     vec3 back = Horizon > 0.5 ? vanillaSky(d, SkyColor, FogTint, FogEnd) : SkyColor;
     vec3 col = vec3(0.0);

@@ -22,7 +22,12 @@ The skeleton decorations of Realm RPG stay skeletons (since 2.0.1).
 - Dwarf bandits also live in dark caves of the Overworld (never more than a few near each other, gone when no player is near), do not burn in the sun,
   and the barrel of a bomber does not break blocks. The king only lives in the ruins of his own mod.
 - Iron golems: put the file of the pack [Iron Girl](https://www.curseforge.com/minecraft/texture-packs/iron-girl) by Pitonixrex into `resourcepacks`.
-  This mod finds it and switches it on for good. It is not included, because it belongs to its author.
+  This mod finds it and switches it on for good. It is not included, because it belongs to its author. For yourself, you can also unpack it into a folder
+  `iron_girl` inside the jar of this mod.
+  The clay golems that "It Takes a Pillage" puts in the place of many iron golems get the same look (since 2.0.2).
+  Together with the pack they get the sounds of a woman in armour: battle cries in Latin and Greek, cries of pain, a blow with a mace, clanking steps,
+  and an answer when somebody repairs them. Made by `tools/generate_girl_sounds.py`.
+  With [Ragdollified](https://modrinth.com/mod/ragdollified) they also fall with this body, not with that of the stone golem.
 
 - [Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures) shows the random skins. Without it every mob has one skin.
 - [Entity Model Features](https://modrinth.com/mod/entity-model-features) shows full arms and legs for archers, coats and scarves with depth, and

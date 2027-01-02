@@ -42,6 +42,7 @@
     "RagdollMixin",
     "RagdollSnapshotMixin",
     "SoftImprintsMixin",
+    "SoftImprintsConfigMixin",
     "SubtleBiomeMixin",
     "SubtleFireflyMixin",
     "SubtleBlocksMixin",

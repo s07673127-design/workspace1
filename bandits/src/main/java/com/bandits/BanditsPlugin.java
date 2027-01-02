@@ -12,7 +12,8 @@ public final class BanditsPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
         String mod = target.contains("dwarfstyranny") ? "dwarfs_tyranny" : target.contains("galosphere") ? "galosphere"
-                : target.contains("betternether") ? "betternether" : "hundred_years_war";
+                : target.contains("betternether") ? "betternether"
+                : target.contains("ragdollified") ? "ragdollified" : "hundred_years_war";
         return LoadingModList.get().getModFileById(mod) != null;
     }
 

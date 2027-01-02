@@ -35,7 +35,10 @@ public final class Bandits {
         MODIFIERS.register(bus);
         bus.addListener(CaveSpawns::placements);
         MinecraftForge.EVENT_BUS.register(CaveSpawns.class);
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> bus.addListener(AlwaysOn::addPacks));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            bus.addListener(AlwaysOn::addPacks);
+            bus.addListener(AlwaysOn::clayGolems);
+        });
     }
 
     private static RegistryObject<SoundEvent> sound(String name) {
