@@ -36,6 +36,10 @@ public enum Act {
     BED_BACK_HUG(Who.PARTNER, 0, 0),
     BED_CUDDLE(Who.PARTNER, 0, 0),
     BED_READ(Who.PARTNER, 0, 0),
+    BATH_RELAX(Who.PARTNER, 0, 0),
+    BATH_SHOULDER(Who.PARTNER, 0, 0),
+    BATH_HAIR(Who.PARTNER, 0, 0),
+    BATH_SPLASH(Who.PARTNER, 0, 0),
     PICNIC(Who.PARTNER, 300, 0),
     CAMPFIRE(Who.PARTNER, 0, 0),
     UMBRELLA(Who.PARTNER, 0, 0),
@@ -108,6 +112,11 @@ public enum Act {
         return this == LIFT || this == TAG || this == SNOWBALLS || this == HELP || this == RAIN_DANCE || this == TWIRL;
     }
 
+    /** In the tub, both in swimwear. */
+    public boolean bath() {
+        return this == BATH_RELAX || this == BATH_SHOULDER || this == BATH_HAIR || this == BATH_SPLASH;
+    }
+
     public boolean inBed() {
         return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK
                 || this == BED_BACK_HUG || this == BED_CUDDLE || this == BED_READ;
@@ -115,6 +124,7 @@ public enum Act {
 
     /** Sits on the ground. The masseur stands. */
     public boolean sits(boolean npc) {
-        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == DINNER || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc;
+        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == DINNER || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc
+                || bath() && !(this == BATH_HAIR && npc);
     }
 }

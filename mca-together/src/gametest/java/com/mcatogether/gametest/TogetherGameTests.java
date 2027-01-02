@@ -930,4 +930,92 @@ public final class TogetherGameTests {
             helper.succeed();
         });
     }
+
+    private static void bath(GameTestHelper helper, Act act) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        String clothes = npc.getClothes();
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, npc.getId(), act, 0);
+            helper.assertTrue(Scenes.of(npc) == null, act + " without a bath");
+            com.mcatogether.Bath.fill(helper.getLevel(), helper.absolutePos(new BlockPos(7, 2, 5)));
+            Scenes.ask(player, npc.getId(), act, 0);
+            helper.assertTrue(Scenes.of(npc) != null, act + " did not begin");
+        });
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, act + " broke off");
+            for (var who : new net.minecraft.world.entity.LivingEntity[]{npc, player}) {
+                helper.assertTrue(helper.getLevel().getBlockState(who.blockPosition()).getBlock() instanceof com.mcatogether.Bath, act + ": not in the bath: " + who);
+            }
+            helper.assertTrue(npc.getClothes().equals(clothes), "other clothes");
+            player.setShiftKeyDown(true);
+        });
+        helper.runAfterDelay(206, () -> {
+            helper.assertTrue(Scenes.of(npc) == null, act + " must end when the player sneaks");
+            helper.assertTrue(!(helper.getLevel().getBlockState(npc.blockPosition()).getBlock() instanceof com.mcatogether.Bath), "stays in the bath");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "bath1", timeoutTicks = 300)
+    public static void bathRelax(GameTestHelper helper) {
+        bath(helper, Act.BATH_RELAX);
+    }
+
+    @GameTest(template = ARENA, batch = "bath1", timeoutTicks = 300)
+    public static void bathShoulder(GameTestHelper helper) {
+        bath(helper, Act.BATH_SHOULDER);
+    }
+
+    @GameTest(template = ARENA, batch = "bath1", timeoutTicks = 300)
+    public static void bathHair(GameTestHelper helper) {
+        bath(helper, Act.BATH_HAIR);
+    }
+
+    @GameTest(template = ARENA, batch = "bath1", timeoutTicks = 300)
+    public static void bathSplash(GameTestHelper helper) {
+        bath(helper, Act.BATH_SPLASH);
+    }
+
+    /** One item builds the whole tub, a click gets both in, and whichever part is broken, one item comes out. */
+    @GameTest(template = ARENA, batch = "bath2", timeoutTicks = 300)
+    public static void bathIsOneThing(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        var level = helper.getLevel();
+        BlockPos ground = helper.absolutePos(new BlockPos(7, 1, 5));
+        for (int part = 0; part < 4; part++) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(com.mcatogether.Bath.ITEM.get()));
+            var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(ground).add(0, 0.5, 0), Direction.UP, ground, false);
+            player.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+            java.util.Map<Integer, BlockPos> parts = new java.util.HashMap<>();
+            BlockPos.betweenClosedStream(ground.offset(-2, 1, -2), ground.offset(2, 1, 2)).forEach(pos -> {
+                var state = level.getBlockState(pos);
+                if (state.getBlock() instanceof com.mcatogether.Bath) {
+                    parts.put(state.getValue(com.mcatogether.Bath.PART), pos.immutable());
+                }
+            });
+            helper.assertTrue(parts.size() == 4, "parts: " + parts);
+            if (part == 0) {
+                BlockPos pos = parts.get(2);
+                level.getBlockState(pos).use(level, player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+                helper.assertTrue(Scenes.of(player) != null, "a click does nothing");
+                Scenes.stop(player);
+            }
+            level.destroyBlock(parts.get(part), true);
+            for (BlockPos pos : parts.values()) {
+                helper.assertTrue(level.getBlockState(pos).isAir(), "a piece stays: " + level.getBlockState(pos));
+            }
+            var items = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(ground).inflate(5),
+                    item -> item.getItem().is(com.mcatogether.Bath.ITEM.get()));
+            helper.assertTrue(items.size() == 1, "part " + part + " gives " + items.size() + " items");
+            items.forEach(net.minecraft.world.entity.Entity::discard);
+        }
+        done(helper, player);
+    }
 }

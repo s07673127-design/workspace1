@@ -133,6 +133,7 @@ public final class Scene {
             case FEED_CAKE -> hold(new ItemStack(Items.CAKE));
             case LOVE_LETTER -> hold(new ItemStack(Items.PAPER));
             case FLOWERS -> hold(new ItemStack(Items.POPPY));
+            case BATH_RELAX, BATH_SHOULDER, BATH_HAIR, BATH_SPLASH -> Bath.change(this);
             case TAG -> Mca.say(npc, player, "tag.start");
             default -> {
             }
@@ -189,6 +190,9 @@ public final class Scene {
             return false;
         }
         if (act == Act.SLEEP_HUG && age > 5 && !player.isSleeping()) {
+            return false;
+        }
+        if (act.bath() && !Bath.tick(this, Mca.level(npc))) {
             return false;
         }
         effects();
@@ -313,7 +317,7 @@ public final class Scene {
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER, (npc.getX() + player.getX()) / 2, npc.getY() + 1.1, (npc.getZ() + player.getZ()) / 2, 8, 0.2, 0.2, 0.2, 0);
                 }
             }
-            case HUG, SHOULDER_REST -> {
+            case HUG, SHOULDER_REST, BATH_SHOULDER -> {
                 if (age % 50 == 30) {
                     hearts(level, 1);
                 }
@@ -650,6 +654,13 @@ public final class Scene {
             Outfits.back(this);
         } else if (act == Act.FAMILY) {
             Family.news(npc, player);
+        }
+        if (act.bath()) {
+            Bath.change(this);
+            // Back to where they came from: villagers do not climb out on their own.
+            if (npc.isAlive() && npc.level().noCollision(npc, npc.getBoundingBox().move(from.subtract(npc.position())).deflate(0.05))) {
+                npc.teleportTo(from.x, from.y, from.z);
+            }
         }
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));

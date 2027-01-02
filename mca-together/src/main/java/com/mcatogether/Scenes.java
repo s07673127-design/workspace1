@@ -41,6 +41,17 @@ public final class Scenes {
         return null;
     }
 
+    /** Who sits in the tub with this middle. */
+    @Nullable
+    static Scene inBath(ServerLevel level, Vec3 middle) {
+        for (Scene scene : RUNNING) {
+            if (scene.act.bath() && scene.npc.level() == level && scene.npcAt.distanceToSqr(middle) < 1) {
+                return scene;
+            }
+        }
+        return null;
+    }
+
     /** Whether somebody has to stay exactly where they are; known on both sides. */
     public static boolean stays(Entity entity) {
         if (entity.level().isClientSide) {
@@ -138,6 +149,15 @@ public final class Scenes {
         }
         if (act == Act.MEAL && !player.getMainHandItem().isEdible()) {
             no(player, "food");
+            return;
+        }
+        if (act.bath()) {
+            Scene bath = Bath.place(player, npc, act);
+            if (bath == null) {
+                no(player, "bath");
+            } else {
+                start(bath);
+            }
             return;
         }
         Scene scene = act.inBed() ? inBed(player, npc, act) : place(player, npc, act, choice);

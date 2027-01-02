@@ -1,0 +1,149 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "side": "mcatogether:block/bath_side",
+  "inside": "mcatogether:block/bath_inside",
+  "foamy": "minecraft:block/light_blue_concrete",
+  "particle": "mcatogether:block/bath_side"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    1
+   ],
+   "to": [
+    15,
+    2,
+    15
+   ],
+   "faces": {
+    "down": {
+     "texture": "#inside"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    1
+   ],
+   "to": [
+    15,
+    8,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    14
+   ],
+   "to": [
+    15,
+    8,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    2
+   ],
+   "to": [
+    2,
+    8,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    1,
+    2
+   ],
+   "to": [
+    15,
+    8,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    2
+   ],
+   "to": [
+    14,
+    6.5,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#foamy"
+    }
+   }
+  }
+ ]
+}

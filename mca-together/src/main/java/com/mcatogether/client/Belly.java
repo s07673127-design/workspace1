@@ -64,6 +64,10 @@ public final class Belly {
     }
 
     private static ResourceLocation dress(LivingEntity who) {
+        ResourceLocation wear = Wear.of(who);
+        if (wear != null) {
+            return wear;
+        }
         if (who instanceof VillagerEntityMCA npc) {
             return npc.getClothes().isEmpty() || npc.getClothes().startsWith("immersive_library") ? null : ResourceLocation.tryParse(npc.getClothes());
         }

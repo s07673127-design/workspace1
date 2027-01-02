@@ -31,6 +31,9 @@ public final class Poses {
 
     static float drop(Stage.Role role, float partialTick) {
         Act act = role.act();
+        if (act == Act.BATH_HAIR && role.npc) {
+            return 0.35F; // on the knees
+        }
         if (act.sits(role.npc)) {
             return SIT;
         }
@@ -498,6 +501,51 @@ public final class Poses {
                 left(-0.55F, npc ? 0.1F : 0.35F, 0.02F, -0.55F);
                 head(0.05F + breath, 0, npc ? -0.38F : 0.3F);
                 turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
+            }
+            case BATH_RELAX -> {
+                // Leaning back, the outer arm on the rim, looking over now and then.
+                sit(breath);
+                float look = Math.max(0, wave(0.03F, 1)) * 0.5F;
+                right(-0.45F, npc ? 0 : 0.3F, npc ? 1.05F : 0.05F, npc ? -0.75F : -0.7F);
+                left(-0.45F, npc ? 0.3F : 0, npc ? 0.05F : 1.05F, npc ? -0.7F : -0.75F);
+                head(-0.18F + breath, (npc ? -1 : 1) * look, 0);
+            }
+            case BATH_SHOULDER -> {
+                sit(breath);
+                right(-0.6F, npc ? 0.35F : 0.1F, 0.02F, -0.6F);
+                left(-0.6F, npc ? 0.1F : 0.35F, 0.02F, -0.6F);
+                head(0.05F + breath, 0, npc ? -0.38F : 0.3F);
+                turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
+            }
+            case BATH_HAIR -> {
+                if (npc) {
+                    legs(0, 0.05F, 1.57F);
+                    right(-1.45F + wave(0.24F, 0.14F), 0.25F, 0.02F, -0.45F);
+                    left(-1.45F - wave(0.21F, 0.14F), 0.25F, 0.02F, -0.45F);
+                    head(0.25F, 0, wave(0.1F, 0.05F));
+                } else {
+                    sit(breath);
+                    right(-0.55F, 0.35F, 0.02F, -0.6F);
+                    left(-0.55F, 0.35F, 0.02F, -0.6F);
+                    head(0.16F + wave(0.24F, 0.03F), 0, wave(0.12F, 0.06F));
+                }
+            }
+            case BATH_SPLASH -> {
+                // In turns: one splashes, the other one holds the hands in front of the face.
+                sit(breath);
+                float time = age % 48 / 24;
+                boolean mine = npc == time < 1;
+                float t = time % 1;
+                float hit = Mth.sin(Mth.clamp((t - 0.15F) / 0.6F, 0, 1) * Mth.PI);
+                if (mine) {
+                    right(-0.5F - 0.9F * hit, 0.1F, 0.05F, -0.6F + 0.4F * hit);
+                    left(-0.5F - 0.9F * hit, 0.1F, 0.05F, -0.6F + 0.4F * hit);
+                    head(-0.05F, 0, 0.05F);
+                } else {
+                    right(-0.6F - 1.0F * hit, 0.35F, 0.02F, -0.7F - 0.7F * hit);
+                    left(-0.6F - 1.0F * hit, 0.35F, 0.02F, -0.7F - 0.7F * hit);
+                    head(0.1F, 0.35F * hit, 0);
+                }
             }
             case DINNER -> {
                 sit(breath);

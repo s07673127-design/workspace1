@@ -2,6 +2,7 @@ package com.mcatogether.mixin;
 
 import com.mcatogether.client.Belly;
 import com.mcatogether.client.Poses;
+import com.mcatogether.client.Wear;
 import com.mcatogether.client.Worn;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
@@ -40,6 +41,7 @@ abstract class PoseMixin {
         if (model instanceof HumanoidModel<?> figure && (entity instanceof Player || entity instanceof AbstractVillager)) {
             Poses.apply(figure, entity, partialTick);
             Belly.draw(figure, entity, pose, buffers, light);
+            Wear.draw(figure, entity, pose, buffers, light);
             Worn.draw(figure, entity, pose, buffers, light, partialTick);
         }
     }

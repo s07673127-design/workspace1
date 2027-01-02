@@ -1,0 +1,109 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "part": "0"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath"
+   }
+  },
+  {
+   "when": {
+    "part": "1"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "part": "2"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "part": "3"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "part": "0"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_water"
+   }
+  },
+  {
+   "when": {
+    "part": "1"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_water",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "part": "2"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_water",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "part": "3"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_water",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "part": "0"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_foam"
+   }
+  },
+  {
+   "when": {
+    "part": "1"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_foam",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "part": "2"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_foam",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "part": "3"
+   },
+   "apply": {
+    "model": "mcatogether:block/bath_foam",
+    "y": 270
+   }
+  }
+ ]
+}
