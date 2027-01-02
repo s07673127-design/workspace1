@@ -93,6 +93,14 @@ public enum Act {
         return this == HOLD_HANDS || this == UMBRELLA;
     }
 
+    /** Has general lines for the chat; the others speak in their own way. */
+    public boolean talks() {
+        return who != Who.ALONE && switch (this) {
+            case TAG, FLOWERS, SERENADE, SWEET_WORDS, RATE_OUTFIT, FIX_HAIR, BED_TALK, BED_READ, DINNER, FEED_CAKE, LOVE_LETTER, JOKE, HAGGLE, NEIGHBOUR -> false;
+            default -> true;
+        };
+    }
+
     public boolean inBed() {
         return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK
                 || this == BED_BACK_HUG || this == BED_CUDDLE || this == BED_READ;

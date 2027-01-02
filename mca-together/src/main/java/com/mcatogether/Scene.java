@@ -168,6 +168,7 @@ public final class Scene {
             npc.setItemInHand(InteractionHand.MAIN_HAND, held);
         }
         Mca.hold(npc, act != Act.TAG && act != Act.SNOWBALLS);
+        talk();
         if (act.moves()) {
             return move();
         }
@@ -196,6 +197,13 @@ public final class Scene {
         who.setYBodyRot(yaw);
         who.setYHeadRot(yaw);
         who.setXRot(0);
+    }
+
+    /** Those that have no words of their own say one of two lines; in long ones they speak again from time to time. */
+    private void talk() {
+        if (player != null && act.talks() && (age == 14 || length() == 0 && age % 700 == 0)) {
+            Mca.say(npc, player, "line." + act.id() + "." + (1 + npc.getRandom().nextInt(2)));
+        }
     }
 
     private void effects() {
