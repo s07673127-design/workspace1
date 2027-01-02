@@ -1173,4 +1173,26 @@ public final class TogetherGameTests {
         }
         done(helper, player);
     }
+
+    /** Every line that can be said in bed and in the bath exists in both languages. */
+    @GameTest(template = ARENA)
+    public static void linesInBedAndBath(GameTestHelper helper) throws java.io.IOException {
+        for (String lang : new String[]{"en_us", "ru_ru"}) {
+            try (var in = McaTogether.class.getResourceAsStream("/assets/mcatogether/lang/" + lang + ".json")) {
+                var texts = net.minecraft.util.GsonHelper.parse(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+                java.util.Map<String, Integer> all = new java.util.HashMap<>(java.util.Map.of("bed", 12, "bath", 12, "pillow", 12, "read", 8));
+                for (Act act : Act.values()) {
+                    if ((act.inBed() || act.bath()) && act.talks()) {
+                        all.put("line." + act.id(), 4);
+                    }
+                }
+                all.forEach((what, count) -> {
+                    for (int i = 1; i <= count; i++) {
+                        helper.assertTrue(texts.has("chat.mcatogether." + what + "." + i), lang + " lacks " + what + "." + i);
+                    }
+                });
+            }
+        }
+        helper.succeed();
+    }
 }

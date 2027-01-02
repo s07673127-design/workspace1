@@ -38,13 +38,15 @@ public record Stream(List<Vec3> points, @Nullable BlockHitResult hit) {
         return Math.min(in, out) * (0.94F + 0.06F * Mth.sin(age * 0.13F));
     }
 
-    /** @param drop how far the figure has sunk, @param size of the figure compared to a normal player */
-    public static Stream trace(Entity who, Vec3 feet, float yaw, boolean stands, float drop, float strength, float size) {
+    /** @param detail of the scene: begins at the hips of that pose, @param size of the figure compared to a normal player */
+    public static Stream trace(Entity who, Vec3 feet, float yaw, int detail, float strength, float size) {
         Vec3 forward = Vec3.directionFromRotation(0, yaw);
-        double distance = stands ? range(who) * (0.45 + 0.55 * strength) : 0.35;
-        double height = Math.max(0.22, 0.74 - drop) * size;
-        double start = Math.min(distance * 0.6, (stands ? 0.16 : 0.02) * size);
-        double rise = (0.3 * distance + 0.1) * strength;
+        ToiletPose pose = ToiletPose.of(detail);
+        boolean stands = Toilet.how(detail) == Toilet.STANDS;
+        double height = Math.max(0.12, pose.hips() + (stands ? 0.04 : -0.02)) * size;
+        double start = ((stands ? 0.14 : 0.05) - pose.back()) * size;
+        double distance = stands ? Math.max(start + 0.1, range(who) * (0.45 + 0.55 * strength)) : start + 0.2 * size;
+        double rise = stands ? (0.3 * distance + 0.1) * strength : 0;
         List<Vec3> points = new ArrayList<>(STEPS + 2);
         Vec3 last = feet.add(forward.scale(start)).add(0, height, 0);
         points.add(last);

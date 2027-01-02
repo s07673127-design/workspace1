@@ -59,8 +59,7 @@ final class StreamView {
     }
 
     private static void draw(VillagerEntityMCA npc, Stage.Role role, float age, float strength, float partialTick, PoseStack pose, VertexConsumer buffer) {
-        List<Vec3> points = Stream.trace(npc, npc.getPosition(partialTick), role.show.npcYaw(), Toilet.how(role.show.detail()) == Toilet.STANDS,
-                Poses.drop(role, partialTick), strength, npc.getRawScaleFactor()).points();
+        List<Vec3> points = Stream.trace(npc, npc.getPosition(partialTick), role.show.npcYaw(), role.show.detail(), strength, npc.getRawScaleFactor()).points();
         int segments = points.size() - 1;
         for (int i = 0; i < segments; i++) {
             float from = i / (float) segments;

@@ -9,6 +9,8 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -54,6 +56,9 @@ public final class ClientEvents {
             float yaw = Stage.yaw(role, partialTick);
             who.yBodyRot = who.yBodyRotO = who.yHeadRot = who.yHeadRotO = yaw;
         }
+        if (who instanceof Player player) {
+            putAway(player, role);
+        }
         event.getPoseStack().pushPose();
         Stage.transform(role, who, event.getPoseStack(), partialTick);
     }
@@ -76,7 +81,37 @@ public final class ClientEvents {
             who.yHeadRotO = REAL[3];
             who.setXRot(REAL[4]);
             who.xRotO = REAL[5];
+            if (who instanceof Player player) {
+                takeBack(player);
+            }
         }
+    }
+
+    // While a figure is drawn: nothing in the hands that the scene does not need, and no helmet around the own eyes.
+
+    private static final ItemStack[] AWAY = new ItemStack[3];
+
+    private static void putAway(Player player, Stage.Role role) {
+        var inventory = player.getInventory();
+        if (!role.act().needsItem()) {
+            AWAY[0] = inventory.items.set(inventory.selected, ItemStack.EMPTY);
+            AWAY[1] = inventory.offhand.set(0, ItemStack.EMPTY);
+        }
+        if (SceneCamera.isInside(player)) {
+            AWAY[2] = inventory.armor.set(3, ItemStack.EMPTY);
+        }
+    }
+
+    private static void takeBack(Player player) {
+        var inventory = player.getInventory();
+        if (AWAY[0] != null) {
+            inventory.items.set(inventory.selected, AWAY[0]);
+            inventory.offhand.set(0, AWAY[1]);
+        }
+        if (AWAY[2] != null) {
+            inventory.armor.set(3, AWAY[2]);
+        }
+        AWAY[0] = AWAY[1] = AWAY[2] = null;
     }
 
     // The button in the window of MCA. MCA builds its own buttons again and again, so this one is drawn on top.

@@ -365,7 +365,8 @@ public class Errand {
                 at = middle.add(out.normalize().scale(0.3));
             }
         } else {
-            yaw = free(npc, at, how);
+            int detail = Toilet.detail(npc, act, how);
+            return new Scene(act, null, npc, at, at, 0, free(npc, at, detail), detail);
         }
         return new Scene(act, null, npc, at, at, 0, yaw, Toilet.detail(npc, act, how));
     }
@@ -375,10 +376,10 @@ public class Errand {
     }
 
     /** The way they look anyway, unless there is a wall, a hole, water or somebody. */
-    private static float free(VillagerEntityMCA npc, Vec3 at, int how) {
+    private static float free(VillagerEntityMCA npc, Vec3 at, int detail) {
         for (int i = 0; i < 8; i++) {
             float yaw = npc.yBodyRot + (i % 2 == 0 ? 45 : -45) * ((i + 1) / 2);
-            Stream stream = Stream.trace(npc, at, yaw, how == Toilet.STANDS, how == Toilet.STANDS ? 0 : 0.42F, 1, 1);
+            Stream stream = Stream.trace(npc, at, yaw, detail, 1, npc.getRawScaleFactor());
             boolean flat = stream.hit() != null && stream.hit().getDirection() == Direction.UP && Math.abs(stream.end().y - at.y) < 0.4
                     && npc.level().getFluidState(stream.hit().getBlockPos()).isEmpty();
             Vec3 ahead = at.add(Vec3.directionFromRotation(0, yaw));

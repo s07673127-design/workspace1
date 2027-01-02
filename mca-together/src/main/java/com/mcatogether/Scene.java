@@ -294,12 +294,47 @@ public final class Scene {
         who.setXRot(0);
     }
 
-    /** Those that have no words of their own say one of two lines; in long ones they speak again from time to time. */
+    /** What was said already; nothing is said twice before everything was said once. */
+    private final java.util.Set<String> said = new java.util.HashSet<>();
+
+    /** Says one of the lines what.1 to what.count. */
+    private void say(String what, int count) {
+        List<String> left = new java.util.ArrayList<>();
+        for (int i = 1; i <= count; i++) {
+            if (!said.contains(what + "." + i)) {
+                left.add(what + "." + i);
+            }
+        }
+        if (left.isEmpty()) {
+            said.removeIf(each -> each.startsWith(what + "."));
+            say(what, count);
+            return;
+        }
+        String line = left.get(npc.getRandom().nextInt(left.size()));
+        said.add(line);
+        Mca.say(npc, player, line);
+    }
+
+    /** Those that have no words of their own say one of some lines; in long ones they speak again from time to time. */
     private void talk() {
-        if (player != null && act.talks() && (age == 14 || length() == 0 && age % 700 == 0)) {
-            Mca.say(npc, player, "line." + act.id() + "." + (1 + npc.getRandom().nextInt(2)));
+        if (player == null || !act.talks()) {
+            return;
+        }
+        boolean cozy = act.inBed() || act.bath();
+        if (age == 14 || length() == 0 && !cozy && age % 700 == 0) {
+            say("line." + act.id(), cozy ? 4 : 2);
+        } else if (cozy && act != Act.SLEEP_HUG && age % CHAT == 0) {
+            // Every third time something about what they do, otherwise about anything.
+            if (age / CHAT % 3 == 0) {
+                say("line." + act.id(), 4);
+            } else {
+                say(act.bath() ? "bath" : "bed", 12);
+            }
         }
     }
+
+    /** Ticks between two lines in bed and in the bath. */
+    public static final int CHAT = 260;
 
     private void effects() {
         ServerLevel level = Mca.level(npc);
@@ -309,13 +344,13 @@ public final class Scene {
                 if (age % 160 == 80) {
                     level.playSound(null, npc.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 0.7F, 1);
                 }
-                if (age % 400 == 100) {
-                    Mca.say(npc, player, "read." + (1 + random.nextInt(3)));
+                if (age % 300 == 100) {
+                    say("read", 8);
                 }
             }
             case BED_TALK -> {
-                if (age % 300 == 60) {
-                    Mca.say(npc, player, "pillow." + (1 + random.nextInt(4)));
+                if (age % CHAT == 60) {
+                    say("pillow", 12);
                 }
             }
             case LIFT, SLOW_DANCE, LIE_HUG, SLEEP_HUG, BED_HANDS, BED_SHOULDER, BED_BACK_HUG, BED_CUDDLE -> {
@@ -396,7 +431,7 @@ public final class Scene {
                 }
             }
             case STARGAZE -> {
-                if (age % 400 == 100) {
+                if (age % 300 == 100) {
                     Mca.say(npc, player, "stars." + (1 + random.nextInt(4)));
                 }
             }

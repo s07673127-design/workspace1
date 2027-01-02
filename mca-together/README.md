@@ -32,6 +32,11 @@ Taverns and dinners (need Farmer's Delight and MrCrayfish's Furniture Mod, the c
 - **Do together… → Village, dinner**: *Invite to dinner* (friends, 5 hearts) and *Romantic dinner* (your partner, with a candle).
   They go to the nearest tavern or table, cook, and wait at the table until you come.
 
+While you do something together the view follows: in first person from the eyes of your figure, with your own arms and body; in third
+person from the side, so that both are seen. The mouse still turns it. In bed and in the bath they keep talking.
+
+With the mod Bandits the zombie villagers of MCA look and sound like bandits too.
+
 The toilet sounds are cut from real recordings; `assets/mcatogether/sounds/CREDITS.txt` names their authors and licences.
 
 `config/mcatogether-common.toml` switches each of these off or changes the times.

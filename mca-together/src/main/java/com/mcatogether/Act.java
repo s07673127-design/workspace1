@@ -131,6 +131,12 @@ public enum Act {
         return this == TABLE_MEAL || this == TABLE_DINNER;
     }
 
+    /** What the player has in the hand belongs to it: food, a drink, flowers, an instrument. */
+    public boolean needsItem() {
+        return moves() || this == MEAL || this == PICNIC || this == DINNER || this == TOAST || this == FEED_CAKE || this == FLOWERS
+                || this == SERENADE || this == LOVE_LETTER || this == HAGGLE;
+    }
+
     public boolean inBed() {
         return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK
                 || this == BED_BACK_HUG || this == BED_CUDDLE || this == BED_READ;

@@ -88,7 +88,7 @@ public final class Toilet {
             return;
         }
         boolean sits = how == ON_TOILET;
-        Stream stream = sits ? null : Stream.trace(npc, npc.position(), scene.npcYaw, how == STANDS, how == STANDS ? 0 : 0.42F, strength, npc.getRawScaleFactor());
+        Stream stream = sits ? null : Stream.trace(npc, npc.position(), scene.npcYaw, scene.detail, strength, npc.getRawScaleFactor());
         boolean bowl = sits || stream.hit() != null && level.getBlockState(stream.hit().getBlockPos()).is(TOILETS);
         Vec3 end = sits ? npc.position() : stream.end();
         boolean weak = Stream.strength(scene.age + 12, length) < 0.5F && scene.age > length / 2;

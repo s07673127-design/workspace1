@@ -1,6 +1,7 @@
 package com.mcatogether.client;
 
 import com.mcatogether.Act;
+import com.mcatogether.ToiletPose;
 import forge.net.conczin.mca.client.model.PlayerEntityExtendedModel;
 import forge.net.conczin.mca.client.model.VillagerEntityBaseModelMCA;
 import forge.net.conczin.mca.client.model.VillagerEntityModelMCA;
@@ -40,45 +41,15 @@ public final class Poses {
         if (act.toilet()) {
             float blend = role.blend(partialTick);
             float age = role.age(partialTick);
-            Legs legs = Legs.of(role.show.detail());
+            ToiletPose legs = ToiletPose.of(role.show.detail());
             return (24 - legs.reach(blend, toiletLean(role, legs, age) * blend)) / 16 * 0.9375F;
         }
         return 0;
     }
 
-    /** Angles of thighs and knees in the poses of the toilet; the feet stay on the ground where these put them. */
-    private record Legs(float rightHip, float rightKnee, float rightApart, float leftHip, float leftKnee, float leftApart, float lean) {
-        private static final Legs[][] ALL = {
-                // standing: one knee loose, legs apart, a little in the knees, legs apart and leaned back
-                {new Legs(0, 0, 0, -0.34F, 0.52F, 0.28F, 0), both(0, 0, 0.3F, 0), both(-0.28F, 0.42F, 0.25F, 0.1F), new Legs(-0.3F, 0.46F, 0.25F, 0, 0, 0, -0.09F)},
-                // hovering with hands on the knees, half down; deep: elbows on the knees, around the knees, chin in the hand, a hand on the ground
-                {both(-1.12F, 1.42F, 0.22F, 0.62F), both(-1.45F, 1.8F, 0.3F, 0.4F), both(-1.72F, 2.02F, 0.5F, 0.3F), both(-1.95F, 2.2F, 0.12F, 0.34F),
-                        new Legs(-1.72F, 2.02F, 0.42F, -1.72F, 2.02F, 0.42F, 0.36F), new Legs(-1.72F, 2.02F, 0.55F, -1.72F, 2.02F, 0.55F, 0.16F)},
-                // on the toilet: hands beside the hips, chin in both hands, leaned back, hands on the belly
-                {both(-0.95F, 1.0F, 0.16F, 0.32F), both(-0.95F, 1.0F, 0.3F, 0.58F), new Legs(-0.95F, 0.55F, 0.12F, -0.95F, 1.0F, 0.12F, -0.06F), both(-0.95F, 1.05F, -0.06F, 0.5F)}};
-
-        private static Legs both(float hip, float knee, float apart, float lean) {
-            return new Legs(hip, knee, apart, hip, knee, apart, lean);
-        }
-
-        static Legs of(int detail) {
-            Legs[] some = ALL[com.mcatogether.Toilet.how(detail)];
-            return some[Math.min(com.mcatogether.Toilet.pose(detail), some.length - 1)];
-        }
-
-        /** Height of the lower foot below the neck, in pixels. */
-        float reach(float blend, float lean) {
-            return 12 * Mth.cos(lean) + Math.max(length(rightHip * blend, rightKnee * blend), length(leftHip * blend, leftKnee * blend));
-        }
-
-        private static float length(float hip, float knee) {
-            return 6 * Mth.cos(hip) + 6 * Mth.cos(hip + knee) + 2 * Mth.abs(Mth.sin(hip + knee));
-        }
-    }
-
     /** How far the body bends forward: a slow nod for each push. */
-    private static float toiletLean(Stage.Role role, Legs legs, float age) {
-        return legs.lean + (legs.lean == 0 ? 0 : Mth.sin(age * 0.09F) * 0.025F) + strain(role, age);
+    private static float toiletLean(Stage.Role role, ToiletPose legs, float age) {
+        return legs.lean() + (legs.lean() == 0 ? 0 : Mth.sin(age * 0.09F) * 0.025F) + strain(role, age);
     }
 
     private static float strain(Stage.Role role, float age) {
@@ -125,6 +96,9 @@ public final class Poses {
         }
         chest(model, model.body.xRot - chestX);
         model.hat.copyFrom(model.head);
+        if (SceneCamera.isInside(entity)) {
+            model.head.visible = model.hat.visible = false;
+        }
         outer(model);
     }
 
@@ -819,10 +793,10 @@ public final class Poses {
         float glance = Mth.sin(age * 0.021F) * Math.max(0, Mth.sin(age * 0.05F)) * 0.45F;
         float strain = strain(role, age);
         int detail = role.show.detail();
-        Legs legs = Legs.of(detail);
+        ToiletPose legs = ToiletPose.of(detail);
         lean(toiletLean(role, legs, age));
-        rightLeg(legs.rightHip, legs.rightApart, legs.rightKnee);
-        leftLeg(legs.leftHip, legs.leftApart, legs.leftKnee);
+        rightLeg(legs.rightHip(), legs.rightApart(), legs.rightKnee());
+        leftLeg(legs.leftHip(), legs.leftApart(), legs.leftKnee());
         switch (com.mcatogether.Toilet.how(detail) * 10 + com.mcatogether.Toilet.pose(detail)) {
             case 0 -> {
                 // Hands on the hips.
@@ -832,7 +806,7 @@ public final class Poses {
                 head(breath, glance, 0);
             }
             case 1 -> {
-                // Legs apart, one hand on the hip, the other arm hangs down.
+                // ToiletPose apart, one hand on the hip, the other arm hangs down.
                 turn(model.rightLeg, 0, 0.3F, 0.13F);
                 turn(model.leftLeg, 0, -0.3F, -0.13F);
                 right(0.04F + breath, 0, 0.14F, -0.16F);

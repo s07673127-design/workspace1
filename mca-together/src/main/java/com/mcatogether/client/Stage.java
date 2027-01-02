@@ -120,6 +120,11 @@ public final class Stage {
         return ROLES.isEmpty() ? null : ROLES.get(entity.getId());
     }
 
+    @Nullable
+    static Role byId(int id) {
+        return ROLES.get(id);
+    }
+
     public static boolean stays(Entity entity) {
         Role role = of(entity);
         return role != null && (!role.act().moves() || role.act().walks());
@@ -177,7 +182,7 @@ public final class Stage {
         return what.yRot((float) Math.toRadians(-degrees));
     }
 
-    private static Vec3 place(Role role, float partialTick) {
+    static Vec3 place(Role role, float partialTick) {
         float age = role.age(partialTick);
         Vec3 player = role.show.playerAt();
         Vec3 npc = role.show.npcAt();
