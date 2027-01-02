@@ -2,6 +2,7 @@ package com.mcatogether.gametest;
 
 import com.mcatogether.Act;
 import com.mcatogether.Config;
+import com.mcatogether.Errand;
 import com.mcatogether.Everyday;
 import com.mcatogether.Family;
 import com.mcatogether.Litter;
@@ -13,6 +14,8 @@ import com.mcatogether.Remarks;
 import com.mcatogether.Scene;
 import com.mcatogether.Scenes;
 import com.mcatogether.Shop;
+import com.mcatogether.Stream;
+import com.mcatogether.Toilet;
 import com.mcatogether.Trips;
 import com.mojang.authlib.GameProfile;
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
@@ -336,6 +339,115 @@ public final class TogetherGameTests {
             player.connection.disconnect(net.minecraft.network.chat.Component.literal("done"));
             helper.getLevel().getServer().getPlayerList().remove(player);
         });
+    }
+
+    private static Scene begun(GameTestHelper helper, VillagerEntityMCA npc) {
+        Scene scene = Scenes.of(npc);
+        helper.assertTrue(scene != null && scene.age > 12, "has not begun");
+        BlockPos at = npc.blockPosition();
+        helper.assertTrue(Math.abs(npc.getY() - Errand.ground(helper.getLevel(), at).y) < 0.01, "floats at " + npc.getY());
+        return scene;
+    }
+
+    /** The nearest water is walled in; there is other water further away, and high grass on its shore. */
+    @GameTest(template = ARENA, timeoutTicks = 700)
+    public static void leavesOutWaterBehindAWall(GameTestHelper helper) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(4, 2, 1, 4, 5, 15)) {
+            helper.setBlock(pos, Blocks.STONE);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 6, 1, 1, 9)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(13, 1, 6, 15, 1, 10)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(6, 2, 1, 12, 2, 15)) {
+            helper.setBlock(pos.below(), Blocks.GRASS_BLOCK);
+            helper.setBlock(pos, Blocks.GRASS);
+        }
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.PEE));
+        helper.succeedWhen(() -> {
+            Scene scene = begun(helper, npc);
+            BlockPos at = npc.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO));
+            helper.assertTrue(at.getX() > 4 && BlockPos.findClosestMatch(npc.blockPosition(), 4, 2, pos -> !helper.getLevel().getFluidState(pos).isEmpty()).isPresent(), "not at the other water: " + at);
+            Scenes.end(scene, false);
+        });
+    }
+
+    /** Out of a house with a closed door, over a step and around a fence. */
+    @GameTest(template = ARENA, timeoutTicks = 900)
+    public static void opensDoorsAndPassesObstacles(GameTestHelper helper) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(1, 2, 6, 15, 4, 6)) {
+            helper.setBlock(pos, Blocks.STONE);
+        }
+        BlockPos door = new BlockPos(4, 2, 6);
+        helper.setBlock(door, Blocks.OAK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.SOUTH));
+        helper.setBlock(door.above(), Blocks.OAK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.SOUTH)
+                .setValue(net.minecraft.world.level.block.DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        for (BlockPos pos : BlockPos.betweenClosed(1, 2, 9, 11, 2, 9)) {
+            helper.setBlock(pos, Blocks.OAK_FENCE);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(12, 2, 9, 15, 2, 9)) {
+            helper.setBlock(pos, Blocks.DIRT);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 13, 5, 1, 15)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
+        VillagerEntityMCA npc = npc(helper, 8.5, 3.5, VillagerProfession.NONE);
+        helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
+        helper.succeedWhen(() -> {
+            Scene scene = begun(helper, npc);
+            BlockPos at = npc.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO));
+            helper.assertTrue(at.getZ() > 9, "still on the wrong side: " + at);
+            helper.assertBlockProperty(door, net.minecraft.world.level.block.DoorBlock.OPEN, false);
+            Scenes.end(scene, false);
+        });
+    }
+
+    /** On the edge with both feet on the ground, looking away from the toilet; afterwards they stand before it. */
+    @GameTest(template = ARENA, timeoutTicks = 700)
+    public static void sitsOnTheToilet(GameTestHelper helper) {
+        room(helper);
+        BlockPos toilet = new BlockPos(10, 2, 8);
+        helper.setBlock(toilet, Blocks.SMOOTH_STONE_SLAB);
+        VillagerEntityMCA npc = npc(helper, 4.5, 8.5, VillagerProfession.NONE);
+        helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
+        helper.succeedWhen(() -> {
+            Scene scene = Scenes.of(npc);
+            helper.assertTrue(scene != null && scene.age > 12, "has not begun");
+            helper.assertTrue(Toilet.how(scene.detail) == Toilet.ON_TOILET, "not on the toilet");
+            Vec3 way = npc.position().subtract(helper.absoluteVec(new Vec3(10.5, 2, 8.5)));
+            helper.assertTrue(way.horizontalDistance() < 0.35 && Math.abs(way.y) < 0.01, "not there: " + way);
+            helper.assertTrue(way.normalize().dot(Vec3.directionFromRotation(0, scene.npcYaw)) > 0.99, "looks the wrong way");
+            Scenes.end(scene, false);
+            helper.assertTrue(helper.getLevel().noCollision(npc), "stuck in the toilet");
+        });
+    }
+
+    /** Never the same pose twice in a row, and each of them exists. */
+    @GameTest(template = ARENA, timeoutTicks = 100)
+    public static void posesChange(GameTestHelper helper) {
+        room(helper);
+        VillagerEntityMCA npc = npc(helper, 8.5, 8.5, VillagerProfession.NONE);
+        for (Act act : new Act[]{Act.PEE, Act.POOP}) {
+            for (int how = 0; how < 3; how++) {
+                int last = -1;
+                java.util.Set<Integer> seen = new java.util.HashSet<>();
+                for (int i = 0; i < 200; i++) {
+                    int next = Toilet.detail(npc, act, how);
+                    helper.assertTrue(next != last && Toilet.how(next) == how && Toilet.pose(next) < Toilet.POSES[how], "wrong: " + next);
+                    seen.add(last = next);
+                }
+                helper.assertTrue(seen.size() == 4, "only " + seen);
+            }
+        }
+        for (int length : new int[]{100, 600, 2400}) {
+            helper.assertTrue(Stream.strength(0, length) == 0 && Stream.strength(length, length) == 0 && Stream.strength(length / 2F, length) > 0.8F, "stream at " + length);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = ARENA, timeoutTicks = 200)
@@ -738,45 +850,20 @@ public final class TogetherGameTests {
         });
     }
 
-    private static void stare(GameTestHelper helper, boolean married, double distance) {
+    /** Nobody minds being seen: they go on whoever stands before them. */
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void goesOnWhenLookedAt(GameTestHelper helper) {
         room(helper);
-        ServerPlayer player = player(helper, 8.5, 2.5);
-        VillagerEntityMCA npc = npc(helper, 8.5, 2.5 + distance, VillagerProfession.NONE);
-        if (married) {
-            npc.getRelationships().marry(player);
-        }
+        ServerPlayer player = player(helper, 8.5, 4.5);
+        VillagerEntityMCA npc = npc(helper, 8.5, 7.5, VillagerProfession.NONE);
         helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
-        int[] since = {0};
+        int[] long_ = {0};
         helper.onEachTick(() -> {
-            if (Scenes.of(npc) != null && since[0] == 0) {
-                // To the side with more room.
-                double side = npc.getX() > helper.absoluteVec(new Vec3(8.5, 2, 8.5)).x ? -distance : distance;
-                player.teleportTo(npc.getX() + side, npc.getY(), npc.getZ());
-                since[0] = 1;
-            } else if (since[0] > 0) {
-                since[0]++;
-            }
-            player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc.getEyePosition().add(0, -0.4, 0));
-            if (since[0] == 100) {
-                helper.assertTrue((Scenes.of(npc) != null) == married, married ? "the partner may look" : "they do not mind");
+            player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc.getEyePosition());
+            if (Scenes.of(npc) != null && ++long_[0] == 150) {
                 done(helper, player);
             }
         });
-    }
-
-    @GameTest(template = ARENA, batch = "stare_far", timeoutTicks = 700)
-    public static void runsFromStare(GameTestHelper helper) {
-        stare(helper, false, 6);
-    }
-
-    @GameTest(template = ARENA, batch = "stare_near", timeoutTicks = 700)
-    public static void pushesWhoStares(GameTestHelper helper) {
-        stare(helper, false, 2.5);
-    }
-
-    @GameTest(template = ARENA, batch = "stare_partner", timeoutTicks = 700)
-    public static void partnerMayLook(GameTestHelper helper) {
-        stare(helper, true, 6);
     }
 
     private static final String FARMER = "mca:skins/clothing/normal/female/farmer/0.png";
@@ -854,18 +941,21 @@ public final class TogetherGameTests {
             npc.setNoGravity(true);
             player.teleportTo(far.x, far.y + 24, far.z);
             helper.assertTrue(Trips.ask(npc, player), "does not ask");
+            // The shop of another test may be closer.
+            npc.getPersistentData().getCompound("McaTogetherTrip").putLong("Shop", helper.absolutePos(new BlockPos(14, 2, 14)).asLong());
             helper.assertTrue(Trips.answer(player, true) == 1, "no answer");
             Vec3 near = helper.absoluteVec(new Vec3(12.5, 2, 9.5));
             npc.setNoGravity(false);
             npc.teleportTo(near.x, near.y, near.z);
             player.teleportTo(helper.getLevel(), near.x, near.y, near.z, 0, 0);
         });
-        helper.runAfterDelay(110, () -> {
+        // The seller may have to walk back to the counter first.
+        helper.runAfterDelay(110, () -> helper.succeedWhen(() -> {
             String wish = npc.getPersistentData().getString("McaTogetherWish");
             helper.assertTrue(!wish.isEmpty() && seller.getOffers().stream().anyMatch(offer -> OutfitItem.clothes(offer.getResult()).equals(wish)), "wishes for " + wish);
             helper.assertTrue(Outfits.likes(npc, wish), "does not like what they wished for");
             done(helper, player);
-        });
+        }));
     }
 
     @GameTest(template = ARENA, batch = "remarks", timeoutTicks = 200)

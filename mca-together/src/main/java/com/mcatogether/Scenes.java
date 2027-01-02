@@ -52,6 +52,16 @@ public final class Scenes {
         return null;
     }
 
+    /** Whether somebody is on this toilet or stands before it. */
+    static boolean isToilet(net.minecraft.world.level.Level level, BlockPos pos) {
+        for (Scene scene : RUNNING) {
+            if (scene.act.toilet() && scene.npc.level() == level && pos.closerToCenterThan(scene.npcAt.add(0, 0.5, 0), 1.3)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether somebody has to stay exactly where they are; known on both sides. */
     public static boolean stays(Entity entity) {
         if (entity.level().isClientSide) {

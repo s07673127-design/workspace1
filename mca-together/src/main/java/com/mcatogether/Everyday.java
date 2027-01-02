@@ -1,10 +1,8 @@
 package com.mcatogether;
 
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
-import forge.net.conczin.mca.entity.ai.relationship.Gender;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
@@ -21,21 +19,9 @@ import java.util.WeakHashMap;
 public final class Everyday {
     private static final String DATA = "McaTogetherDay";
 
-    /** On the way to a toilet. */
-    private static final class Way {
-        final Act act;
-        final Vec3 goal;
-        final boolean toilet;
-        int left = 400;
-
-        Way(Act act, Vec3 goal, boolean toilet) {
-            this.act = act;
-            this.goal = goal;
-            this.toilet = toilet;
-        }
-    }
-
-    private static final Map<VillagerEntityMCA, Way> WAYS = new WeakHashMap<>();
+    private static final Map<VillagerEntityMCA, Errand> WAYS = new WeakHashMap<>();
+    /** Until when somebody waits who has found no place at all. */
+    private static final Map<VillagerEntityMCA, Long> WAITS = new WeakHashMap<>();
 
     private Everyday() {
     }
@@ -90,7 +76,7 @@ public final class Everyday {
         if (flees(npc)) {
             return;
         }
-        Way way = WAYS.get(npc);
+        Errand way = WAYS.get(npc);
         if (way != null) {
             walk(npc, way);
             return;
@@ -99,7 +85,7 @@ public final class Everyday {
             return;
         }
         Act due = due(npc);
-        if (due != null) {
+        if (due != null && !(due.toilet() && WAITS.getOrDefault(npc, 0L) > npc.level().getGameTime())) {
             begin(npc, due);
         }
     }
@@ -108,13 +94,6 @@ public final class Everyday {
     }
 
     private static final Map<VillagerEntityMCA, Flight> FLIGHTS = new WeakHashMap<>();
-
-    /** Away from somebody who stares; they still have to go and try it again elsewhere. */
-    static void flee(VillagerEntityMCA npc, Act act, ServerPlayer from) {
-        today(npc).putBoolean(act.id(), false);
-        npc.getPersistentData().remove("McaTogetherLast_" + act.id());
-        flee(npc, from);
-    }
 
     static void flee(VillagerEntityMCA npc, net.minecraft.world.entity.LivingEntity from) {
         FLIGHTS.put(npc, new Flight(from, npc.level().getGameTime() + 160));
@@ -185,9 +164,7 @@ public final class Everyday {
         }
         today.putBoolean(act.id(), true);
         npc.getPersistentData().putLong("McaTogetherLast_" + act.id(), npc.level().getDayTime());
-        BlockPos toilet = Toilet.nearest(npc);
-        Vec3 goal = toilet == null ? Toilet.quietPlace(npc) : Vec3.atBottomCenterOf(toilet);
-        WAYS.put(npc, new Way(act, goal == null ? npc.position() : goal, toilet != null));
+        WAYS.put(npc, new Errand(act));
     }
 
     /** From their own pockets, otherwise something from home. */
@@ -203,38 +180,49 @@ public final class Everyday {
         return new ItemStack(new net.minecraft.world.item.Item[]{Items.BREAD, Items.APPLE, Items.BAKED_POTATO, Items.COOKED_CHICKEN, Items.PUMPKIN_PIE}[random.nextInt(5)]);
     }
 
-    private static void walk(VillagerEntityMCA npc, Way way) {
+    /** Nothing found: they still have to go and try it again soon. */
+    private static void later(VillagerEntityMCA npc, Act act) {
+        forget(npc, act);
+        WAITS.put(npc, npc.level().getGameTime() + 600);
+    }
+
+    private static void forget(VillagerEntityMCA npc, Act act) {
+        today(npc).putBoolean(act.id(), false);
+        npc.getPersistentData().remove("McaTogetherLast_" + act.id());
+    }
+
+    private static void walk(VillagerEntityMCA npc, Errand way) {
         if (Scenes.of(npc) != null || !Mca.isFree(npc)) {
+            // Frightened or called away: later.
             WAYS.remove(npc);
+            way.close(npc, true);
+            later(npc, way.act);
             return;
         }
-        double far = npc.position().distanceTo(way.goal);
-        if (far < 1.3 || --way.left <= 0) {
-            WAYS.remove(npc);
-            start(npc, way, far < 1.3);
-            return;
-        }
-        Mca.hold(npc, false);
-        PathNavigation navigation = npc.getNavigation();
-        if (way.left % 20 == 0 || navigation.isDone()) {
-            navigation.moveTo(way.goal.x, way.goal.y, way.goal.z, 0.6);
+        switch (way.tick(npc)) {
+            case THERE -> {
+                WAYS.remove(npc);
+                way.close(npc, true);
+                Scenes.start(way.scene(npc));
+            }
+            case LOST -> {
+                WAYS.remove(npc);
+                way.close(npc, true);
+                later(npc, way.act);
+            }
+            default -> {
+            }
         }
     }
 
-    private static void start(VillagerEntityMCA npc, Way way, boolean there) {
-        if (npc.isInWater()) {
-            return; // never in the water; the next day comes
+    /** Whether somebody else is there or on the way there. */
+    static boolean isTaken(VillagerEntityMCA npc, BlockPos pos) {
+        for (var way : WAYS.entrySet()) {
+            if (way.getKey() != npc && way.getKey().level() == npc.level() && (pos.equals(way.getValue().toilet) || way.getValue().goal != null && pos.closerThan(way.getValue().goal, 2))) {
+                return true;
+            }
         }
-        boolean toilet = way.toilet && there;
-        int pose = toilet ? Toilet.ON_TOILET : way.act == Act.PEE && npc.getGenetics().getGender() != Gender.FEMALE ? Toilet.STANDS : Toilet.SQUATS;
-        Vec3 at = npc.position();
-        if (toilet) {
-            // Seated on the block itself.
-            BlockPos block = BlockPos.containing(way.goal);
-            var shape = npc.level().getBlockState(block).getCollisionShape(npc.level(), block);
-            at = new Vec3(way.goal.x, block.getY() + (shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y)), way.goal.z);
-        }
-        Scenes.start(new Scene(way.act, null, npc, at, at, 0, npc.yBodyRot, pose));
+        return Scenes.isToilet(npc.level(), pos);
     }
 
     static boolean isWalking(VillagerEntityMCA npc) {

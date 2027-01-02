@@ -1,5 +1,6 @@
 {
   "entity.wildcrowntweaks.baby_creeper": "Крипёнок",
   "subtitles.wildcrowntweaks.breath": "Женщина тяжело дышит",
-  "message.wildcrowntweaks.expecting": "%s ждёт детёныша: он появится через два дня."
+  "message.wildcrowntweaks.expecting": "%s ждёт детёныша. Дней до появления: %s.",
+  "message.wildcrowntweaks.expecting.one": "%s ждёт детёныша: он появится через один день."
 }

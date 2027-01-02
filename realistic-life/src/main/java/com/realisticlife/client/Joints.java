@@ -1,9 +1,13 @@
 package com.realisticlife.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -105,13 +109,41 @@ public final class Joints {
         ModelPart upper = new ModelPart(above, Map.of());
         ModelPart lower = new ModelPart(below, Map.of());
         lower.setPos(0.0F, middle, depth);
-        try {
-            limb.children.put(UPPER, upper);
-            limb.children.put(LOWER, lower);
-        } catch (UnsupportedOperationException e) {
+        if (!add(limb, Map.of(UPPER, upper, LOWER, lower))) {
             return null; // a model of another mod that cannot be extended stays stiff
         }
         return lower;
+    }
+
+    /**
+     * Oculus locks the list of children of every part, and the fast drawing of Embeddium and Oculus keeps a list of its
+     * own. Both have to know the halves, or the limb stays stiff and the figure hangs in the air above its bent knees.
+     */
+    private static boolean add(ModelPart limb, Map<String, ModelPart> halves) {
+        try {
+            try {
+                limb.children.putAll(halves);
+            } catch (UnsupportedOperationException locked) {
+                Map<String, ModelPart> children = new LinkedHashMap<>(limb.children);
+                children.putAll(halves);
+                for (Field field : ModelPart.class.getDeclaredFields()) {
+                    if (field.getType() == Map.class && !Modifier.isStatic(field.getModifiers())) {
+                        field.setAccessible(true);
+                        field.set(limb, children);
+                    }
+                }
+            }
+            for (Field field : ModelPart.class.getDeclaredFields()) {
+                if (field.getType() == ModelPart[].class && !Modifier.isStatic(field.getModifiers())) {
+                    field.setAccessible(true);
+                    field.set(limb, limb.children.values().toArray(new ModelPart[0]));
+                }
+            }
+            return limb.children.containsKey(LOWER);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LogUtils.getLogger().error("Knees and elbows cannot bend", e);
+            return false;
+        }
     }
 
     /** The lower half begins above the joint, so that it fills the corner of a bent limb. */

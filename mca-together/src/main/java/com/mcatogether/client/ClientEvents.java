@@ -43,7 +43,7 @@ public final class ClientEvents {
         LivingEntity who = event.getEntity();
         Stage.Role role = Stage.of(who);
         drawn = null;
-        if (role == null || role.act().moves() || Minecraft.getInstance().screen instanceof TogetherScreen) {
+        if (role == null || role.act().moves()) {
             return;
         }
         float partialTick = event.getPartialTick();
@@ -64,8 +64,7 @@ public final class ClientEvents {
         if (who instanceof VillagerEntityMCA npc) {
             Umbrella.draw(npc, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick());
         }
-        boolean window = Minecraft.getInstance().screen instanceof TogetherScreen;
-        if (who instanceof VillagerEntityMCA npc && !window) {
+        if (who instanceof VillagerEntityMCA npc) {
             NeedSigns.draw(npc, event.getPoseStack(), event.getMultiBufferSource());
         }
         if (drawn == who) {

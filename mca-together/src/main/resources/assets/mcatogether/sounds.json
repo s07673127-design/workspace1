@@ -4,7 +4,8 @@
     "sounds": [
       "mcatogether:strain_male1",
       "mcatogether:strain_male2",
-      "mcatogether:strain_male3"
+      "mcatogether:strain_male3",
+      "mcatogether:strain_male4"
     ]
   },
   "toilet.strain_female": {
@@ -12,21 +13,30 @@
     "sounds": [
       "mcatogether:strain_female1",
       "mcatogether:strain_female2",
-      "mcatogether:strain_female3"
+      "mcatogether:strain_female3",
+      "mcatogether:strain_female4"
     ]
   },
   "toilet.relief_male": {
     "subtitle": "subtitles.mcatogether.relief",
     "sounds": [
       "mcatogether:relief_male1",
-      "mcatogether:relief_male2"
+      "mcatogether:relief_male2",
+      "mcatogether:relief_male3",
+      "mcatogether:relief_male4",
+      "mcatogether:relief_male5",
+      "mcatogether:relief_male6"
     ]
   },
   "toilet.relief_female": {
     "subtitle": "subtitles.mcatogether.relief",
     "sounds": [
       "mcatogether:relief_female1",
-      "mcatogether:relief_female2"
+      "mcatogether:relief_female2",
+      "mcatogether:relief_female3",
+      "mcatogether:relief_female4",
+      "mcatogether:relief_female5",
+      "mcatogether:relief_female6"
     ]
   },
   "toilet.drops": {
@@ -50,7 +60,62 @@
     "sounds": [
       "mcatogether:fart1",
       "mcatogether:fart2",
-      "mcatogether:fart3"
+      "mcatogether:fart3",
+      "mcatogether:fart4",
+      "mcatogether:fart5"
+    ]
+  },
+  "toilet.ease_female": {
+    "subtitle": "subtitles.mcatogether.relief",
+    "sounds": [
+      "mcatogether:ease_female1",
+      "mcatogether:ease_female2",
+      "mcatogether:ease_female3",
+      "mcatogether:ease_female4"
+    ]
+  },
+  "toilet.ease_male": {
+    "subtitle": "subtitles.mcatogether.relief",
+    "sounds": [
+      "mcatogether:ease_male1",
+      "mcatogether:ease_male2",
+      "mcatogether:ease_male3",
+      "mcatogether:ease_male4"
+    ]
+  },
+  "toilet.squelch": {
+    "subtitle": "subtitles.mcatogether.squelch",
+    "sounds": [
+      "mcatogether:squelch1",
+      "mcatogether:squelch2",
+      "mcatogether:squelch3",
+      "mcatogether:squelch4"
+    ]
+  },
+  "toilet.stream_bowl": {
+    "subtitle": "subtitles.mcatogether.stream",
+    "sounds": [
+      "mcatogether:stream_bowl1",
+      "mcatogether:stream_bowl2",
+      "mcatogether:stream_bowl3",
+      "mcatogether:stream_bowl4"
+    ]
+  },
+  "toilet.stream_ground": {
+    "subtitle": "subtitles.mcatogether.stream",
+    "sounds": [
+      "mcatogether:stream_ground1",
+      "mcatogether:stream_ground2",
+      "mcatogether:stream_ground3",
+      "mcatogether:stream_ground4"
+    ]
+  },
+  "toilet.thud": {
+    "subtitle": "subtitles.mcatogether.thud",
+    "sounds": [
+      "mcatogether:thud1",
+      "mcatogether:thud2",
+      "mcatogether:thud3"
     ]
   }
 }

@@ -48,6 +48,10 @@ public final class Stage {
             return now() + partialTick - begin;
         }
 
+        boolean isOver() {
+            return end != Long.MAX_VALUE;
+        }
+
         /** 0 is the usual pose of the figure, 1 that of the scene. */
         public float blend(float partialTick) {
             float in = age(partialTick) / FADE;
@@ -121,6 +125,19 @@ public final class Stage {
         return role != null && (!role.act().moves() || role.act().walks());
     }
 
+    static java.util.Collection<Role> all() {
+        return ROLES.values();
+    }
+
+    static boolean isPeeing() {
+        for (Role role : ROLES.values()) {
+            if (role.act() == Act.PEE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean isMine() {
         var player = Minecraft.getInstance().player;
         Role role = player == null ? null : of(player);
@@ -189,7 +206,8 @@ public final class Stage {
             Vec3 by = place(role, partialTick).subtract(now).scale(blend);
             pose.translate(by.x, by.y, by.z);
         }
-        float drop = Poses.drop(role, partialTick) * scale * blend;
+        // On the toilet and on the heels the figure sinks exactly as far as the legs are bent at this moment.
+        float drop = Poses.drop(role, partialTick) * scale * (role.act().toilet() ? 1 : blend);
         pose.translate(0, -drop, 0);
         if (role.act().lies()) {
             float roll = switch (role.act()) {

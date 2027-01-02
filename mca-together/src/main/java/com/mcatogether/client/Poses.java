@@ -37,21 +37,59 @@ public final class Poses {
         if (act.sits(role.npc)) {
             return SIT;
         }
-        if (act == Act.PEE || act == Act.POOP) {
-            return switch (role.show.detail()) {
-                case 0 -> 0;
-                // On the heels: as far as the bent legs become shorter.
-                case 1 -> (24 - reach(-1.72F, 2.02F, 0.3F)) / 16 * 0.9375F;
-                // On the block, the shins hang down in front of it.
-                default -> 0.66F;
-            };
+        if (act.toilet()) {
+            float blend = role.blend(partialTick);
+            float age = role.age(partialTick);
+            Legs legs = Legs.of(role.show.detail());
+            return (24 - legs.reach(blend, toiletLean(role, legs, age) * blend)) / 16 * 0.9375F;
         }
         return 0;
     }
 
-    /** Height of the foot below the neck, in pixels. */
-    private static float reach(float hip, float knee, float lean) {
-        return 12 * Mth.cos(lean) + 6 * Mth.cos(hip) + 6 * Mth.cos(hip + knee) + 2 * Mth.abs(Mth.sin(hip + knee));
+    /** Angles of thighs and knees in the poses of the toilet; the feet stay on the ground where these put them. */
+    private record Legs(float rightHip, float rightKnee, float rightApart, float leftHip, float leftKnee, float leftApart, float lean) {
+        private static final Legs[][] ALL = {
+                // standing: one knee loose, legs apart, a little in the knees, legs apart and leaned back
+                {new Legs(0, 0, 0, -0.34F, 0.52F, 0.28F, 0), both(0, 0, 0.3F, 0), both(-0.28F, 0.42F, 0.25F, 0.1F), new Legs(-0.3F, 0.46F, 0.25F, 0, 0, 0, -0.09F)},
+                // hovering with hands on the knees, half down; deep: elbows on the knees, around the knees, chin in the hand, a hand on the ground
+                {both(-1.12F, 1.42F, 0.22F, 0.62F), both(-1.45F, 1.8F, 0.3F, 0.4F), both(-1.72F, 2.02F, 0.5F, 0.3F), both(-1.95F, 2.2F, 0.12F, 0.34F),
+                        new Legs(-1.72F, 2.02F, 0.42F, -1.72F, 2.02F, 0.42F, 0.36F), new Legs(-1.72F, 2.02F, 0.55F, -1.72F, 2.02F, 0.55F, 0.16F)},
+                // on the toilet: hands beside the hips, chin in both hands, leaned back, hands on the belly
+                {both(-0.95F, 1.0F, 0.16F, 0.32F), both(-0.95F, 1.0F, 0.3F, 0.58F), new Legs(-0.95F, 0.55F, 0.12F, -0.95F, 1.0F, 0.12F, -0.06F), both(-0.95F, 1.05F, -0.06F, 0.5F)}};
+
+        private static Legs both(float hip, float knee, float apart, float lean) {
+            return new Legs(hip, knee, apart, hip, knee, apart, lean);
+        }
+
+        static Legs of(int detail) {
+            Legs[] some = ALL[com.mcatogether.Toilet.how(detail)];
+            return some[Math.min(com.mcatogether.Toilet.pose(detail), some.length - 1)];
+        }
+
+        /** Height of the lower foot below the neck, in pixels. */
+        float reach(float blend, float lean) {
+            return 12 * Mth.cos(lean) + Math.max(length(rightHip * blend, rightKnee * blend), length(leftHip * blend, leftKnee * blend));
+        }
+
+        private static float length(float hip, float knee) {
+            return 6 * Mth.cos(hip) + 6 * Mth.cos(hip + knee) + 2 * Mth.abs(Mth.sin(hip + knee));
+        }
+    }
+
+    /** How far the body bends forward: a slow nod for each push. */
+    private static float toiletLean(Stage.Role role, Legs legs, float age) {
+        return legs.lean + (legs.lean == 0 ? 0 : Mth.sin(age * 0.09F) * 0.025F) + strain(role, age);
+    }
+
+    private static float strain(Stage.Role role, float age) {
+        float strain = 0;
+        if (role.act() == Act.POOP) {
+            for (int push = 0; push < 3; push++) {
+                float time = (age - com.mcatogether.Scene.push(push, role.show.ticks()) + 10) / 30;
+                strain += time > 0 && time < 1 ? Mth.sin(time * Mth.PI) * 0.12F : 0;
+            }
+        }
+        return strain;
     }
 
     /** The baby lies in both arms and is rocked a little. */
@@ -715,40 +753,102 @@ public final class Poses {
         leftLeg(-1.42F, 0.55F, 1.45F);
     }
 
-    /** The same poses, pushes and glances as the player has in Realistic Life. */
+    /** Standing, on the heels or on the toilet, each in several ways; with the pushes and glances of the player in Realistic Life. */
     private void toilet(Stage.Role role, float breath) {
         float sway = wave(0.045F, 0.035F);
         float glance = Mth.sin(age * 0.021F) * Math.max(0, Mth.sin(age * 0.05F)) * 0.45F;
-        float strain = 0;
-        if (role.act() == Act.POOP) {
-            for (int push = 0; push < 3; push++) {
-                float time = (age - com.mcatogether.Scene.push(push, role.show.ticks()) + 10) / 30;
-                strain += time > 0 && time < 1 ? Mth.sin(time * Mth.PI) * 0.12F : 0;
-            }
-        }
-        switch (role.show.detail()) {
+        float strain = strain(role, age);
+        int detail = role.show.detail();
+        Legs legs = Legs.of(detail);
+        lean(toiletLean(role, legs, age));
+        rightLeg(legs.rightHip, legs.rightApart, legs.rightKnee);
+        leftLeg(legs.leftHip, legs.leftApart, legs.leftKnee);
+        switch (com.mcatogether.Toilet.how(detail) * 10 + com.mcatogether.Toilet.pose(detail)) {
             case 0 -> {
-                leftLeg(-0.34F, 0.28F, 0.52F);
-                rightLeg(0, 0, 0);
+                // Hands on the hips.
                 right(0.62F + breath, 1.15F - sway, 0, -1.05F);
                 left(0.62F - breath, 1.15F + sway, 0, -1.05F);
                 turn(model.body, 0, sway, 0);
                 head(breath, glance, 0);
             }
             case 1 -> {
-                lean(0.3F + breath + strain);
-                legs(-1.72F, 0.5F, 2.02F);
+                // Legs apart, one hand on the hip, the other arm hangs down.
+                turn(model.rightLeg, 0, 0.3F, 0.13F);
+                turn(model.leftLeg, 0, -0.3F, -0.13F);
+                right(0.04F + breath, 0, 0.14F, -0.16F);
+                left(0.62F - breath, 1.15F, 0, -1.05F);
+                head(-0.16F + breath, glance * 1.4F, 0.05F);
+            }
+            case 2 -> {
+                // A little in the knees, arms crossed.
+                right(-0.78F + breath, 0.55F, 0, -1.25F);
+                left(-0.66F + breath, 0.5F, 0, -1.3F);
+                head(0.16F + breath, glance * 1.3F, 0);
+            }
+            case 3 -> {
+                // Leaned back with both hands at the small of the back.
+                right(0.85F + breath, 0.75F, 0.1F, -0.85F);
+                left(0.85F + breath, 0.75F, 0.1F, -0.85F);
+                head(-0.4F + breath, glance * 0.5F, 0);
+            }
+            case 10 -> {
+                // Hovers, hands on the knees.
+                right(-0.72F + breath, 0.05F, 0.1F, -0.15F);
+                left(-0.72F + breath, 0.05F, 0.1F, -0.15F);
+                head(-0.3F + breath, glance, 0);
+            }
+            case 11 -> {
+                // Half down, hands folded before the chest.
+                right(-0.95F + breath, 0.6F, 0, -1.2F);
+                left(-0.95F + breath, 0.6F, 0, -1.2F);
+                head(0.05F + breath, glance, 0);
+            }
+            case 12 -> {
+                // Elbows on the knees.
                 right(-0.8F + breath, 0.5F, 0, -1.45F);
                 left(-0.8F + breath, 0.5F, 0, -1.45F);
                 head(0.1F + breath + strain, glance, 0);
             }
-            default -> {
-                lean(0.36F + breath + strain);
-                rightLeg(-1.46F, 0.16F, 1.4F);
-                leftLeg(-1.4F, 0.16F, 1.46F);
-                right(0.46F + breath, 0.1F, 0.12F, -0.95F);
-                left(0.46F - breath, 0.1F, 0.12F, -0.95F);
+            case 13 -> {
+                // Arms around the knees, head down.
+                right(-1.15F + breath, 0.3F, 0, -0.75F);
+                left(-1.1F + breath, 0.35F, 0, -0.8F);
+                head(0.38F + breath + strain, glance * 0.4F, 0);
+            }
+            case 14 -> {
+                // Chin in one hand, the other arm across the knees.
+                right(-1.3F + breath, 0.35F, 0, -2.0F);
+                left(-0.95F + breath, 0.75F, 0, -0.7F);
+                head(0.22F + breath + strain, 0.12F + glance * 0.5F, 0.14F);
+            }
+            case 15 -> {
+                // One hand on the ground behind, the other on the knee.
+                right(0.55F, -0.1F, 0.38F, -0.05F);
+                left(-0.85F + breath, 0.2F, 0.05F, -0.6F);
+                head(-0.05F + breath + strain, glance, -0.06F);
+            }
+            case 20 -> {
+                right(0.3F + breath, 0.1F, 0.14F, -0.6F);
+                left(0.3F - breath, 0.1F, 0.14F, -0.6F);
                 head(0.1F + breath + strain, glance, 0);
+            }
+            case 21 -> {
+                // Chin in both hands.
+                right(-1.25F + breath, 0.3F, 0, -2.05F);
+                left(-1.25F + breath, 0.3F, 0, -2.05F);
+                head(0.12F + breath + strain, glance * 0.3F, 0);
+            }
+            case 22 -> {
+                // Leaned back, arms crossed, one leg stretched.
+                right(-0.75F + breath, 0.55F, 0, -1.25F);
+                left(-0.64F + breath, 0.5F, 0, -1.3F);
+                head(-0.08F + breath + strain, glance * 1.4F, 0);
+            }
+            default -> {
+                // Bent over, both hands on the belly.
+                right(-0.35F + breath, 0.6F, 0, -1.25F);
+                left(-0.35F + breath, 0.6F, 0, -1.25F);
+                head(0.35F + breath + strain, glance * 0.4F, 0);
             }
         }
     }

@@ -1,5 +1,6 @@
 {
   "entity.wildcrowntweaks.baby_creeper": "Baby Creeper",
   "subtitles.wildcrowntweaks.breath": "Woman out of breath",
-  "message.wildcrowntweaks.expecting": "%s is expecting: the baby comes in two days."
+  "message.wildcrowntweaks.expecting": "%s is expecting: the baby comes in %s days.",
+  "message.wildcrowntweaks.expecting.one": "%s is expecting: the baby comes in one day."
 }

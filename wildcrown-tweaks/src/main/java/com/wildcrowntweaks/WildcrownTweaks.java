@@ -22,6 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
 @Mod(WildcrownTweaks.MOD_ID)
 public final class WildcrownTweaks {
     public static final String MOD_ID = "wildcrowntweaks";
+    public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MOD_ID);
     public static final RegistryObject<EntityType<BabyCreeper>> BABY_CREEPER = ENTITIES.register("baby_creeper",
@@ -38,7 +39,7 @@ public final class WildcrownTweaks {
         MinecraftForge.EVENT_BUS.register(AnimaliumEvents.class);
         MinecraftForge.EVENT_BUS.register(EndEvents.class);
         MinecraftForge.EVENT_BUS.register(QuietEvents.class);
-        MinecraftForge.EVENT_BUS.register(com.wildcrowntweaks.mobs.Expecting.class);
+        com.wildcrowntweaks.mobs.Expecting.register();
         Genders.register();
     }
 }

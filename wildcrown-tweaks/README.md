@@ -16,6 +16,8 @@ Small changes for the Wildcrown pack, Minecraft 1.20.1, Forge 47.4. Needed on th
 - With Thin Air the air of the End can be breathed, and with KeepItHealthy nobody freezes there any more.
 - Women of Minecraft Comes Alive cough with the female voice of that mod in KeepItHealthy and pant with a female voice in Exhausted.
 - KeepItHealthy often wrote "*cough cough*" into the chat without playing the sound (server and client each rolled for themselves). The message now brings the sound.
+- Half of the animals that are bred carry their young for two days first (settings `animals.pregnant`, `animals.pregnantDays`). The mother
+  gets rounder from day to day, never vanishes, and sleeping makes the time shorter.
 - With Hold My Items, items turn their face to the player and a shield that does not block covers less of the screen.
   A pufferfish gets smaller while it is eaten (Munch bites all flat food), and food whose model names no crumbs no longer drops pink ones.
   Turn and size can be changed in `config/wildcrowntweaks-client.toml`.

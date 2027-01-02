@@ -16,6 +16,7 @@ Everyday life of MCA villagers:
 - They close wooden doors behind them (other villagers too).
 - They eat in the morning and in the evening.
 - Adults go to the toilet twice a day, small and big at different times, 30 seconds each, clothes on. With Realistic Life they use its
-  toilets and leave a puddle or a heap, which disappears after one minute.
+  toilets and leave a puddle or a heap, which disappears after a while. Without a toilet near they look for a shore or a quiet place, walk
+  around obstacles and through doors, and choose one of several poses.
 
 `config/mcatogether-common.toml` switches each of these off or changes the times.

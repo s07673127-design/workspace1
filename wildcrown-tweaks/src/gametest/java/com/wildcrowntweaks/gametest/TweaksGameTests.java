@@ -325,13 +325,18 @@ public final class TweaksGameTests {
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(cows, around).size() == 2, "the calf is there at once");
         long left = mother.getPersistentData().getCompound(key).getLong("Until") - helper.getLevel().getDayTime();
         helper.assertTrue(left == 48000, "not two days: " + left);
+        helper.assertTrue(mother.isPersistenceRequired(), "the mother may vanish");
+        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, around).isEmpty(), "no experience");
         helper.runAfterDelay(70, () -> {
             helper.assertTrue(mother.getPersistentData().contains(key), "too early");
-            mother.getPersistentData().getCompound(key).putLong("Until", 0);
+            // As if somebody had set the clock back: the ticks of the game still count.
+            mother.getPersistentData().getCompound(key).putLong("Until", Long.MAX_VALUE);
+            mother.getPersistentData().getCompound(key).putLong("UntilTicks", 0);
         });
         helper.runAfterDelay(140, () -> {
             var all = helper.getLevel().getEntitiesOfClass(cows, around);
             helper.assertTrue(all.size() == 3 && all.stream().filter(cow -> cow.isBaby()).count() == 1, "no calf: " + all.size());
+            helper.assertTrue(all.stream().filter(cow -> cow.isBaby()).allMatch(cow -> cow.isPersistenceRequired()), "the calf may vanish");
             all.forEach(Entity::discard);
             helper.succeed();
         });

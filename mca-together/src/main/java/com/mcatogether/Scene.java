@@ -48,9 +48,9 @@ public final class Scene {
     final Vec3 playerAt;
     final Vec3 npcAt;
     final float playerYaw;
-    final float npcYaw;
-    final int detail;
-    int age;
+    public final float npcYaw;
+    public final int detail;
+    public int age;
     /** TAG: whether the player has to catch. SNOWBALLS: hits. */
     boolean playerCatches = true;
     int playerPoints;
@@ -661,6 +661,11 @@ public final class Scene {
             if (npc.isAlive() && npc.level().noCollision(npc, npc.getBoundingBox().move(from.subtract(npc.position())).deflate(0.05))) {
                 npc.teleportTo(from.x, from.y, from.z);
             }
+        }
+        if (act.toilet() && Toilet.how(detail) == Toilet.ON_TOILET && npc.isAlive()) {
+            // Stands up in front of it, not in it.
+            Vec3 front = npcAt.add(Vec3.directionFromRotation(0, npcYaw).scale(0.7));
+            npc.setPos(front.x, front.y, front.z);
         }
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));
