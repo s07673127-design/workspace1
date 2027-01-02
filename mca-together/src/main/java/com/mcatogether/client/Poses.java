@@ -204,6 +204,63 @@ public final class Poses {
                 }
                 head(0.16F + breath, 0, 0);
             }
+            case BED_HANDS -> {
+                // On their backs, hand in hand, looking at each other now and then.
+                float look = Math.max(0, wave(0.03F, 1)) * 0.6F;
+                if (npc) {
+                    left(-0.08F + breath, 0, 0.3F, -0.2F);
+                    right(-0.45F + breath, 0.6F, 0, -1.1F);
+                    head(0.05F, look, 0);
+                } else {
+                    right(-0.08F + breath, 0, 0.3F, -0.2F);
+                    left(-0.45F + breath, 0.6F, 0, -1.1F);
+                    head(0.05F, -look, 0);
+                }
+                rightLeg(0, 0.05F, 0.05F);
+                leftLeg(npc ? 0 : -0.5F, 0.05F, npc ? 0.05F : 0.95F);
+            }
+            case BED_SHOULDER -> {
+                if (npc) {
+                    // On the side with the head on the shoulder of the player.
+                    right(-1.1F + breath, 0.3F, 0.05F, -0.7F);
+                    left(-0.5F, 0.2F, 0.05F, -1.3F);
+                    rightLeg(-0.45F, 0, 0.75F);
+                    leftLeg(-0.1F, 0, 0.25F);
+                    head(0.2F + breath, 0, 0.2F);
+                } else {
+                    right(-0.25F, -0.1F, 0.95F, -0.9F);
+                    left(-0.6F + breath, 0.7F, 0, -0.8F);
+                    rightLeg(0, 0.06F, 0.05F);
+                    leftLeg(-0.3F, 0.06F, 0.55F);
+                    head(0.08F, -0.35F, 0);
+                }
+            }
+            case BED_TALK -> {
+                // Face to face, hands below the cheek.
+                float talk = Math.max(0, wave(0.05F, npc ? 1 : -1));
+                if (npc) {
+                    left(-2.2F, 0.3F, 0.05F, -1.6F);
+                    right(-0.7F - 0.35F * talk + wave(0.2F, 0.1F) * talk, 0.3F, 0, -1.0F);
+                } else {
+                    right(-2.2F, 0.3F, 0.05F, -1.6F);
+                    left(-0.7F - 0.35F * talk + wave(0.2F, 0.1F) * talk, 0.3F, 0, -1.0F);
+                }
+                legs(-0.5F, 0, 0.9F);
+                head(0.05F + wave(0.16F, 0.06F) * talk, 0, 0);
+            }
+            case FIX_HAIR -> {
+                // First the player tidies the hair of the partner, then the other way round.
+                boolean works = npc == age > 80;
+                if (works) {
+                    right(-2.15F + wave(0.22F, 0.16F), 0.2F, 0.05F, -0.55F);
+                    left(-2.05F - wave(0.17F, 0.14F), 0.2F, 0.05F, -0.6F);
+                    head(-0.05F + wave(0.1F, 0.04F), 0, 0.06F);
+                } else {
+                    right(0, 0, 0.06F, -0.15F);
+                    left(0, 0, 0.06F, -0.15F);
+                    head(0.22F, 0, wave(0.11F, 0.07F));
+                }
+            }
             case STARGAZE -> {
                 // One points at the stars from time to time.
                 float show = npc ? Math.max(0, Mth.sin(age * 0.018F + 1) * 2 - 1) : Math.max(0, Mth.sin(age * 0.018F + 4) * 2 - 1);
@@ -250,24 +307,6 @@ public final class Poses {
                 rightLeg(Math.max(0, step) * -0.3F, 0.03F, Math.max(0, step) * 0.55F);
                 leftLeg(Math.max(0, -step) * -0.3F, 0.03F, Math.max(0, -step) * 0.55F);
                 turn(model.body, 0.03F, 0, step * 0.035F);
-            }
-            case FOREHEAD_KISS -> {
-                float near = at(16, 32) * (1 - at(48, 60));
-                if (npc) {
-                    right(-0.8F, 0.25F, 0.05F, -0.55F);
-                    left(-0.8F, 0.25F, 0.05F, -0.55F);
-                    head(0.1F + 0.38F * near, 0, 0.04F);
-                } else {
-                    right(-1.75F, 0.22F, 0.05F, -0.55F);
-                    left(-1.75F, 0.22F, 0.05F, -0.55F);
-                    head(0.12F + 0.2F * near, 0, 0);
-                    // Leans to the partner from the feet up.
-                    model.head.z -= 2.2F * near * blend;
-                    model.body.z -= 1.6F * near * blend;
-                    model.rightArm.z -= 1.6F * near * blend;
-                    model.leftArm.z -= 1.6F * near * blend;
-                    turn(model.body, -0.13F * near, 0, 0);
-                }
             }
             case MASSAGE -> {
                 if (npc) {
@@ -323,6 +362,164 @@ public final class Poses {
                 left(-0.9F - wave(0.35F, 0.35F), 0.15F, 0.05F, -0.5F);
                 head(0.35F, 0, 0);
             }
+            case HUG -> {
+                float near = at(4, 16);
+                right(-1.2F * near + breath, 0.42F, npc ? 0.12F : 0.3F, -0.75F * near);
+                left(-1.2F * near + breath, 0.42F, npc ? 0.12F : 0.3F, -0.75F * near);
+                head(0.14F * near, (npc ? 0.35F : -0.35F) * near, 0.12F * near);
+                turn(model.body, 0, 0, wave(0.06F, 0.025F));
+            }
+            case HAND_KISS -> {
+                float bow = at(12, 32) * (1 - at(54, 70));
+                if (npc) {
+                    right(-1.25F, 0.15F, 0.02F, -0.15F);
+                    left(0, 0, 0.08F, -0.15F);
+                    head(0.25F, 0, 0.1F);
+                } else {
+                    lean(0.75F * bow);
+                    right(-1.3F, 0.25F, 0.05F, -0.55F);
+                    left(0.3F * bow, 0, 0.35F * bow, -0.5F * bow);
+                    head(0.55F * bow, 0, 0);
+                }
+            }
+            case FLOWERS -> {
+                float show = at(6, 24);
+                if (npc) {
+                    right(-1.25F * show, 0.25F, 0.03F, -0.35F * show);
+                    left(0.35F, 0.5F, 0, -0.5F);
+                    head(0.12F, 0, 0.12F * show);
+                } else {
+                    float glad = at(36, 50);
+                    right(-1.1F * glad, 0.3F, 0.05F, -0.9F * glad);
+                    left(-1.1F * glad, 0.3F, 0.05F, -0.9F * glad);
+                    head(0.15F, 0, 0.1F * glad);
+                }
+            }
+            case SERENADE -> {
+                if (npc) {
+                    right(-0.85F, 0.55F, 0, -1.75F);
+                    left(-0.85F, 0.55F, 0, -1.75F);
+                    head(0.05F, 0, wave(0.1F, 0.14F));
+                } else {
+                    right(-0.75F + wave(0.52F, 0.16F), 0.6F, 0, -1.0F);
+                    left(-1.0F, -0.35F, 0.2F, -1.0F);
+                    head(-0.12F, 0, wave(0.1F, 0.1F));
+                }
+                turn(model.body, 0, 0, wave(0.1F, 0.03F));
+            }
+            case TWIRL -> {
+                float up = at(4, 18) * (1 - at(72, 84));
+                right(-2.9F * up, 0.15F, 0.05F, -0.2F);
+                left(npc ? -0.2F : 0, 0, npc ? 0.75F * up : 0.1F, -0.2F);
+                rightLeg(npc ? -0.35F * up : 0, 0, npc ? 0.6F * up : 0);
+                head(npc ? 0 : -0.1F * up, 0, 0);
+            }
+            case SHOULDER_REST -> {
+                sit(breath);
+                right(-0.55F, npc ? 0.35F : 0.1F, 0.02F, -0.55F);
+                left(-0.55F, npc ? 0.1F : 0.35F, 0.02F, -0.55F);
+                head(0.05F + breath, 0, npc ? -0.38F : 0.3F);
+                turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
+            }
+            case HEART_HANDS -> {
+                // Each of the two makes one half of the heart with the arm between them.
+                float up = at(6, 22) * (1 - at(74, 86));
+                if (npc) {
+                    left(-2.85F * up, 0, 0.55F * up, -0.95F * up);
+                    right(0.1F, 0, 0.45F * up, -1.1F * up);
+                } else {
+                    right(-2.85F * up, 0, 0.55F * up, -0.95F * up);
+                    left(0.1F, 0, 0.45F * up, -1.1F * up);
+                }
+                head(0, 0, (npc ? -0.15F : 0.15F) * up);
+            }
+            case SWEET_WORDS -> {
+                if (npc) {
+                    right(-0.9F, 0.35F, 0.02F, -0.6F);
+                    left(-1.0F, 0.6F, 0, -1.5F);
+                    head(0.08F, 0, 0.16F * at(25, 40));
+                } else {
+                    right(-0.9F, 0.35F, 0.02F, -0.6F);
+                    left(-0.9F, 0.35F, 0.02F, -0.6F);
+                    head(0.12F, 0, wave(0.1F, 0.06F));
+                }
+            }
+            case RATE_OUTFIT -> {
+                // First the player looks and judges, then the partner; the other one shows off.
+                boolean judges = npc == age > 48;
+                if (judges) {
+                    right(-1.0F, 0.55F, 0, -2.0F);
+                    left(-0.75F, 0.75F, 0, -1.2F);
+                    head(0.15F + wave(0.16F, 0.16F), 0, 0.12F);
+                } else {
+                    right(0.05F, -0.2F, 0.55F, -1.25F);
+                    left(0.05F, -0.2F, 0.55F, -1.25F);
+                    turn(model.body, 0, wave(0.16F, 0.2F), 0);
+                    head(-0.08F, wave(0.16F, 0.25F), 0);
+                }
+            }
+            case HIGH_FIVE -> {
+                float up = at(4, 16) * (1 - at(32, 44));
+                float hit = at(16, 22) * (1 - at(23, 29));
+                right(-2.75F * up + 0.55F * hit, 0.05F, 0.05F, -0.45F * up + 0.35F * hit);
+                head(-0.12F * up, 0, 0);
+            }
+            case FIST_BUMP -> {
+                float back = at(4, 14) * (1 - at(16, 22));
+                float out = at(16, 22) * (1 - at(32, 44));
+                right(-0.55F * back - 1.45F * out, 0.22F * out, 0.03F, -1.5F * back - 0.1F * out);
+                head(0.06F, 0, 0);
+            }
+            case HANDSHAKE -> {
+                float out = at(6, 20) * (1 - at(104, 116));
+                float hit = Mth.sin(age * 0.314F);
+                // Right, left, both, and a shake at the end.
+                boolean second = age > 32 && age < 52;
+                boolean both = age >= 52 && age < 76;
+                float shake = age >= 76 ? wave(0.6F, 0.14F) : 0.2F * hit;
+                right((second ? -0.6F : both ? -2.1F : -1.35F) * out + shake, 0.24F, 0.03F, (second ? -1.0F : -0.2F) * out);
+                left((second ? -1.35F : both ? -2.1F : 0) * out + (second ? shake : 0), 0.24F, 0.03F, -0.2F * out);
+                head(0.06F, 0, 0);
+            }
+            case JOKE -> {
+                float laugh = at(48, 60) * (1 - at(98, 108));
+                if (npc && laugh < 0.5F) {
+                    right(-1.0F + wave(0.25F, 0.25F), -0.1F, 0.15F, -0.9F);
+                    left(-0.8F - wave(0.25F, 0.25F), -0.1F, 0.15F, -0.9F);
+                    head(wave(0.3F, 0.06F), 0, 0.08F);
+                } else {
+                    lean(0.22F * laugh + Math.abs(wave(0.5F, 0.1F)) * laugh);
+                    right(-0.75F * laugh, 0.75F, 0, -1.1F * laugh);
+                    left(-0.75F * laugh, 0.75F, 0, -1.1F * laugh);
+                    head(-0.3F * laugh, 0, 0);
+                }
+            }
+            case ARM_IN_ARM -> {
+                float sway = wave(0.157F, 0.09F);
+                if (npc) {
+                    left(-0.25F, -0.1F, 1.35F, -0.35F);
+                    right(-1.9F + wave(0.157F, 0.25F), 0, 0.35F, -0.4F);
+                } else {
+                    right(-0.25F, -0.1F, 1.35F, -0.35F);
+                    left(-1.9F + wave(0.157F, 0.25F), 0, 0.35F, -0.4F);
+                }
+                head(-0.1F, 0, sway * 1.5F);
+                turn(model.body, 0, 0, sway);
+            }
+            case HAGGLE -> {
+                float deal = at(62, 74) * (1 - at(98, 108));
+                float talk = (1 - at(56, 62)) * (npc == (age % 40 < 20) ? 1 : 0.2F);
+                right(Mth.lerp(deal, -0.9F * talk + wave(0.3F, 0.2F) * talk, -1.25F + wave(0.6F, 0.1F)), Mth.lerp(deal, -0.1F, 0.26F), 0.05F, Mth.lerp(deal, -0.9F * talk, -0.2F));
+                left(-0.5F * talk, 0.1F, 0.1F, -1.0F * talk);
+                head(0.05F, (1 - deal) * wave(0.3F, 0.14F) * (npc ? 1 - talk : 0), 0);
+            }
+            case NEIGHBOUR -> {
+                float hello = at(2, 10) * (1 - at(34, 44));
+                right(-2.5F * hello, 0, 0.25F * hello + wave(0.5F, 0.25F) * hello, -0.5F * hello);
+                float talk = at(44, 54) * (1 - at(98, 108));
+                left((-0.7F + wave(0.2F, 0.2F)) * talk, 0, 0.1F, -0.8F * talk);
+                head(0.05F, 0, wave(0.12F, 0.06F));
+            }
             case PEE, POOP -> toilet(role, breath);
             default -> {
             }
@@ -336,31 +533,40 @@ public final class Poses {
         leftLeg(-1.42F, 0.55F, 1.45F);
     }
 
-    /** The same poses as the player has in Realistic Life. */
+    /** The same poses, pushes and glances as the player has in Realistic Life. */
     private void toilet(Stage.Role role, float breath) {
         float sway = wave(0.045F, 0.035F);
-        float strain = role.act() == Act.POOP ? Math.max(0, Mth.sin(age * 0.045F) - 0.55F) * 0.3F : 0;
+        float glance = Mth.sin(age * 0.021F) * Math.max(0, Mth.sin(age * 0.05F)) * 0.45F;
+        float strain = 0;
+        if (role.act() == Act.POOP) {
+            for (int push = 0; push < 3; push++) {
+                float time = (age - com.mcatogether.Scene.push(push, role.show.ticks()) + 10) / 30;
+                strain += time > 0 && time < 1 ? Mth.sin(time * Mth.PI) * 0.12F : 0;
+            }
+        }
         switch (role.show.detail()) {
             case 0 -> {
                 leftLeg(-0.34F, 0.28F, 0.52F);
                 rightLeg(0, 0, 0);
-                right(0.62F + breath, 1.15F, 0, -1.05F);
-                left(0.62F - breath, 1.15F, 0, -1.05F);
-                head(0.1F + breath, sway * 3, 0);
+                right(0.62F + breath, 1.15F - sway, 0, -1.05F);
+                left(0.62F - breath, 1.15F + sway, 0, -1.05F);
+                turn(model.body, 0, sway, 0);
+                head(breath, glance, 0);
             }
             case 1 -> {
                 lean(0.3F + breath + strain);
                 legs(-1.72F, 0.5F, 2.02F);
                 right(-0.8F + breath, 0.5F, 0, -1.45F);
                 left(-0.8F + breath, 0.5F, 0, -1.45F);
-                head(0.15F + strain, sway * 3, 0);
+                head(0.1F + breath + strain, glance, 0);
             }
             default -> {
                 lean(0.36F + breath + strain);
-                legs(-1.46F, 0.16F, 1.4F);
-                right(-0.85F + breath, 0.1F, 0.05F, -0.55F);
-                left(-0.85F + breath, 0.1F, 0.05F, -0.55F);
-                head(0.15F + strain, sway * 3, 0);
+                rightLeg(-1.46F, 0.16F, 1.4F);
+                leftLeg(-1.4F, 0.16F, 1.46F);
+                right(0.46F + breath, 0.1F, 0.12F, -0.95F);
+                left(0.46F - breath, 0.1F, 0.12F, -0.95F);
+                head(0.1F + breath + strain, glance, 0);
             }
         }
     }

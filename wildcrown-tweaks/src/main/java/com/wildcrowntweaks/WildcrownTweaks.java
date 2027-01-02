@@ -4,6 +4,7 @@ import com.wildcrowntweaks.creeper.BabyCreeper;
 import com.wildcrowntweaks.creeper.CreeperEvents;
 import com.wildcrowntweaks.mobs.AnimaliumEvents;
 import com.wildcrowntweaks.mobs.EndEvents;
+import com.wildcrowntweaks.mobs.QuietEvents;
 import com.wildcrowntweaks.voice.Genders;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -36,6 +37,7 @@ public final class WildcrownTweaks {
         MinecraftForge.EVENT_BUS.register(CreeperEvents.class);
         MinecraftForge.EVENT_BUS.register(AnimaliumEvents.class);
         MinecraftForge.EVENT_BUS.register(EndEvents.class);
+        MinecraftForge.EVENT_BUS.register(QuietEvents.class);
         Genders.register();
     }
 }

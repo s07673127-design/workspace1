@@ -5,6 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(McaTogether.ID)
 public final class McaTogether {
@@ -12,6 +13,7 @@ public final class McaTogether {
 
     public McaTogether() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        Sounds.ALL.register(FMLJavaModLoadingContext.get().getModEventBus());
         Net.register();
         MinecraftForge.EVENT_BUS.register(Events.class);
     }

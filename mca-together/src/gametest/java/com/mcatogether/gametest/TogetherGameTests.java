@@ -92,7 +92,7 @@ public final class TogetherGameTests {
         VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
         Mca.reward(npc, player, 100);
         for (Act act : Act.values()) {
-            if (act.who != Act.Who.FRIEND) {
+            if (act.who == Act.Who.PARTNER || act == Act.EAT) {
                 Scenes.ask(player, npc.getId(), act, 0);
                 helper.assertTrue(Scenes.of(npc) == null, act + " must not work with a friend");
             }
@@ -142,6 +142,141 @@ public final class TogetherGameTests {
         });
     }
 
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void fixHair(GameTestHelper helper) {
+        plays(helper, Act.FIX_HAIR, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void hug(GameTestHelper helper) {
+        plays(helper, Act.HUG, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void handKiss(GameTestHelper helper) {
+        plays(helper, Act.HAND_KISS, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void flowers(GameTestHelper helper) {
+        plays(helper, Act.FLOWERS, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void serenade(GameTestHelper helper) {
+        plays(helper, Act.SERENADE, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void twirl(GameTestHelper helper) {
+        plays(helper, Act.TWIRL, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void heartHands(GameTestHelper helper) {
+        plays(helper, Act.HEART_HANDS, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void sweetWords(GameTestHelper helper) {
+        plays(helper, Act.SWEET_WORDS, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void rateOutfit(GameTestHelper helper) {
+        plays(helper, Act.RATE_OUTFIT, ItemStack.EMPTY, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void highFive(GameTestHelper helper) {
+        plays(helper, Act.HIGH_FIVE, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void fistBump(GameTestHelper helper) {
+        plays(helper, Act.FIST_BUMP, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void joke(GameTestHelper helper) {
+        plays(helper, Act.JOKE, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void handshake(GameTestHelper helper) {
+        plays(helper, Act.HANDSHAKE, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void armInArm(GameTestHelper helper) {
+        plays(helper, Act.ARM_IN_ARM, ItemStack.EMPTY, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void haggleGivesBetterPrices(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA nobody = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        VillagerEntityMCA trader = npc(helper, 7.5, 7.5, VillagerProfession.FARMER);
+        Scenes.ask(player, nobody.getId(), Act.HAGGLE, 0);
+        helper.assertTrue(Scenes.of(nobody) == null, "somebody without a shop cannot haggle");
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, trader.getId(), Act.HAGGLE, 0);
+            helper.assertTrue(Scenes.of(trader) != null, "haggling did not begin");
+        });
+        helper.runAfterDelay(Act.HAGGLE.ticks + 12, () -> {
+            helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE), "no better prices");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 200)
+    public static void neighbourNeedsBedNearby(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        Scenes.ask(player, npc.getId(), Act.NEIGHBOUR, 0);
+        helper.assertTrue(Scenes.of(npc) == null, "nobody is a neighbour without a bed");
+        player.setRespawnPosition(helper.getLevel().dimension(), helper.absolutePos(new BlockPos(3, 2, 3)), 0, true, false);
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            Scenes.ask(player, npc.getId(), Act.NEIGHBOUR, 0);
+            helper.assertTrue(Scenes.of(npc) != null, "the chat did not begin");
+        });
+        helper.runAfterDelay(Act.NEIGHBOUR.ticks + 12, () -> {
+            helper.assertTrue(!player.getInventory().isEmpty(), "no present");
+            done(helper, player);
+        });
+    }
+
+    /** Sent by the player: goes to dry ground near the water, and the bar is empty afterwards. */
+    @GameTest(template = ARENA, timeoutTicks = 700)
+    public static void goesNearWaterNotIntoIt(GameTestHelper helper) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(10, 1, 6, 13, 1, 10)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
+        ServerPlayer player = player(helper, 3.5, 3.5);
+        VillagerEntityMCA npc = npc(helper, 3.5, 6.5, VillagerProfession.NONE);
+        helper.runAfterDelay(5, () -> {
+            helper.getLevel().setDayTime(Everyday.when(npc, Act.PEE, false) + 10);
+            helper.assertTrue(Everyday.need(npc, Act.PEE) == 100, "urgent at the usual time");
+            Scenes.ask(player, npc.getId(), Act.PEE, 0);
+            helper.assertTrue(Everyday.need(npc, Act.PEE) == 0, "done: nothing is urgent any more");
+        });
+        helper.succeedWhen(() -> {
+            Scene scene = Scenes.of(npc);
+            helper.assertTrue(scene != null, "has not begun");
+            BlockPos at = npc.blockPosition();
+            helper.assertTrue(!npc.isInWater() && helper.getLevel().getFluidState(at).isEmpty() && helper.getLevel().getFluidState(at.below()).isEmpty(), "stands in the water");
+            helper.assertTrue(BlockPos.findClosestMatch(at, 4, 2, pos -> !helper.getLevel().getFluidState(pos).isEmpty()).isPresent(), "not near the water");
+            Scenes.end(scene, false);
+            player.connection.disconnect(net.minecraft.network.chat.Component.literal("done"));
+            helper.getLevel().getServer().getPlayerList().remove(player);
+        });
+    }
+
     @GameTest(template = ARENA, timeoutTicks = 200)
     public static void lift(GameTestHelper helper) {
         plays(helper, Act.LIFT, ItemStack.EMPTY, true);
@@ -150,11 +285,6 @@ public final class TogetherGameTests {
     @GameTest(template = ARENA, timeoutTicks = 500)
     public static void slowDance(GameTestHelper helper) {
         plays(helper, Act.SLOW_DANCE, ItemStack.EMPTY, true);
-    }
-
-    @GameTest(template = ARENA, timeoutTicks = 200)
-    public static void foreheadKiss(GameTestHelper helper) {
-        plays(helper, Act.FOREHEAD_KISS, ItemStack.EMPTY, true);
     }
 
     @GameTest(template = ARENA, timeoutTicks = 250)
@@ -273,6 +403,26 @@ public final class TogetherGameTests {
     @GameTest(template = ARENA, timeoutTicks = 400)
     public static void backToBack(GameTestHelper helper) {
         endless(helper, Act.BACK_TO_BACK, false);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void shoulderRest(GameTestHelper helper) {
+        endless(helper, Act.SHOULDER_REST, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedHands(GameTestHelper helper) {
+        endless(helper, Act.BED_HANDS, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedShoulder(GameTestHelper helper) {
+        endless(helper, Act.BED_SHOULDER, true);
+    }
+
+    @GameTest(template = ARENA, timeoutTicks = 400)
+    public static void bedTalk(GameTestHelper helper) {
+        endless(helper, Act.BED_TALK, true);
     }
 
     @GameTest(template = ARENA, timeoutTicks = 400)

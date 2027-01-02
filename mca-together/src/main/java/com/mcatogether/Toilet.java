@@ -6,8 +6,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.level.block.Block;
@@ -41,9 +40,41 @@ final class Toilet {
         return BlockPos.findClosestMatch(npc.blockPosition(), 20, 5, pos -> npc.level().getBlockState(pos).is(TOILETS) && npc.level().getBlockState(pos.above()).isAir()).orElse(null);
     }
 
-    /** Somewhere outside, away from others. */
+    /** On dry ground two or three blocks from the nearest water, never in it. */
+    @Nullable
+    static Vec3 nearWater(VillagerEntityMCA npc) {
+        ServerLevel level = Mca.level(npc);
+        BlockPos water = BlockPos.findClosestMatch(npc.blockPosition(), 20, 5, pos -> level.getFluidState(pos).is(FluidTags.WATER) && level.getBlockState(pos.above()).isAir()).orElse(null);
+        if (water == null) {
+            return null;
+        }
+        return BlockPos.findClosestMatch(water, 4, 2, pos -> isDry(level, pos) && isShore(level, pos))
+                .map(Vec3::atBottomCenterOf).filter(place -> npc.getNavigation().createPath(place.x, place.y, place.z, 1) != null).orElse(null);
+    }
+
+    private static boolean isDry(ServerLevel level, BlockPos pos) {
+        return level.isEmptyBlock(pos)
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP);
+    }
+
+    /** No water right next to it, so that nothing ends up in there. */
+    private static boolean isShore(ServerLevel level, BlockPos pos) {
+        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 0, 1))) {
+            if (!level.getFluidState(near).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Near water, otherwise somewhere outside, away from others. */
     @Nullable
     static Vec3 quietPlace(VillagerEntityMCA npc) {
+        Vec3 shore = nearWater(npc);
+        if (shore != null) {
+            return shore;
+        }
         for (int i = 0; i < 12; i++) {
             Vec3 place = DefaultRandomPos.getPos(npc, 16, 5);
             if (place != null && npc.level().canSeeSky(BlockPos.containing(place).above())
@@ -67,24 +98,52 @@ final class Toilet {
                 Vec3 at = npc.position().add(ahead.scale(0.25 + 0.75 * t)).add(0, 0.72 + 0.15 * t - 0.85 * t * t, 0);
                 level.sendParticles(DROPS, at.x, at.y, at.z, 2, 0.01, 0.02, 0.01, 0);
             }
-            if (scene.age % 16 == 0) {
-                level.playSound(null, npc.blockPosition(), SoundEvents.WATER_AMBIENT, SoundSource.NEUTRAL, 0.12F, 1.9F);
+            if (scene.age % 18 == 0) {
+                Sounds.play(npc, Sounds.DROPS, npc.position(), 0.35F);
             }
             if (scene.age == 120 && !onToilet && block("puddle") != null) {
                 Vec3 ahead = Vec3.directionFromRotation(0, scene.npcYaw).scale(scene.detail == STANDS ? 1 : 0.4);
-                Litter.of(level).put(level, BlockPos.containing(npc.position().add(ahead).add(0, 0.1, 0)), block("puddle").defaultBlockState(), left(scene));
+                leave(level, npc, BlockPos.containing(npc.position().add(ahead).add(0, 0.1, 0)), block("puddle").defaultBlockState(), left(scene));
             }
         }
-        if (scene.act == Act.POOP && scene.age == length * 2 / 3) {
-            level.playSound(null, npc.blockPosition(), SoundEvents.MUD_PLACE, SoundSource.NEUTRAL, 0.5F, 0.8F);
+        if (scene.act == Act.PEE && scene.age == 22) {
+            Sounds.strains(npc, 0.35F);
+        }
+        if (scene.age == length - 30) {
+            Sounds.relieved(npc);
+        }
+        if (scene.act == Act.POOP) {
+            for (int push = 0; push < 3; push++) {
+                int at = Scene.push(push, length);
+                if (scene.age == at - 6) {
+                    Sounds.strains(npc, 0.7F);
+                } else if (scene.age == at + 30) {
+                    Sounds.play(npc, Sounds.PLOP, npc.position(), 0.5F);
+                }
+            }
+        }
+        if (scene.act == Act.POOP && scene.age == Scene.push(2, length) + 30) {
             if (!onToilet && block("waste") != null) {
                 Vec3 behind = Vec3.directionFromRotation(0, scene.npcYaw).scale(-0.35);
-                Litter.of(level).put(level, BlockPos.containing(npc.position().add(behind).add(0, 0.1, 0)), block("waste").defaultBlockState(), left(scene));
+                leave(level, npc, BlockPos.containing(npc.position().add(behind).add(0, 0.1, 0)), block("waste").defaultBlockState(), left(scene));
             }
         }
     }
 
-    /** One minute, counted from the moment when the villager is done. */
+    /** At the right place, otherwise right next to it: there may be grass or an edge. */
+    private static void leave(ServerLevel level, VillagerEntityMCA npc, BlockPos pos, net.minecraft.world.level.block.state.BlockState state, long ticks) {
+        Litter litter = Litter.of(level);
+        if (litter.put(level, pos, state, ticks) || litter.put(level, npc.blockPosition(), state, ticks)) {
+            return;
+        }
+        for (BlockPos near : BlockPos.betweenClosed(npc.blockPosition().offset(-1, 0, -1), npc.blockPosition().offset(1, 0, 1))) {
+            if (litter.put(level, near.immutable(), state, ticks)) {
+                return;
+            }
+        }
+    }
+
+    /** Three minutes unless the config says otherwise, counted from the moment when the villager is done. */
     private static long left(Scene scene) {
         return scene.length() - scene.age + Config.VANISH_SECONDS.get() * 20L;
     }

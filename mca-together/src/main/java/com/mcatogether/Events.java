@@ -54,8 +54,13 @@ public final class Events {
     /** Whoever comes near later sees it too. */
     @SubscribeEvent
     public static void onTrack(PlayerEvent.StartTracking event) {
-        if (event.getTarget() instanceof VillagerEntityMCA npc && event.getEntity() instanceof ServerPlayer player && Scenes.of(npc) != null) {
-            Net.to(player, Scenes.of(npc).show());
+        if (event.getTarget() instanceof VillagerEntityMCA npc && event.getEntity() instanceof ServerPlayer player) {
+            if (Config.TOILET.get() && Mca.isAdult(npc)) {
+                Net.to(player, Everyday.needs(npc));
+            }
+            if (Scenes.of(npc) != null) {
+                Net.to(player, Scenes.of(npc).show());
+            }
         }
     }
 

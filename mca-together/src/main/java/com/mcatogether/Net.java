@@ -15,7 +15,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 
 public final class Net {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(McaTogether.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     private Net() {
@@ -85,11 +85,28 @@ public final class Net {
         }
     }
 
+    /** To everybody near: how urgent it is for this villager, in percent, and whether they are on their way. */
+    public record Needs(int npc, int pee, int poop, boolean walks) {
+        void write(FriendlyByteBuf buffer) {
+            buffer.writeVarInt(npc).writeByte(pee).writeByte(poop).writeBoolean(walks);
+        }
+
+        static Needs read(FriendlyByteBuf buffer) {
+            return new Needs(buffer.readVarInt(), buffer.readByte(), buffer.readByte(), buffer.readBoolean());
+        }
+
+        void handle(Supplier<NetworkEvent.Context> context) {
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcatogether.client.NeedSigns.put(this)));
+            context.get().setPacketHandled(true);
+        }
+    }
+
     static void register() {
         CHANNEL.registerMessage(0, Ask.class, Ask::write, Ask::read, Ask::handle);
         CHANNEL.registerMessage(1, Enough.class, (message, buffer) -> { }, buffer -> new Enough(), Enough::handle);
         CHANNEL.registerMessage(2, Show.class, Show::write, Show::read, Show::handle);
         CHANNEL.registerMessage(3, Over.class, Over::write, Over::read, Over::handle);
+        CHANNEL.registerMessage(4, Needs.class, Needs::write, Needs::read, Needs::handle);
     }
 
     public static void toServer(Object message) {

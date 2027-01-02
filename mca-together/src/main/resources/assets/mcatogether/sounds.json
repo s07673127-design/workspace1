@@ -1,0 +1,48 @@
+{
+  "toilet.strain_male": {
+    "subtitle": "subtitles.mcatogether.strain",
+    "sounds": [
+      "mcatogether:strain_male1",
+      "mcatogether:strain_male2",
+      "mcatogether:strain_male3"
+    ]
+  },
+  "toilet.strain_female": {
+    "subtitle": "subtitles.mcatogether.strain",
+    "sounds": [
+      "mcatogether:strain_female1",
+      "mcatogether:strain_female2",
+      "mcatogether:strain_female3"
+    ]
+  },
+  "toilet.relief_male": {
+    "subtitle": "subtitles.mcatogether.relief",
+    "sounds": [
+      "mcatogether:relief_male1",
+      "mcatogether:relief_male2"
+    ]
+  },
+  "toilet.relief_female": {
+    "subtitle": "subtitles.mcatogether.relief",
+    "sounds": [
+      "mcatogether:relief_female1",
+      "mcatogether:relief_female2"
+    ]
+  },
+  "toilet.drops": {
+    "subtitle": "subtitles.mcatogether.drops",
+    "sounds": [
+      "mcatogether:drops1",
+      "mcatogether:drops2",
+      "mcatogether:drops3"
+    ]
+  },
+  "toilet.plop": {
+    "subtitle": "subtitles.mcatogether.plop",
+    "sounds": [
+      "mcatogether:plop1",
+      "mcatogether:plop2",
+      "mcatogether:plop3"
+    ]
+  }
+}

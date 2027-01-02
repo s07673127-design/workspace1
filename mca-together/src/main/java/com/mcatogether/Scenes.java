@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -59,16 +60,31 @@ public final class Scenes {
     /** What speaks against it, or null. */
     @Nullable
     static String refusal(ServerPlayer player, VillagerEntityMCA npc, Act act) {
-        if (act.who == Act.Who.ALONE || player.isSpectator() || player.distanceTo(npc) > REACH) {
+        if (act.who == Act.Who.ALONE && !act.toilet() || player.isSpectator() || player.distanceTo(npc) > REACH) {
             return "far";
         }
         if (of(npc) != null || !Mca.isFree(npc) || player.isPassenger() || player.isSleeping()) {
             return "busy";
         }
+        if (act.toilet()) {
+            return !Mca.isAdult(npc) ? "child" : Everyday.isWalking(npc) ? "busy" : null;
+        }
+        if (act == Act.HAGGLE && npc.getOffers().isEmpty()) {
+            return "trader";
+        }
+        if (act == Act.NEIGHBOUR && !isNeighbour(player, npc)) {
+            return "neighbour";
+        }
         if (act.who == Act.Who.PARTNER) {
             return Mca.isPartner(npc, player) ? null : "partner";
         }
         return Mca.hearts(npc, player) >= act.hearts || Mca.isPartner(npc, player) || Mca.isFamily(npc, player) ? null : "hearts";
+    }
+
+    /** Somebody who is met within 64 blocks of the bed of the player. */
+    private static boolean isNeighbour(ServerPlayer player, VillagerEntityMCA npc) {
+        BlockPos bed = player.getRespawnPosition();
+        return bed != null && player.getRespawnDimension() == npc.level().dimension() && bed.closerToCenterThan(npc.position(), 64);
     }
 
     public static void ask(ServerPlayer player, int id, Act act, int choice) {
@@ -87,6 +103,11 @@ public final class Scenes {
             no(player, refusal, act.hearts);
             return;
         }
+        if (act.toilet()) {
+            Mca.say(npc, player, "goes." + act.id());
+            Everyday.begin(npc, act);
+            return;
+        }
         if (act == Act.MUSIC && !Music.there()) {
             no(player, "melodies");
             return;
@@ -99,7 +120,7 @@ public final class Scenes {
             no(player, "food");
             return;
         }
-        Scene scene = act == Act.SLEEP_HUG || act == Act.LIE_HUG ? inBed(player, npc, act) : place(player, npc, act, choice);
+        Scene scene = act.inBed() ? inBed(player, npc, act) : place(player, npc, act, choice);
         if (scene != null) {
             start(scene);
         }
@@ -120,17 +141,27 @@ public final class Scenes {
         Vec3 offset = switch (act) {
             case LIFT -> ahead.scale(0.6);
             case SLOW_DANCE -> ahead.scale(0.62);
-            case FOREHEAD_KISS -> ahead.scale(0.55);
             case MASSAGE -> ahead.scale(0.62);
             case STARGAZE -> right.scale(0.72);
             case BACK_TO_BACK -> ahead.scale(-0.36);
             case ROCK_PAPER_SCISSORS -> ahead.scale(1.35);
             case TOAST -> ahead.scale(1.25);
             case MEAL -> ahead.scale(1.5);
-            case PINKY_PROMISE -> ahead.scale(1.05);
+            case PINKY_PROMISE, FLOWERS -> ahead.scale(1.05);
+            case HUG -> ahead.scale(0.42);
+            case HAND_KISS, HIGH_FIVE -> ahead.scale(0.95);
+            case FIST_BUMP, HANDSHAKE -> ahead.scale(1.15);
+            case HAGGLE -> ahead.scale(1.1);
+            case SERENADE, JOKE, NEIGHBOUR -> ahead.scale(1.35);
+            case RATE_OUTFIT -> ahead.scale(1.5);
+            case TWIRL -> ahead.scale(0.75);
+            case FIX_HAIR -> ahead.scale(0.72);
+            case SWEET_WORDS -> ahead.scale(0.7);
+            case SHOULDER_REST, ARM_IN_ARM -> right.scale(0.55);
+            case HEART_HANDS -> right.scale(0.62);
             default -> null;
         };
-        float npcYaw = act == Act.MASSAGE || act == Act.STARGAZE ? yaw : yaw + 180;
+        float npcYaw = act == Act.MASSAGE || act == Act.STARGAZE || act == Act.SHOULDER_REST || act == Act.ARM_IN_ARM || act == Act.HEART_HANDS ? yaw : yaw + 180;
         if (offset == null) {
             return new Scene(act, player, npc, player.position(), npc.position(), yaw, npc.getYRot(), 0);
         }
@@ -139,7 +170,7 @@ public final class Scenes {
             no(player, "space");
             return null;
         }
-        int detail = act == Act.ROCK_PAPER_SCISSORS ? Math.floorMod(choice, 3) + 3 * npc.getRandom().nextInt(3) : 0;
+        int detail = act == Act.ROCK_PAPER_SCISSORS ? Math.floorMod(choice, 3) + 3 * npc.getRandom().nextInt(3) : act == Act.RATE_OUTFIT ? Mth.clamp(choice, 0, 2) : 0;
         return new Scene(act, player, npc, player.position(), at, yaw, npcYaw, detail);
     }
 
@@ -173,7 +204,7 @@ public final class Scenes {
         float yaw = head.getOpposite().toYRot();
         // The right hand of somebody who lies on their back with the head at the head of the bed.
         Vec3 right = Vec3.directionFromRotation(0, yaw + 90);
-        double apart = 0.2;
+        double apart = act == Act.BED_TALK ? 0.34 : act == Act.BED_HANDS ? 0.3 : 0.2;
         if (act == Act.SLEEP_HUG) {
             player.startSleepInBed(bed);
             if (!player.isSleeping()) {
@@ -215,6 +246,17 @@ public final class Scenes {
                 end(scene, scene.length() > 0 && scene.age >= scene.length());
             }
         }
+    }
+
+    /** One present a day from everybody. */
+    static boolean daily(VillagerEntityMCA npc, ServerPlayer player) {
+        String key = "McaTogetherGift" + player.getUUID();
+        long day = npc.level().getDayTime() / 24000L + 1;
+        if (npc.getPersistentData().getLong(key) == day) {
+            return false;
+        }
+        npc.getPersistentData().putLong(key, day);
+        return true;
     }
 
     /** Not again and again for the same thing. */

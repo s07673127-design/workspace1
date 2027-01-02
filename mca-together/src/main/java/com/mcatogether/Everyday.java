@@ -4,6 +4,7 @@ import forge.net.conczin.mca.entity.VillagerEntityMCA;
 import forge.net.conczin.mca.entity.ai.relationship.Gender;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -51,7 +52,40 @@ public final class Everyday {
         };
     }
 
+    /** 0 to 100: how urgent it is. Full at the usual time of the villager, empty right afterwards. */
+    public static int need(VillagerEntityMCA npc, Act act) {
+        long now = npc.level().getDayTime();
+        long waited = Math.floorMod(now - when(npc, act, false), 24000L);
+        String last = "McaTogetherLast_" + act.id();
+        boolean done = today(npc).getBoolean(act.id());
+        if (!done && now % 24000L >= when(npc, act, false)) {
+            waited = 24000;
+        }
+        if (npc.getPersistentData().contains(last)) {
+            waited = Math.min(waited, Math.max(0, now - npc.getPersistentData().getLong(last)));
+        }
+        return (int) Mth.clamp(waited * 100 / 24000, 0, 100);
+    }
+
+    private static final Map<VillagerEntityMCA, Integer> TOLD = new WeakHashMap<>();
+
+    /** Tells everybody near when a need has changed by a visible bit. */
+    private static void tell(VillagerEntityMCA npc) {
+        Net.Needs needs = needs(npc);
+        int known = needs.pee() / 5 * 1000 + needs.poop() / 5 + (needs.walks() ? 1000000 : 0);
+        if (Mca.isAdult(npc) && !Integer.valueOf(known).equals(TOLD.put(npc, known))) {
+            Net.around(npc, needs);
+        }
+    }
+
+    static Net.Needs needs(VillagerEntityMCA npc) {
+        return new Net.Needs(npc.getId(), need(npc, Act.PEE), need(npc, Act.POOP), isWalking(npc));
+    }
+
     static void tick(VillagerEntityMCA npc) {
+        if ((npc.tickCount + npc.getId()) % 20 == 0 && Config.TOILET.get()) {
+            tell(npc);
+        }
         Way way = WAYS.get(npc);
         if (way != null) {
             walk(npc, way);
@@ -111,6 +145,7 @@ public final class Everyday {
             return;
         }
         today.putBoolean(act.id(), true);
+        npc.getPersistentData().putLong("McaTogetherLast_" + act.id(), npc.level().getDayTime());
         BlockPos toilet = Toilet.nearest(npc);
         Vec3 goal = toilet == null ? Toilet.quietPlace(npc) : Vec3.atBottomCenterOf(toilet);
         WAYS.put(npc, new Way(act, goal == null ? npc.position() : goal, toilet != null));
@@ -148,6 +183,9 @@ public final class Everyday {
     }
 
     private static void start(VillagerEntityMCA npc, Way way, boolean there) {
+        if (npc.isInWater()) {
+            return; // never in the water; the next day comes
+        }
         boolean toilet = way.toilet && there;
         int pose = toilet ? Toilet.ON_TOILET : way.act == Act.PEE && npc.getGenetics().getGender() != Gender.FEMALE ? Toilet.STANDS : Toilet.SQUATS;
         Vec3 at = npc.position();

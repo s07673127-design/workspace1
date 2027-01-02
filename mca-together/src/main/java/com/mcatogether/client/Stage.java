@@ -100,6 +100,7 @@ public final class Stage {
     public static void tick() {
         if (Minecraft.getInstance().level == null) {
             ROLES.clear();
+            NeedSigns.clear();
             restoreCamera();
             return;
         }
@@ -143,6 +144,7 @@ public final class Stage {
     private static float turned(Role role, float age) {
         return switch (role.act()) {
             case LIFT -> 720 * smooth((age - 24) / 62);
+            case TWIRL -> role.npc ? 720 * smooth((age - 18) / 52) : 0;
             case SLOW_DANCE -> Math.max(0, age - 10) * 1.3F + 6 * Mth.sin(age * 0.105F);
             default -> 0;
         };
@@ -188,7 +190,11 @@ public final class Stage {
         float drop = Poses.drop(role, partialTick) * scale * blend;
         pose.translate(0, -drop, 0);
         if (role.act().lies()) {
-            float roll = role.act() == Act.STARGAZE ? 0 : 68;
+            float roll = switch (role.act()) {
+                case STARGAZE, BED_HANDS -> 0;
+                case BED_SHOULDER -> role.npc ? 55 : 0;
+                default -> 68;
+            };
             pose.mulPose(Axis.YP.rotationDegrees(180 - yaw));
             pose.translate(0, (0.13 + 0.13 * roll / 68) * scale * blend, -0.9 * scale * blend);
             pose.mulPose(Axis.XP.rotationDegrees(90 * blend));

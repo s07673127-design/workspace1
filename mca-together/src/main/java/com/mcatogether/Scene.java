@@ -17,6 +17,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +74,13 @@ public final class Scene {
         from = npc.position();
     }
 
+    /** When a villager pushes: three times, as the player does in Realistic Life. */
+    public static int push(int which, int length) {
+        int first = Math.min(16, length / 6);
+        int last = Math.max(first, length - 44);
+        return first + Math.round((last - first) * new float[]{0, 0.5F, 0.88F}[which]);
+    }
+
     int length() {
         return act == Act.PEE || act == Act.POOP ? Config.TOILET_SECONDS.get() * 20 : act.ticks;
     }
@@ -97,6 +106,7 @@ public final class Scene {
                 }
             }
             case MUSIC -> Music.begin(this);
+            case FLOWERS -> hold(new ItemStack(Items.POPPY));
             case TAG -> Mca.say(npc, player, "tag.start");
             default -> {
             }
@@ -166,12 +176,12 @@ public final class Scene {
         ServerLevel level = Mca.level(npc);
         RandomSource random = npc.getRandom();
         switch (act) {
-            case FOREHEAD_KISS -> {
-                if (age == 36) {
-                    hearts(level, 5);
+            case BED_TALK -> {
+                if (age % 300 == 60) {
+                    Mca.say(npc, player, "pillow." + (1 + random.nextInt(4)));
                 }
             }
-            case LIFT, SLOW_DANCE, LIE_HUG, SLEEP_HUG -> {
+            case LIFT, SLOW_DANCE, LIE_HUG, SLEEP_HUG, BED_HANDS, BED_SHOULDER -> {
                 if (age % 50 == 20) {
                     hearts(level, 1);
                 }
@@ -217,10 +227,125 @@ public final class Scene {
                     level.sendParticles(ParticleTypes.HAPPY_VILLAGER, (npc.getX() + player.getX()) / 2, npc.getY() + 1.1, (npc.getZ() + player.getZ()) / 2, 8, 0.2, 0.2, 0.2, 0);
                 }
             }
+            case HUG, SHOULDER_REST -> {
+                if (age % 50 == 30) {
+                    hearts(level, 1);
+                }
+            }
+            case FIX_HAIR -> {
+                if (age == 75 || age == 145) {
+                    hearts(level, 2);
+                } else if (age == 80) {
+                    Mca.say(npc, player, "hair");
+                }
+            }
+            case HAND_KISS, HEART_HANDS -> {
+                if (age == 45) {
+                    hearts(level, 4);
+                }
+            }
+            case FLOWERS -> {
+                if (age == 50) {
+                    hearts(level, 3);
+                    Mca.say(npc, player, "flowers." + (1 + random.nextInt(2)));
+                }
+            }
+            case TWIRL -> {
+                if (age == 20 || age == 45) {
+                    level.playSound(null, npc.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.6F, age == 20 ? 1 : 1.5F);
+                } else if (age == 74) {
+                    hearts(level, 3);
+                }
+            }
+            case SERENADE -> {
+                if (age % 12 == 0 && age < length() - 20) {
+                    float[] song = {1, 1.19F, 1.5F, 1.33F, 1.19F, 1, 0.89F, 1.19F, 1};
+                    level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_GUITAR.value(), SoundSource.RECORDS, 0.6F, song[age / 12 % song.length]);
+                    level.sendParticles(ParticleTypes.NOTE, player.getX(), player.getY() + 2, player.getZ(), 1, 0.3, 0.1, 0.3, 1);
+                }
+                if (age == length() - 25) {
+                    hearts(level, 4);
+                    Mca.say(npc, player, "serenade");
+                }
+            }
+            case SWEET_WORDS -> {
+                if (age == 30) {
+                    hearts(level, 3);
+                    Mca.say(npc, player, "sweet." + (1 + random.nextInt(4)));
+                }
+            }
+            case RATE_OUTFIT -> {
+                if (age == 25) {
+                    Mca.say(npc, player, "rated." + detail);
+                } else if (age == 65) {
+                    int points = outfit();
+                    Mca.say(npc, player, "rate." + (points >= 9 ? "great" : points >= 7 ? "good" : "fair"), points);
+                    if (points >= 7) {
+                        hearts(level, 2);
+                    }
+                }
+            }
+            case HIGH_FIVE, FIST_BUMP -> {
+                if (age == 22) {
+                    clap(level, 1.5F);
+                }
+            }
+            case HANDSHAKE -> {
+                if (age == 22 || age == 42 || age == 62 || age == 82) {
+                    clap(level, 0.9F + age * 0.01F);
+                }
+            }
+            case JOKE -> {
+                if (age == 15) {
+                    Mca.say(npc, player, "joke." + (1 + random.nextInt(5)));
+                } else if (age == 60) {
+                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1.8, npc.getZ(), 8, 0.4, 0.2, 0.4, 0);
+                }
+            }
+            case ARM_IN_ARM -> {
+                if (age % 20 == 0 && age < length() - 20) {
+                    level.playSound(null, npc.blockPosition(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.RECORDS, 0.5F, new float[]{1, 1.26F, 1.5F, 1.26F}[age / 20 % 4]);
+                    level.sendParticles(ParticleTypes.NOTE, npc.getX(), npc.getY() + 2.1, npc.getZ(), 1, 0.4, 0.1, 0.4, 1);
+                }
+            }
+            case HAGGLE -> {
+                if (age == 15) {
+                    Mca.say(npc, player, "haggle.start");
+                } else if (age == 75) {
+                    clap(level, 1);
+                    Mca.say(npc, player, "haggle.deal");
+                }
+            }
+            case NEIGHBOUR -> {
+                if (age == 20) {
+                    Mca.say(npc, player, "neighbour." + (1 + random.nextInt(4)));
+                }
+            }
             case PEE, POOP -> Toilet.effects(this, level);
             default -> {
             }
         }
+    }
+
+    private void clap(ServerLevel level, float pitch) {
+        level.playSound(null, npc.blockPosition(), SoundEvents.PLAYER_ATTACK_WEAK, SoundSource.PLAYERS, 0.8F, pitch);
+        level.sendParticles(ParticleTypes.CRIT, (npc.getX() + player.getX()) / 2, npc.getY() + 1.3, (npc.getZ() + player.getZ()) / 2, 6, 0.1, 0.1, 0.1, 0.1);
+    }
+
+    /** 1 to 10: everybody has their own taste, and likes a complete set. */
+    int outfit() {
+        long taste = npc.getUUID().getLeastSignificantBits();
+        int worn = 0;
+        java.util.Set<Object> kinds = new java.util.HashSet<>();
+        for (ItemStack piece : player.getArmorSlots()) {
+            if (!piece.isEmpty()) {
+                worn++;
+                taste = taste * 31 + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(piece.getItem()).hashCode();
+                kinds.add(piece.getItem() instanceof net.minecraft.world.item.ArmorItem armor ? armor.getMaterial() : piece.getItem());
+            }
+        }
+        int set = worn > 1 && kinds.size() == 1 ? worn - 1 : 0;
+        return Mth.clamp(5 + RandomSource.create(taste).nextInt(4) + set, 1, 10);
     }
 
     private void hearts(ServerLevel level, int count) {
@@ -428,6 +553,19 @@ public final class Scene {
         }
         if (act == Act.SNOWBALLS || act == Act.TAG) {
             player.displayClientMessage(Component.translatable("chat.mcatogether.score", playerPoints, npcPoints), false);
+        }
+        if (act == Act.HAGGLE && finished) {
+            player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 2400, 0));
+        }
+        if (act == Act.NEIGHBOUR && finished && Scenes.daily(npc, player)) {
+            ItemStack gift = new ItemStack(new net.minecraft.world.item.Item[]{Items.BREAD, Items.APPLE, Items.CARROT, Items.EGG, Items.PUMPKIN_PIE}[npc.getRandom().nextInt(5)]);
+            Mca.say(npc, player, "neighbour.gift", gift.getHoverName());
+            if (!player.getInventory().add(gift)) {
+                player.drop(gift, false);
+            }
+        }
+        if (act == Act.FLOWERS && finished && Scenes.daily(npc, player)) {
+            player.getInventory().add(new ItemStack(Items.POPPY));
         }
         if (act == Act.MEAL && finished) {
             player.getFoodData().eat(3, 0.6F);

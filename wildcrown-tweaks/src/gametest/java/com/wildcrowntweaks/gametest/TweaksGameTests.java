@@ -48,6 +48,18 @@ public final class TweaksGameTests {
         }
     }
 
+    @GameTest(template = "empty", batch = "a_enderman", timeoutTicks = 100)
+    public static void endermenKeepBlocks(GameTestHelper helper) {
+        room(helper);
+        Entity enderman = helper.spawnWithNoFreeWill(EntityType.ENDERMAN, SPOT);
+        Entity zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, SPOT);
+        helper.assertTrue(!net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(helper.getLevel(), enderman), "endermen may still take blocks");
+        helper.assertTrue(net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(helper.getLevel(), zombie), "others are not meant");
+        enderman.discard();
+        zombie.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "a_blast", timeoutTicks = 100)
     public static void explosionHurtsButKeepsBlocks(GameTestHelper helper) {
         room(helper);

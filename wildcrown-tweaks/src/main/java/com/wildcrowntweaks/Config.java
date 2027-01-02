@@ -20,6 +20,10 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue ANIMALIUM_AGAINST_VILLAGES;
     public static final ForgeConfigSpec.BooleanValue ANIMALIUM_AGAINST_WILDLIFE;
     public static final ForgeConfigSpec.BooleanValue FEMALE_VOICE;
+    public static final ForgeConfigSpec.BooleanValue ENDERMEN_KEEP_BLOCKS;
+    public static final ForgeConfigSpec.DoubleValue DEADLY_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue BULL_CHANCE;
+    public static final ForgeConfigSpec.IntValue DEADLY_NEARBY;
 
     public static final ForgeConfigSpec.BooleanValue END_ONLY_ENDERMEN;
     public static final ForgeConfigSpec.BooleanValue END_SAFE_AIR;
@@ -40,6 +44,10 @@ public final class Config {
         ANIMALIUM_AGAINST_PILLAGERS = builder.comment("Animals of Animalium attack all illagers and everything in the entity tag wildcrowntweaks:pillagers.").define("animalium.attackPillagers", true);
         ANIMALIUM_AGAINST_VILLAGES = builder.comment("Animals of Animalium attack villagers (also those of Minecraft Comes Alive) and iron golems.").define("animalium.attackVillages", true);
         ANIMALIUM_AGAINST_WILDLIFE = builder.comment("Animals of Animalium attack the animals of Deadly Wildlife.").define("animalium.attackDeadlyWildlife", true);
+        ENDERMEN_KEEP_BLOCKS = builder.comment("Endermen neither take nor place blocks.").define("endermen.keepBlocks", true);
+        DEADLY_CHANCE = builder.comment("Deadly Wildlife: share of the natural appearances that are let through.").defineInRange("deadlyWildlife.chance", 0.3, 0, 1);
+        BULL_CHANCE = builder.comment("The same for the bull (Cape buffalo).").defineInRange("deadlyWildlife.bullChance", 0.1, 0, 1);
+        DEADLY_NEARBY = builder.comment("No more appear with this many deadly animals within 96 blocks. For the bull it is half of it.").defineInRange("deadlyWildlife.mostNearby", 4, 1, 100);
         FEMALE_VOICE = builder.comment("Women of Minecraft Comes Alive cough (KeepItHealthy) and pant (Exhausted) with a female voice.").define("voice.female", true);
         END_ONLY_ENDERMEN = builder.comment("In the End no mobs appear but those in the list below.").define("end.onlyEndermenAndDragon", true);
         END_SAFE_AIR = builder.comment("Thin Air: the air of the End can be breathed.").define("end.safeAir", true);

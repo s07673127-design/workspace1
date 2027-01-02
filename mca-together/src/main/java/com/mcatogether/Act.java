@@ -9,7 +9,6 @@ public enum Act {
     LIE_HUG(Who.PARTNER, 0, 0),
     LIFT(Who.PARTNER, 110, 0),
     SLOW_DANCE(Who.PARTNER, 400, 0),
-    FOREHEAD_KISS(Who.PARTNER, 70, 0),
     MASSAGE(Who.PARTNER, 160, 0),
     STARGAZE(Who.FRIEND, 0, 20),
     MUSIC(Who.FRIEND, 0, 10),
@@ -21,13 +20,33 @@ public enum Act {
     MEAL(Who.FRIEND, 150, 5),
     PINKY_PROMISE(Who.FRIEND, 80, 15),
     HELP(Who.FRIEND, 200, 0),
+    HUG(Who.PARTNER, 120, 0),
+    HAND_KISS(Who.PARTNER, 80, 0),
+    FLOWERS(Who.PARTNER, 90, 0),
+    SERENADE(Who.PARTNER, 240, 0),
+    TWIRL(Who.PARTNER, 90, 0),
+    SHOULDER_REST(Who.PARTNER, 0, 0),
+    HEART_HANDS(Who.PARTNER, 90, 0),
+    SWEET_WORDS(Who.PARTNER, 90, 0),
+    RATE_OUTFIT(Who.PARTNER, 100, 0),
+    FIX_HAIR(Who.PARTNER, 160, 0),
+    BED_HANDS(Who.PARTNER, 0, 0),
+    BED_SHOULDER(Who.PARTNER, 0, 0),
+    BED_TALK(Who.PARTNER, 0, 0),
+    HIGH_FIVE(Who.FRIEND, 50, 0),
+    FIST_BUMP(Who.FRIEND, 50, 5),
+    JOKE(Who.FRIEND, 110, 5),
+    HANDSHAKE(Who.BEST, 120, 50),
+    ARM_IN_ARM(Who.BEST, 200, 50),
+    HAGGLE(Who.VILLAGE, 110, 0),
+    NEIGHBOUR(Who.VILLAGE, 110, 0),
     EAT(Who.ALONE, 80, 0),
     PEE(Who.ALONE, 600, 0),
     POOP(Who.ALONE, 600, 0);
 
-    public enum Who { PARTNER, FRIEND, ALONE }
+    public enum Who { PARTNER, FRIEND, BEST, VILLAGE, ALONE }
 
-    public static final int TOGETHER = 17;
+    public static final int TOGETHER = 36;
 
     public final Who who;
     /** Length in ticks; 0 goes on until somebody ends it. */
@@ -50,12 +69,21 @@ public enum Act {
         return this == HOLD_HANDS || this == TAG || this == SNOWBALLS || this == HELP || this == MUSIC;
     }
 
+    /** What an NPC does alone, but can be sent to. */
+    public boolean toilet() {
+        return this == PEE || this == POOP;
+    }
+
     public boolean lies() {
-        return this == SLEEP_HUG || this == LIE_HUG || this == STARGAZE;
+        return inBed() || this == STARGAZE;
+    }
+
+    public boolean inBed() {
+        return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK;
     }
 
     /** Sits on the ground. The masseur stands. */
     public boolean sits(boolean npc) {
-        return this == BACK_TO_BACK || this == MEAL || this == MASSAGE && npc;
+        return this == BACK_TO_BACK || this == MEAL || this == SHOULDER_REST || this == MASSAGE && npc;
     }
 }

@@ -8,6 +8,7 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue DOORS;
     public static final ForgeConfigSpec.BooleanValue MEALS;
     public static final ForgeConfigSpec.BooleanValue TOILET;
+    public static final ForgeConfigSpec.BooleanValue TOILET_SOUNDS;
     public static final ForgeConfigSpec.IntValue TOILET_SECONDS;
     public static final ForgeConfigSpec.IntValue VANISH_SECONDS;
     public static final ForgeConfigSpec.IntValue PAUSE;
@@ -17,8 +18,9 @@ public final class Config {
         DOORS = builder.comment("Villagers close wooden doors behind them.").define("everyday.closeDoors", true);
         MEALS = builder.comment("MCA villagers eat in the morning and in the evening.").define("everyday.meals", true);
         TOILET = builder.comment("Adult MCA villagers use the toilet: once a day small, once a day big, at different times.").define("everyday.toilet", true);
+        TOILET_SOUNDS = builder.comment("They can be heard: drops, plops, straining and relief.").define("everyday.toiletSounds", true);
         TOILET_SECONDS = builder.comment("How long that takes.").defineInRange("everyday.toiletSeconds", 30, 5, 120);
-        VANISH_SECONDS = builder.comment("Seconds after which the result is gone.").defineInRange("everyday.vanishSeconds", 60, 5, 3600);
+        VANISH_SECONDS = builder.comment("Seconds that a puddle or a heap stays. Needs Realistic Life.").defineInRange("everyday.traceSeconds", 180, 5, 3600);
         PAUSE = builder.comment("Minutes until the same interaction gives hearts again.").defineInRange("together.minutesBetweenHearts", 5, 0, 1000);
         SPEC = builder.build();
     }

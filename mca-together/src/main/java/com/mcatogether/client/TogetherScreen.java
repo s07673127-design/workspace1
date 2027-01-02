@@ -10,12 +10,14 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 
-/** Everything that can be done together, for partners on the left, for everybody on the right. */
+/** Everything that can be done together, on three pages. */
 public final class TogetherScreen extends Screen {
     private final VillagerEntityMCA npc;
     /** The window of MCA; the server closes every window as soon as that one says goodbye, so it does so last. */
     private final Screen before;
-    private boolean choosing;
+    private Act choosing;
+    /** Stays for the next time. */
+    private static int tab;
 
     public TogetherScreen(VillagerEntityMCA npc, Screen before) {
         super(Component.translatable("gui.mcatogether.title", npc.getDisplayName()));
@@ -25,36 +27,63 @@ public final class TogetherScreen extends Screen {
 
     @Override
     protected void init() {
-        if (choosing) {
+        if (choosing != null) {
             for (int i = 0; i < 3; i++) {
                 int choice = i;
-                addRenderableWidget(Button.builder(Component.translatable("chat.mcatogether.rps." + i), button -> ask(Act.ROCK_PAPER_SCISSORS, choice))
+                addRenderableWidget(Button.builder(Component.translatable((choosing == Act.RATE_OUTFIT ? "gui.mcatogether.rate." : "chat.mcatogether.rps.") + i), button -> ask(choosing, choice))
                         .bounds(width / 2 - 155 + i * 105, height / 2 - 10, 100, 20).build());
             }
             return;
         }
-        int wide = Math.min(140, (width - 30) / 3);
-        int top = Math.max(34, height / 2 - 90);
-        int friends = 0;
-        int partners = 0;
+        int wide = wide();
+        int top = top();
+        for (int i = 0; i < 3; i++) {
+            int next = i;
+            Button button = Button.builder(Component.translatable("gui.mcatogether.tab." + i), pressed -> {
+                tab = next;
+                rebuildWidgets();
+            }).bounds(left() + i * (wide + 5), top - 26, wide, 20).build();
+            button.active = i != tab;
+            addRenderableWidget(button);
+        }
+        int place = 0;
         for (Act act : Act.values()) {
-            if (act.who == Act.Who.ALONE) {
+            if (tab(act) != tab) {
                 continue;
             }
-            boolean partner = act.who == Act.Who.PARTNER;
-            int place = partner ? partners++ : friends++;
-            int column = partner ? 0 : 1 + place / 7;
-            int x = width / 2 - wide * 3 / 2 - 5 + column * (wide + 5);
             addRenderableWidget(Button.builder(ClientEvents.name(act), button -> {
-                if (act == Act.ROCK_PAPER_SCISSORS) {
-                    choosing = true;
+                if (act == Act.ROCK_PAPER_SCISSORS || act == Act.RATE_OUTFIT) {
+                    choosing = act;
                     rebuildWidgets();
                 } else {
                     ask(act, 0);
                 }
-            }).bounds(x, top + 14 + place % 7 * 23, wide, 20).tooltip(Tooltip.create(Component.translatable("gui.mcatogether." + act.id() + ".tip")
+            }).bounds(left() + place / 7 * (wide + 5), top + place % 7 * 23, wide, 20).tooltip(Tooltip.create(Component.translatable("gui.mcatogether." + act.id() + ".tip")
                     .append(act.hearts > 0 ? Component.translatable("gui.mcatogether.needs", act.hearts) : Component.empty()))).build());
+            place++;
         }
+    }
+
+    /** Partner, friends, village; -1 for what nobody can ask for. */
+    private static int tab(Act act) {
+        return switch (act.who) {
+            case PARTNER -> 0;
+            case FRIEND, BEST -> 1;
+            case VILLAGE -> 2;
+            case ALONE -> act.toilet() ? 2 : -1;
+        };
+    }
+
+    private int wide() {
+        return Math.min(140, (width - 30) / 3);
+    }
+
+    private int left() {
+        return width / 2 - wide() * 3 / 2 - 5;
+    }
+
+    private int top() {
+        return Math.max(52, height / 2 - 70);
     }
 
     @Override
@@ -71,14 +100,14 @@ public final class TogetherScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         graphics.drawCenteredString(font, title, width / 2, 12, 0xFFFFFF);
-        if (choosing) {
-            graphics.drawCenteredString(font, Component.translatable("gui.mcatogether.choose"), width / 2, height / 2 - 30, 0xFFE0E6);
+        if (choosing != null) {
+            graphics.drawCenteredString(font, Component.translatable(choosing == Act.RATE_OUTFIT ? "gui.mcatogether.choose.rate" : "gui.mcatogether.choose"), width / 2, height / 2 - 30, 0xFFE0E6);
         } else {
-            int wide = Math.min(140, (width - 30) / 3);
-            int top = Math.max(34, height / 2 - 90);
-            int x = width / 2 - wide * 3 / 2 - 5;
-            graphics.drawString(font, Component.translatable("gui.mcatogether.partner"), x + 2, top, 0xFFB0C0);
-            graphics.drawString(font, Component.translatable("gui.mcatogether.friends"), x + wide + 7, top, 0xFFE9A0);
+            if (tab == 2) {
+                int x = left() + wide() + 15;
+                graphics.drawString(font, Component.translatable("gui.mcatogether.toilet"), x, top() + 4, 0xFFE9A0);
+                NeedSigns.bars(graphics, npc, x, top() + 18, wide());
+            }
             graphics.drawCenteredString(font, Component.translatable("gui.mcatogether.end"), width / 2, height - 16, 0xB0B0B0);
         }
         super.render(graphics, mouseX, mouseY, partialTick);
