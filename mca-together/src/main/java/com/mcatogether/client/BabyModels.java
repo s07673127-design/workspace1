@@ -31,7 +31,10 @@ public final class BabyModels {
         for (String baby : BABIES) {
             BakedModel model = event.getModels().get(McaTogether.id("item/" + baby));
             if (model != null) {
-                event.getModels().put(new ModelResourceLocation(new ResourceLocation("mca", baby), "inventory"), model);
+                // Babies of the joke villagers are wrapped in the same blanket.
+                for (String item : new String[] {baby, "sirben_" + baby}) {
+                    event.getModels().put(new ModelResourceLocation(new ResourceLocation("mca", item), "inventory"), model);
+                }
             }
         }
     }

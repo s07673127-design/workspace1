@@ -1,5 +1,6 @@
 package com.modpackoptimizer;
 
+import com.modpackoptimizer.fix.GraphicsLoad;
 import com.modpackoptimizer.fix.InstantDeath;
 import com.modpackoptimizer.fix.PictureAfterFreeze;
 import com.modpackoptimizer.fix.PictureGuard;
@@ -44,6 +45,9 @@ public final class ModpackOptimizer {
         if (Settings.PICTURE && FMLEnvironment.dist.isClient()) {
             Client.keepPicture();
         }
+        if (Settings.GRAPHICS_LOAD && FMLEnvironment.dist.isClient()) {
+            Client.spareGraphics();
+        }
         MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> StateAnswers.forgetAll());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             // most classes are only loaded, and fixed, once a world runs
@@ -55,6 +59,15 @@ public final class ModpackOptimizer {
 
     /** Apart, so that a server never loads it. */
     private static final class Client {
+        private static void spareGraphics() {
+            MinecraftForge.EVENT_BUS.addListener(GraphicsLoad::onStage);
+            MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent event) -> {
+                if (event.phase == TickEvent.Phase.END) {
+                    GraphicsLoad.afterFrame();
+                }
+            });
+        }
+
         private static void keepPicture() {
             PictureAfterFreeze window = new PictureAfterFreeze();
             MinecraftForge.EVENT_BUS.addListener(window::onTick);

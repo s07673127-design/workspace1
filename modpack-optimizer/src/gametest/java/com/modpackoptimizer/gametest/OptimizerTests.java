@@ -287,4 +287,25 @@ public final class OptimizerTests {
                 && UsedLast.limit(0, 32L << 30) == 256 && UsedLast.limit(90, 1) == 90, "limit");
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void worldGetsSmallerWhileTheChipIsBehind(GameTestHelper helper) {
+        var judge = new com.modpackoptimizer.fix.GraphicsLoad.Judge(75);
+        long ms = 1_000_000L;
+        for (int i = 0; i < 3; i++) {
+            check(helper, !judge.look(200 * ms), "one slow moment is no reason");
+        }
+        check(helper, !judge.look(100 * ms) && !judge.look(200 * ms), "counts anew after a good moment");
+        for (int i = 0; i < 3; i++) {
+            judge.look(200 * ms);
+        }
+        check(helper, judge.percent() == 65, "smaller when it stays slow");
+        check(helper, judge.look(900 * ms) && judge.percent() == 45, "at once in danger");
+        check(helper, !judge.look(900 * ms) && judge.percent() == 45, "not below the least");
+        for (int i = 0; i < 400; i++) {
+            judge.look(5 * ms);
+        }
+        check(helper, judge.percent() == 75, "back to what was chosen, not above");
+        helper.succeed();
+    }
 }

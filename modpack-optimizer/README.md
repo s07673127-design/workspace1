@@ -38,6 +38,8 @@ mod is installed, and each has a switch in `config/modpackoptimizer.properties` 
 | Subtle Effects | looked up the biome for every pollen, spore and firefly attempt | cheap checks first |
 | Dynamic FPS, Windows | after a long freeze the picture could stand still while the game went on | asks the window itself whether it is in front and then never leaves out a picture; after a freeze of 4 seconds or more the window gets one pixel lower for a moment, so that the old picture goes; Windows shows no snapshot in place of the frozen game and refreshes the window afterwards |
 | any mod, graphics driver | the picture stood still for good while the game went on with sound and controls | checks once a second that a frame is drawn and reaches the window; sets forgotten switches of the graphics driver right (drawing area, colours, stencil, draw buffer), makes the pictures of the game anew if that is not enough, and writes the cause into the log. The key F8 does it by hand. If Windows has restarted the graphics driver, no game can draw any more: then the world is paused and saved and a window of its own asks whether to close the game |
+| Minecraft, weak graphics chips | the whole frame went to the chip in one piece, and up to three frames waited there; Windows restarts the driver when the chip does not finish in time | hands the world over in seven small pieces; while the chip is more than 0.15 seconds behind, draws the world with fewer pixels, down to 45 % of the width and height, and goes back when it has kept up for 20 seconds (`video.graphicsLoad`) |
+| graphics driver | after Windows restarted the driver, the next game ran into the same load | starts once with lighter graphics (`window.lighterAfterDriverStop`); before the question appears, a small picture of its own makes sure that the driver really is gone |
 | Ambient Sounds | scanned the room around you without a pause | at most once a second |
 
 The land of UltraTerraForged is the same with the first three and with the climate; `streamReads` can move Streams
@@ -52,6 +54,8 @@ The old files are kept in `config/modpackoptimizer-backup`; you can change every
 Version 1.4.0 does the same once for effects (`weakPc.effects`): plants move near the player only, less rain, simpler
 echo and hand-held light.
 Version 1.5.0 once sets render distance 8 and simulation distance 4 (`weakPc.view`), where the 6 and 5 from above still stand.
+Version 1.8.0 once lets one frame wait at the graphics chip instead of three (Embeddium), and sets lighter planets of Colliding
+Planets and a smaller blur behind menus (`weakPc.graphics`).
 `weakPc.profile=off` before the first start prevents it, `always` writes the settings again.
 
 ## Not touched

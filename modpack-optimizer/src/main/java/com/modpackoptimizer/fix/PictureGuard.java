@@ -35,6 +35,8 @@ public final class PictureGuard {
     private static final int[] MARK = {253, 3, 251};
     private static final float[][] SPOTS = {{.5F, .5F}, {.13F, .71F}, {.87F, .29F}};
 
+    private static final int[] PACKING = {GL11.GL_PACK_ROW_LENGTH, GL11.GL_PACK_SKIP_ROWS, GL11.GL_PACK_SKIP_PIXELS, GL11.GL_PACK_SWAP_BYTES, GL11.GL_PACK_LSB_FIRST};
+
     private static long nextLook;
     private static boolean look;
     private static boolean deaf;
@@ -96,7 +98,13 @@ public final class PictureGuard {
         deafFrames = deaf ? deafFrames + 1 : 0;
         if (deaf) {
             if (deafFrames == 3) {
-                DriverGone.tell(state());
+                if (ownPicture()) {
+                    // The driver does draw, so it is only the pictures of the game: no reason to close it.
+                    deafFrames = 0;
+                    repair("the driver draws, but not for the game", true);
+                } else {
+                    DriverGone.tell(state());
+                }
             }
             return;
         }
@@ -213,6 +221,12 @@ public final class PictureGuard {
         int pack = GL11.glGetInteger(GL21.GL_PIXEL_PACK_BUFFER_BINDING);
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, 0);
         GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, target);
+        // Left over from a mod, these would put the colours somewhere else, and a good picture would look lost.
+        int[] kept = new int[PACKING.length];
+        for (int i = 0; i < PACKING.length; i++) {
+            kept[i] = GL11.glGetInteger(PACKING[i]);
+            GL11.glPixelStorei(PACKING[i], 0);
+        }
         boolean all = true;
         try (MemoryStack stack = MemoryStack.stackPush()) {
             ByteBuffer colour = stack.calloc(64);
@@ -223,8 +237,30 @@ public final class PictureGuard {
                 }
             }
         }
+        for (int i = 0; i < PACKING.length; i++) {
+            GL11.glPixelStorei(PACKING[i], kept[i]);
+        }
         GL15.glBindBuffer(GL21.GL_PIXEL_PACK_BUFFER, pack);
         return all;
+    }
+
+    /** The last word before the game says that the driver is gone: a small picture of our own, painted and read again. */
+    private static boolean ownPicture() {
+        int bound = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+        int picture = GL11.glGenTextures();
+        int frame = GL30.glGenFramebuffers();
+        GL11.glBindTexture(GL11.GL_TEXTURE_2D, picture);
+        GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
+        GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA8, 8, 8, 0, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, (ByteBuffer) null);
+        GL11.glBindTexture(GL11.GL_TEXTURE_2D, bound);
+        GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, frame);
+        GL30.glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, picture, 0);
+        mark(frame, false);
+        boolean drawn = marked(frame, 8, 8);
+        GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
+        GL30.glDeleteFramebuffers(frame);
+        GL11.glDeleteTextures(picture);
+        return drawn;
     }
 
     private static String state() {

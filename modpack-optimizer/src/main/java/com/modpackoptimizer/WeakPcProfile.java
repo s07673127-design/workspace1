@@ -57,6 +57,29 @@ public final class WeakPcProfile {
             new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_count", "16"),
             new Edit("config/sound_physics_remastered/soundphysics.properties", "environment_evaluation_ray_bounces", "3"));
 
+    /** Fourth round: less work at a time for a weak graphics chip. */
+    static final List<Edit> GRAPHICS = List.of(
+            // Embeddium lets three frames wait at the chip; with one the chip is never far behind.
+            new Edit("config/embeddium-options.json", "cpu_render_ahead_limit", "1"),
+            new Edit("config/collidingplanets-client.toml", "quality", "\"LOW\""),
+            new Edit("config/blur-client.toml", "radius", "4"));
+
+    /** After Windows had to restart the graphics driver: less of everything that fills the screen. */
+    static final List<Edit> AFTER_STOP = List.of(
+            new Edit("options.txt", "renderDistance", "6"),
+            new Edit("options.txt", "simulationDistance", "4"),
+            new Edit("options.txt", "maxFps", "40"),
+            new Edit("options.txt", "graphicsMode", "0"),
+            new Edit("options.txt", "mipmapLevels", "2"),
+            new Edit("options.txt", "entityShadows", "false"),
+            new Edit("options.txt", "renderClouds", "\"fast\""),
+            new Edit("config/embeddium-options.json", "cpu_render_ahead_limit", "1"),
+            new Edit("config/oculus.properties", "enableShaders", "false"),
+            new Edit("config/collidingplanets-client.toml", "quality", "\"LOW\""),
+            new Edit("config/netherweather-client.toml", "preset", "\"LOW\""),
+            new Edit("config/particlerain/config.json", "particleAmount", "400"),
+            new Edit("config/blur-client.toml", "radius", "2"));
+
     /**
      * Third round: a third more view, now that land is made faster, for a little less distance at which mobs and plants
      * move. Only where the first round's values still stand; whoever chose others keeps them.

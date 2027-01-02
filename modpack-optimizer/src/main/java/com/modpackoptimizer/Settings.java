@@ -16,6 +16,10 @@ public final class Settings {
     private static final Properties FILE = new Properties();
     private static final StringBuilder TEXT = new StringBuilder("# Modpack Optimizer. Restart the game after a change.\n");
     private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("modpackoptimizer.properties");
+    /** Left by a game whose graphics driver was restarted, for the next start. */
+    private static final Path STOPPED = PATH.resolveSibling("modpackoptimizer-driver-stopped.txt");
+    private static final int SCALE_AFTER_STOP = 60;
+    private static final boolean AFTER_STOP;
 
     static {
         if (Files.exists(PATH)) {
@@ -25,11 +29,23 @@ public final class Settings {
                 LoggerFactory.getLogger("Modpack Optimizer").error("Cannot read {}, using defaults", PATH, e);
             }
         }
+        AFTER_STOP = Files.exists(STOPPED);
+        if (AFTER_STOP) {
+            try {
+                if (Integer.parseInt(FILE.getProperty("video.worldScalePercent", "100").trim()) > SCALE_AFTER_STOP) {
+                    FILE.setProperty("video.worldScalePercent", "" + SCALE_AFTER_STOP);
+                }
+            } catch (NumberFormatException e) {
+                FILE.setProperty("video.worldScalePercent", "" + SCALE_AFTER_STOP);
+            }
+        }
     }
 
     private static final String WEAK_PC = word("weakPc.profile", "auto", "Lighter game settings for a weak computer (4 threads or fewer, or 8 GB of memory), written once. auto, always, off, or done once written: change to always to write them again.");
     private static final String WEAK_PC_MORE = word("weakPc.effects", "auto", "The same for effects (moving grass near the player only, less rain, simpler echo and hand-held light), written once by version 1.4.0. auto, always, off, or done.");
     private static final String WEAK_PC_VIEW = word("weakPc.view", "auto", "Once, by version 1.5.0: render distance 8 instead of the 6 of weakPc.profile, simulation distance 4 instead of 5. auto, always, off, or done.");
+    private static final String WEAK_PC_GRAPHICS = word("weakPc.graphics", "auto", "The same for the graphics chip (one frame waiting instead of three, lighter planets in the sky, less blur behind menus), written once by version 1.8.0. auto, always, off, or done.");
+    private static final boolean LIGHTER = flag("window.lighterAfterDriverStop", "After Windows had to restart the graphics driver: start the game once with lighter graphics (render distance 6, 40 FPS, shaders off, world drawn with 60 % of the pixels in width and height).");
     public static final boolean THREAD_ORDER = flag("threads.pictureFirst", "Processor: the picture goes before work in the background (new land, streams, maps).");
     public static final boolean PICTURE = flag("window.pictureAfterFreeze", "Window: the picture no longer stands still after a freeze while the game goes on (Dynamic FPS, Windows).");
     public static final int SPARE_MEMORY = number("memory.sparePercent", 30, 10, 70, "Memory: how much of Java's memory may stay empty before the rest goes back to the system. 70 = as without this mod.");
@@ -44,6 +60,7 @@ public final class Settings {
     public static final boolean UTF_DROPLETS = flag("ultraTerraForged.rain", "UltraTerraForged 1.0.4: a faster way to work out how rain wears down the land. Same land.");
     public static final boolean UTF_STREAMS = flag("ultraTerraForged.streamReads", "UltraTerraForged with Streams Reflowing: plan streams (and draw the campaign map of Hundred Years War) from a quick look at the land instead of making whole tiles for it. Streams of new land may run slightly differently.");
     public static final int WORLD_SCALE = number("video.worldScalePercent", !WEAK_PC.equals("off") && WeakPcProfile.weak() ? 75 : 100, 40, 100, "Video: draw the world with this many percent of the pixels in width and height; hotbar, text and menus stay sharp. Lower = more FPS and a softer picture, 100 = as without this mod.");
+    public static final boolean GRAPHICS_LOAD = flag("video.graphicsLoad", "Video: hand the world to the graphics chip in small pieces, and draw it with fewer pixels while the chip is far behind, so that Windows does not restart the graphics driver.");
     public static final boolean UNFINISHED_LAND = flag("server.unfinishedLand", "Server: does not stand still for the land a player moves towards until that land is finished.");
     public static final boolean MCA_NEWCOMERS = flag("mca.newcomers", "Minecraft Comes Alive: villagers of new land wait until it is finished, instead of the whole server.");
     public static final boolean HYW_MAP = flag("hundredYearsWar.mapThreads", "Hundred Years War: limit the threads that draw the campaign map in the background.");
@@ -80,6 +97,15 @@ public final class Settings {
                 WeakPcProfile.farther();
                 text = text.replace("weakPc.view=" + WEAK_PC_VIEW, "weakPc.view=done");
             }
+            if (WEAK_PC_GRAPHICS.equals("always") || WEAK_PC_GRAPHICS.equals("auto") && !WEAK_PC.equals("off") && WeakPcProfile.weak()) {
+                WeakPcProfile.apply(WeakPcProfile.GRAPHICS);
+                text = text.replace("weakPc.graphics=" + WEAK_PC_GRAPHICS, "weakPc.graphics=done");
+            }
+            if (AFTER_STOP) {
+                LoggerFactory.getLogger("Modpack Optimizer").warn("The graphics driver was restarted in the last game: this one starts with lighter graphics");
+                WeakPcProfile.apply(WeakPcProfile.AFTER_STOP);
+                Files.delete(STOPPED);
+            }
             Files.createDirectories(PATH.getParent());
             if (!Files.exists(PATH) || !Files.readString(PATH).equals(text)) {
                 Files.writeString(PATH, text);
@@ -90,6 +116,20 @@ public final class Settings {
     }
 
     private Settings() {}
+
+    /** @return whether the next start will use lighter graphics */
+    public static boolean driverStopped() {
+        if (!LIGHTER) {
+            return false;
+        }
+        try {
+            Files.writeString(STOPPED, "The graphics driver was restarted. The next start of the game uses lighter graphics and removes this file.\n");
+            return true;
+        } catch (IOException e) {
+            LoggerFactory.getLogger("Modpack Optimizer").error("Cannot write {}", STOPPED, e);
+            return false;
+        }
+    }
 
     private static String word(String key, String normal, String about) {
         String value = FILE.getProperty(key, normal).trim();

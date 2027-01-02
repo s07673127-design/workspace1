@@ -16,7 +16,7 @@ public final class OptimizerPlugin implements IMixinConfigPlugin {
     private static final Fix DISK = new Fix(null, Settings.DISK_FEATURES);
     private static final Fix SUBTLE = new Fix("subtle_effects", Settings.SUBTLE_EFFECTS);
     private static final Fix RAGDOLL = new Fix("ragdollified", Settings.RAGDOLL_MODELS);
-    private static final Fix SCALE = new Fix(null, Settings.WORLD_SCALE < 100);
+    private static final Fix SCALE = new Fix(null, Settings.WORLD_SCALE < 100 || Settings.GRAPHICS_LOAD);
     private static final Map<String, Fix> FIXES = Map.ofEntries(
             Map.entry("AllOfPredicateMixin", DISK),
             Map.entry("AnyOfPredicateMixin", DISK),

@@ -17,6 +17,7 @@ public final class WorldScale {
     private static RenderTarget small;
     private static int depth;
     private static boolean on;
+    private static int percent = Settings.WORLD_SCALE;
 
     private WorldScale() {
     }
@@ -30,11 +31,19 @@ public final class WorldScale {
     }
 
     public static int of(int size) {
-        return Math.max(1, Mth.ceil(size * Settings.WORLD_SCALE / 100.0F));
+        return Math.max(1, Mth.ceil(size * percent / 100.0F));
+    }
+
+    /** While the graphics chip is behind, see {@link GraphicsLoad}. */
+    static void set(Minecraft minecraft, int now) {
+        percent = now;
+        RenderTarget full = minecraft.getMainRenderTarget();
+        // The pictures of glowing outlines follow.
+        minecraft.levelRenderer.resize(full.width, full.height);
     }
 
     public static void begin(Minecraft minecraft) {
-        if (depth++ > 0 || minecraft.gameRenderer.isPanoramicMode() || minecraft.noRender) {
+        if (depth++ > 0 || percent >= 100 || minecraft.gameRenderer.isPanoramicMode() || minecraft.noRender) {
             return;
         }
         RenderTarget full = minecraft.getMainRenderTarget();
