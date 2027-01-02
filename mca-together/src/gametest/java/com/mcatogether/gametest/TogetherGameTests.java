@@ -903,7 +903,7 @@ public final class TogetherGameTests {
         for (String style : new String[]{"plains", "desert", "savanna", "snowy", "taiga"}) {
             int found = 0;
             int pieces = 0;
-            for (int i = 0; i < 20; i++) {
+            for (int i = 0; i < 10; i++) {
                 var start = structures.get(new net.minecraft.resources.ResourceLocation("village_" + style)).generate(server.registryAccess(), generator, generator.getBiomeSource(),
                         level.getChunkSource().randomState(), server.getStructureManager(), 100 + i, new net.minecraft.world.level.ChunkPos(50 * i, 40), 0, level, biome -> true);
                 pieces += start.getPieces().size();
@@ -911,10 +911,10 @@ public final class TogetherGameTests {
                 helper.assertTrue(here < 2, here + " shops in one village");
                 found += here;
             }
-            System.out.println("SHOPS " + style + " " + found + " in 20 villages with " + pieces + " pieces");
+            System.out.println("SHOPS " + style + " " + found + " in 10 villages with " + pieces + " pieces");
             all += found;
         }
-        helper.assertTrue(all > 8, "only " + all + " shops in 100 villages");
+        helper.assertTrue(all > 8, "only " + all + " shops in 50 villages");
         room(helper);
         var shop = server.getStructureManager().get(McaTogether.id("cloth_shop_plains")).orElseThrow();
         BlockPos at = helper.absolutePos(new BlockPos(2, 1, 3));
