@@ -54,15 +54,19 @@ public enum Act {
     ARM_IN_ARM(Who.BEST, 200, 50),
     HAGGLE(Who.VILLAGE, 110, 0),
     NEIGHBOUR(Who.VILLAGE, 110, 0),
+    TABLE_MEAL(Who.FRIEND, 400, 5),
+    TABLE_DINNER(Who.PARTNER, 520, 0),
     FAMILY(Who.ALONE, 200, 0),
     TRY_ON(Who.ALONE, 242, 0),
     EAT(Who.ALONE, 80, 0),
     PEE(Who.ALONE, 600, 0),
-    POOP(Who.ALONE, 600, 0);
+    POOP(Who.ALONE, 600, 0),
+    COOK(Who.ALONE, 266, 0),
+    DINE(Who.ALONE, 270, 0);
 
     public enum Who { PARTNER, FRIEND, BEST, VILLAGE, ALONE }
 
-    public static final int TOGETHER = 46;
+    public static final int TOGETHER = 48;
 
     public final Who who;
     /** Length in ticks; 0 goes on until somebody ends it. */
@@ -102,7 +106,7 @@ public enum Act {
     /** Has general lines for the chat; the others speak in their own way. */
     public boolean talks() {
         return who != Who.ALONE && switch (this) {
-            case TAG, FLOWERS, SERENADE, SWEET_WORDS, RATE_OUTFIT, FIX_HAIR, BED_TALK, BED_READ, DINNER, FEED_CAKE, LOVE_LETTER, JOKE, HAGGLE, NEIGHBOUR -> false;
+            case TAG, FLOWERS, SERENADE, SWEET_WORDS, RATE_OUTFIT, FIX_HAIR, BED_TALK, BED_READ, DINNER, FEED_CAKE, LOVE_LETTER, JOKE, HAGGLE, NEIGHBOUR, TABLE_MEAL, TABLE_DINNER -> false;
             default -> true;
         };
     }
@@ -117,14 +121,24 @@ public enum Act {
         return this == BATH_RELAX || this == BATH_SHOULDER || this == BATH_HAIR || this == BATH_SPLASH;
     }
 
+    /** On chairs at a table. */
+    public boolean atTable() {
+        return this == DINE || invites();
+    }
+
+    /** For this the NPC is invited, and cooks first. */
+    public boolean invites() {
+        return this == TABLE_MEAL || this == TABLE_DINNER;
+    }
+
     public boolean inBed() {
         return this == SLEEP_HUG || this == LIE_HUG || this == BED_HANDS || this == BED_SHOULDER || this == BED_TALK
                 || this == BED_BACK_HUG || this == BED_CUDDLE || this == BED_READ;
     }
 
-    /** Sits on the ground. The masseur stands. */
+    /** Sits, on the ground or on a chair. The masseur stands. */
     public boolean sits(boolean npc) {
-        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == DINNER || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc
+        return this == BACK_TO_BACK || this == MEAL || this == PICNIC || this == DINNER || this == CAMPFIRE || this == SHOULDER_REST || this == MASSAGE && npc || atTable()
                 || bath() && !(this == BATH_HAIR && npc);
     }
 }

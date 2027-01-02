@@ -126,6 +126,11 @@ public final class ClientEvents {
     @Mod.EventBusSubscriber(modid = McaTogether.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static final class Colors {
         @SubscribeEvent
+        public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(com.mcatogether.Table.PLATES.get(), PlatesView::new);
+        }
+
+        @SubscribeEvent
         public static void onColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Block event) {
             event.register((state, level, pos, layer) -> 0x6FC3E6, com.mcatogether.Bath.BLOCK.get());
         }

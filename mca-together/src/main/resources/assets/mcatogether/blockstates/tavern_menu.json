@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mcatogether:block/tavern_menu"
+  },
+  "facing=east": {
+   "model": "mcatogether:block/tavern_menu",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mcatogether:block/tavern_menu",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mcatogether:block/tavern_menu",
+   "y": 270
+  }
+ }
+}

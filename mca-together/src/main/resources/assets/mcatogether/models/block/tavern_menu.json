@@ -1,0 +1,48 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "b": "mcatogether:block/tavern_menu",
+  "f": "block/spruce_planks",
+  "particle": "block/spruce_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    1,
+    14
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      0,
+      1,
+      16,
+      15
+     ]
+    },
+    "south": {
+     "texture": "#f"
+    },
+    "east": {
+     "texture": "#f"
+    },
+    "west": {
+     "texture": "#f"
+    },
+    "up": {
+     "texture": "#f"
+    },
+    "down": {
+     "texture": "#f"
+    }
+   }
+  }
+ ]
+}

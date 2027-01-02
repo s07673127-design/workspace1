@@ -78,12 +78,18 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    // Only for the in-game tests and not in the repository: cfm-7.0.0-pre36.jar (MrCrayfish's Furniture Mod) and farmersdelight-1.3.4.jar.
+    flatDir { dirs 'libs' }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     implementation fg.deobf("net.conczin.mca:minecraft-comes-alive:${mca_version}")
+    if (file('libs/cfm-7.0.0-pre36.jar').exists()) {
+        gametestRuntimeOnly fg.deobf('local:cfm:7.0.0-pre36')
+        gametestRuntimeOnly fg.deobf('local:farmersdelight:1.3.4')
+    }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

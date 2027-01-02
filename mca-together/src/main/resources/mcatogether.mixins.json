@@ -12,11 +12,13 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "PushMixin",
     "FamilyMixin",
-    "HeartsMixin",
-    "WishMixin",
     "HandsMixin",
-    "OneShopMixin"
+    "HeartsMixin",
+    "OneShopMixin",
+    "PushMixin",
+    "TavernFirstMixin",
+    "TavernStandsMixin",
+    "WishMixin"
   ]
 }

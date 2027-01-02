@@ -56,7 +56,7 @@ public final class TogetherGameTests {
     private TogetherGameTests() {
     }
 
-    private static void room(GameTestHelper helper) {
+    static void room(GameTestHelper helper) {
         for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 16, 8, 16)) {
             boolean edge = pos.getX() == 0 || pos.getX() == 16 || pos.getZ() == 0 || pos.getZ() == 16;
             helper.setBlock(pos, pos.getY() == 1 ? Blocks.DIRT : edge ? Blocks.STONE
@@ -70,7 +70,7 @@ public final class TogetherGameTests {
         Config.TOILET.set(false);
     }
 
-    private static ServerPlayer player(GameTestHelper helper, double x, double z) {
+    static ServerPlayer player(GameTestHelper helper, double x, double z) {
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-player"));
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
@@ -82,7 +82,7 @@ public final class TogetherGameTests {
         return player;
     }
 
-    private static VillagerEntityMCA npc(GameTestHelper helper, double x, double z, VillagerProfession job) {
+    static VillagerEntityMCA npc(GameTestHelper helper, double x, double z, VillagerProfession job) {
         Vec3 spot = helper.absoluteVec(new Vec3(x, 2, z));
         VillagerEntityMCA npc = VillagerFactory.newVillager(helper.getLevel()).withGender(Gender.FEMALE).withAge(0).withProfession(job, 2)
                 .withPosition(spot).spawn(MobSpawnType.COMMAND);
@@ -90,7 +90,7 @@ public final class TogetherGameTests {
         return npc;
     }
 
-    private static void done(GameTestHelper helper, ServerPlayer player) {
+    static void done(GameTestHelper helper, ServerPlayer player) {
         Scenes.stop(player);
         player.connection.disconnect(net.minecraft.network.chat.Component.literal("done"));
         helper.getLevel().getServer().getPlayerList().remove(player);
@@ -1016,7 +1016,8 @@ public final class TogetherGameTests {
         // The seller may have to walk back to the counter first.
         helper.runAfterDelay(110, () -> helper.succeedWhen(() -> {
             String wish = npc.getPersistentData().getString("McaTogetherWish");
-            helper.assertTrue(!wish.isEmpty() && seller.getOffers().stream().anyMatch(offer -> OutfitItem.clothes(offer.getResult()).equals(wish)), "wishes for " + wish);
+            helper.assertTrue(!wish.isEmpty() && helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, npc.getBoundingBox().inflate(40), Shop::isSeller)
+                    .stream().flatMap(each -> each.getOffers().stream()).anyMatch(offer -> OutfitItem.clothes(offer.getResult()).equals(wish)), "wishes for " + wish);
             helper.assertTrue(Outfits.likes(npc, wish), "does not like what they wished for");
             done(helper, player);
         }));

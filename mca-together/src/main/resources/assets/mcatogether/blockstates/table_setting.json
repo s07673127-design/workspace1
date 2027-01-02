@@ -1,0 +1,47 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "mcatogether:block/plate"
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "mcatogether:block/plate",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "mcatogether:block/plate",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "mcatogether:block/plate",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "lit": "true"
+   },
+   "apply": {
+    "model": "mcatogether:block/table_candle"
+   }
+  }
+ ]
+}

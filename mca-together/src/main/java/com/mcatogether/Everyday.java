@@ -84,7 +84,7 @@ public final class Everyday {
             walk(npc, way);
             return;
         }
-        if ((npc.tickCount + npc.getId()) % 40 != 0 || Scenes.of(npc) != null || !Mca.isFree(npc) || Family.carries(npc)) {
+        if ((npc.tickCount + npc.getId()) % 40 != 0 || Scenes.of(npc) != null || !Mca.isFree(npc) || Family.carries(npc) || Dinner.of(npc) != null) {
             return;
         }
         Act due = due(npc);
@@ -163,10 +163,23 @@ public final class Everyday {
     public static void begin(VillagerEntityMCA npc, Act act) {
         CompoundTag today = today(npc);
         if (act == Act.EAT) {
-            today.putBoolean("eat" + (npc.level().getDayTime() % 24000L > 6000 ? 1 : 0), true);
-            Scene scene = new Scene(Act.EAT, null, npc, npc.position(), npc.position(), 0, npc.yBodyRot, 0);
-            scene.hold(food(npc));
-            Scenes.start(scene);
+            if (!Kitchen.there()) {
+                ate(npc);
+                eatStanding(npc, food(npc));
+                return;
+            }
+            Scene cooks = npc.onGround() ? Kitchen.place(npc, null) : null;
+            int now = (int) (npc.level().getDayTime() % 24000L);
+            if (cooks == null && now < when(npc, act, now > 6000) + 800) {
+                return; // no room for a stove here: maybe a little later somewhere else
+            }
+            ate(npc);
+            ItemStack food = food(npc);
+            if (cooks != null) {
+                Scenes.start(cooks);
+            } else {
+                toTable(npc, food);
+            }
             return;
         }
         today.putBoolean(act.id(), true);
@@ -174,8 +187,51 @@ public final class Everyday {
         WAYS.put(npc, new Errand(act));
     }
 
+    /** This meal is done for today. */
+    static void ate(VillagerEntityMCA npc) {
+        today(npc).putBoolean("eat" + (npc.level().getDayTime() % 24000L > 6000 ? 1 : 0), true);
+    }
+
+    static void eatStanding(VillagerEntityMCA npc, ItemStack food) {
+        Scene scene = new Scene(Act.EAT, null, npc, npc.position(), npc.position(), 0, npc.yBodyRot, 0);
+        scene.hold(food);
+        Scenes.start(scene);
+    }
+
+    /** To the nearest free chair at a table, with that in the hand. */
+    static void toTable(VillagerEntityMCA npc, ItemStack food) {
+        walk(npc, new TableErrand(food, null));
+    }
+
+    static void walk(VillagerEntityMCA npc, TableErrand way) {
+        WAYS.put(npc, way);
+    }
+
+    static void stop(VillagerEntityMCA npc) {
+        Errand way = WAYS.remove(npc);
+        if (way != null) {
+            way.close(npc, true);
+        }
+    }
+
+    /** What somebody carries to a table for themselves, or null. */
+    @Nullable
+    static ItemStack meal(VillagerEntityMCA npc) {
+        return WAYS.get(npc) instanceof TableErrand way && way.isAlone() ? way.dish : null;
+    }
+
+    /** Whether somebody else is on the way to this chair. */
+    static boolean isSeatTaken(VillagerEntityMCA npc, BlockPos chair) {
+        for (var way : WAYS.entrySet()) {
+            if (way.getKey() != npc && way.getKey().level() == npc.level() && way.getValue() instanceof TableErrand other && other.seat != null && chair.equals(other.seat.chair())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** From their own pockets, otherwise something from home. */
-    private static ItemStack food(VillagerEntityMCA npc) {
+    static ItemStack food(VillagerEntityMCA npc) {
         SimpleContainer pockets = npc.getInventory();
         for (int i = 0; i < pockets.getContainerSize(); i++) {
             ItemStack stack = pockets.getItem(i);
@@ -188,7 +244,7 @@ public final class Everyday {
     }
 
     /** Nothing found: they still have to go, hold it, and try it again soon. */
-    private static void later(VillagerEntityMCA npc, Act act) {
+    static void later(VillagerEntityMCA npc, Act act) {
         forget(npc, act);
         Remarks.holds(npc);
         WAITS.put(npc, npc.level().getGameTime() + 600);
@@ -209,19 +265,19 @@ public final class Everyday {
             // Frightened or called away: later.
             WAYS.remove(npc);
             way.close(npc, true);
-            later(npc, way.act);
+            way.lost(npc);
             return;
         }
         switch (way.tick(npc)) {
             case THERE -> {
                 WAYS.remove(npc);
                 way.close(npc, true);
-                Scenes.start(way.scene(npc));
+                way.there(npc);
             }
             case LOST -> {
                 WAYS.remove(npc);
                 way.close(npc, true);
-                later(npc, way.act);
+                way.lost(npc);
             }
             default -> {
             }

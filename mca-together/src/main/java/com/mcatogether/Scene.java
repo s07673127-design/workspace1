@@ -41,7 +41,7 @@ public final class Scene {
     static final double BESIDE = 0.85;
     private static final int WALK_IN = 10;
 
-    final Act act;
+    public final Act act;
     @Nullable
     final ServerPlayer player;
     final VillagerEntityMCA npc;
@@ -66,7 +66,15 @@ public final class Scene {
     /** PEE and POOP: that somebody is watching. */
     boolean noticed;
     private int apart;
-    private final List<BlockPos> blanket = new ArrayList<>();
+    /** COOK and at a table: the meal, the chairs, and the invitation that it belongs to. */
+    ItemStack dish = ItemStack.EMPTY;
+    @Nullable
+    Dinner dinner;
+    @Nullable
+    private Table.Seat npcSeat;
+    @Nullable
+    private Table.Seat playerSeat;
+    final List<BlockPos> blanket = new ArrayList<>();
 
     Scene(Act act, @Nullable ServerPlayer player, VillagerEntityMCA npc, Vec3 playerAt, Vec3 npcAt, float playerYaw, float npcYaw, int detail) {
         this.act = act;
@@ -79,6 +87,16 @@ public final class Scene {
         this.detail = detail;
         // Not straight across: the fire is in the way.
         from = act == Act.CAMPFIRE ? npcAt.add(npcAt.subtract(playerAt)) : npc.position();
+    }
+
+    static Scene table(Act act, @Nullable ServerPlayer player, VillagerEntityMCA npc, Table.Seat npcSeat, @Nullable Table.Seat playerSeat, ItemStack dish) {
+        ServerLevel level = Mca.level(npc);
+        Vec3 at = npcSeat.at(level);
+        Scene scene = new Scene(act, player, npc, playerSeat == null ? at : playerSeat.at(level), at, playerSeat == null ? 0 : playerSeat.yaw(), npcSeat.yaw(), 0);
+        scene.npcSeat = npcSeat;
+        scene.playerSeat = playerSeat;
+        scene.dish = dish.copy();
+        return scene;
     }
 
     /** When a villager pushes: three times, as the player does in Realistic Life. */
@@ -131,6 +149,7 @@ public final class Scene {
                 }
             }
             case TRY_ON -> hold(outfit.copy());
+            case DINE, TABLE_MEAL, TABLE_DINNER -> hold(new ItemStack(Table.PLATE.get()));
             case BED_READ -> hold(new ItemStack(Items.BOOK));
             case FEED_CAKE -> hold(new ItemStack(Items.CAKE));
             case LOVE_LETTER -> hold(new ItemStack(Items.PAPER));
@@ -144,12 +163,16 @@ public final class Scene {
 
     /** Puts something into the hand of the NPC. What was there is kept in their data, so that nothing is lost even if the game stops now. */
     void hold(ItemStack stack) {
+        take(npc, stack);
+        held = stack;
+    }
+
+    static void take(VillagerEntityMCA npc, ItemStack stack) {
         CompoundTag data = npc.getPersistentData();
         if (!data.contains(HAND)) {
             data.put(HAND, npc.getMainHandItem().save(new CompoundTag()));
         }
         npc.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        held = stack;
     }
 
     static void giveBack(VillagerEntityMCA npc) {
@@ -197,8 +220,71 @@ public final class Scene {
         if (act.bath() && !Bath.tick(this, Mca.level(npc))) {
             return false;
         }
+        if (act.atTable() && age % 10 == 0 && !(npcSeat.isThere(Mca.level(npc)) && (playerSeat == null || playerSeat.isThere(Mca.level(npc))))) {
+            return false;
+        }
         effects();
         return true;
+    }
+
+    /** They eat until here; after that two at a table raise their glasses. */
+    public static int eaten(Act act) {
+        return act == Act.DINE ? act.ticks - 60 : act.ticks - 150;
+    }
+
+    private void table(ServerLevel level) {
+        if (age == 2 && act == Act.TABLE_DINNER) {
+            Table.lay(level, npcSeat.table(), null, ItemStack.EMPTY, length() + 40);
+            if (!npcSeat.table().equals(playerSeat.table())) {
+                Table.lay(level, playerSeat.table(), null, ItemStack.EMPTY, length() + 40);
+            }
+            level.playSound(null, npcSeat.table(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 0.5F, 1.2F);
+        } else if (age == 20) {
+            for (Table.Seat seat : new Table.Seat[]{npcSeat, playerSeat}) {
+                if (seat != null) {
+                    Table.lay(level, seat.table(), seat.side(), dish, length() + 40);
+                }
+            }
+            level.playSound(null, npcSeat.table(), SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 0.9F, 1.4F);
+            hold(new ItemStack(Table.FORK.get()));
+        } else if (age > 34 && age < eaten(act) && (age % 32 == 8 || age % 32 == 14)) {
+            bite(level, npc, dish);
+            if (player != null) {
+                bite(level, player, dish);
+            }
+        } else if (age == eaten(act)) {
+            for (Table.Seat seat : new Table.Seat[]{npcSeat, playerSeat}) {
+                if (seat != null) {
+                    Table.serve(level, seat.table(), seat.side(), ItemStack.EMPTY);
+                }
+            }
+            if (player == null) {
+                level.playSound(null, npc.blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 0.25F, 1.3F);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, npc.getX(), npc.getY() + 1.5, npc.getZ(), 5, 0.3, 0.2, 0.3, 0);
+            } else {
+                hold(new ItemStack(Items.HONEY_BOTTLE));
+            }
+        }
+        if (player == null) {
+            return;
+        }
+        boolean romantic = act == Act.TABLE_DINNER;
+        String words = romantic ? "table.romantic." : "table.friend.";
+        if (age == 40 || age == 150 || age == 260 && romantic) {
+            Mca.say(npc, player, words + (age / 110 * 2 + 1 + npc.getRandom().nextInt(2)));
+        } else if (age == eaten(act) + 12) {
+            Mca.say(npc, player, words + "toast");
+        } else if (age == eaten(act) + 50) {
+            level.playSound(null, npcSeat.table(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1, 1.6F);
+        } else if (age == eaten(act) + 75 || age == eaten(act) + 87) {
+            level.playSound(null, npcSeat.table(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.5F, 1);
+        } else if (age == eaten(act) + 110) {
+            if (romantic) {
+                hearts(level, 5);
+            } else {
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, (npc.getX() + player.getX()) / 2, npc.getY() + 1.3, (npc.getZ() + player.getZ()) / 2, 10, 0.6, 0.3, 0.6, 0);
+            }
+        }
     }
 
     private static void turn(LivingEntity who, float yaw) {
@@ -420,6 +506,8 @@ public final class Scene {
                 }
             }
             case PEE, POOP -> Toilet.effects(this, level);
+            case COOK -> Kitchen.tick(this, level);
+            case DINE, TABLE_MEAL, TABLE_DINNER -> table(level);
             default -> {
             }
         }
@@ -669,6 +757,20 @@ public final class Scene {
             Vec3 front = npcAt.add(Vec3.directionFromRotation(0, npcYaw).scale(0.7));
             npc.setPos(front.x, front.y, front.z);
         }
+        if (act.atTable()) {
+            for (Table.Seat seat : new Table.Seat[]{npcSeat, playerSeat}) {
+                if (seat != null) {
+                    Table.clear(Mca.level(npc), seat.table(), seat.side());
+                    if (act == Act.TABLE_DINNER) {
+                        Table.clear(Mca.level(npc), seat.table(), null);
+                    }
+                }
+            }
+            // Stands up beside the chair: villagers do not climb down on their own.
+            if (npc.isAlive() && npc.level().noCollision(npc, npc.getBoundingBox().move(from.subtract(npc.position())).deflate(0.05))) {
+                npc.teleportTo(from.x, from.y, from.z);
+            }
+        }
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));
         npc.setMaxUpStep(0.6F);
@@ -676,8 +778,11 @@ public final class Scene {
             npc.getNavigation().stop();
         }
         if (player == null) {
-            if (act == Act.EAT) {
+            if (act == Act.EAT || act == Act.DINE && finished) {
                 npc.heal(4);
+            }
+            if (act == Act.COOK) {
+                Kitchen.over(this, finished);
             }
             return;
         }
@@ -706,6 +811,12 @@ public final class Scene {
         if ((act == Act.DINNER || act == Act.FEED_CAKE) && finished && Scenes.daily(npc, player)) {
             player.getFoodData().eat(act == Act.DINNER ? 8 : 2, 0.6F);
             npc.heal(4);
+        }
+        if (act.invites() && finished) {
+            npc.heal(4);
+            if (Scenes.daily(npc, player)) {
+                player.getFoodData().eat(8, 0.6F);
+            }
         }
         if (act == Act.PICNIC && finished && Scenes.daily(npc, player)) {
             player.getFoodData().eat(6, 0.6F);

@@ -62,6 +62,16 @@ public final class Scenes {
         return false;
     }
 
+    /** Whether somebody sits on this chair. */
+    static boolean isSeat(net.minecraft.world.level.Level level, BlockPos chair) {
+        for (Scene scene : RUNNING) {
+            if (scene.act.atTable() && scene.npc.level() == level && (chair.equals(BlockPos.containing(scene.npcAt)) || chair.equals(BlockPos.containing(scene.playerAt)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether somebody has to stay exactly where they are; known on both sides. */
     public static boolean stays(Entity entity) {
         if (entity.level().isClientSide) {
@@ -73,6 +83,7 @@ public final class Scenes {
 
     static void clear() {
         List.copyOf(RUNNING).forEach(scene -> end(scene, false));
+        Dinner.clear();
     }
 
     private static void no(ServerPlayer player, String why, Object... with) {
@@ -85,7 +96,8 @@ public final class Scenes {
         if (act.who == Act.Who.ALONE && !act.toilet() || player.isSpectator() || player.distanceTo(npc) > REACH) {
             return "far";
         }
-        if (of(npc) != null || !Mca.isFree(npc) || player.isPassenger() || player.isSleeping()) {
+        boolean shares = act.invites() && of(npc) != null && of(npc).act == Act.COOK && of(npc).dinner == null;
+        if (of(npc) != null && !shares || !Mca.isFree(npc) || player.isPassenger() || player.isSleeping()) {
             return "busy";
         }
         if (act.toilet()) {
@@ -139,6 +151,13 @@ public final class Scenes {
         if (act.toilet()) {
             Mca.say(npc, player, "goes." + act.id());
             Everyday.begin(npc, act);
+            return;
+        }
+        if (act.invites()) {
+            refusal = Dinner.invite(player, npc, act);
+            if (refusal != null) {
+                no(player, refusal);
+            }
             return;
         }
         if (act == Act.MUSIC && !Music.there()) {

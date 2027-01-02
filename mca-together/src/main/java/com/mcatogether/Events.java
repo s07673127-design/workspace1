@@ -55,6 +55,7 @@ public final class Events {
             Everyday.tick(npc);
             Family.tick(npc);
             Trips.tick(npc);
+            Dinner.tick(npc);
             Remarks.tick(npc);
             if (Config.BEDS.get()) {
                 Beds.tick(npc);
@@ -200,10 +201,19 @@ public final class Events {
         }
     }
 
-    /** The blanket of a picnic is no present. */
+    /** The pot of somebody who is cooking is not for others: what is put in would be gone with it. */
+    @SubscribeEvent
+    public static void onUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel() instanceof ServerLevel level && Kitchen.isSetUp(level, event.getPos(), level.getBlockState(event.getPos()))) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+        }
+    }
+
+    /** The blanket of a picnic is no present, and neither is the kitchen of somebody else. */
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (event.getLevel() instanceof ServerLevel level && event.getState().is(Blocks.RED_CARPET) && Litter.of(level).has(event.getPos())) {
+        if (event.getLevel() instanceof ServerLevel level && (event.getState().is(Blocks.RED_CARPET) && Litter.of(level).has(event.getPos()) || Kitchen.isSetUp(level, event.getPos(), event.getState()))) {
             event.setCanceled(true);
             Litter.of(level).take(level, event.getPos());
         }

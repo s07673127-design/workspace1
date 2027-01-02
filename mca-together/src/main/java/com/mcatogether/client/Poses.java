@@ -428,6 +428,8 @@ public final class Poses {
                 left(-0.45F + breath, 0.1F, 0.12F, -0.3F);
                 head(-0.16F + breath, wave(0.02F, 0.35F), npc ? 0.1F : -0.1F);
             }
+            case COOK -> cook(role.show.detail(), breath);
+            case DINE, TABLE_MEAL, TABLE_DINNER -> table(role, breath);
             case ROCK_PAPER_SCISSORS -> {
                 float beats = age < 42 && age > 5 ? Math.abs(Mth.sin((age - 5) / 10 * Mth.PI)) : 0;
                 float out = at(42, 47);
@@ -747,6 +749,64 @@ public final class Poses {
     }
 
     /** Cross-legged on the ground. */
+    /** There and back again, with its top at that time. */
+    private float peak(float time, float half) {
+        float t = 1 - Math.abs(age - time) / half;
+        return t <= 0 ? 0 : t * t * (3 - 2 * t);
+    }
+
+    /** Sets up, puts in, stirs or tosses, tastes, and takes everything away. */
+    private void cook(int detail, float breath) {
+        boolean pot = com.mcatogether.Kitchen.isPot(detail);
+        float down = Math.max(peak(com.mcatogether.Kitchen.STOVE, 11), peak(com.mcatogether.Kitchen.STOVE_AWAY, 11));
+        float set = pot ? Math.max(peak(com.mcatogether.Kitchen.POT, 9), peak(com.mcatogether.Kitchen.POT_AWAY, 9)) : 0;
+        float add = Math.max(peak(com.mcatogether.Kitchen.FIRST, 9), pot ? peak(com.mcatogether.Kitchen.SECOND, 9) : 0);
+        float works = at(com.mcatogether.Kitchen.STIR - 6, com.mcatogether.Kitchen.STIR + 4) * (1 - at(com.mcatogether.Kitchen.DONE - 8, com.mcatogether.Kitchen.DONE));
+        float round = age * 0.28F;
+        float toss = 0;
+        if (!pot) {
+            float t = (age - com.mcatogether.Kitchen.STIR - 14) % 40 / 12;
+            toss = works * (t > 0 && t < 1 ? Mth.sin(t * Mth.PI) : 0);
+        }
+        // Tastes it in the middle of the work.
+        float taste = pot ? peak(160, 16) : 0;
+        float stir = works * (1 - taste);
+        lean(0.06F + 0.55F * down + 0.14F * set + 0.1F * works);
+        rightLeg(-0.45F * down, 0.05F, 0.75F * down);
+        leftLeg(-0.25F * down, 0.05F, 0.5F * down);
+        float both = Math.max(down, set);
+        float rx = -0.55F - 0.35F * both - 0.5F * add - 0.5F * works;
+        float elbow = -0.75F + 0.45F * both + 0.35F * add;
+        if (pot) {
+            right(rx - 0.15F * stir + 0.14F * stir * Mth.cos(round) - 0.35F * taste, 0.2F + 0.16F * stir * Mth.sin(round) + 0.2F * taste, 0.04F, elbow + 0.15F * stir - 0.95F * taste);
+        } else {
+            right(rx + 0.15F * works - 0.4F * toss, 0.12F, 0.04F, elbow + 0.3F * works - 0.25F * toss);
+        }
+        left(-0.35F - 0.55F * both - 0.25F * works, 0.25F, 0.05F, -0.6F + 0.3F * both - 0.3F * works);
+        head(0.22F + 0.2F * down + 0.12F * works - 0.35F * taste - 0.2F * toss + breath, 0, 0.04F * Mth.sin(age * 0.05F));
+    }
+
+    /** On a chair: lays the plate, eats with the fork; two of them raise their glasses in the end. */
+    private void table(Stage.Role role, float breath) {
+        int eaten = com.mcatogether.Scene.eaten(role.act());
+        boolean two = role.act().invites();
+        lean(0.05F + breath * 0.5F);
+        rightLeg(-1.5F, 0.1F, 1.45F);
+        leftLeg(-1.46F, 0.1F, 1.5F);
+        float lay = peak(18, 12);
+        float eats = at(32, 40) * (1 - at(eaten - 4, eaten + 4));
+        float bite = eats * Math.max(0, Mth.sin(age * 0.196F));
+        float cut = eats * (1 - bite) * Mth.sin(age * 0.9F) * 0.05F;
+        float meet = two ? at(eaten + 30, eaten + 50) * (1 - at(eaten + 58, eaten + 66)) : 0;
+        float drink = two ? at(eaten + 66, eaten + 76) * (1 - at(eaten + 98, eaten + 108)) : 0;
+        right(-0.75F - 0.25F * lay + cut - 0.8F * bite - 0.6F * meet - 1.05F * drink, 0.3F + 0.15F * bite + 0.1F * drink, 0.03F,
+                -0.8F + 0.4F * lay - 0.95F * bite + 0.45F * meet - 0.85F * drink);
+        // After the meal a hand on the full belly.
+        float full = two ? 0 : at(eaten + 6, eaten + 16);
+        left(-0.75F - 0.25F * lay - cut + 0.3F * full, 0.3F + 0.3F * full, 0.03F, -0.8F + 0.4F * lay - 0.5F * full);
+        head(0.16F * eats * (1 - bite) + 0.03F - 0.3F * drink - 0.1F * full + 0.02F * Mth.sin(age * 1.2F) * eats, 0, two ? 0.05F * Mth.sin(age * 0.06F) * (1 - eats) : 0);
+    }
+
     private void sit(float breath) {
         lean(0.06F + breath * 0.5F);
         rightLeg(-1.5F, 0.55F, 1.35F);

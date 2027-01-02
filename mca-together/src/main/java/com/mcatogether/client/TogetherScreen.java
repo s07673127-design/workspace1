@@ -67,6 +67,9 @@ public final class TogetherScreen extends Screen {
 
     /** Partner, in bed and bath, friends, village; -1 for what nobody can ask for. */
     private static int tab(Act act) {
+        if (act.invites()) {
+            return 3;
+        }
         return switch (act.who) {
             case PARTNER -> act.inBed() || act.bath() ? 1 : 0;
             case FRIEND, BEST -> 2;

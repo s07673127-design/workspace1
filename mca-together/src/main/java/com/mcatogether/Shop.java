@@ -4,10 +4,12 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -22,6 +24,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -29,9 +33,13 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -42,7 +50,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** The cloth shop: its counter, the people who sell there, what they sell, and its place in the villages. */
+/** The cloth shop and the tavern: the counter, the people who sell there, what they sell, and its place in the villages. */
 public final class Shop {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, McaTogether.ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, McaTogether.ID);
@@ -57,6 +65,11 @@ public final class Shop {
     public static final RegistryObject<VillagerProfession> SELLER = JOBS.register("cloth_seller", () -> new VillagerProfession("cloth_seller",
             place -> place.is(PLACE), place -> place.is(PLACE), ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_SHEPHERD));
 
+    /** Hangs in the tavern; by this it is found. */
+    public static final RegistryObject<Block> MENU = BLOCKS.register("tavern_menu", MenuBoard::new);
+    public static final RegistryObject<Item> MENU_ITEM = ITEMS.register("tavern_menu", () -> new BlockItem(MENU.get(), new Item.Properties()));
+    private static final ResourceKey<PoiType> TAVERN = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, McaTogether.id("tavern"));
+
     private static final String DAY = "McaTogetherStock";
 
     private Shop() {
@@ -64,6 +77,7 @@ public final class Shop {
 
     static void register(IEventBus bus) {
         PLACES.register("cloth_shop", () -> new PoiType(ImmutableSet.copyOf(COUNTER.get().getStateDefinition().getPossibleStates()), 1, 1));
+        PLACES.register("tavern", () -> new PoiType(ImmutableSet.copyOf(MENU.get().getStateDefinition().getPossibleStates()), 0, 1));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         PLACES.register(bus);
@@ -71,6 +85,7 @@ public final class Shop {
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 event.accept(COUNTER_ITEM);
+                event.accept(MENU_ITEM);
             }
         });
     }
@@ -83,6 +98,11 @@ public final class Shop {
     static BlockPos nearest(ServerLevel level, BlockPos from, int far) {
         Optional<BlockPos> place = level.getPoiManager().findClosest(type -> type.is(PLACE), from, far, PoiManager.Occupancy.ANY);
         return place.orElse(null);
+    }
+
+    @Nullable
+    static BlockPos tavern(ServerLevel level, BlockPos from, int far) {
+        return level.getPoiManager().findClosest(type -> type.is(TAVERN), from, far, PoiManager.Occupancy.ANY).orElse(null);
     }
 
     // ---- what they sell --------------------------------------------------------------------------------------------
@@ -120,7 +140,8 @@ public final class Shop {
 
     /** Village houses of the game and of other mods are in lists with such a name; the shop becomes one more of them. */
     static void build(MinecraftServer server) {
-        if (!Config.SHOPS.get()) {
+        boolean taverns = Config.TAVERNS.get() && ModList.get().isLoaded("cfm");
+        if (!Config.SHOPS.get() && !taverns) {
             return;
         }
         var pools = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
@@ -133,23 +154,91 @@ public final class Shop {
             String style = path.contains("desert") || path.contains("badlands") || path.contains("mesa") || path.contains("beach") ? "desert"
                     : path.contains("savanna") ? "savanna" : path.contains("snow") || path.contains("ice") || path.contains("christmas") ? "snowy"
                     : path.contains("taiga") || path.contains("spruce") || path.contains("mountain") || path.contains("alpine") ? "taiga" : "plains";
-            add(entry.getValue(), style);
-            if (style.equals("snowy")) {
-                add(entry.getValue(), "snowy_old"); // the game itself misspells the name of the entrance there
+            // The game itself misspells the name of the entrance in the snow.
+            for (String each : style.equals("snowy") ? new String[]{"snowy", "snowy_old"} : new String[]{style}) {
+                int houses = templates(entry.getValue()).size();
+                if (Config.SHOPS.get()) {
+                    add(entry.getValue(), "cloth_shop_" + each, houses, Config.SHOP_SHARE.get());
+                }
+                if (taverns) {
+                    add(entry.getValue(), "tavern_" + each, houses, 10);
+                }
             }
         }
+    }
+
+    /** Right in front of the player, with the door to them. */
+    static int placeTavern(ServerPlayer player) {
+        if (!ModList.get().isLoaded("cfm")) {
+            player.sendSystemMessage(Component.translatable("chat.mcatogether.tavern.cfm"));
+            return 0;
+        }
+        ServerLevel level = player.serverLevel();
+        String biome = level.getBiome(player.blockPosition()).unwrapKey().map(key -> key.location().getPath()).orElse("");
+        String style = biome.contains("desert") || biome.contains("badlands") ? "desert" : biome.contains("savanna") ? "savanna"
+                : biome.contains("snow") || biome.contains("frozen") || biome.contains("ice") ? "snowy" : biome.contains("taiga") ? "taiga" : "plains";
+        StructureTemplate house = level.getStructureManager().getOrCreate(McaTogether.id("tavern_" + style));
+        // The door of the building is in the north, with the doorstep at 5, 1, 0.
+        Rotation turn = switch (player.getDirection()) {
+            case WEST -> Rotation.CLOCKWISE_90;
+            case NORTH -> Rotation.CLOCKWISE_180;
+            case EAST -> Rotation.COUNTERCLOCKWISE_90;
+            default -> Rotation.NONE;
+        };
+        BlockPos door = player.blockPosition().relative(player.getDirection(), 2);
+        BlockPos at = door.subtract(StructureTemplate.transform(new BlockPos(5, 1, 0), Mirror.NONE, turn, BlockPos.ZERO));
+        house.placeInWorld(level, at, at, new StructurePlaceSettings().setRotation(turn).addProcessor(JigsawReplacementProcessor.INSTANCE), level.random, Block.UPDATE_CLIENTS);
+        player.sendSystemMessage(Component.translatable("chat.mcatogether.tavern.built"));
+        return 1;
+    }
+
+    /** Whether the village that this thread is just planning has its tavern. */
+    private static final ThreadLocal<Boolean> STANDS = ThreadLocal.withInitial(() -> false);
+
+    public static void begin() {
+        STANDS.set(false);
+    }
+
+    private static boolean isTavern(StructurePoolElement element) {
+        return element.toString().contains(McaTogether.ID + ":tavern_");
+    }
+
+    public static void stands(StructurePoolElement element) {
+        if (isTavern(element)) {
+            STANDS.set(true);
+        }
+    }
+
+    /** The order in which the houses are tried on a plot. */
+    public static List<StructurePoolElement> tavernFirst(List<StructurePoolElement> houses) {
+        List<StructurePoolElement> taverns = new ArrayList<>();
+        List<StructurePoolElement> others = new ArrayList<>(houses.size());
+        for (StructurePoolElement house : houses) {
+            if (!isTavern(house)) {
+                others.add(house);
+            } else if (!taverns.contains(house)) {
+                taverns.add(house);
+            }
+        }
+        if (taverns.isEmpty()) {
+            return houses;
+        }
+        if (!STANDS.get()) {
+            others.addAll(0, taverns);
+        }
+        return others;
     }
 
     /** Where there would be another one there is an empty plot. */
     public static PiecesContainer onlyOne(PiecesContainer all) {
         List<StructurePiece> pieces = new ArrayList<>();
-        boolean found = false;
+        java.util.Set<String> found = new java.util.HashSet<>();
         for (StructurePiece piece : all.pieces()) {
-            boolean shop = piece instanceof PoolElementStructurePiece house && house.getElement().toString().contains(McaTogether.ID + ":cloth_shop");
-            if (!shop || !found) {
+            String house = piece instanceof PoolElementStructurePiece element ? element.getElement().toString() : "";
+            String ours = house.contains(McaTogether.ID + ":cloth_shop") ? "shop" : house.contains(McaTogether.ID + ":tavern") ? "tavern" : null;
+            if (ours == null || found.add(ours)) {
                 pieces.add(piece);
             }
-            found |= shop;
         }
         return pieces.size() == all.pieces().size() ? all : new PiecesContainer(pieces);
     }
@@ -173,13 +262,13 @@ public final class Shop {
         return new ArrayList<>();
     }
 
-    private static void add(StructureTemplatePool pool, String style) {
+    private static void add(StructureTemplatePool pool, String name, int houses, int share) {
         List<StructurePoolElement> templates = templates(pool);
         if (templates.isEmpty()) {
             return;
         }
-        StructurePoolElement shop = StructurePoolElement.single(McaTogether.ID + ":cloth_shop_" + style).apply(StructureTemplatePool.Projection.RIGID);
-        int weight = Math.max(1, Math.round(templates.size() * Config.SHOP_SHARE.get() / (100F - Config.SHOP_SHARE.get())));
+        StructurePoolElement shop = StructurePoolElement.single(McaTogether.ID + ":" + name).apply(StructureTemplatePool.Projection.RIGID);
+        int weight = Math.max(1, Math.round(houses * share / (100F - share)));
         for (int i = 0; i < weight; i++) {
             templates.add(shop);
         }

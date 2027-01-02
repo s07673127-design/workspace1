@@ -15,6 +15,7 @@ public final class McaTogether {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         Sounds.ALL.register(FMLJavaModLoadingContext.get().getModEventBus());
         Shop.register(FMLJavaModLoadingContext.get().getModEventBus());
+        Table.register(FMLJavaModLoadingContext.get().getModEventBus());
         Bath.register(FMLJavaModLoadingContext.get().getModEventBus());
         Net.register();
         MinecraftForge.EVENT_BUS.register(Events.class);

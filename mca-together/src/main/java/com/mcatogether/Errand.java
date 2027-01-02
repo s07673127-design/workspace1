@@ -30,15 +30,15 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/** The way of one villager to a place where they can go to the toilet: where that is, and how to get there. */
-public final class Errand {
+/** The way of one villager to a place where they can go to the toilet: where that is, and how to get there. Also the base of the way to a table. */
+public class Errand {
     static final int FAR = 48;
     private static final int HIGH = 12;
     private static final double SPEED = 0.6;
     private static final int TRIES = 4;
 
     final Act act;
-    private final Set<BlockPos> useless = new HashSet<>();
+    final Set<BlockPos> useless = new HashSet<>();
     private final List<BlockPos> doors = new ArrayList<>();
     /** Where to stand, and the toilet in front of which that is. */
     @Nullable
@@ -61,11 +61,7 @@ public final class Errand {
     boolean choose(VillagerEntityMCA npc) {
         tries++;
         toilet = null;
-        Path path = tries > TRIES ? null : toilets(npc);
-        if (path == null) {
-            toilet = null;
-            path = tries > TRIES ? null : shores(npc);
-        }
+        Path path = tries > TRIES ? null : find(npc);
         // Nowhere else: without a toilet and without water they hold it.
         if (path == null) {
             return false;
@@ -78,9 +74,27 @@ public final class Errand {
         return true;
     }
 
+    @Nullable
+    protected Path find(VillagerEntityMCA npc) {
+        Path path = toilets(npc);
+        if (path == null) {
+            toilet = null;
+            path = shores(npc);
+        }
+        return path;
+    }
+
+    void there(VillagerEntityMCA npc) {
+        Scenes.start(scene(npc));
+    }
+
+    void lost(VillagerEntityMCA npc) {
+        Everyday.later(npc, act);
+    }
+
     /** One path to the nearest of them that can really be reached; not through water. */
     @Nullable
-    private static Path reach(VillagerEntityMCA npc, Collection<BlockPos> places) {
+    static Path reach(VillagerEntityMCA npc, Collection<BlockPos> places) {
         if (places.isEmpty()) {
             return null;
         }
@@ -170,7 +184,7 @@ public final class Errand {
     }
 
     /** Nearest first. Parts of the world without such a block are left out at once, so a wide search costs next to nothing. */
-    private static List<BlockPos> blocks(VillagerEntityMCA npc, int far, Predicate<BlockState> what, Predicate<BlockPos> where) {
+    static List<BlockPos> blocks(VillagerEntityMCA npc, int far, Predicate<BlockState> what, Predicate<BlockPos> where) {
         ServerLevel level = Mca.level(npc);
         BlockPos middle = npc.blockPosition();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

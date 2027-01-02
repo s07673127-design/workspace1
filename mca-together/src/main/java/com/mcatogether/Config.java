@@ -7,6 +7,8 @@ public final class Config {
     static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue DOORS;
     public static final ForgeConfigSpec.BooleanValue MEALS;
+    public static final ForgeConfigSpec.BooleanValue COOKING;
+    public static final ForgeConfigSpec.BooleanValue TAVERNS;
     public static final ForgeConfigSpec.BooleanValue TOILET;
     public static final ForgeConfigSpec.BooleanValue TOILET_SOUNDS;
     public static final ForgeConfigSpec.BooleanValue FARTS;
@@ -29,6 +31,8 @@ public final class Config {
         var builder = new ForgeConfigSpec.Builder();
         DOORS = builder.comment("Villagers close wooden doors behind them.").define("everyday.closeDoors", true);
         MEALS = builder.comment("MCA villagers eat in the morning and in the evening.").define("everyday.meals", true);
+        COOKING = builder.comment("They cook before they eat: with stove, pot and skillet of Farmer's Delight, which they take away again. Then they look for a chair at a table.").define("everyday.cooking", true);
+        TAVERNS = builder.comment("A tavern in every new village that has room for it. Needs MrCrayfish's Furniture Mod for the chairs and tables.").define("tavern.villages", true);
         TOILET = builder.comment("Adult MCA villagers use the toilet: once a day small, once a day big, at different times.").define("everyday.toilet", true);
         PREGNANCY = builder.comment("A child needs its time; otherwise the baby is there at once, as in MCA.").define("family.pregnancy", true);
         PREGNANCY_DAYS = builder.comment("Days until the birth.").defineInRange("family.days", 10, 1, 100);

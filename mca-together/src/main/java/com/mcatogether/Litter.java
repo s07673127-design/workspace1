@@ -37,6 +37,12 @@ public final class Litter extends SavedData {
         return true;
     }
 
+    /** It is used again: stays that long from now on. */
+    void keep(ServerLevel level, BlockPos pos, long ticks) {
+        entries.computeIfPresent(pos, (at, entry) -> new Entry(entry.block, Math.max(entry.until, level.getGameTime() + ticks)));
+        setDirty();
+    }
+
     /** Before its time; only if it is still there. */
     void take(ServerLevel level, BlockPos pos) {
         Entry entry = entries.remove(pos);

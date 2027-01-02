@@ -32,7 +32,9 @@ public final class Trips {
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("mcatogether").then(Commands.literal("shop")
                 .then(Commands.literal("yes").executes(context -> answer(context.getSource().getPlayerOrException(), true)))
-                .then(Commands.literal("no").executes(context -> answer(context.getSource().getPlayerOrException(), false)))));
+                .then(Commands.literal("no").executes(context -> answer(context.getSource().getPlayerOrException(), false))))
+                // For a village that is already there.
+                .then(Commands.literal("tavern").requires(source -> source.hasPermission(2)).executes(context -> Shop.placeTavern(context.getSource().getPlayerOrException()))));
     }
 
     static void tick(VillagerEntityMCA npc) {
