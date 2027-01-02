@@ -2,8 +2,8 @@
   "jars": [
     {
       "identifier": {"group": "com.mcatogether", "artifact": "mcatogether"},
-      "version": {"range": "[1.4.0,)", "artifactVersion": "1.4.0"},
-      "path": "META-INF/jarjar/mcatogether-1.20.1-1.4.0.jar",
+      "version": {"range": "[1.5.0,)", "artifactVersion": "1.5.0"},
+      "path": "META-INF/jarjar/mcatogether-1.20.1-1.5.0.jar",
       "isObfuscated": false
     }
   ]

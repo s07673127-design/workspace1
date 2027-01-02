@@ -72,6 +72,9 @@ public final class Everyday {
     static void tick(VillagerEntityMCA npc) {
         if ((npc.tickCount + npc.getId()) % 20 == 0 && Config.TOILET.get()) {
             tell(npc);
+            if (Mca.isAdult(npc)) {
+                Gas.tick(npc);
+            }
         }
         if (flees(npc)) {
             return;
@@ -90,13 +93,17 @@ public final class Everyday {
         }
     }
 
-    private record Flight(net.minecraft.world.entity.LivingEntity from, long until) {
+    private record Flight(java.util.function.Supplier<Vec3> from, long until) {
     }
 
     private static final Map<VillagerEntityMCA, Flight> FLIGHTS = new WeakHashMap<>();
 
     static void flee(VillagerEntityMCA npc, net.minecraft.world.entity.LivingEntity from) {
-        FLIGHTS.put(npc, new Flight(from, npc.level().getGameTime() + 160));
+        FLIGHTS.put(npc, new Flight(from::position, npc.level().getGameTime() + 160));
+    }
+
+    static void flee(VillagerEntityMCA npc, Vec3 from) {
+        FLIGHTS.put(npc, new Flight(() -> from, npc.level().getGameTime() + 100));
     }
 
     private static boolean flees(VillagerEntityMCA npc) {
@@ -110,7 +117,7 @@ public final class Everyday {
         }
         Mca.hold(npc, false);
         if (npc.getNavigation().isDone() || npc.tickCount % 30 == 0) {
-            Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(npc, 16, 6, flight.from.position());
+            Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(npc, 16, 6, flight.from.get());
             if (away != null) {
                 npc.getNavigation().moveTo(away.x, away.y, away.z, 0.95);
             }
@@ -129,7 +136,7 @@ public final class Everyday {
         return data;
     }
 
-    /** What is to be done now and has not been done today. After two hours it is given up for the day. */
+    /** What is to be done now and has not been done today. A meal is given up after two hours, the toilet only in the evening. */
     @Nullable
     public static Act due(VillagerEntityMCA npc) {
         int now = (int) (npc.level().getDayTime() % 24000L);
@@ -145,7 +152,7 @@ public final class Everyday {
         if (Config.TOILET.get() && Mca.isAdult(npc)) {
             for (Act act : new Act[]{Act.PEE, Act.POOP}) {
                 int at = when(npc, act, false);
-                if (now >= at && now < at + 2000 && !today.getBoolean(act.id())) {
+                if (now >= at && now < 12800 && !today.getBoolean(act.id())) {
                     return act;
                 }
             }
@@ -180,10 +187,16 @@ public final class Everyday {
         return new ItemStack(new net.minecraft.world.item.Item[]{Items.BREAD, Items.APPLE, Items.BAKED_POTATO, Items.COOKED_CHICKEN, Items.PUMPKIN_PIE}[random.nextInt(5)]);
     }
 
-    /** Nothing found: they still have to go and try it again soon. */
+    /** Nothing found: they still have to go, hold it, and try it again soon. */
     private static void later(VillagerEntityMCA npc, Act act) {
         forget(npc, act);
+        Remarks.holds(npc);
         WAITS.put(npc, npc.level().getGameTime() + 600);
+    }
+
+    /** Whether that is done for today. */
+    public static boolean today(VillagerEntityMCA npc, Act act) {
+        return today(npc).getBoolean(act.id());
     }
 
     private static void forget(VillagerEntityMCA npc, Act act) {

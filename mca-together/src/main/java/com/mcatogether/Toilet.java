@@ -68,6 +68,11 @@ public final class Toilet {
         if (scene.age == length - 30) {
             Sounds.relieved(npc, 0.6F);
         }
+        if (scene.age == length - 12) {
+            Remarks.relieved(npc);
+        } else if (scene.age % 20 == 10 && !scene.noticed) {
+            scene.noticed = Remarks.disturbed(npc);
+        }
     }
 
     private static void pee(Scene scene, ServerLevel level, int how, int length) {
@@ -110,7 +115,7 @@ public final class Toilet {
             int at = Scene.push(push, length);
             if (scene.age == at - 6) {
                 Sounds.strains(npc, 0.7F);
-            } else if (scene.age == at + 6 && npc.getRandom().nextInt(3) == 0) {
+            } else if (scene.age == at + 6 && npc.getRandom().nextInt(4) > 0) {
                 Sounds.play(npc, Sounds.FART, behind, 0.5F);
             } else if (scene.age == at + 16) {
                 Sounds.play(npc, Sounds.SQUELCH, behind, 0.35F);

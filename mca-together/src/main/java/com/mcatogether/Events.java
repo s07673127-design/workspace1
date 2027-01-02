@@ -28,6 +28,7 @@ public final class Events {
     public static void onTick(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             Scenes.tick();
+            Gas.tick();
         }
     }
 
@@ -149,6 +150,54 @@ public final class Events {
     @SubscribeEvent
     public static void onStop(ServerStoppingEvent event) {
         Scenes.clear();
+        Gas.clear();
+    }
+
+    // ---- what people see and say something about
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getAmount() >= 3) {
+            Remarks.happened(player, "ouch");
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onKill(LivingDeathEvent event) {
+        if (event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy && event.getSource().getEntity() instanceof ServerPlayer player) {
+            Remarks.happened(player, "brave");
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLevelUp(net.minecraftforge.event.entity.player.PlayerXpEvent.LevelChange event) {
+        if (event.getLevels() > 0 && event.getEntity() instanceof ServerPlayer player) {
+            Remarks.happened(player, "level");
+        }
+    }
+
+    @SubscribeEvent
+    public static void onWake(net.minecraftforge.event.entity.player.PlayerWakeUpEvent event) {
+        if (!event.wakeImmediately() && event.getEntity() instanceof ServerPlayer player) {
+            Remarks.happened(player, "morning");
+        }
+    }
+
+    /** Whoever says hello gets an answer. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onChat(net.minecraftforge.event.ServerChatEvent event) {
+        String said = event.getRawText().toLowerCase(java.util.Locale.ROOT).trim();
+        if (said.matches("(hi|hello|hey|good morning|good evening|привет|здравствуй|здравствуйте|добрый день|доброе утро|добрый вечер)([!?., ].{0,30})?")) {
+            ServerPlayer player = event.getPlayer();
+            player.server.execute(() -> Remarks.happened(player, "hello"));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onExplosion(net.minecraftforge.event.level.ExplosionEvent.Detonate event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            Remarks.explosion(level, event.getExplosion().getPosition());
+        }
     }
 
     /** The blanket of a picnic is no present. */

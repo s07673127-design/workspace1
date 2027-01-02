@@ -23,9 +23,7 @@
       "mcatogether:relief_male1",
       "mcatogether:relief_male2",
       "mcatogether:relief_male3",
-      "mcatogether:relief_male4",
-      "mcatogether:relief_male5",
-      "mcatogether:relief_male6"
+      "mcatogether:relief_male4"
     ]
   },
   "toilet.relief_female": {
@@ -34,9 +32,7 @@
       "mcatogether:relief_female1",
       "mcatogether:relief_female2",
       "mcatogether:relief_female3",
-      "mcatogether:relief_female4",
-      "mcatogether:relief_female5",
-      "mcatogether:relief_female6"
+      "mcatogether:relief_female4"
     ]
   },
   "toilet.drops": {
@@ -62,7 +58,16 @@
       "mcatogether:fart2",
       "mcatogether:fart3",
       "mcatogether:fart4",
-      "mcatogether:fart5"
+      "mcatogether:fart5",
+      "mcatogether:fart6",
+      "mcatogether:fart7",
+      "mcatogether:fart8",
+      "mcatogether:fart9",
+      "mcatogether:fart10",
+      "mcatogether:fart11",
+      "mcatogether:fart12",
+      "mcatogether:fart13",
+      "mcatogether:fart14"
     ]
   },
   "toilet.ease_female": {
@@ -70,8 +75,7 @@
     "sounds": [
       "mcatogether:ease_female1",
       "mcatogether:ease_female2",
-      "mcatogether:ease_female3",
-      "mcatogether:ease_female4"
+      "mcatogether:ease_female3"
     ]
   },
   "toilet.ease_male": {
@@ -79,8 +83,7 @@
     "sounds": [
       "mcatogether:ease_male1",
       "mcatogether:ease_male2",
-      "mcatogether:ease_male3",
-      "mcatogether:ease_male4"
+      "mcatogether:ease_male3"
     ]
   },
   "toilet.squelch": {

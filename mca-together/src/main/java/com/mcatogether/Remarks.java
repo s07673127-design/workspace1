@@ -3,18 +3,28 @@ package com.mcatogether;
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.IItemHandler;
@@ -26,7 +36,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/** People notice strangers, the sky, what the player wears and whether it is clean. */
+/** People notice strangers, the sky, what the player wears, carries and does, and what happens to them. */
 public final class Remarks {
     private static final TagKey<EntityType<?>> BANDITS = TagKey.create(Registries.ENTITY_TYPE, new net.minecraft.resources.ResourceLocation("wildcrowntweaks", "bandits"));
     private static final TagKey<EntityType<?>> PILLAGERS = TagKey.create(Registries.ENTITY_TYPE, new net.minecraft.resources.ResourceLocation("wildcrowntweaks", "pillagers"));
@@ -86,6 +96,9 @@ public final class Remarks {
         if (enemy(npc) != null) {
             return "enemy";
         }
+        if (player.getHealth() <= player.getMaxHealth() * 0.4F) {
+            return "hurt";
+        }
         String sky = sky(player.server);
         if (sky != null && npc.level().canSeeSky(npc.blockPosition().above())) {
             return TERRIBLE.contains(sky) ? "terror" : "sky";
@@ -97,7 +110,135 @@ public final class Remarks {
         if (!npc.level().getEntitiesOfClass(LivingEntity.class, npc.getBoundingBox().inflate(14), Remarks::isStranger).isEmpty()) {
             return "stranger";
         }
-        return armor(player);
+        String armor = armor(player);
+        if (armor != null) {
+            return armor;
+        }
+        List<String> small = small(npc, player);
+        return small.isEmpty() ? null : small.get(npc.getRandom().nextInt(small.size()));
+    }
+
+    /** Everyday things; one of them is enough. */
+    public static List<String> small(VillagerEntityMCA npc, ServerPlayer player) {
+        List<String> all = new java.util.ArrayList<>();
+        ItemStack hand = player.getMainHandItem();
+        if (hand.getItem() instanceof SwordItem || hand.getItem() instanceof AxeItem || hand.getItem() instanceof ProjectileWeaponItem || hand.getItem() instanceof TridentItem) {
+            all.add("weapon");
+        } else if (hand.is(ItemTags.FLOWERS)) {
+            all.add("flower");
+        } else if (hand.is(Items.DIAMOND) || hand.is(Items.EMERALD) || hand.is(Items.GOLD_INGOT) || hand.is(Items.NETHERITE_INGOT)) {
+            all.add("treasure");
+        } else if (hand.isEdible()) {
+            all.add("food");
+        } else if (hand.getItem() instanceof PickaxeItem) {
+            all.add("miner");
+        } else if (hand.getItem() instanceof FishingRodItem) {
+            all.add("fishing");
+        }
+        if (player.isCrouching()) {
+            all.add("sneak");
+        }
+        if (player.getFoodData().getFoodLevel() <= 6) {
+            all.add("hungry");
+        }
+        if (player.isPassenger() && player.getVehicle() instanceof LivingEntity) {
+            all.add("rider");
+        }
+        if (player.isInWater()) {
+            all.add("wet");
+        }
+        if (npc.level().isRainingAt(player.blockPosition().above())) {
+            all.add(npc.level().isThundering() ? "thunder" : "rain");
+        }
+        if (npc.level().isNight()) {
+            all.add("night");
+        }
+        if (!npc.level().getEntitiesOfClass(TamableAnimal.class, player.getBoundingBox().inflate(6), pet -> pet.isOwnedBy(player)).isEmpty()) {
+            all.add("pet");
+        }
+        return all;
+    }
+
+    // ---- at once, when something happens ----------------------------------------------------------------------------
+
+    private static final Map<LivingEntity, Long> BUSY = new WeakHashMap<>();
+
+    private static boolean mayAnswer(LivingEntity who) {
+        return BUSY.getOrDefault(who, 0L) <= who.level().getGameTime();
+    }
+
+    /** The nearest villager who sees it says something. */
+    public static boolean happened(ServerPlayer player, String what) {
+        if (!Config.REMARKS.get() || player.isSpectator() || player.isInvisible() || !mayAnswer(player)) {
+            return false;
+        }
+        VillagerEntityMCA nearest = null;
+        for (VillagerEntityMCA npc : player.level().getEntitiesOfClass(VillagerEntityMCA.class, player.getBoundingBox().inflate(10), npc -> Scenes.of(npc) == null && Mca.isFree(npc)
+                && npc.hasLineOfSight(player))) {
+            if (nearest == null || npc.distanceTo(player) < nearest.distanceTo(player)) {
+                nearest = npc;
+            }
+        }
+        if (nearest == null) {
+            return false;
+        }
+        VillagerEntityMCA npc = nearest;
+        BUSY.put(player, player.level().getGameTime() + 200);
+        npc.getLookControl().setLookAt(player);
+        Gas.later(npc, 12, () -> {
+            npc.getLookControl().setLookAt(player);
+            Mca.say(npc, player, "react." + what + "." + (1 + npc.getRandom().nextInt(3)));
+            if (what.equals("brave") || what.equals("level")) {
+                npc.getJumpControl().jump();
+            }
+        });
+        return true;
+    }
+
+    /** Everybody near runs, and one of them screams. */
+    static void explosion(ServerLevel level, Vec3 at) {
+        if (!Config.REMARKS.get()) {
+            return;
+        }
+        boolean said = false;
+        for (VillagerEntityMCA npc : level.getEntitiesOfClass(VillagerEntityMCA.class, net.minecraft.world.phys.AABB.ofSize(at, 32, 16, 32), npc -> Scenes.of(npc) == null && Mca.isFree(npc))) {
+            Everyday.flee(npc, at);
+            if (!said && mayAnswer(npc)) {
+                said = true;
+                BUSY.put(npc, level.getGameTime() + 200);
+                near(npc, 16, "react.boom.");
+            }
+        }
+    }
+
+    private static boolean near(VillagerEntityMCA npc, double far, String what) {
+        boolean heard = false;
+        String line = what + (1 + npc.getRandom().nextInt(3));
+        for (ServerPlayer player : Mca.level(npc).players()) {
+            if (!player.isSpectator() && player.distanceTo(npc) < far) {
+                Mca.say(npc, player, line);
+                heard = true;
+            }
+        }
+        return heard;
+    }
+
+    /** Neither a toilet nor water anywhere near. */
+    static void holds(VillagerEntityMCA npc) {
+        if (Config.REMARKS.get() && mayAnswer(npc) && near(npc, 8, "toilet.hold.")) {
+            BUSY.put(npc, npc.level().getGameTime() + 1200);
+        }
+    }
+
+    static void relieved(VillagerEntityMCA npc) {
+        if (Config.REMARKS.get()) {
+            near(npc, 8, "toilet.done.");
+        }
+    }
+
+    /** Somebody comes too close while they are on the toilet. */
+    static boolean disturbed(VillagerEntityMCA npc) {
+        return Config.REMARKS.get() && near(npc, 4, "toilet.privacy.");
     }
 
     @Nullable

@@ -1,0 +1,15 @@
+The toilet sounds are cut from real recordings (tools/recorded_sounds.py). Each file keeps the licence of its source:
+
+fart1-8, squelch2-4      from the mod "Farts" by Nicusha and TheRealP455W0rd, GPL-3.0, https://modrinth.com/mod/farts
+fart9-13, squelch1       from the mod "Farting and Pooping" by DPC383, MIT, https://modrinth.com/mod/farting-and-pooping
+fart14                   from "Lucky Block" for Minetest by TenPlus1, MIT, https://notabug.org/TenPlus1/lucky_block
+stream_*                 tap: Home Decor for Minetest by Vanessa Ezekowitz, CC BY-SA 4.0, https://gitlab.com/VanessaE/homedecor_modpack
+                         brook: Yuval, CC0, https://freesound.org/people/Yuval/sounds/197023/
+drops*, plop*            from "CaveExpress" by Martin Gerhardy, CC BY-SA 4.0
+thud*                    from "Minetest Game" by Mito551, CC BY-SA 3.0
+strain_male*             davdud101, CC0, https://freesound.org/people/davdud101/sounds/150505/
+                         Adam_N, CC0, https://freesound.org/people/Adam_N/sounds/166129/
+strain_female*           jburunet, CC0, https://freesound.org/people/jburunet/sounds/460922/
+relief_*, ease_*         from "Tkabber", (c) Alexey Shchepin, GPL-2.0 or later, http://tkabber.jabber.ru
+
+Changed: cut, made equally loud, mixed (stream), higher or lower (voices, drops, plop).

@@ -10,7 +10,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FarmBlock;
@@ -33,7 +32,7 @@ import java.util.function.Predicate;
 
 /** The way of one villager to a place where they can go to the toilet: where that is, and how to get there. */
 public final class Errand {
-    static final int FAR = 32;
+    static final int FAR = 48;
     private static final int HIGH = 12;
     private static final double SPEED = 0.6;
     private static final int TRIES = 4;
@@ -67,13 +66,7 @@ public final class Errand {
             toilet = null;
             path = tries > TRIES ? null : shores(npc);
         }
-        if (path == null && tries <= TRIES) {
-            path = quiet(npc);
-        }
-        if (path == null) {
-            // Right here, if the ground is good for it.
-            path = here(npc);
-        }
+        // Nowhere else: without a toilet and without water they hold it.
         if (path == null) {
             return false;
         }
@@ -131,42 +124,33 @@ public final class Errand {
         return path;
     }
 
-    /** Dry ground close to water. Not only the nearest water is tried: it may be behind a fence or down in a cave. */
+    /** Dry ground exactly one block away from water. Not only the nearest water is tried: it may be behind a fence or down in a cave. */
     @Nullable
     private Path shores(VillagerEntityMCA npc) {
         ServerLevel level = Mca.level(npc);
-        List<BlockPos> waters = new ArrayList<>();
-        for (BlockPos water : blocks(npc, FAR, state -> state.getFluidState().is(FluidTags.WATER), pos -> isSurface(level, pos))) {
-            if (waters.stream().allMatch(other -> other.distSqr(water) >= 16)) {
-                waters.add(water);
-                if (waters.size() >= 48) {
-                    break;
-                }
-            }
-        }
         List<BlockPos> places = new ArrayList<>();
+        List<BlockPos> seen = new ArrayList<>();
         int looked = 0;
-        for (BlockPos water : waters) {
+        for (BlockPos water : blocks(npc, FAR, state -> state.getFluidState().is(FluidTags.WATER), pos -> isSurface(level, pos))) {
             BlockPos best = null;
-            for (BlockPos pos : BlockPos.withinManhattan(water, 4, 3, 4)) {
-                if (isShore(level, pos) && isFirm(level, pos) && isFine(npc, pos)) {
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                for (int up = 1; up >= 0; up--) {
+                    BlockPos pos = water.relative(side).above(up);
                     // On bare ground something can be left behind, in high grass not.
-                    boolean bare = level.isEmptyBlock(pos);
-                    if (best == null || bare) {
-                        best = pos.immutable();
-                    }
-                    if (bare) {
-                        break;
+                    if (isFirm(level, pos) && (best == null || level.isEmptyBlock(pos) && !level.isEmptyBlock(best)) && isFine(npc, pos)) {
+                        best = pos;
                     }
                 }
             }
-            if (best != null) {
-                places.add(best);
+            BlockPos place = best;
+            if (place == null || seen.stream().anyMatch(other -> other.closerThan(place, 3))) {
+                continue;
             }
-            if (places.size() >= 8 && looked < 2) {
-                looked++;
+            seen.add(place);
+            places.add(place);
+            if (places.size() >= 8) {
                 Path path = reach(npc, places);
-                if (path != null) {
+                if (path != null || ++looked >= 4) {
                     return path;
                 }
                 places.clear();
@@ -175,30 +159,14 @@ public final class Errand {
         return reach(npc, places);
     }
 
-    /** Somewhere outside, away from others. */
-    @Nullable
-    private Path quiet(VillagerEntityMCA npc) {
-        List<BlockPos> places = new ArrayList<>();
-        for (int i = 0; i < 16 && places.size() < 6; i++) {
-            Vec3 place = DefaultRandomPos.getPos(npc, 16, 5);
-            BlockPos pos = place == null ? null : BlockPos.containing(place);
-            if (pos != null && npc.level().canSeeSky(pos) && isFirm(Mca.level(npc), pos) && isFine(npc, pos) && isShore(Mca.level(npc), pos)) {
-                places.add(pos);
+    /** Whether there is water right beside or right below beside it. */
+    public static boolean isAtWater(ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (level.getFluidState(pos.relative(side)).is(FluidTags.WATER) || level.getFluidState(pos.relative(side).below()).is(FluidTags.WATER)) {
+                return true;
             }
         }
-        return reach(npc, places);
-    }
-
-    @Nullable
-    private static Path here(VillagerEntityMCA npc) {
-        ServerLevel level = Mca.level(npc);
-        List<BlockPos> places = new ArrayList<>();
-        for (BlockPos pos : BlockPos.withinManhattan(npc.blockPosition(), 3, 2, 3)) {
-            if (isFirm(level, pos) && places.size() < 6) {
-                places.add(pos.immutable());
-            }
-        }
-        return reach(npc, places);
+        return false;
     }
 
     /** Nearest first. Parts of the world without such a block are left out at once, so a wide search costs next to nothing. */
@@ -244,16 +212,6 @@ public final class Errand {
         return above.getFluidState().isEmpty() && !above.isSolidRender(level, pos.above());
     }
 
-    /** No water right next to it, so that nothing ends up in there. */
-    private static boolean isShore(ServerLevel level, BlockPos pos) {
-        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 0, 1))) {
-            if (!level.getFluidState(near).isEmpty()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     /** Nobody else is there, and it was not already tried in vain. */
     private boolean isFine(VillagerEntityMCA npc, BlockPos pos) {
         return useless.stream().noneMatch(other -> other.closerThan(pos, 3)) && !Everyday.isTaken(npc, pos)
@@ -269,7 +227,11 @@ public final class Errand {
                 && level.getBlockState(above).getCollisionShape(level, above).isEmpty() && level.getFluidState(above).isEmpty()
                 && !(ground.getBlock() instanceof FarmBlock) && !ground.is(BlockTags.LEAVES) && !state.is(BlockTags.CROPS)
                 && (ground.isFaceSturdy(level, pos.below(), Direction.UP) || ground.is(Blocks.DIRT_PATH))
-                && WalkNodeEvaluator.getBlockPathTypeStatic(level, pos.mutable()) == BlockPathTypes.WALKABLE;
+                && isGround(WalkNodeEvaluator.getBlockPathTypeStatic(level, pos.mutable()));
+    }
+
+    private static boolean isGround(BlockPathTypes type) {
+        return type == BlockPathTypes.WALKABLE || type == BlockPathTypes.WATER_BORDER;
     }
 
     /** Exactly on the ground in the middle of the block, so that nobody floats above an edge. */

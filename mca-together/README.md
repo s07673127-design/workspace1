@@ -16,7 +16,13 @@ Everyday life of MCA villagers:
 - They close wooden doors behind them (other villagers too).
 - They eat in the morning and in the evening.
 - Adults go to the toilet twice a day, small and big at different times, 30 seconds each, clothes on. With Realistic Life they use its
-  toilets and leave a puddle or a heap, which disappears after a while. Without a toilet near they look for a shore or a quiet place, walk
-  around obstacles and through doors, and choose one of several poses.
+  toilets and leave a puddle or a heap, which disappears after a while. Without a toilet near they stand exactly one block away from water
+  (up to 48 blocks far), walk around obstacles and through doors, and choose one of several poses. With neither, they hold it.
+- The fuller they are, the more often they break wind: every five minutes at first, every half minute when it is urgent. They say sorry,
+  and whoever stands near says something and steps back.
+- They react to what the player carries and does, to wounds, falls, victories, new levels, explosions, rain, night, pets, a "hello" in chat,
+  and to somebody who stands too close to them at the toilet.
+
+The toilet sounds are cut from real recordings; `assets/mcatogether/sounds/CREDITS.txt` names their authors and licences.
 
 `config/mcatogether-common.toml` switches each of these off or changes the times.

@@ -9,6 +9,7 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue MEALS;
     public static final ForgeConfigSpec.BooleanValue TOILET;
     public static final ForgeConfigSpec.BooleanValue TOILET_SOUNDS;
+    public static final ForgeConfigSpec.BooleanValue FARTS;
     public static final ForgeConfigSpec.BooleanValue BEDS;
     public static final ForgeConfigSpec.BooleanValue PAJAMAS;
     public static final ForgeConfigSpec.BooleanValue SHOPS;
@@ -37,10 +38,11 @@ public final class Config {
         SHOP_SHARE = builder.comment("How many of 100 houses would be a cloth shop. There is never more than one in a village.").defineInRange("shop.housesShare", 7, 1, 80);
         INVITES = builder.comment("The partner asks now and then to go to the cloth shop together.").define("shop.invites", true);
         LIKES = builder.comment("How many of 100 outfits somebody likes. What they wished for they always like.").defineInRange("shop.likes", 60, 0, 100);
-        REMARKS = builder.comment("Villagers say something about strangers, the sky, armor and dirty clothes.").define("remarks.enabled", true);
+        REMARKS = builder.comment("Villagers say something about what they see and what happens near them.").define("remarks.enabled", true);
         REMARK_SECONDS = builder.comment("A player hears such a remark at most once in this many seconds.").defineInRange("remarks.pauseSeconds", 45, 5, 3600);
         BEDS = builder.comment("Villagers without a usable bed look for a free one at night.").define("everyday.findBeds", true);
         TOILET_SOUNDS = builder.comment("They can be heard: drops, plops, straining and relief.").define("everyday.toiletSounds", true);
+        FARTS = builder.comment("Wind: the fuller they are, the more often.").define("everyday.farts", true);
         TOILET_SECONDS = builder.comment("How long that takes.").defineInRange("everyday.toiletSeconds", 30, 5, 120);
         VANISH_SECONDS = builder.comment("Seconds that a puddle or a heap stays. Needs Realistic Life.").defineInRange("everyday.traceSeconds", 180, 5, 3600);
         PAUSE = builder.comment("Minutes until the same interaction gives hearts again.").defineInRange("together.minutesBetweenHearts", 5, 0, 1000);

@@ -93,9 +93,12 @@ public final class ToiletInteraction {
         }
         if (need == ToiletNeed.DEFECATION) {
             for (int lump = 0; lump < LUMPS; lump++) {
+                if (ticks == lumpTick(lump, life.actionDuration())) {
+                    sound(player, player.position(), player.getRandom().nextInt(3) == 0 ? "fart" : "squelch", SoundEvents.SLIME_BLOCK_STEP, 0.4F, 1.0F);
+                }
                 if (ticks == lumpTick(lump, life.actionDuration()) + EMERGE_TICKS + FALL_TICKS) {
-                    player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.SLIME_BLOCK_FALL,
-                            SoundSource.PLAYERS, 0.25F, 0.9F + lump % 3 * 0.12F);
+                    boolean toilet = ToiletSurface.find(player, need, life.isFemale()).kind() == ToiletSurface.Kind.TOILET;
+                    sound(player, player.position(), toilet ? "plop" : "thud", SoundEvents.SLIME_BLOCK_FALL, 0.4F, 0.9F + lump % 3 * 0.08F);
                 }
             }
         }
@@ -124,7 +127,24 @@ public final class ToiletInteraction {
         if (level.getFluidState(stream.hit().getBlockPos()).is(FluidTags.LAVA)) {
             level.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, 2, 0.1, 0.05, 0.1, 0.01);
         }
-        level.playSound(null, end.x, end.y, end.z, SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 0.4F, 1.4F);
+        if (recorded("stream_ground") == null) {
+            level.playSound(null, end.x, end.y, end.z, SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, SoundSource.PLAYERS, 0.4F, 1.4F);
+        } else if (life.action() != null && player.tickCount % 20 < 4) {
+            // Pieces of a second and a half that overlap.
+            boolean wet = ToiletSurface.find(player, ToiletNeed.URINATION, life.isFemale()).kind() != ToiletSurface.Kind.GROUND;
+            sound(player, end, wet ? "stream_bowl" : "stream_ground", SoundEvents.POINTED_DRIPSTONE_DRIP_WATER, 0.5F, 1.0F);
+        }
+    }
+
+    /** The recordings of MCA Together, which is part of Wildcrown Tweaks; without it a sound of the game. */
+    @org.jetbrains.annotations.Nullable
+    private static net.minecraft.sounds.SoundEvent recorded(String name) {
+        return net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(new net.minecraft.resources.ResourceLocation("mcatogether", "toilet." + name));
+    }
+
+    private static void sound(ServerPlayer player, Vec3 at, String name, net.minecraft.sounds.SoundEvent otherwise, float volume, float pitch) {
+        net.minecraft.sounds.SoundEvent sound = recorded(name);
+        player.serverLevel().playSound(null, at.x, at.y, at.z, sound == null ? otherwise : sound, SoundSource.PLAYERS, volume, pitch);
     }
 
     // ---- results ---------------------------------------------------------------------------------------------------

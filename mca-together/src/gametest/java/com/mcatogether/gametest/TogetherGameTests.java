@@ -10,6 +10,7 @@ import com.mcatogether.Mca;
 import com.mcatogether.McaTogether;
 import com.mcatogether.OutfitItem;
 import com.mcatogether.Outfits;
+import com.mcatogether.Gas;
 import com.mcatogether.Remarks;
 import com.mcatogether.Scene;
 import com.mcatogether.Scenes;
@@ -334,7 +335,7 @@ public final class TogetherGameTests {
             helper.assertTrue(scene != null, "has not begun");
             BlockPos at = npc.blockPosition();
             helper.assertTrue(!npc.isInWater() && helper.getLevel().getFluidState(at).isEmpty() && helper.getLevel().getFluidState(at.below()).isEmpty(), "stands in the water");
-            helper.assertTrue(BlockPos.findClosestMatch(at, 4, 2, pos -> !helper.getLevel().getFluidState(pos).isEmpty()).isPresent(), "not near the water");
+            helper.assertTrue(Errand.isAtWater(helper.getLevel(), at), "not one block away from the water");
             Scenes.end(scene, false);
             player.connection.disconnect(net.minecraft.network.chat.Component.literal("done"));
             helper.getLevel().getServer().getPlayerList().remove(player);
@@ -371,7 +372,7 @@ public final class TogetherGameTests {
         helper.succeedWhen(() -> {
             Scene scene = begun(helper, npc);
             BlockPos at = npc.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO));
-            helper.assertTrue(at.getX() > 4 && BlockPos.findClosestMatch(npc.blockPosition(), 4, 2, pos -> !helper.getLevel().getFluidState(pos).isEmpty()).isPresent(), "not at the other water: " + at);
+            helper.assertTrue(at.getX() > 4 && Errand.isAtWater(helper.getLevel(), npc.blockPosition()), "not at the other water: " + at);
             Scenes.end(scene, false);
         });
     }
@@ -401,9 +402,66 @@ public final class TogetherGameTests {
         helper.succeedWhen(() -> {
             Scene scene = begun(helper, npc);
             BlockPos at = npc.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO));
-            helper.assertTrue(at.getZ() > 9, "still on the wrong side: " + at);
+            helper.assertTrue(at.getZ() > 9 && Errand.isAtWater(helper.getLevel(), npc.blockPosition()), "still on the wrong side: " + at);
             helper.assertBlockProperty(door, net.minecraft.world.level.block.DoorBlock.OPEN, false);
             Scenes.end(scene, false);
+        });
+    }
+
+    /** Without a toilet and without water they hold it, and it stays urgent. */
+    @GameTest(template = ARENA, timeoutTicks = 300)
+    public static void holdsItWithoutWater(GameTestHelper helper) {
+        room(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 16, 9, 16)) {
+            if (pos.getX() == 0 || pos.getX() == 16 || pos.getZ() == 0 || pos.getZ() == 16) {
+                helper.setBlock(pos, Blocks.STONE); // nobody gets out to the water of the others
+            }
+        }
+        VillagerEntityMCA npc = npc(helper, 8.5, 8.5, VillagerProfession.NONE);
+        helper.getLevel().setDayTime(Everyday.when(npc, Act.POOP, false) + 10);
+        helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
+        helper.onEachTick(() -> helper.assertTrue(Scenes.of(npc) == null, "went although there is no water"));
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(!Everyday.today(npc, Act.POOP), "counts as done");
+            helper.succeed();
+        });
+    }
+
+    /** The fuller, the more often; and it can be heard, seen and smelled without anything going wrong. */
+    @GameTest(template = ARENA, batch = "gas", timeoutTicks = 200)
+    public static void windComesMoreOftenWhenFull(GameTestHelper helper) {
+        room(helper);
+        helper.assertTrue(Gas.seconds(10) == 0 && Gas.seconds(40) > Gas.seconds(70) && Gas.seconds(70) > Gas.seconds(100) && Gas.seconds(100) == 30, "how often");
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 7.5, 7.5, VillagerProfession.NONE);
+        VillagerEntityMCA other = npc(helper, 9.5, 7.5, VillagerProfession.NONE);
+        java.util.List<String> said = new java.util.ArrayList<>();
+        Gas.SAID = said::add;
+        helper.runAfterDelay(10, () -> Gas.let(npc));
+        helper.runAfterDelay(80, () -> {
+            Gas.SAID = null;
+            helper.assertTrue(said.size() == 2 && said.get(0).matches("fart\\.(sorry|excuse)\\.[1-4]") && said.get(1).matches("fart\\.near\\.[1-4]"), "said " + said);
+            other.discard();
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "gas2", timeoutTicks = 200)
+    public static void reactsToThePlayer(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        helper.assertTrue(!Remarks.happened(player, "hello"), "nobody is there");
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        helper.runAfterDelay(5, () -> {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+            helper.assertTrue(Remarks.small(npc, player).equals(java.util.List.of("weapon")), "sees " + Remarks.small(npc, player));
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.POPPY));
+            helper.assertTrue(Remarks.small(npc, player).equals(java.util.List.of("flower")), "sees " + Remarks.small(npc, player));
+            helper.assertTrue(Remarks.happened(player, "hello"), "no answer");
+            helper.assertTrue(!Remarks.happened(player, "hello"), "answers again at once");
+            player.setHealth(5);
+            helper.assertTrue("hurt".equals(Remarks.about(npc, player)), "does not see the wounds");
+            done(helper, player);
         });
     }
 
@@ -762,6 +820,9 @@ public final class TogetherGameTests {
         room(helper);
         VillagerEntityMCA npc = npc(helper, 8.5, 8.5, VillagerProfession.NONE);
         int[] seen = new int[2];
+        for (BlockPos pos : BlockPos.betweenClosed(11, 1, 6, 13, 1, 10)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
         Everyday.begin(npc, Act.POOP);
         helper.onEachTick(() -> {
             Scene scene = Scenes.of(npc);
@@ -855,6 +916,9 @@ public final class TogetherGameTests {
     public static void goesOnWhenLookedAt(GameTestHelper helper) {
         room(helper);
         ServerPlayer player = player(helper, 8.5, 4.5);
+        for (BlockPos pos : BlockPos.betweenClosed(11, 1, 6, 13, 1, 10)) {
+            helper.setBlock(pos, Blocks.WATER);
+        }
         VillagerEntityMCA npc = npc(helper, 8.5, 7.5, VillagerProfession.NONE);
         helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
         int[] long_ = {0};

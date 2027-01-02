@@ -63,6 +63,8 @@ public final class Scene {
     /** TRY_ON: as long as it is not clear whose it is. */
     ItemStack outfit = ItemStack.EMPTY;
     private int pause;
+    /** PEE and POOP: that somebody is watching. */
+    boolean noticed;
     private int apart;
     private final List<BlockPos> blanket = new ArrayList<>();
 
