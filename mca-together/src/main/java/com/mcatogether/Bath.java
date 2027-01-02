@@ -172,7 +172,7 @@ public final class Bath extends Block {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(6) == 0) {
+        if (random.nextInt(16) == 0) {
             level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.2 + 0.6 * random.nextDouble(), pos.getY() + 0.8, pos.getZ() + 0.2 + 0.6 * random.nextDouble(), 0, 0.025, 0);
         }
         if (random.nextInt(4) == 0) {

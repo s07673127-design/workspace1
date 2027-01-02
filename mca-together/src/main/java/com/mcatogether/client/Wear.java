@@ -4,9 +4,12 @@ import com.mcatogether.Config;
 import com.mcatogether.McaTogether;
 import com.mojang.blaze3d.vertex.PoseStack;
 import forge.net.conczin.mca.MCAClient;
+import forge.net.conczin.mca.client.model.PlayerEntityExtendedModel;
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
 import forge.net.conczin.mca.entity.ai.relationship.Gender;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -56,7 +59,7 @@ public final class Wear {
             return;
         }
         pose.pushPose();
-        pose.scale(1.07F, 1.01F, 1.14F);
+        pose.scale(1.07F, 1.01F, 1.16F);
         boolean head = model.head.visible;
         boolean hat = model.hat.visible;
         model.head.visible = false;
@@ -65,5 +68,14 @@ public final class Wear {
         model.head.visible = head;
         model.hat.visible = hat;
         pose.popPose();
+        if (model instanceof PlayerModel<?> player) {
+            // The jacket of the skin would look out; the game decides anew about these before every figure.
+            for (ModelPart part : new ModelPart[]{player.jacket, player.leftSleeve, player.rightSleeve, player.leftPants, player.rightPants}) {
+                part.visible = false;
+            }
+            if (model instanceof PlayerEntityExtendedModel<?> extended) {
+                extended.breastsWear.visible = false;
+            }
+        }
     }
 }

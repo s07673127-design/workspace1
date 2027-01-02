@@ -503,11 +503,11 @@ public final class Poses {
                 turn(model.body, model.body.xRot, 0, npc ? -0.08F : 0.08F);
             }
             case BATH_RELAX -> {
-                // Leaning back, the outer arm on the rim, looking over now and then.
+                // Leaning back, the outer arm along the rim, looking over now and then.
                 sit(breath);
                 float look = Math.max(0, wave(0.03F, 1)) * 0.5F;
-                right(-0.45F, npc ? 0 : 0.3F, npc ? 1.05F : 0.05F, npc ? -0.75F : -0.7F);
-                left(-0.45F, npc ? 0.3F : 0, npc ? 0.05F : 1.05F, npc ? -0.7F : -0.75F);
+                right(npc ? -0.95F : -0.45F, npc ? -0.12F : 0.3F, npc ? 0.22F : 0.05F, npc ? -0.35F : -0.7F);
+                left(npc ? -0.45F : -0.95F, npc ? 0.3F : -0.12F, npc ? 0.05F : 0.22F, npc ? -0.7F : -0.35F);
                 head(-0.18F + breath, (npc ? -1 : 1) * look, 0);
             }
             case BATH_SHOULDER -> {

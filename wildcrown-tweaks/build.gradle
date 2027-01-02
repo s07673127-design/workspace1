@@ -108,7 +108,7 @@ tasks.named('processResources', ProcessResources).configure {
 tasks.named('jar', Jar).configure {
     from('LICENSE')
     // MCA Together travels inside, so that players need only one file. Build mca-together and copy it to dist first.
-    from(file('../dist/mcatogether-1.20.1-1.2.0.jar')) { into 'META-INF/jarjar' }
+    from(file('../dist/mcatogether-1.20.1-1.3.0.jar')) { into 'META-INF/jarjar' }
     from('src/main/jarjar') { into 'META-INF/jarjar' }
     manifest {
         attributes([
