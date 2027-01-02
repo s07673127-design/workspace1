@@ -14,6 +14,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -50,9 +51,26 @@ public final class Events {
                 Mca.hold(npc, false);
             }
             Everyday.tick(npc);
+            Family.tick(npc);
             if (Config.BEDS.get()) {
                 Beds.tick(npc);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayer(TickEvent.PlayerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
+            Family.tick(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onGive(PlayerInteractEvent.EntityInteract event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getTarget() instanceof VillagerEntityMCA npc
+                && Family.handOver(player, npc, event.getItemStack())) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         }
     }
 
@@ -63,6 +81,7 @@ public final class Events {
             if (Config.TOILET.get() && Mca.isAdult(npc)) {
                 Net.to(player, Everyday.needs(npc));
             }
+            Net.to(player, new Net.Belly(npc.getId(), Family.progress(npc)));
             if (Scenes.of(npc) != null) {
                 Net.to(player, Scenes.of(npc).show());
             }
@@ -82,6 +101,9 @@ public final class Events {
         Scene scene = Scenes.of(event.getEntity());
         if (scene != null) {
             Scenes.end(scene, false);
+        }
+        if (!event.getEntity().level().isClientSide && event.getEntity() instanceof VillagerEntityMCA npc) {
+            Family.onDeath(npc);
         }
     }
 

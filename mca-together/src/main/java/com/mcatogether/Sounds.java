@@ -18,6 +18,7 @@ final class Sounds {
     private static final RegistryObject<SoundEvent> RELIEF_FEMALE = sound("relief_female");
     static final RegistryObject<SoundEvent> DROPS = sound("drops");
     static final RegistryObject<SoundEvent> PLOP = sound("plop");
+    static final RegistryObject<SoundEvent> FART = sound("fart");
 
     private Sounds() {
     }

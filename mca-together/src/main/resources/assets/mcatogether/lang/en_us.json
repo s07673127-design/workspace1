@@ -248,5 +248,20 @@
   "chat.mcatogether.line.handshake.2": "Nobody else knows this one.",
   "chat.mcatogether.line.arm_in_arm.1": "La la la!",
   "chat.mcatogether.line.arm_in_arm.2": "Louder!",
-  "gui.mcatogether.tab.3": "Village, toilet"
+  "gui.mcatogether.tab.3": "Village, toilet",
+  "chat.mcatogether.expecting": "I have news: we are going to have a baby!",
+  "chat.mcatogether.expecting.you": "You are going to have a baby! I am so happy!",
+  "chat.mcatogether.born": "The baby is here! Look how small it is.",
+  "chat.mcatogether.born.you": "Your baby is here! Give it to your partner for a while if you like.",
+  "chat.mcatogether.baby.take": "Come here, little one.",
+  "chat.mcatogether.baby.give": "Now you hold our baby. Careful with the head!",
+  "chat.mcatogether.no.baby": "They have a baby in their arms.",
+  "chat.mcatogether.no.pregnant": "Not now: too wild for a pregnant woman.",
+  "chat.mcatogether.shame.push.1": "Hey! Go away!",
+  "chat.mcatogether.shame.push.2": "A little privacy, please!",
+  "chat.mcatogether.shame.run.1": "Do not look!",
+  "chat.mcatogether.shame.run.2": "Oh no, how embarrassing!",
+  "subtitles.mcatogether.fart": "Fart",
+  "chat.mcatogether.no.adult": "No.",
+  "chat.mcatogether.no.already": "We are already expecting a child!"
 }

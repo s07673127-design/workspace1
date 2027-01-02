@@ -51,12 +51,26 @@ public final class Poses {
         return 12 * Mth.cos(lean) + 6 * Mth.cos(hip) + 6 * Mth.cos(hip + knee) + 2 * Mth.abs(Mth.sin(hip + knee));
     }
 
+    /** The baby lies in both arms and is rocked a little. */
+    private static void cradle(HumanoidModel<?> model, float time) {
+        float rock = Mth.sin(time * 0.07F) * 0.05F;
+        model.rightArm.xRot = -0.95F + rock;
+        model.rightArm.yRot = -0.55F;
+        model.rightArm.zRot = 0;
+        model.leftArm.xRot = -0.95F + rock;
+        model.leftArm.yRot = 0.55F;
+        model.leftArm.zRot = 0;
+    }
+
     public static void apply(HumanoidModel<?> model, LivingEntity entity, float partialTick) {
         Stage.Role role = Stage.of(entity);
         if (role == null) {
             // One model is used for everybody.
             for (ModelPart limb : new ModelPart[]{model.rightArm, model.leftArm, model.rightLeg, model.leftLeg}) {
                 Joints.bend(limb, 0);
+            }
+            if (entity.getMainHandItem().getItem() instanceof forge.net.conczin.mca.item.BabyItem && !entity.isSleeping()) {
+                cradle(model, entity.tickCount + partialTick);
             }
             outer(model);
             return;
@@ -406,7 +420,7 @@ public final class Poses {
                 left(-0.9F - wave(0.35F, 0.35F), 0.15F, 0.05F, -0.5F);
                 head(0.35F, 0, 0);
             }
-            case HUG -> {
+            case HUG, FAMILY -> {
                 float near = at(4, 16);
                 right(-1.2F * near + breath, 0.42F, npc ? 0.12F : 0.3F, -0.75F * near);
                 left(-1.2F * near + breath, 0.42F, npc ? 0.12F : 0.3F, -0.75F * near);

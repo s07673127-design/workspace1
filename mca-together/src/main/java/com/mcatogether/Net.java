@@ -15,7 +15,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 
 public final class Net {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(McaTogether.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     private Net() {
@@ -101,11 +101,28 @@ public final class Net {
         }
     }
 
+    /** To everybody near: 0 to 100 from the first day to the birth, -1 for nobody in there. */
+    public record Belly(int who, int progress) {
+        void write(FriendlyByteBuf buffer) {
+            buffer.writeVarInt(who).writeByte(progress);
+        }
+
+        static Belly read(FriendlyByteBuf buffer) {
+            return new Belly(buffer.readVarInt(), buffer.readByte());
+        }
+
+        void handle(Supplier<NetworkEvent.Context> context) {
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcatogether.client.BellyLayer.put(this)));
+            context.get().setPacketHandled(true);
+        }
+    }
+
     static void register() {
         CHANNEL.registerMessage(0, Ask.class, Ask::write, Ask::read, Ask::handle);
         CHANNEL.registerMessage(1, Enough.class, (message, buffer) -> { }, buffer -> new Enough(), Enough::handle);
         CHANNEL.registerMessage(2, Show.class, Show::write, Show::read, Show::handle);
         CHANNEL.registerMessage(3, Over.class, Over::write, Over::read, Over::handle);
+        CHANNEL.registerMessage(5, Belly.class, Belly::write, Belly::read, Belly::handle);
         CHANNEL.registerMessage(4, Needs.class, Needs::write, Needs::read, Needs::handle);
     }
 

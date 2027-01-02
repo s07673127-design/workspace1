@@ -3,6 +3,7 @@ package com.mcatogether.gametest;
 import com.mcatogether.Act;
 import com.mcatogether.Config;
 import com.mcatogether.Everyday;
+import com.mcatogether.Family;
 import com.mcatogether.Litter;
 import com.mcatogether.Mca;
 import com.mcatogether.McaTogether;
@@ -53,6 +54,8 @@ public final class TogetherGameTests {
                     : pos.getY() == 8 ? Blocks.GLASS : Blocks.AIR); // a roof: the rooms lie below underground lakes
         }
         helper.getLevel().setDayTime(6000);
+        // No monsters from the dark corners: they hit people in the longer tests.
+        helper.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, helper.getLevel().getServer());
         // Nobody goes away for lunch in the middle of a test.
         Config.MEALS.set(false);
         Config.TOILET.set(false);
@@ -676,5 +679,98 @@ public final class TogetherGameTests {
             helper.assertBlockPresent(Blocks.GOLD_BLOCK, new BlockPos(9, 2, 4));
             helper.succeed();
         });
+    }
+
+    private static void wish(GameTestHelper helper, VillagerEntityMCA npc, ServerPlayer player) {
+        Mca.reward(npc, player, 200);
+        npc.getRelationships().marry(player);
+        npc.getRelationships().startProcreating(helper.getLevel().getGameTime());
+        helper.assertTrue(Scenes.of(npc) != null, "no hug");
+    }
+
+    private static int babies(ServerPlayer player) {
+        return player.getInventory().items.stream().filter(stack -> stack.getItem() instanceof forge.net.conczin.mca.item.BabyItem).mapToInt(ItemStack::getCount).sum();
+    }
+
+    @GameTest(template = ARENA, batch = "baby", timeoutTicks = 900)
+    public static void motherCarriesThenGivesTheBaby(GameTestHelper helper) {
+        room(helper);
+        Config.BABY_SECONDS.set(8);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 7.5, VillagerProfession.FARMER);
+        helper.runAfterDelay(5, () -> wish(helper, npc, player));
+        helper.runAfterDelay(230, () -> {
+            helper.assertTrue(Family.isPregnant(npc) && babies(player) == 0, "not pregnant, or the baby is there at once");
+            helper.assertTrue(Family.refuses(npc, player), "a second time at once");
+            var data = npc.getPersistentData().getCompound("McaTogetherFamily");
+            helper.assertTrue(data.getLong("Until") - data.getLong("Since") == 240000, "not ten days");
+            data.putLong("Until", 0);
+        });
+        helper.runAfterDelay(350, () -> {
+            helper.assertTrue(!Family.isPregnant(npc) && npc.getMainHandItem().getItem() instanceof forge.net.conczin.mca.item.BabyItem, "the mother does not hold it: " + npc.getMainHandItem());
+            helper.assertTrue(babies(player) == 0, "given too early");
+        });
+        helper.runAfterDelay(351, () -> helper.succeedWhen(() -> {
+            helper.assertTrue(babies(player) > 0, "not given to the player");
+            helper.assertTrue(npc.getMainHandItem().isEmpty(), "the mother has it too");
+            Config.BABY_SECONDS.set(60);
+            done(helper, player);
+        }));
+    }
+
+    @GameTest(template = ARENA, batch = "baby_man", timeoutTicks = 400)
+    public static void twoMenAdopt(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 7.5, VillagerProfession.NONE);
+        npc.getGenetics().setGender(Gender.MALE);
+        boolean woman = Family.isWoman(player);
+        helper.runAfterDelay(5, () -> wish(helper, npc, player));
+        helper.runAfterDelay(230, () -> {
+            helper.assertTrue(!Family.isPregnant(npc), "a man is pregnant");
+            helper.assertTrue(woman ? Family.isPregnant(player) && babies(player) == 0 : babies(player) > 0, "no child for a player who is a " + (woman ? "woman" : "man"));
+            done(helper, player);
+        });
+    }
+
+    private static void stare(GameTestHelper helper, boolean married, double distance) {
+        room(helper);
+        ServerPlayer player = player(helper, 8.5, 2.5);
+        VillagerEntityMCA npc = npc(helper, 8.5, 2.5 + distance, VillagerProfession.NONE);
+        if (married) {
+            npc.getRelationships().marry(player);
+        }
+        helper.runAfterDelay(5, () -> Everyday.begin(npc, Act.POOP));
+        int[] since = {0};
+        helper.onEachTick(() -> {
+            if (Scenes.of(npc) != null && since[0] == 0) {
+                // To the side with more room.
+                double side = npc.getX() > helper.absoluteVec(new Vec3(8.5, 2, 8.5)).x ? -distance : distance;
+                player.teleportTo(npc.getX() + side, npc.getY(), npc.getZ());
+                since[0] = 1;
+            } else if (since[0] > 0) {
+                since[0]++;
+            }
+            player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, npc.getEyePosition().add(0, -0.4, 0));
+            if (since[0] == 100) {
+                helper.assertTrue((Scenes.of(npc) != null) == married, married ? "the partner may look" : "they do not mind");
+                done(helper, player);
+            }
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "stare_far", timeoutTicks = 700)
+    public static void runsFromStare(GameTestHelper helper) {
+        stare(helper, false, 6);
+    }
+
+    @GameTest(template = ARENA, batch = "stare_near", timeoutTicks = 700)
+    public static void pushesWhoStares(GameTestHelper helper) {
+        stare(helper, false, 2.5);
+    }
+
+    @GameTest(template = ARENA, batch = "stare_partner", timeoutTicks = 700)
+    public static void partnerMayLook(GameTestHelper helper) {
+        stare(helper, true, 6);
     }
 }

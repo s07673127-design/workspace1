@@ -70,6 +70,12 @@ public final class Scenes {
         if (act.toilet()) {
             return !Mca.isAdult(npc) ? "child" : Everyday.isWalking(npc) ? "busy" : null;
         }
+        if (Family.carries(npc)) {
+            return "baby";
+        }
+        if (Family.isPregnant(npc) && act.wild()) {
+            return "pregnant";
+        }
         if (act == Act.HAGGLE && npc.getOffers().isEmpty()) {
             return "trader";
         }
@@ -148,7 +154,7 @@ public final class Scenes {
 
     /** The NPC stands where they belong as seen from the player. */
     @Nullable
-    private static Scene place(ServerPlayer player, VillagerEntityMCA npc, Act act, int choice) {
+    static Scene place(ServerPlayer player, VillagerEntityMCA npc, Act act, int choice) {
         float yaw = player.getYRot();
         if (act == Act.CAMPFIRE) {
             Vec3 way = Vec3.atBottomCenterOf(fire(player)).subtract(player.position());
@@ -170,7 +176,7 @@ public final class Scenes {
             case LOVE_LETTER -> ahead.scale(1.05);
             case RAIN_DANCE -> ahead.scale(0.8);
             case PINKY_PROMISE, FLOWERS -> ahead.scale(1.05);
-            case HUG -> ahead.scale(0.42);
+            case HUG, FAMILY -> ahead.scale(0.42);
             case HAND_KISS, HIGH_FIVE -> ahead.scale(0.95);
             case FIST_BUMP, HANDSHAKE -> ahead.scale(1.15);
             case HAGGLE -> ahead.scale(1.1);
@@ -247,6 +253,16 @@ public final class Scenes {
         Vec3 mine = middle.add(right.scale(-apart));
         player.teleportTo(level, mine.x, mine.y, mine.z, yaw, 0);
         return new Scene(act, player, npc, mine, middle.add(right.scale(apart)), yaw, yaw, 0);
+    }
+
+    /** Before the screen gets dark; if there is no room for it, nothing is lost. */
+    static void hug(ServerPlayer player, VillagerEntityMCA npc) {
+        if (of(player) == null && of(npc) == null && Mca.isFree(npc) && !player.isPassenger() && !player.isSleeping()) {
+            Scene scene = place(player, npc, Act.FAMILY, 0);
+            if (scene != null) {
+                start(scene);
+            }
+        }
     }
 
     public static void stop(ServerPlayer player) {

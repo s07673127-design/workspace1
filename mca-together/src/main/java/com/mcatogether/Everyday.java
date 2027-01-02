@@ -4,6 +4,7 @@ import forge.net.conczin.mca.entity.VillagerEntityMCA;
 import forge.net.conczin.mca.entity.ai.relationship.Gender;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
@@ -86,18 +87,52 @@ public final class Everyday {
         if ((npc.tickCount + npc.getId()) % 20 == 0 && Config.TOILET.get()) {
             tell(npc);
         }
+        if (flees(npc)) {
+            return;
+        }
         Way way = WAYS.get(npc);
         if (way != null) {
             walk(npc, way);
             return;
         }
-        if ((npc.tickCount + npc.getId()) % 40 != 0 || Scenes.of(npc) != null || !Mca.isFree(npc)) {
+        if ((npc.tickCount + npc.getId()) % 40 != 0 || Scenes.of(npc) != null || !Mca.isFree(npc) || Family.carries(npc)) {
             return;
         }
         Act due = due(npc);
         if (due != null) {
             begin(npc, due);
         }
+    }
+
+    private record Flight(ServerPlayer from, long until) {
+    }
+
+    private static final Map<VillagerEntityMCA, Flight> FLIGHTS = new WeakHashMap<>();
+
+    /** Away from somebody who stares; they still have to go and try it again elsewhere. */
+    static void flee(VillagerEntityMCA npc, Act act, ServerPlayer from) {
+        today(npc).putBoolean(act.id(), false);
+        npc.getPersistentData().remove("McaTogetherLast_" + act.id());
+        FLIGHTS.put(npc, new Flight(from, npc.level().getGameTime() + 160));
+    }
+
+    private static boolean flees(VillagerEntityMCA npc) {
+        Flight flight = FLIGHTS.get(npc);
+        if (flight == null) {
+            return false;
+        }
+        if (npc.level().getGameTime() > flight.until || Scenes.of(npc) != null || !Mca.isFree(npc)) {
+            FLIGHTS.remove(npc);
+            return false;
+        }
+        Mca.hold(npc, false);
+        if (npc.getNavigation().isDone() || npc.tickCount % 30 == 0) {
+            Vec3 away = net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(npc, 16, 6, flight.from.position());
+            if (away != null) {
+                npc.getNavigation().moveTo(away.x, away.y, away.z, 0.95);
+            }
+        }
+        return true;
     }
 
     private static CompoundTag today(VillagerEntityMCA npc) {

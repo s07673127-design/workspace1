@@ -2,7 +2,7 @@ package com.mcatogether;
 
 import java.util.Locale;
 
-/** Everything that two can do together. The last three are done by an NPC alone. */
+/** Everything that two can do together. Those at the end cannot be chosen. */
 public enum Act {
     HOLD_HANDS(Who.PARTNER, 0, 0),
     SLEEP_HUG(Who.PARTNER, 0, 0),
@@ -50,6 +50,7 @@ public enum Act {
     ARM_IN_ARM(Who.BEST, 200, 50),
     HAGGLE(Who.VILLAGE, 110, 0),
     NEIGHBOUR(Who.VILLAGE, 110, 0),
+    FAMILY(Who.ALONE, 200, 0),
     EAT(Who.ALONE, 80, 0),
     PEE(Who.ALONE, 600, 0),
     POOP(Who.ALONE, 600, 0);
@@ -99,6 +100,11 @@ public enum Act {
             case TAG, FLOWERS, SERENADE, SWEET_WORDS, RATE_OUTFIT, FIX_HAIR, BED_TALK, BED_READ, DINNER, FEED_CAKE, LOVE_LETTER, JOKE, HAGGLE, NEIGHBOUR -> false;
             default -> true;
         };
+    }
+
+    /** Too much for somebody who is expecting a child. */
+    public boolean wild() {
+        return this == LIFT || this == TAG || this == SNOWBALLS || this == HELP || this == RAIN_DANCE || this == TWIRL;
     }
 
     public boolean inBed() {

@@ -248,5 +248,20 @@
   "chat.mcatogether.line.handshake.2": "Больше его никто не знает.",
   "chat.mcatogether.line.arm_in_arm.1": "Ла-ла-ла!",
   "chat.mcatogether.line.arm_in_arm.2": "Громче!",
-  "gui.mcatogether.tab.3": "Деревня, туалет"
+  "gui.mcatogether.tab.3": "Деревня, туалет",
+  "chat.mcatogether.expecting": "У меня новость: у нас будет ребёнок!",
+  "chat.mcatogether.expecting.you": "У тебя будет ребёнок! Какое счастье!",
+  "chat.mcatogether.born": "Малыш родился! Смотри, какой крошечный.",
+  "chat.mcatogether.born.you": "Ваш малыш родился! Можно дать его подержать партнёру.",
+  "chat.mcatogether.baby.take": "Иди сюда, маленькое чудо.",
+  "chat.mcatogether.baby.give": "Теперь подержи ты. Осторожно, придерживай голову!",
+  "chat.mcatogether.no.baby": "У них на руках ребёнок.",
+  "chat.mcatogether.no.pregnant": "Не сейчас: слишком бурно для беременной.",
+  "chat.mcatogether.shame.push.1": "Эй! Уходи!",
+  "chat.mcatogether.shame.push.2": "Можно мне побыть в одиночестве?!",
+  "chat.mcatogether.shame.run.1": "Не смотри!",
+  "chat.mcatogether.shame.run.2": "Ой, как неловко!",
+  "subtitles.mcatogether.fart": "Пук",
+  "chat.mcatogether.no.adult": "Нет.",
+  "chat.mcatogether.no.already": "Мы уже ждём ребёнка!"
 }

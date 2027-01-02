@@ -308,4 +308,32 @@ public final class TweaksGameTests {
             helper.assertTrue(victim.getLastHurtByMob() == hunter || victim.isDeadOrDying(), animal + " has not bitten, target " + hunter.getTarget());
         });
     }
+
+    @GameTest(template = "empty", batch = "z_expecting", timeoutTicks = 200)
+    public static void cowsCarryTheirYoung(GameTestHelper helper) {
+        room(helper);
+        com.wildcrowntweaks.Config.ANIMALS_EXPECT.set(1.0);
+        var one = (net.minecraft.world.entity.animal.Cow) helper.spawnWithNoFreeWill(EntityType.COW, SPOT);
+        var other = (net.minecraft.world.entity.animal.Cow) helper.spawnWithNoFreeWill(EntityType.COW, SPOT);
+        one.spawnChildFromBreeding(helper.getLevel(), other);
+        com.wildcrowntweaks.Config.ANIMALS_EXPECT.set(0.5);
+        String key = com.wildcrowntweaks.mobs.Expecting.DATA;
+        var mother = one.getPersistentData().contains(key) ? one : other;
+        helper.assertTrue(mother.getPersistentData().contains(key), "nobody is pregnant");
+        var around = mother.getBoundingBox().inflate(3);
+        var cows = net.minecraft.world.entity.animal.Cow.class;
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(cows, around).size() == 2, "the calf is there at once");
+        long left = mother.getPersistentData().getCompound(key).getLong("Until") - helper.getLevel().getDayTime();
+        helper.assertTrue(left == 48000, "not two days: " + left);
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(mother.getPersistentData().contains(key), "too early");
+            mother.getPersistentData().getCompound(key).putLong("Until", 0);
+        });
+        helper.runAfterDelay(140, () -> {
+            var all = helper.getLevel().getEntitiesOfClass(cows, around);
+            helper.assertTrue(all.size() == 3 && all.stream().filter(cow -> cow.isBaby()).count() == 1, "no calf: " + all.size());
+            all.forEach(Entity::discard);
+            helper.succeed();
+        });
+    }
 }

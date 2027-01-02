@@ -322,6 +322,11 @@ public final class Scene {
                     Mca.say(npc, player, "hair");
                 }
             }
+            case FAMILY -> {
+                if (age % 15 == 0 && age < 110) {
+                    hearts(level, 2);
+                }
+            }
             case HAND_KISS, HEART_HANDS -> {
                 if (age == 45) {
                     hearts(level, 4);

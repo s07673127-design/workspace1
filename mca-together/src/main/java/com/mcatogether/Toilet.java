@@ -6,6 +6,7 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
@@ -86,8 +87,52 @@ final class Toilet {
         return DefaultRandomPos.getPos(npc, 10, 4);
     }
 
+    private static final int STARE = 30;
+
+    /** Somebody looks at them from near for a second and a half. Partner and family may. */
+    @Nullable
+    private static ServerPlayer watcher(VillagerEntityMCA npc) {
+        ServerPlayer watcher = null;
+        for (ServerPlayer player : Mca.level(npc).players()) {
+            String key = "McaTogetherStare";
+            if (player.isSpectator() || player.isInvisible() || player.distanceToSqr(npc) > 144 || Mca.isPartner(npc, player) || Mca.isFamily(npc, player)) {
+                continue;
+            }
+            Vec3 way = npc.getEyePosition().add(0, -0.4, 0).subtract(player.getEyePosition());
+            boolean looks = way.normalize().dot(player.getViewVector(1)) > 0.96 && player.hasLineOfSight(npc);
+            int long_ = looks ? player.getPersistentData().getInt(key) + 5 : 0;
+            player.getPersistentData().putInt(key, long_);
+            if (long_ >= STARE) {
+                player.getPersistentData().putInt(key, 0);
+                watcher = player;
+            }
+        }
+        return watcher;
+    }
+
+    private static void caught(Scene scene, ServerPlayer player) {
+        VillagerEntityMCA npc = scene.npc;
+        boolean near = npc.distanceTo(player) < 4;
+        Mca.say(npc, player, (near ? "shame.push." : "shame.run.") + (1 + npc.getRandom().nextInt(2)));
+        Mca.level(npc).sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, npc.getX(), npc.getY() + 1.7, npc.getZ(), 3, 0.3, 0.2, 0.3, 0);
+        Scenes.end(scene, false);
+        if (near) {
+            npc.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            player.knockback(0.9, npc.getX() - player.getX(), npc.getZ() - player.getZ());
+            player.hurtMarked = true;
+        }
+        Everyday.flee(npc, scene.act, player);
+    }
+
     static void effects(Scene scene, ServerLevel level) {
         VillagerEntityMCA npc = scene.npc;
+        if (Config.PRIVACY.get() && scene.age % 5 == 0 && scene.age > 20) {
+            ServerPlayer watcher = watcher(npc);
+            if (watcher != null) {
+                caught(scene, watcher);
+                return;
+            }
+        }
         boolean onToilet = scene.detail == ON_TOILET;
         int length = scene.length();
         if (scene.act == Act.PEE && scene.age > 40 && scene.age < length - 40) {
@@ -117,6 +162,8 @@ final class Toilet {
                 int at = Scene.push(push, length);
                 if (scene.age == at - 6) {
                     Sounds.strains(npc, 0.7F);
+                } else if (scene.age == at + 12 && npc.getRandom().nextInt(7) == 0) {
+                    Sounds.play(npc, Sounds.FART, npc.position(), 0.6F);
                 } else if (scene.age == at + 30) {
                     Sounds.play(npc, Sounds.PLOP, npc.position(), 0.5F);
                 }

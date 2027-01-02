@@ -38,6 +38,7 @@ public final class WildcrownTweaks {
         MinecraftForge.EVENT_BUS.register(AnimaliumEvents.class);
         MinecraftForge.EVENT_BUS.register(EndEvents.class);
         MinecraftForge.EVENT_BUS.register(QuietEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.wildcrowntweaks.mobs.Expecting.class);
         Genders.register();
     }
 }

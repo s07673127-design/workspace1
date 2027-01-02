@@ -44,5 +44,13 @@
       "mcatogether:plop2",
       "mcatogether:plop3"
     ]
+  },
+  "toilet.fart": {
+    "subtitle": "subtitles.mcatogether.fart",
+    "sounds": [
+      "mcatogether:fart1",
+      "mcatogether:fart2",
+      "mcatogether:fart3"
+    ]
   }
 }

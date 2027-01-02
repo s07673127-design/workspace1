@@ -24,6 +24,8 @@ public final class Config {
     public static final ForgeConfigSpec.DoubleValue DEADLY_CHANCE;
     public static final ForgeConfigSpec.DoubleValue BULL_CHANCE;
     public static final ForgeConfigSpec.IntValue DEADLY_NEARBY;
+    public static final ForgeConfigSpec.DoubleValue ANIMALS_EXPECT;
+    public static final ForgeConfigSpec.IntValue ANIMALS_EXPECT_DAYS;
 
     public static final ForgeConfigSpec.BooleanValue END_ONLY_ENDERMEN;
     public static final ForgeConfigSpec.BooleanValue END_SAFE_AIR;
@@ -48,6 +50,8 @@ public final class Config {
         DEADLY_CHANCE = builder.comment("Deadly Wildlife: share of the natural appearances that are let through.").defineInRange("deadlyWildlife.chance", 0.3, 0, 1);
         BULL_CHANCE = builder.comment("The same for the bull (Cape buffalo).").defineInRange("deadlyWildlife.bullChance", 0.1, 0, 1);
         DEADLY_NEARBY = builder.comment("No more appear with this many deadly animals within 96 blocks. For the bull it is half of it.").defineInRange("deadlyWildlife.mostNearby", 4, 1, 100);
+        ANIMALS_EXPECT = builder.comment("Share of bred animals that carry their young for some days first. 0: never.").defineInRange("animals.pregnant", 0.5, 0, 1);
+        ANIMALS_EXPECT_DAYS = builder.comment("How many days.").defineInRange("animals.pregnantDays", 2, 1, 100);
         FEMALE_VOICE = builder.comment("Women of Minecraft Comes Alive cough (KeepItHealthy) and pant (Exhausted) with a female voice.").define("voice.female", true);
         END_ONLY_ENDERMEN = builder.comment("In the End no mobs appear but those in the list below.").define("end.onlyEndermenAndDragon", true);
         END_SAFE_AIR = builder.comment("Thin Air: the air of the End can be breathed.").define("end.safeAir", true);

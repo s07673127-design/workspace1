@@ -72,3 +72,14 @@ for i, s in enumerate([.9, 1.15], 1):
 for i in 1, 2, 3:
     save(f'drops{i}', trickle(1))
     save(f'plop{i}', plop(95 + 22 * i))
+
+def fart(f, seconds):
+    n = int(seconds * R)
+    t = np.arange(n) / R
+    wobble = np.interp(t, np.linspace(0, seconds, 9), rng.uniform(.8, 1.2, 9))
+    phase = np.cumsum(f * wobble * env(n, (0, 1.1), (.6, 1), (1, .7))) / R
+    x = formants((phase % 1 < .3) - .3 + .15 * rng.normal(size=n), [(240, 130, 1), (620, 260, .5)])
+    return x * env(n, (0, 0), (.05, 1), (.7, .8), (1, 0))
+
+for i, (f, s) in enumerate([(78, .35), (95, .55), (62, .8)], 1):
+    save(f'fart{i}', fart(f, s))

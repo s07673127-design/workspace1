@@ -101,6 +101,7 @@ public final class Stage {
         if (Minecraft.getInstance().level == null) {
             ROLES.clear();
             NeedSigns.clear();
+            BellyLayer.clear();
             restoreCamera();
             return;
         }
