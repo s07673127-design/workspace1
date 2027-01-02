@@ -182,6 +182,7 @@ public final class Scenes {
             case HAGGLE -> ahead.scale(1.1);
             case SERENADE, JOKE, NEIGHBOUR -> ahead.scale(1.35);
             case RATE_OUTFIT -> ahead.scale(1.5);
+            case TRY_ON -> ahead.scale(1.9);
             case TWIRL -> ahead.scale(0.75);
             case FIX_HAIR -> ahead.scale(0.72);
             case SWEET_WORDS -> ahead.scale(0.7);
@@ -199,7 +200,7 @@ public final class Scenes {
             no(player, "space");
             return null;
         }
-        int detail = act == Act.ROCK_PAPER_SCISSORS ? Math.floorMod(choice, 3) + 3 * npc.getRandom().nextInt(3) : act == Act.RATE_OUTFIT ? Mth.clamp(choice, 0, 2) : 0;
+        int detail = act == Act.ROCK_PAPER_SCISSORS ? Math.floorMod(choice, 3) + 3 * npc.getRandom().nextInt(3) : act == Act.RATE_OUTFIT ? Mth.clamp(choice, 0, 2) : act == Act.TRY_ON ? choice : 0;
         return new Scene(act, player, npc, player.position(), at, yaw, npcYaw, detail);
     }
 

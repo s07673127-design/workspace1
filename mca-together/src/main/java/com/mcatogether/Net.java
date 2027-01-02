@@ -112,7 +112,23 @@ public final class Net {
         }
 
         void handle(Supplier<NetworkEvent.Context> context) {
-            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcatogether.client.BellyLayer.put(this)));
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcatogether.client.Belly.put(this)));
+            context.get().setPacketHandled(true);
+        }
+    }
+
+    /** To everybody near: this is what they try on. */
+    public record Dress(int npc, String clothes) {
+        void write(FriendlyByteBuf buffer) {
+            buffer.writeVarInt(npc).writeUtf(clothes);
+        }
+
+        static Dress read(FriendlyByteBuf buffer) {
+            return new Dress(buffer.readVarInt(), buffer.readUtf());
+        }
+
+        void handle(Supplier<NetworkEvent.Context> context) {
+            context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.mcatogether.client.Worn.put(this)));
             context.get().setPacketHandled(true);
         }
     }
@@ -122,6 +138,7 @@ public final class Net {
         CHANNEL.registerMessage(1, Enough.class, (message, buffer) -> { }, buffer -> new Enough(), Enough::handle);
         CHANNEL.registerMessage(2, Show.class, Show::write, Show::read, Show::handle);
         CHANNEL.registerMessage(3, Over.class, Over::write, Over::read, Over::handle);
+        CHANNEL.registerMessage(6, Dress.class, Dress::write, Dress::read, Dress::handle);
         CHANNEL.registerMessage(5, Belly.class, Belly::write, Belly::read, Belly::handle);
         CHANNEL.registerMessage(4, Needs.class, Needs::write, Needs::read, Needs::handle);
     }

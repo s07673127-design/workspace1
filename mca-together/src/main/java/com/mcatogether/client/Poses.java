@@ -420,6 +420,26 @@ public final class Poses {
                 left(-0.9F - wave(0.35F, 0.35F), 0.15F, 0.05F, -0.5F);
                 head(0.35F, 0, 0);
             }
+            case TRY_ON -> {
+                if (!npc) {
+                    head(0.05F, 0, wave(0.05F, 0.04F));
+                    return;
+                }
+                boolean liked = role.show.detail() == com.mcatogether.Outfits.LIKED;
+                float take = at(4, 14) * (1 - at(20, 30));
+                float on = at(20, 34) * (1 - at(50, 70));
+                float look = at(74, 88) * (1 - at(122, 134));
+                float off = liked ? 0 : at(140, 156) * (1 - at(176, 194));
+                float fold = liked ? 0 : at(192, 204) * (1 - at(236, 242));
+                float glad = liked ? at(136, 150) * (1 - at(212, 232)) : 0;
+                float up = Math.max(on, off);
+                float pull = wave(0.5F, 0.12F) * up;
+                float press = fold * (1 - at(218, 226)) * wave(0.6F, 0.22F);
+                right(-0.75F * take - 2.85F * up + pull - 0.9F * fold - 1.15F * glad - 0.25F * look + breath, -0.45F * fold - 0.55F * glad + press, 0.2F * up + 0.5F * look, -0.5F * take - 0.9F * up - 0.35F * fold - 1.1F * glad);
+                left(-0.75F * take - 2.85F * up - pull - 0.9F * fold - 1.15F * glad - 0.25F * look + breath, 0.45F * fold + 0.55F * glad - press, -0.2F * up - 0.5F * look, -0.5F * take - 0.9F * up - 0.35F * fold - 1.1F * glad);
+                head(0.3F * up + 0.5F * look + 0.35F * fold + 0.1F * glad, 0.45F * look * Mth.sin(age * 0.16F), 0.16F * glad);
+                turn(model.body, 0, 0.18F * look * Mth.sin(age * 0.16F), 0);
+            }
             case HUG, FAMILY -> {
                 float near = at(4, 16);
                 right(-1.2F * near + breath, 0.42F, npc ? 0.12F : 0.3F, -0.75F * near);

@@ -43,6 +43,7 @@ public final class Events {
         if (!(event.getEntity() instanceof AbstractVillager villager) || villager.level().isClientSide) {
             return;
         }
+        Shop.tick(villager);
         if (Config.DOORS.get()) {
             Doors.tick(villager);
         }
@@ -52,6 +53,8 @@ public final class Events {
             }
             Everyday.tick(npc);
             Family.tick(npc);
+            Trips.tick(npc);
+            Remarks.tick(npc);
             if (Config.BEDS.get()) {
                 Beds.tick(npc);
             }
@@ -65,13 +68,42 @@ public final class Events {
         }
     }
 
-    @SubscribeEvent
-    public static void onGive(PlayerInteractEvent.EntityInteract event) {
-        if (event.getEntity() instanceof ServerPlayer player && event.getTarget() instanceof VillagerEntityMCA npc
-                && Family.handOver(player, npc, event.getItemStack())) {
+    private static final String GAVE = "McaTogetherGave";
+
+    /** The game asks twice for one click; the second time must not open the window of MCA. */
+    private static void give(PlayerInteractEvent event, net.minecraft.world.entity.Entity target) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !(target instanceof VillagerEntityMCA npc)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        boolean again = player.getPersistentData().contains(GAVE) && now - player.getPersistentData().getLong(GAVE) < 4;
+        if (again || Family.handOver(player, npc, event.getItemStack()) || Outfits.give(player, npc, event.getItemStack())) {
+            if (!again) {
+                player.getPersistentData().putLong(GAVE, now);
+            }
             event.setCanceled(true);
             event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
         }
+    }
+
+    @SubscribeEvent
+    public static void onGive(PlayerInteractEvent.EntityInteract event) {
+        give(event, event.getTarget());
+    }
+
+    @SubscribeEvent
+    public static void onGiveAt(PlayerInteractEvent.EntityInteractSpecific event) {
+        give(event, event.getTarget());
+    }
+
+    @SubscribeEvent
+    public static void onServer(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
+        Shop.build(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void onCommands(net.minecraftforge.event.RegisterCommandsEvent event) {
+        Trips.register(event.getDispatcher());
     }
 
     /** Whoever comes near later sees it too. */

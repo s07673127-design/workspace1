@@ -60,6 +60,8 @@ public final class Scene {
     /** What the NPC holds during the scene; villagers like to empty their hands on their own. */
     private ItemStack held = ItemStack.EMPTY;
     private final Vec3 from;
+    /** TRY_ON: as long as it is not clear whose it is. */
+    ItemStack outfit = ItemStack.EMPTY;
     private int pause;
     private int apart;
     private final List<BlockPos> blanket = new ArrayList<>();
@@ -126,6 +128,7 @@ public final class Scene {
                     blanket.add(middle);
                 }
             }
+            case TRY_ON -> hold(outfit.copy());
             case BED_READ -> hold(new ItemStack(Items.BOOK));
             case FEED_CAKE -> hold(new ItemStack(Items.CAKE));
             case LOVE_LETTER -> hold(new ItemStack(Items.PAPER));
@@ -322,6 +325,7 @@ public final class Scene {
                     Mca.say(npc, player, "hair");
                 }
             }
+            case TRY_ON -> Outfits.tick(this, level);
             case FAMILY -> {
                 if (age % 15 == 0 && age < 110) {
                     hearts(level, 2);
@@ -642,6 +646,9 @@ public final class Scene {
     }
 
     void end(boolean finished) {
+        if (act == Act.TRY_ON) {
+            Outfits.back(this);
+        }
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));
         npc.setMaxUpStep(0.6F);

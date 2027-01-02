@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "mcatogether:block/cloth_counter"
+  }
+ }
+}

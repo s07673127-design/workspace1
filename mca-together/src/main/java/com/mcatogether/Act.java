@@ -51,6 +51,7 @@ public enum Act {
     HAGGLE(Who.VILLAGE, 110, 0),
     NEIGHBOUR(Who.VILLAGE, 110, 0),
     FAMILY(Who.ALONE, 200, 0),
+    TRY_ON(Who.ALONE, 242, 0),
     EAT(Who.ALONE, 80, 0),
     PEE(Who.ALONE, 600, 0),
     POOP(Who.ALONE, 600, 0);

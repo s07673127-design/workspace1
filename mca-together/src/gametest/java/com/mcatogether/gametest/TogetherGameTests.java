@@ -7,8 +7,13 @@ import com.mcatogether.Family;
 import com.mcatogether.Litter;
 import com.mcatogether.Mca;
 import com.mcatogether.McaTogether;
+import com.mcatogether.OutfitItem;
+import com.mcatogether.Outfits;
+import com.mcatogether.Remarks;
 import com.mcatogether.Scene;
 import com.mcatogether.Scenes;
+import com.mcatogether.Shop;
+import com.mcatogether.Trips;
 import com.mojang.authlib.GameProfile;
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
 import forge.net.conczin.mca.entity.VillagerFactory;
@@ -772,5 +777,138 @@ public final class TogetherGameTests {
     @GameTest(template = ARENA, batch = "stare_partner", timeoutTicks = 700)
     public static void partnerMayLook(GameTestHelper helper) {
         stare(helper, true, 6);
+    }
+
+    private static final String FARMER = "mca:skins/clothing/normal/female/farmer/0.png";
+
+    private static void tryOn(GameTestHelper helper, boolean likes) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        npc.setClothes("mca:skins/clothing/normal/female/baker/0.png");
+        int hearts = Mca.hearts(npc, player);
+        helper.runAfterDelay(5, () -> {
+            Config.LIKES.set(likes ? 100 : 0);
+            player.setOnGround(true);
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, OutfitItem.of(FARMER));
+            player.interactOn(npc, net.minecraft.world.InteractionHand.MAIN_HAND);
+            helper.assertTrue(Scenes.of(npc) != null && player.getMainHandItem().isEmpty(), "they do not take it");
+            Config.LIKES.set(60);
+        });
+        helper.runAfterDelay(100, () -> helper.assertTrue(npc.getClothes().contains("baker") && npc.getMainHandItem().isEmpty(), "their own clothes stay on below"));
+        helper.runAfterDelay(260, () -> {
+            boolean back = player.getInventory().items.stream().anyMatch(stack -> OutfitItem.clothes(stack).equals(FARMER));
+            helper.assertTrue(Scenes.of(npc) == null && npc.getMainHandItem().isEmpty(), "not over");
+            helper.assertTrue(npc.getClothes().contains(likes ? "farmer" : "baker") && back != likes, "wears " + npc.getClothes() + ", given back: " + back);
+            helper.assertTrue(!likes || Mca.hearts(npc, player) > hearts && npc.isClothingLocked(), "no thanks");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "outfit_like", timeoutTicks = 400)
+    public static void keepsWhatTheyLike(GameTestHelper helper) {
+        tryOn(helper, true);
+    }
+
+    @GameTest(template = ARENA, batch = "outfit_dislike", timeoutTicks = 400)
+    public static void givesBackWhatTheyDislike(GameTestHelper helper) {
+        tryOn(helper, false);
+    }
+
+    @GameTest(template = ARENA, batch = "outfit_broken", timeoutTicks = 200)
+    public static void interruptedOutfitIsNotLost(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        helper.runAfterDelay(5, () -> {
+            player.setOnGround(true);
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, OutfitItem.of(FARMER));
+            player.interactOn(npc, net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(Scenes.of(npc) != null, "not begun");
+            Scenes.stop(player);
+            helper.assertTrue(player.getInventory().items.stream().anyMatch(stack -> OutfitItem.clothes(stack).equals(FARMER)), "lost");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "shop_trip", timeoutTicks = 300)
+    public static void togetherToTheShop(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 2.5, 2.5);
+        VillagerEntityMCA npc = npc(helper, 2.5, 4.5, VillagerProfession.NONE);
+        npc.getRelationships().marry(player);
+        helper.setBlock(new BlockPos(14, 2, 14), Shop.COUNTER.get());
+        VillagerEntityMCA seller = npc(helper, 13.5, 12.5, Shop.SELLER.get());
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(Shop.isSeller(seller) && seller.getOffers().size() >= 10, "sells " + seller.getOffers().size());
+            helper.assertTrue(!Trips.ask(npc, player), "asks although they are there");
+        });
+        helper.runAfterDelay(61, () -> {
+            // The room is smaller than the way they ask for: from outside.
+            Vec3 far = helper.absoluteVec(new Vec3(2.5, 2, 2.5));
+            npc.teleportTo(far.x, far.y + 24, far.z);
+            npc.setNoGravity(true);
+            player.teleportTo(far.x, far.y + 24, far.z);
+            helper.assertTrue(Trips.ask(npc, player), "does not ask");
+            helper.assertTrue(Trips.answer(player, true) == 1, "no answer");
+            Vec3 near = helper.absoluteVec(new Vec3(12.5, 2, 9.5));
+            npc.setNoGravity(false);
+            npc.teleportTo(near.x, near.y, near.z);
+            player.teleportTo(helper.getLevel(), near.x, near.y, near.z, 0, 0);
+        });
+        helper.runAfterDelay(110, () -> {
+            String wish = npc.getPersistentData().getString("McaTogetherWish");
+            helper.assertTrue(!wish.isEmpty() && seller.getOffers().stream().anyMatch(offer -> OutfitItem.clothes(offer.getResult()).equals(wish)), "wishes for " + wish);
+            helper.assertTrue(Outfits.likes(npc, wish), "does not like what they wished for");
+            done(helper, player);
+        });
+    }
+
+    @GameTest(template = ARENA, batch = "remarks", timeoutTicks = 200)
+    public static void noticesArmorAndEnemies(GameTestHelper helper) {
+        room(helper);
+        ServerPlayer player = player(helper, 5.5, 5.5);
+        VillagerEntityMCA npc = npc(helper, 5.5, 8.5, VillagerProfession.NONE);
+        helper.assertTrue(Remarks.about(npc, player) == null, "nothing special: " + Remarks.about(npc, player));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
+        helper.assertTrue("hero".equals(Remarks.about(npc, player)), "armor: " + Remarks.about(npc, player));
+        var piglin = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIGLIN, new BlockPos(9, 2, 9));
+        helper.assertTrue("stranger".equals(Remarks.about(npc, player)), "strangers: " + Remarks.about(npc, player));
+        var pillager = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PILLAGER, new BlockPos(9, 2, 6));
+        helper.assertTrue("enemy".equals(Remarks.about(npc, player)), "enemies: " + Remarks.about(npc, player));
+        piglin.discard();
+        pillager.discard();
+        done(helper, player);
+    }
+
+    @GameTest(template = ARENA, batch = "villages", timeoutTicks = 300)
+    public static void shopsAreInTheVillages(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var pools = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.TEMPLATE_POOL);
+        for (String style : new String[]{"plains", "desert", "savanna", "snowy", "taiga"}) {
+            var pool = pools.get(new net.minecraft.resources.ResourceLocation("village/" + style + "/houses"));
+            helper.assertTrue(pool != null && Shop.shops(pool) > 0, "no shop in " + style);
+            helper.assertTrue(server.getStructureManager().get(McaTogether.id("cloth_shop_" + style)).isPresent(), "no building for " + style);
+        }
+        room(helper);
+        var shop = server.getStructureManager().get(McaTogether.id("cloth_shop_plains")).orElseThrow();
+        BlockPos at = helper.absolutePos(new BlockPos(2, 1, 3));
+        shop.placeInWorld(helper.getLevel(), at, at, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), helper.getLevel().random, 2);
+        helper.runAfterDelay(150, () -> {
+            var inside = new net.minecraft.world.phys.AABB(at).inflate(12);
+            var sellers = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.npc.AbstractVillager.class, inside, Shop::isSeller);
+            helper.assertTrue(sellers.size() == 1 && sellers.get(0) instanceof VillagerEntityMCA, "sellers: " + sellers);
+            helper.assertTrue(sellers.get(0).getOffers().size() >= 10, "sells " + sellers.get(0).getOffers().size());
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, inside).size() == 2, "no figures");
+            helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, inside).forEach(net.minecraft.world.entity.Entity::discard);
+            sellers.forEach(net.minecraft.world.entity.Entity::discard);
+            helper.succeed();
+        });
     }
 }

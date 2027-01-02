@@ -5,37 +5,25 @@ import com.mcatogether.Net;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import forge.net.conczin.mca.entity.VillagerEntityMCA;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.HashMap;
 import java.util.Map;
 
 /** The round belly below the dress of a woman who is expecting a child. */
-@Mod.EventBusSubscriber(modid = McaTogether.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-public final class BellyLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
+public final class Belly {
     private static final ResourceLocation LINEN = McaTogether.id("textures/entity/linen.png");
     private static final Map<Integer, Integer> PROGRESS = new HashMap<>();
     private static final int STEPS = 6;
 
-    private BellyLayer(RenderLayerParent<T, M> parent) {
-        super(parent);
+    private Belly() {
     }
 
     public static void put(Net.Belly belly) {
@@ -50,22 +38,6 @@ public final class BellyLayer<T extends LivingEntity, M extends EntityModel<T>> 
         PROGRESS.clear();
     }
 
-    @SubscribeEvent
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public static void onLayers(EntityRenderersEvent.AddLayers event) {
-        for (String skin : event.getSkins()) {
-            if ((Object) event.getSkin(skin) instanceof LivingEntityRenderer renderer) {
-                renderer.addLayer(new BellyLayer(renderer));
-            }
-        }
-        for (String name : new String[]{"female_villager", "male_villager"}) {
-            EntityType type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("mca", name));
-            if (type != null && (Object) event.getRenderer(type) instanceof LivingEntityRenderer renderer) {
-                renderer.addLayer(new BellyLayer(renderer));
-            }
-        }
-    }
-
     private static float size(LivingEntity who) {
         Integer progress = PROGRESS.get(who.getId());
         if (progress != null) {
@@ -74,10 +46,10 @@ public final class BellyLayer<T extends LivingEntity, M extends EntityModel<T>> 
         return who instanceof VillagerEntityMCA npc && npc.getRelationships().getPregnancy().isPregnant() ? 0.7F : 0;
     }
 
-    @Override
-    public void render(PoseStack pose, MultiBufferSource buffers, int light, T who, float walk, float speed, float partialTick, float age, float yaw, float pitch) {
+    /** Villagers of MCA have no place for more layers, so this is called when their pose is ready. */
+    public static void draw(HumanoidModel<?> model, LivingEntity who, PoseStack pose, MultiBufferSource buffers, int light) {
         float size = size(who);
-        if (size <= 0 || who.isInvisible() || !(getParentModel() instanceof HumanoidModel<?> model)) {
+        if (size <= 0 || who.isInvisible()) {
             return;
         }
         pose.pushPose();
@@ -93,7 +65,7 @@ public final class BellyLayer<T extends LivingEntity, M extends EntityModel<T>> 
 
     private static ResourceLocation dress(LivingEntity who) {
         if (who instanceof VillagerEntityMCA npc) {
-            return npc.getClothes().isEmpty() ? null : ResourceLocation.tryParse(npc.getClothes());
+            return npc.getClothes().isEmpty() || npc.getClothes().startsWith("immersive_library") ? null : ResourceLocation.tryParse(npc.getClothes());
         }
         return who instanceof Player && who instanceof net.minecraft.client.player.AbstractClientPlayer player ? player.getSkinTextureLocation() : null;
     }

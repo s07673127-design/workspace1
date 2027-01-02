@@ -104,7 +104,7 @@ public final class Everyday {
         }
     }
 
-    private record Flight(ServerPlayer from, long until) {
+    private record Flight(net.minecraft.world.entity.LivingEntity from, long until) {
     }
 
     private static final Map<VillagerEntityMCA, Flight> FLIGHTS = new WeakHashMap<>();
@@ -113,6 +113,10 @@ public final class Everyday {
     static void flee(VillagerEntityMCA npc, Act act, ServerPlayer from) {
         today(npc).putBoolean(act.id(), false);
         npc.getPersistentData().remove("McaTogetherLast_" + act.id());
+        flee(npc, from);
+    }
+
+    static void flee(VillagerEntityMCA npc, net.minecraft.world.entity.LivingEntity from) {
         FLIGHTS.put(npc, new Flight(from, npc.level().getGameTime() + 160));
     }
 

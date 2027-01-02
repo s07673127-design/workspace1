@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "PPP",
+  "L L"
+ ],
+ "key": {
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "L": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "mcatogether:cloth_counter"
+ }
+}
