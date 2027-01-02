@@ -68,7 +68,9 @@ public final class Family {
         data.putUUID("Partner", herself ? player.getUUID() : npc.getUUID());
         store(mother).put(DATA, data);
         tell(mother);
-        Mca.say(npc, player, herself ? "expecting" : "expecting.you");
+        if (Scenes.of(npc) == null) {
+            news(npc, player);
+        }
         return true;
     }
 
@@ -91,6 +93,13 @@ public final class Family {
             return life != null && (boolean) life.getClass().getMethod("isAdult").invoke(life);
         } catch (ReflectiveOperationException e) {
             return false;
+        }
+    }
+
+    /** When it is light again. */
+    static void news(VillagerEntityMCA npc, ServerPlayer player) {
+        if (isPregnant(npc) || isPregnant(player)) {
+            Mca.say(npc, player, isPregnant(npc) ? "expecting" : "expecting.you");
         }
     }
 

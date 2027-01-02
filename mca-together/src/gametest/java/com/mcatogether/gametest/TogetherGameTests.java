@@ -798,7 +798,7 @@ public final class TogetherGameTests {
         });
         helper.runAfterDelay(100, () -> helper.assertTrue(npc.getClothes().contains("baker") && npc.getMainHandItem().isEmpty(), "their own clothes stay on below"));
         helper.runAfterDelay(260, () -> {
-            boolean back = player.getInventory().items.stream().anyMatch(stack -> OutfitItem.clothes(stack).equals(FARMER));
+            boolean back = player.getInventory().items.stream().anyMatch(stack -> !stack.isEmpty() && OutfitItem.clothes(stack).equals(FARMER));
             helper.assertTrue(Scenes.of(npc) == null && npc.getMainHandItem().isEmpty(), "not over");
             helper.assertTrue(npc.getClothes().contains(likes ? "farmer" : "baker") && back != likes, "wears " + npc.getClothes() + ", given back: " + back);
             helper.assertTrue(!likes || Mca.hearts(npc, player) > hearts && npc.isClothingLocked(), "no thanks");
@@ -830,7 +830,7 @@ public final class TogetherGameTests {
         helper.runAfterDelay(60, () -> {
             helper.assertTrue(Scenes.of(npc) != null, "not begun");
             Scenes.stop(player);
-            helper.assertTrue(player.getInventory().items.stream().anyMatch(stack -> OutfitItem.clothes(stack).equals(FARMER)), "lost");
+            helper.assertTrue(player.getInventory().items.stream().anyMatch(stack -> !stack.isEmpty() && OutfitItem.clothes(stack).equals(FARMER)), "lost");
             done(helper, player);
         });
     }
@@ -896,6 +896,25 @@ public final class TogetherGameTests {
             helper.assertTrue(pool != null && Shop.shops(pool) > 0, "no shop in " + style);
             helper.assertTrue(server.getStructureManager().get(McaTogether.id("cloth_shop_" + style)).isPresent(), "no building for " + style);
         }
+        var level = helper.getLevel();
+        var generator = level.getChunkSource().getGenerator();
+        var structures = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        int all = 0;
+        for (String style : new String[]{"plains", "desert", "savanna", "snowy", "taiga"}) {
+            int found = 0;
+            int pieces = 0;
+            for (int i = 0; i < 20; i++) {
+                var start = structures.get(new net.minecraft.resources.ResourceLocation("village_" + style)).generate(server.registryAccess(), generator, generator.getBiomeSource(),
+                        level.getChunkSource().randomState(), server.getStructureManager(), 100 + i, new net.minecraft.world.level.ChunkPos(50 * i, 40), 0, level, biome -> true);
+                pieces += start.getPieces().size();
+                int here = (int) start.getPieces().stream().filter(piece -> piece.toString().contains("cloth_shop")).count();
+                helper.assertTrue(here < 2, here + " shops in one village");
+                found += here;
+            }
+            System.out.println("SHOPS " + style + " " + found + " in 20 villages with " + pieces + " pieces");
+            all += found;
+        }
+        helper.assertTrue(all > 8, "only " + all + " shops in 100 villages");
         room(helper);
         var shop = server.getStructureManager().get(McaTogether.id("cloth_shop_plains")).orElseThrow();
         BlockPos at = helper.absolutePos(new BlockPos(2, 1, 3));

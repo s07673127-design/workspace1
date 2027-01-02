@@ -62,6 +62,7 @@ public final class Outfits {
             return false;
         }
         String clothes = OutfitItem.clothes(stack);
+        npc.stopRiding(); // they get up from where they sit
         if (Scenes.of(npc) != null || Scenes.of(player) != null || !Mca.isFree(npc) || Family.carries(npc)) {
             Mca.say(npc, player, "outfit.later");
             return true;

@@ -34,7 +34,7 @@ public final class Config {
         PREGNANCY_DAYS = builder.comment("Days until the birth.").defineInRange("family.days", 10, 1, 100);
         BABY_SECONDS = builder.comment("Seconds that a parent keeps the baby before it is given to the player.").defineInRange("family.holdSeconds", 60, 5, 1200);
         SHOPS = builder.comment("Cloth shops in new villages.").define("shop.villages", true);
-        SHOP_SHARE = builder.comment("How many of 100 houses are a cloth shop, on average.").defineInRange("shop.share", 8, 1, 50);
+        SHOP_SHARE = builder.comment("How many of 100 houses would be a cloth shop. There is never more than one in a village.").defineInRange("shop.housesShare", 7, 1, 80);
         INVITES = builder.comment("The partner asks now and then to go to the cloth shop together.").define("shop.invites", true);
         LIKES = builder.comment("How many of 100 outfits somebody likes. What they wished for they always like.").defineInRange("shop.likes", 60, 0, 100);
         REMARKS = builder.comment("Villagers say something about strangers, the sky, armor and dirty clothes.").define("remarks.enabled", true);

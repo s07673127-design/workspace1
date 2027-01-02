@@ -648,6 +648,8 @@ public final class Scene {
     void end(boolean finished) {
         if (act == Act.TRY_ON) {
             Outfits.back(this);
+        } else if (act == Act.FAMILY) {
+            Family.news(npc, player);
         }
         giveBack(npc);
         blanket.forEach(pos -> Litter.of(Mca.level(npc)).take(Mca.level(npc), pos));

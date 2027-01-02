@@ -258,11 +258,11 @@ public final class Scenes {
 
     /** Before the screen gets dark; if there is no room for it, nothing is lost. */
     static void hug(ServerPlayer player, VillagerEntityMCA npc) {
+        npc.stopRiding();
         if (of(player) == null && of(npc) == null && Mca.isFree(npc) && !player.isPassenger() && !player.isSleeping()) {
             Scene scene = place(player, npc, Act.FAMILY, 0);
-            if (scene != null) {
-                start(scene);
-            }
+            // Without room for a hug at least the screen gets dark.
+            start(scene != null ? scene : new Scene(Act.FAMILY, player, npc, player.position(), npc.position(), player.getYRot(), npc.getYRot(), 0));
         }
     }
 

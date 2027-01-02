@@ -15,6 +15,7 @@
     "FamilyMixin",
     "HeartsMixin",
     "WishMixin",
-    "HandsMixin"
+    "HandsMixin",
+    "OneShopMixin"
   ]
 }

@@ -1,6 +1,7 @@
 package com.mcatogether;
 
 import com.google.common.collect.ImmutableSet;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -23,6 +24,9 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.material.MapColor;
@@ -123,7 +127,7 @@ public final class Shop {
         for (var entry : pools.entrySet()) {
             String path = entry.getKey().location().getPath();
             if (!path.contains("village") || !path.matches(".*[/_]houses?") || path.contains("zombie") || path.contains("abandoned")
-                    || path.contains("end") && entry.getKey().location().getNamespace().equals("betterend")) {
+                    || path.contains("underground") || path.contains("piglin") || path.contains("crimson") || path.contains("warped") || path.contains("end") && entry.getKey().location().getNamespace().equals("betterend")) {
                 continue;
             }
             String style = path.contains("desert") || path.contains("badlands") || path.contains("mesa") || path.contains("beach") ? "desert"
@@ -134,6 +138,20 @@ public final class Shop {
                 add(entry.getValue(), "snowy_old"); // the game itself misspells the name of the entrance there
             }
         }
+    }
+
+    /** Where there would be another one there is an empty plot. */
+    public static PiecesContainer onlyOne(PiecesContainer all) {
+        List<StructurePiece> pieces = new ArrayList<>();
+        boolean found = false;
+        for (StructurePiece piece : all.pieces()) {
+            boolean shop = piece instanceof PoolElementStructurePiece house && house.getElement().toString().contains(McaTogether.ID + ":cloth_shop");
+            if (!shop || !found) {
+                pieces.add(piece);
+            }
+            found |= shop;
+        }
+        return pieces.size() == all.pieces().size() ? all : new PiecesContainer(pieces);
     }
 
     public static int shops(StructureTemplatePool pool) {
@@ -157,11 +175,25 @@ public final class Shop {
 
     private static void add(StructureTemplatePool pool, String style) {
         List<StructurePoolElement> templates = templates(pool);
+        if (templates.isEmpty()) {
+            return;
+        }
         StructurePoolElement shop = StructurePoolElement.single(McaTogether.ID + ":cloth_shop_" + style).apply(StructureTemplatePool.Projection.RIGID);
-        int weight = Math.max(1, Math.round(templates.size() * Config.SHOP_SHARE.get() / 100F));
-        if (!templates.isEmpty()) {
-            for (int i = 0; i < weight; i++) {
-                templates.add(shop);
+        int weight = Math.max(1, Math.round(templates.size() * Config.SHOP_SHARE.get() / (100F - Config.SHOP_SHARE.get())));
+        for (int i = 0; i < weight; i++) {
+            templates.add(shop);
+        }
+        // The same with its weight: other mods make the list above anew out of this one.
+        for (Field field : StructureTemplatePool.class.getDeclaredFields()) {
+            try {
+                field.setAccessible(true);
+                if (field.get(pool) instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Pair<?, ?>) {
+                    List<Object> more = new ArrayList<>(list);
+                    more.add(Pair.of(shop, weight));
+                    field.set(pool, more);
+                }
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
             }
         }
     }

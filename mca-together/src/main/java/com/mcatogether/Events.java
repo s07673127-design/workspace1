@@ -96,7 +96,7 @@ public final class Events {
         give(event, event.getTarget());
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onServer(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
         Shop.build(event.getServer());
     }
