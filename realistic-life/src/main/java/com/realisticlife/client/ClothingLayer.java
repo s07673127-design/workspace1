@@ -11,6 +11,7 @@ import com.realisticlife.life.PlayerLife;
 import forge.net.conczin.mca.MCAClient;
 import forge.net.conczin.mca.client.model.PlayerEntityExtendedModel;
 import forge.net.conczin.mca.client.model.VillagerEntityModelMCA;
+import forge.net.conczin.mca.entity.VillagerLike;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -53,6 +54,10 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
     private final McaOutfitLayer outfits;
     /** Whether the player being drawn has the villager body. */
     private boolean villager;
+    /** MCA's data of an adult female player who keeps her own flat skin, null for everybody else. */
+    @Nullable
+    private VillagerLike<?> figure;
+    private AbstractClientPlayer wearer;
     private final Map<ClothingType, Shape> shapes = new EnumMap<>(ClothingType.class);
 
     /**
@@ -92,6 +97,9 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
             return;
         }
         villager = MCAClient.useVillagerRenderer(player.getUUID());
+        wearer = player;
+        figure = hasFemaleCut(life) && isFree(player, EquipmentSlot.CHEST) && !MCAClient.useGeneticsRenderer(player.getUUID())
+                ? MCAClient.getPlayerData(player.getUUID()).orElse(null) : null;
         int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
         ResourceLocation linen = undergarment(life);
         if (linen != null) {
@@ -194,6 +202,19 @@ public final class ClothingLayer extends RenderLayer<AbstractClientPlayer, Playe
             PlayerEntityExtendedModel<AbstractClientPlayer> mca = villager ? shape.villager() : shape.player();
             mca.copyVisibility(parent);
             extended.copyPropertiesTo(mca);
+            model = mca;
+        } else if (figure != null) {
+            // MCA gives no figure to normal skins; the clothing still follows the one set in its editor.
+            PlayerEntityExtendedModel<AbstractClientPlayer> mca = shape.player();
+            mca.copyVisibility(parent);
+            parent.copyPropertiesTo(mca);
+            mca.jacket.copyFrom(parent.body);
+            mca.leftSleeve.copyFrom(parent.leftArm);
+            mca.rightSleeve.copyFrom(parent.rightArm);
+            mca.leftPants.copyFrom(parent.leftLeg);
+            mca.rightPants.copyFrom(parent.rightLeg);
+            mca.applyVillagerDimensions(figure, wearer.isCrouching());
+            ToiletAnimation.alignChest(mca, wearer);
             model = mca;
         } else {
             parent.copyPropertiesTo(shape.vanilla());
